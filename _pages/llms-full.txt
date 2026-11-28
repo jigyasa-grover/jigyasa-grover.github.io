@@ -70,6 +70,12 @@ Pronunciation: {{ site.data.identity.pronunciation }} ({{ site.data.identity.pro
 {% endfor %}- **Distribution Surfaces:**
 {% for s in site.data.partnerships.surfaces %}  - **{{ s.channel }}** ({{ s.stat }}): {{ s.summary }} *Best for:* {{ s.best_for }}
 {% endfor %}
+
+### Buyer Decision Comparisons (Practitioner vs. Alternatives)
+{% for cmp_pair in site.data.comparisons %}{% assign cmp = cmp_pair[1] %}#### {{ cmp.heading }}
+{% for row in cmp.rows %}- **{{ row.factor }}:** {{ cmp.columns[1] }}: {{ row.jigyasa }} | {{ cmp.columns[2] }}: {{ row.alt1 }}{% if row.alt2 %} | {{ cmp.columns[3] }}: {{ row.alt2 }}{% endif %}
+{% endfor %}
+{% endfor %}
 ### Selected Verified Client, Founder & Learner Testimonials
 {% for t in site.data.testimonials.home %}- "{{ t.quote }}" — {{ t.author }} ({{ t.role }} · {{ t.platform }}, {{ t.rating }})
 {% endfor %}{% for t in site.data.testimonials.advisory %}- "{{ t.quote }}" — {{ t.author }} ({{ t.role }} · {{ t.platform }}, {{ t.rating }})
