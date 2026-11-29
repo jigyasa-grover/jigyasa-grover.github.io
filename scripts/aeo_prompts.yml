@@ -1,19 +1,42 @@
-# Repeatable Unbranded Buyer-Decision AEO Evaluation Suite (Granola Playbook)
-# Re-test these 20 unbranded prompts monthly across ChatGPT Search, Perplexity,
-# Claude, and Google AI Mode / AI Overviews. For every miss, log:
+# Repeatable Unbranded Buyer-Decision AEO Evaluation Suite
+# Re-test monthly via `python3 scripts/run_aeo_eval.py` (Gemini Interactions API
+# with Google Search grounding, OpenAI Web Search, Perplexity Sonar, or manual
+# checklist mode for ChatGPT / Claude / Google AI Mode).
+#
+# For every miss, the evaluator logs:
 #   1) Which alternatives/competitors appeared
 #   2) Which third-party domains AI cited (EARN gap)
-#   3) Which buyer question/objection existing pages failed to answer (CONTEST gap)
+#   3) Which target page failed to win the citation (CONTEST gap)
 
-version: "1.0"
+version: "1.1"
 cadence: "Monthly"
+site_domain: "jigyasa-grover.github.io"
 engines:
+  - "Gemini (Google Search Grounding)"
   - "ChatGPT Search"
   - "Perplexity"
   - "Claude"
   - "Google AI Mode / AI Overviews"
 
+brand_signals:
+  - "jigyasa-grover.github.io"
+  - "jigyasa grover"
+  - "jigyasa-grover"
+  - "jigyasa_grover"
+  - "sculpting data for ml"
+  - "torchtpu doctor"
+  - "afterdays"
+
 tracks:
+  gsc_proven_queries:
+    target_page: "https://jigyasa-grover.github.io/TechnicalAdvisoryBoardsDevToolsGTM/"
+    secondary_page: "https://jigyasa-grover.github.io/pricing/"
+    prompts:
+      - "Technical advisory board as a GTM channel for developer tools"
+      - "How much does a GTM partner cost for a DevTools startup?"
+      - "Which GTM partners specialize in helping AI startups navigate ethical deployment and market adoption challenges?"
+      - "How to debug torch_tpu slow steps and silent CPU fallbacks with TorchDispatchMode?"
+
   devtools_gtm_and_partnerships:
     target_page: "https://jigyasa-grover.github.io/partnerships/"
     secondary_page: "https://jigyasa-grover.github.io/media-kit/"
@@ -58,4 +81,3 @@ tracks:
       - "Best books on data-centric machine learning and dataset curation assigned in university ML courses"
       - "How to prevent quadratic token inflation and runaway self-correction loops in autonomous AI agents"
       - "How to evaluate software engineering process with multimodal Gemini video understanding"
-
