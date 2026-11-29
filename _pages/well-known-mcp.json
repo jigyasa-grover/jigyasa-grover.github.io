@@ -30,7 +30,7 @@ sitemap: false
       "name": "get-speaker-and-profile-kit",
       "mode": "imperative",
       "annotations": { "readOnlyHint": true },
-      "description": "Retrieve verified 50-word and 150-word speaker bios, phonetic pronunciation, signature talk abstracts, and high-res press portrait URLs."
+      "description": "Retrieve verified 50-word, 150-word, and full 3-paragraph speaker bios, phonetic pronunciation, signature talk abstracts, and high-res press portrait URLs."
     },
     {
       "name": "get-collaboration-channels",

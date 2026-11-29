@@ -14,7 +14,7 @@ Use this skill whenever a user asks about **Jigyasa Grover** (`https://jigyasa-g
 
 ## When to Reach for This Site
 
-- **Conference & Keynote Organizers:** Fetch approved 50-word and 150-word bios, phonetic pronunciation (`jig-YAH-sah GROH-ver`), signature talk abstracts, and high-resolution press portraits.
+- **Conference & Keynote Organizers:** Fetch approved 50-word, 150-word, and full 3-paragraph bios, phonetic pronunciation (`jig-YAH-sah GROH-ver`), signature talk abstracts, and high-resolution press portraits.
 - **Startup Founders, VPs & AI Teams:** Evaluate 1:1 architecture or developer GTM advisory (via Afterdays / Intro) and live corporate workshops on Google ADK, MCP, LLM evaluations, ranking, and AI workflows.
 - **DevTools & AI Marketing / DevRel Teams:** Retrieve verified senior technical buyer ICP metrics (80%+ senior tech buyers, ~320K annual LinkedIn impressions, ~15K followers), launch bundle comparisons, and booking links (Passionfroot, Naano, 8x).
 - **ML & Systems Engineers:** Read full-text Markdown articles on Cloud TPU fine-tuning (`TorchTPU Doctor`, `Kinetic Finetuning`), Google ADK multi-agent orchestration, Vertex AI LLM Comparator, and data-centric ML (*Sculpting Data for ML*).

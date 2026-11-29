@@ -19,7 +19,7 @@ last-updated: "2026-11-26"
 
 ## Canonical Biography
 
-{{ site.data.identity.medium_bio_150 }}
+{{ site.data.identity.full_bio }}
 
 ## Career Highlights
 

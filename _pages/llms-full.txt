@@ -12,7 +12,7 @@ Pronunciation: {{ site.data.identity.pronunciation }} ({{ site.data.identity.pro
 
 ## 1. Executive & Creator Discovery Summary
 
-{{ site.data.identity.medium_bio_150 }}
+{{ site.data.identity.full_bio }}
 
 ### Creator, DevTools GTM & PR Seeding Snapshot
 - **Creator Tier & Niche:** High-trust practicing Big Tech ML Tech Lead & B2B AI / DevTools / Hardware Creator (10K–30K LinkedIn + X tier with 80%+ senior technical & executive audience: 9% CXO, 9% Founder, 5% Co-Founder; 22% SF Bay Area, 8% NYC, 4% London; Top 10 follower companies: Google, LinkedIn, Google DeepMind, Meta, Microsoft, Amazon, AWS, NVIDIA, OpenAI, Apple; 50K+ learners trained).

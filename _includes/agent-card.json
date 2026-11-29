@@ -77,7 +77,7 @@
       "description": {{ site.data.pillars[1].summary | jsonify }},
       "tags": ["keynote-speaker", "agentic-ai", "mcp", "google-gde", "production-ml", "conferences"],
       "examples": [
-        "Retrieve approved 50-word and 150-word speaker bios, phonetic pronunciation, and high-res press portraits",
+        "Retrieve approved 50-word, 150-word, and full 3-paragraph speaker bios, phonetic pronunciation, and high-res press portraits",
         "Invite Jigyasa Grover to keynote an engineering summit or executive offsite"
       ]
     },

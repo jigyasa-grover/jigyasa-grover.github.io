@@ -89,7 +89,7 @@ sitemap: false
         "operationId": "getProfile",
         "tags": ["Identity"],
         "summary": "Retrieve canonical entity profile, verified bios, career, and press photos",
-        "description": "Returns Jigyasa Grover's canonical Person entity data including 50-word and 150-word approved bios, phonetic pronunciation, production ML career timeline, education, ecosystem board roles, 14x awards, sameAs links, and press photo URLs.",
+        "description": "Returns Jigyasa Grover's canonical Person entity data including 50-word, 150-word, and full 3-paragraph approved bios, phonetic pronunciation, production ML career timeline, education, ecosystem board roles, 14x awards, sameAs links, and press photo URLs.",
         "parameters": [
           {
             "name": "If-None-Match",
