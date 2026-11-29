@@ -5,9 +5,9 @@ sitemap: false
 ---
 ---
 title: "Press, Media & Speaker Kit — Jigyasa Grover"
-description: "Approved 50-word and 150-word bios, high-resolution press portraits, 14x awards, and media features in Forbes, Business Insider, VentureBeat, CACM, LeadDev, and Google I/O."
+description: "Approved 50-word, 150-word, and full 3-paragraph speaker bios, high-resolution press portraits, 14x awards, and media features in Forbes, Business Insider, VentureBeat, CACM, LeadDev, and Google I/O."
 canonical: "https://jigyasa-grover.github.io/press/"
-last-updated: "2026-11-26"
+last-updated: "2026-11-29"
 ---
 
 # Press, Media & Speaker Kit — Jigyasa Grover
@@ -23,6 +23,10 @@ last-updated: "2026-11-26"
 ## Approved 150-Word Bio
 
 {{ site.data.identity.medium_bio_150 }}
+
+## Approved Full Keynote & Press Bio (~240 Words, 3 Paragraphs)
+
+{{ site.data.identity.full_bio }}
 
 ## High-Resolution Press Portraits
 

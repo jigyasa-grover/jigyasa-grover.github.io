@@ -499,7 +499,7 @@ sitemap: false
       },
       "ProfileResponse": {
         "type": "object",
-        "required": ["api_version", "entity_id", "canonical_url", "name", "short_bio_50", "medium_bio_150", "career", "education", "same_as"],
+        "required": ["api_version", "entity_id", "canonical_url", "name", "short_bio_50", "medium_bio_150", "full_bio", "career", "education", "same_as"],
         "properties": {
           "api_version": { "type": "string" },
           "entity_id": { "type": "string", "format": "uri" },
@@ -514,6 +514,7 @@ sitemap: false
           "award_badge": { "type": "string" },
           "short_bio_50": { "type": "string" },
           "medium_bio_150": { "type": "string" },
+          "full_bio": { "type": "string" },
           "metrics": { "type": "array", "items": { "type": "object" } },
           "education": { "type": "array", "items": { "type": "object" } },
           "career": { "type": "array", "items": { "type": "object" } },

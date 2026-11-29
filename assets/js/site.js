@@ -716,7 +716,7 @@
     safeRegister({
       name: "get-speaker-and-profile-kit",
       description:
-        "Retrieve Jigyasa Grover's verified speaker bios (50-word and 150-word), phonetic name pronunciation, education, signature talk abstracts, and high-resolution press photo URLs.",
+        "Retrieve Jigyasa Grover's verified speaker bios (50-word, 150-word, and full 3-paragraph), phonetic name pronunciation, education, signature talk abstracts, and high-resolution press photo URLs.",
       annotations: { readOnlyHint: true },
       inputSchema: {
         type: "object",

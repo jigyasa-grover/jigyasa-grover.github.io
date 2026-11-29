@@ -17,6 +17,7 @@ sitemap: false
   "award_badge": {{ site.data.identity.award_badge | jsonify }},
   "short_bio_50": {{ site.data.identity.short_bio_50 | jsonify }},
   "medium_bio_150": {{ site.data.identity.medium_bio_150 | jsonify }},
+  "full_bio": {{ site.data.identity.full_bio | jsonify }},
   "metrics": {{ site.data.identity.metrics | jsonify }},
   "education": {{ site.data.identity.education | jsonify }},
   "career": {{ site.data.identity.career | jsonify }},
