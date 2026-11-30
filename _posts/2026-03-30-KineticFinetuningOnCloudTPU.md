@@ -13,7 +13,7 @@ redirect_from:
 
 <p>Zero Docker. Zero Kubernetes YAML. Just <code>@kinetic.run()</code>!</p>
 
-<figure class="wp-block-image size-large"><a href="/assets/images/wp-archive/2026/kinetic-era-2-abfee7c9.png"><img src="/assets/images/wp-archive/2026/kinetic-era-2-abfee7c9.png" alt="Supervised fine-tuning of Gemma 3 1B on Cloud TPU v5 Lite with the Keras Kinetic decorator" class="wp-image-3710"/></a></figure>
+<figure class="wp-block-image size-large"><a href="https://jigyasa-grover.github.io/assets/images/wp-archive/2026/kinetic-era-2-abfee7c9.png"><img src="/assets/images/wp-archive/2026/kinetic-era-2-abfee7c9.png" alt="Supervised fine-tuning of Gemma 3 1B on Cloud TPU v5 Lite with the Keras Kinetic decorator" class="wp-image-3710"/></a></figure>
 
 <h2 class="wp-block-heading">The Problem: Getting code onto a TPU is annoyingly hard</h2>
 

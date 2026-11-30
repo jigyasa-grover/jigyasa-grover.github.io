@@ -13,7 +13,7 @@ Most technical advisory boards at AI and developer-tool startups fail quietly. A
 
 When a Technical Advisory Board (TAB) actually works as a go-to-market channel, it looks completely different. It operates as an engineering and buyer feedback loop with explicit deliverables, clear legal boundaries, and concrete artifacts that lower adoption friction for the engineers who will actually evaluate your product.
 
-I have worked across both sides of this dynamic: building production ML ranking and agentic systems day-to-day, serving in an external community capacity on the [Google Developer Advisory Board (gDAB)](/about) and industry governance boards, and consulting independently with startups and enterprises through Afterdays. Below is what actually makes a TAB pay off in developer tools, where the legal and governance traps sit, and when a founder should skip forming a board altogether.
+I have worked across both sides of this dynamic: building production ML ranking and agentic systems day-to-day, serving in an external community capacity on the [Google Developer Advisory Board (gDAB)](https://jigyasa-grover.github.io/about) and industry governance boards, and consulting independently with startups and enterprises through Afterdays. Below is what actually makes a TAB pay off in developer tools, where the legal and governance traps sit, and when a founder should skip forming a board altogether.
 
 ---
 
@@ -34,7 +34,7 @@ Having a *board* rather than isolated one-off contractors also creates a specifi
 
 Advisors who only review roadmap slides give abstract feedback ("clarify your positioning"). Advisors given sandbox access and asked to port a realistic workload surface the exact runtime failures that silently kill word-of-mouth after launch.
 
-A concrete illustration from my own open-source work (from a community `#TorchTPUSprint` benchmarking run rather than a startup TAB, though the exact same diagnostic loop applies): when I ported a standard Hugging Face `transformers` + `peft` LoRA fine-tuning loop (`Qwen/Qwen2.5-0.5B-Instruct`) onto a Google Cloud TPU `v6e-1` using native PyTorch (`torch_tpu`) for [TorchTPU Doctor](/TorchTPUDoctor/), three distinct issues were layered on top of each other:
+A concrete illustration from my own open-source work (from a community `#TorchTPUSprint` benchmarking run rather than a startup TAB, though the exact same diagnostic loop applies): when I ported a standard Hugging Face `transformers` + `peft` LoRA fine-tuning loop (`Qwen/Qwen2.5-0.5B-Instruct`) onto a Google Cloud TPU `v6e-1` using native PyTorch (`torch_tpu`) for [TorchTPU Doctor](https://jigyasa-grover.github.io/TorchTPUDoctor/), three distinct issues were layered on top of each other:
 
 1. **An upstream library bug:** `peft.utils.other.infer_device()` did not check for `"tpu"`, silently falling back to `'cpu'` until I pointed the adapter to `tpu:0`. Fixing that became a merged upstream PR adding `torch.accelerator` PrivateUse1 TPU routing ([`huggingface/peft#4099`](https://github.com/huggingface/peft/pull/4099) / [`#4101`](https://github.com/huggingface/peft/issues/4101)).
 2. **Cold recompilation cliffs from dynamic shapes:** Once running on TPU under `torch.compile(model, backend="tpu", dynamic=False)`, default dynamic sequence padding (`padding=True`) fed a fresh `(batch, seq)` shape on every step, triggering 44 to 77 second StableHLO XLA compilations repeatedly until batches were statically bucketed with `pad_to_multiple_of=128`.
@@ -108,4 +108,4 @@ Skip forming an advisory board if your core engineering team is mid-rewrite and 
 
 ---
 
-*Disclosure: My independent startup advisory and developer content partnerships are conducted in my personal capacity through [Afterdays](/advisory/), separate from my full-time engineering role and unpaid community appointments. If you want to compare scopes or reach out directly, see [Work With Me](/work-with-me/).*
+*Disclosure: My independent startup advisory and developer content partnerships are conducted in my personal capacity through [Afterdays](https://jigyasa-grover.github.io/advisory/), separate from my full-time engineering role and unpaid community appointments. If you want to compare scopes or reach out directly, see [Work With Me](https://jigyasa-grover.github.io/work-with-me/).*
