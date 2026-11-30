@@ -19,7 +19,7 @@ google_analytics_ga4: G-GC9TNKJ6GT
 # Leave blank to use the built-in validated mailto composer fallback without exposing secrets.
 contact:
   formspree_endpoint: ""
-  web3forms_access_key: ""
+  web3forms_access_key: "dcfd1f0c-7004-444f-8449-256d91e470fd"
   fallback_email: "grover.jigyasa2@gmail.com"
 
 # Live Instagram Feed

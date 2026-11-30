@@ -440,6 +440,8 @@
         };
         if (!formspreeUrl && web3Key) {
           payload.access_key = web3Key;
+          payload.from_name = "jigyasa-grover.github.io";
+          payload.replyto = emailVal;
         }
 
         var deliveryPromise = fetch(endpoint, {
@@ -451,7 +453,14 @@
           body: JSON.stringify(payload)
         })
           .then(function (res) {
-            if (!res.ok) throw new Error("Submission failed");
+            return res.json().catch(function () { return null; }).then(function (data) {
+              if (!res.ok || (data && data.success === false)) {
+                throw new Error((data && data.message) || "Submission failed");
+              }
+              return data;
+            });
+          })
+          .then(function () {
             var confirmText = "Thank you, " + nameVal + ". Your inquiry regarding " + topicVal + " has been received.";
             statusEl.className = "form-status is-visible is-success";
             statusEl.textContent = confirmText;
@@ -460,9 +469,20 @@
             return { ok: true, message: confirmText };
           })
           .catch(function () {
-            var errText = "Network delivery encountered an issue. Please use Intro/Passionfroot/Naano above or retry shortly.";
+            var errText = "Network delivery encountered an issue. Please email " + (fallbackEmail || "Jigyasa directly") + " or use Intro/Passionfroot/Naano above.";
             statusEl.className = "form-status is-visible is-error";
-            statusEl.textContent = errText;
+            if (fallbackEmail) {
+              var fbSubj = encodeURIComponent("[" + topicVal + "] Inquiry from " + nameVal + (orgVal ? " (" + orgVal + ")" : ""));
+              var fbBody = encodeURIComponent("Name: " + nameVal + "\nEmail: " + emailVal + "\nOrganization: " + (orgVal || "—") + "\nCategory: " + topicVal + "\n\n" + msgVal);
+              var fbGmail = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(fallbackEmail) + "&su=" + fbSubj + "&body=" + fbBody;
+              statusEl.innerHTML =
+                "Network delivery encountered an issue. <span class=\"btn-group mt-xs\">" +
+                "<a href=\"" + fbGmail + "\" target=\"_blank\" rel=\"noopener\" class=\"btn btn--secondary btn--compact\">Send via Gmail Web ↗</a> " +
+                "<a href=\"mailto:" + fallbackEmail + "?subject=" + fbSubj + "&body=" + fbBody + "\" class=\"btn btn--secondary btn--compact\">Open Mail App</a>" +
+                "</span>";
+            } else {
+              statusEl.textContent = errText;
+            }
             return { ok: false, error: errText };
           })
           .finally(function () {
