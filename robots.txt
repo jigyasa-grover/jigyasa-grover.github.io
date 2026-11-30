@@ -91,10 +91,7 @@ Allow: /
 
 # 5. Default Fallback for All Other Compliant Crawlers & Autonomous Agents
 User-agent: *
-Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 Sitemap: https://jigyasa-grover.github.io/sitemap_index.xml
 Sitemap: https://jigyasa-grover.github.io/sitemap.xml
-schemamap: https://jigyasa-grover.github.io/schemamap.xml
-Agentmap: https://jigyasa-grover.github.io/.well-known/ard.json

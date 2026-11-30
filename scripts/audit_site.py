@@ -361,13 +361,6 @@ def main() -> None:
                     errors.append(f"INVALID PATH '{val}' in robots.txt:{lineno}")
             elif fl == "sitemap":
                 seen_sitemaps.append(val)
-            elif fl == "content-signal":
-                if not in_group:
-                    errors.append(f"ORPHAN {field} BEFORE User-agent in robots.txt:{lineno}")
-                saw_rule_in_group = True
-            elif fl in ("schemamap", "agentmap"):
-                if not val.startswith("https://jigyasa-grover.github.io/"):
-                    errors.append(f"INVALID {field} URL '{val}' in robots.txt:{lineno}")
             else:
                 errors.append(f"NON-RFC-9309 DIRECTIVE '{field}' in robots.txt:{lineno}")
         for req_agent in (
