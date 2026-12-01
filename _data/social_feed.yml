@@ -125,10 +125,10 @@ posts:
     badge: "Keynote Reel · Copenhagen"
     contexts: ["highlights", "partnerships", "home"]
     hide_media_on_highlights: true
-    image: "/assets/images/opt/driving_ai_keynote_2026.jpg"
-    width: 675
-    height: 1200
-    focal: "center 14%"
+    image: "/assets/images/opt/driving_ai_keynote_card_2026.jpg"
+    width: 1120
+    height: 770
+    focal: "center center"
     video_id: "rFWuOgIPBR8"
     video_mode: "vertical"
     excerpt: "Everyone's adding agents to everything right now, so I keynoted Driving AI 2026 in Copenhagen (Danish Society of Engineers / IDA) asking the opposite question: when should you NOT build an agent?"

@@ -862,10 +862,10 @@ visual_highlights:
     url: "https://www.instagram.com/p/DfigH-XuRoe/"
   - title: "Driving AI 2026 (Copenhagen) — Keynote Speaker"
     subtitle: "Keynoting the Danish Society of Engineers (IDA) annual AI conference in Copenhagen (May 2026)"
-    image: "/assets/images/opt/driving_ai_keynote_2026.jpg"
-    width: 675
-    height: 1200
-    focal: "center 14%"
+    image: "/assets/images/opt/driving_ai_keynote_card_2026.jpg"
+    width: 1120
+    height: 770
+    focal: "center center"
     url: "https://www.instagram.com/p/DciI8j4uZgD/"
   - title: "Google Gemini Early Access Dinner (2026)"
     subtitle: "Google Developer Advisory Board & AI/ML GDE Ecosystem"
