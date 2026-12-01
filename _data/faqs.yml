@@ -18,9 +18,13 @@ advisory:
 
 speaking:
   - q: "What are Jigyasa's signature keynote and conference topics?"
-    a: "Agentic AI architecture ('When NOT to Build an Agent'), Agent-Native APIs & Cost Guardrails, Quantitative LLM Evaluation & AI Security, Split-Brain Edge + Cloud Real-Time AI, and Data-Centric ML."
+    a: "Agentic AI architecture ('When NOT to Build an Agent'), Agent-Native APIs & Cost Guardrails, Executable LLM Evaluation ('Guarding the LLM Galaxy'), Production AI Security & Threat Modeling ('Weights, Worms, and Wreckage'), Split-Brain Edge + Cloud Real-Time AI, and Data-Centric ML."
   - q: "Which conference tracks and audiences are the strongest fit for Jigyasa Grover's keynotes?"
-    a: "Her talks fit four high-demand technical tracks: Agentic Systems & Production Architecture (ADK, MCP, reliability guardrails), Production ML & Compute Scaling (billion-request ranking, MoE, Cloud TPU profiling), Enterprise AI Security & Evaluation (Pass@k harnesses, PII callbacks, privacy-preserving ML), and Executive AI Strategy."
+    a: "Her talks fit enterprise AI, engineering, and product summits, C-suite leadership offsites and board retreats, and customer conferences or security/platform forums across four tracks: Agentic Systems & Production Architecture (ADK, MCP, reliability guardrails), Production ML & Compute Scaling (billion-request ranking, MoE, Cloud TPU profiling), Enterprise AI Security & Evaluation (ground-truth harnesses, MCP threat modeling, privacy-preserving ML), and Executive AI Strategy."
+  - q: "Can a hands-on AI/ML Tech Lead engage a C-suite or boardroom audience as effectively as engineers?"
+    a: "Yes. Jigyasa pairs active production leadership at Uber (hundreds of millions of daily requests across 500+ cities) and prior systems at Twitter/X, Faire, Bordo AI, and Meta with 200+ talks across 21 countries and 50,000+ professionals taught. She translates hands-on engineering trade-offs into concrete build-vs.-buy, agent ROI, and governance frameworks calibrated to either executive boards or deep technical audiences."
+  - q: "Which speaking samples should organizers review first, and what helps tailor her session?"
+    a: "Planners can preview her main-stage keynote delivery in her AGNTCon + MCPCon Europe live stage clip (timestamp 2:55:23) and her conversational Q&A style in her AWAAI fireside chat on evaluating AI agents, alongside her Google I/O main keynote feature. Sharing audience seniority, current AI deployment stage, and the 1 to 2 decisions leaders need to leave ready to make allows her to customize a 30–60 minute keynote, executive briefing, or interactive workshop exercise."
   - q: "Where is she based for event travel, and how are travel and accommodation handled?"
     a: "She is based in the San Francisco Bay Area (SFO / SJC) and travels globally for keynotes, executive panels, and official conference Creator-in-Residence programs with travel and hotel hospitality covered by the event organizer or an exhibiting ecosystem sponsor."
 

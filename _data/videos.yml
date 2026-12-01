@@ -49,7 +49,7 @@ featured_films:
     video_id: "SzmfH4P00vI"
     title: "Google Antigravity: Building a Real-Time AI Race Coach"
     channel: "Google Antigravity"
-    date: "2026"
+    date: "Jul 2026"
     upload_date: "2026-05-15T12:00:00Z"
     role_type: "featured"
     category: "google"
@@ -79,7 +79,7 @@ featured_films:
     video_id: "W54cRxp-bSA"
     title: "Build a Multi-Agent System Using Google ADK & MCP"
     channel: "Google Cloud Tech"
-    date: "2026"
+    date: "Jun 2026"
     upload_date: "2026-04-10T12:00:00Z"
     role_type: "featured"
     category: "google"
@@ -92,7 +92,7 @@ featured_films:
 
   - id: "agntcon-mcpcon-eu"
     video_id: "hbH2RbUBZQ0"
-    start: 10500
+    start: 10523
     title: "AGNTCon + MCPCon Europe: When NOT to use an agent"
     channel: "Agentic AI Foundation"
     date: "Sep 2026"
@@ -101,7 +101,7 @@ featured_films:
     category: "keynotes"
     badge: "Amsterdam Stage Broadcast"
     playlist_id: "PLE2ReuPVyz3s"
-    url: "https://www.youtube.com/watch?v=hbH2RbUBZQ0&t=10500"
+    url: "https://www.youtube.com/watch?v=hbH2RbUBZQ0&t=10523s"
     summary: "European stage session separating deterministic state-machine workflows from true multi-agent autonomy."
     featured_initial: true
 
@@ -583,6 +583,16 @@ shorts:
     date: "Oct 2026"
     url: "https://www.youtube.com/shorts/5AflJGyIZt4"
 
+  - id: "short-denmark-keynote"
+    video_id: "rFWuOgIPBR8"
+    title: "Keynoting Driving AI 2026 (Danish Society of Engineers, Copenhagen)"
+    category: "stages"
+    role_type: "produced"
+    tag: "Copenhagen Keynote"
+    date: "May 2026"
+    thumbnail: "/assets/images/opt/driving_ai_keynote_2026.jpg"
+    url: "https://www.youtube.com/shorts/rFWuOgIPBR8"
+
   - id: "short-google-antigravity-tips"
     video_id: "qQX9AWNbAmk"
     title: "Most people use agentic IDEs wrong: 3 Google Antigravity tips"
@@ -638,15 +648,6 @@ shorts:
     tag: "Edge + Cloud AI"
     date: "May 2026"
     url: "https://www.youtube.com/shorts/eSIPXOo7J44"
-
-  - id: "short-denmark-keynote"
-    video_id: "rFWuOgIPBR8"
-    title: "Keynoting the Danish Society of Engineers' Driving AI Summit"
-    category: "stages"
-    role_type: "produced"
-    tag: "Copenhagen Keynote"
-    date: "May 2026"
-    url: "https://www.youtube.com/shorts/rFWuOgIPBR8"
 
   - id: "short-gemini-4-argon"
     video_id: "5pnyzzMNZ9Q"

@@ -37,16 +37,30 @@ sitemap: false
   ],
   "security": [],
   "tags": [
-    { "name": "Discovery", "description": "API root index and full aggregated agent context." },
-    { "name": "Identity", "description": "Canonical biography, career timeline, education, awards, and press photos." },
-    { "name": "Collaboration", "description": "Advisory, speaking, corporate AI training, GTM partnerships, and booking channels." },
-    { "name": "Knowledge", "description": "Technical articles, books, peer-reviewed publications, open-source projects, courses, and videos." }
+    {
+      "name": "Discovery",
+      "description": "API root index and full aggregated agent context."
+    },
+    {
+      "name": "Identity",
+      "description": "Canonical biography, career timeline, education, awards, and press photos."
+    },
+    {
+      "name": "Collaboration",
+      "description": "Advisory, speaking, corporate AI training, GTM partnerships, and booking channels."
+    },
+    {
+      "name": "Knowledge",
+      "description": "Technical articles, books, peer-reviewed publications, open-source projects, courses, and videos."
+    }
   ],
   "paths": {
     "/api/v1/index.json": {
       "get": {
         "operationId": "getApiIndex",
-        "tags": ["Discovery"],
+        "tags": [
+          "Discovery"
+        ],
         "summary": "Retrieve API root index, version metadata, and endpoint directory",
         "description": "Returns the v1 API metadata, authentication policy (none required), versioning and deprecation policy, endpoint map, and links to ARD, AI Catalog, A2A, Agent Skills, and llms.txt discovery documents.",
         "parameters": [
@@ -55,7 +69,9 @@ sitemap: false
             "in": "header",
             "required": false,
             "description": "Optional ETag from a previous response for conditional HTTP 304 caching.",
-            "schema": { "type": "string" }
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -63,22 +79,40 @@ sitemap: false
             "description": "API index and discovery metadata",
             "content": {
               "application/json": {
-                "schema": { "$ref": "#/components/schemas/ApiIndexResponse" }
+                "schema": {
+                  "$ref": "#/components/schemas/ApiIndexResponse"
+                }
               }
             }
           },
           "404": {
             "description": "Resource not found on this origin.",
             "content": {
-              "application/problem+json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } },
-              "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } }
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
             }
           },
           "500": {
             "description": "Unexpected upstream CDN or origin error.",
             "content": {
-              "application/problem+json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } },
-              "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } }
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
             }
           }
         }
@@ -87,7 +121,9 @@ sitemap: false
     "/api/v1/profile.json": {
       "get": {
         "operationId": "getProfile",
-        "tags": ["Identity"],
+        "tags": [
+          "Identity"
+        ],
         "summary": "Retrieve canonical entity profile, verified bios, career, and press photos",
         "description": "Returns Jigyasa Grover's canonical Person entity data including 50-word, 150-word, and full 3-paragraph approved bios, phonetic pronunciation, production ML career timeline, education, ecosystem board roles, 14x awards, sameAs links, and press photo URLs.",
         "parameters": [
@@ -96,7 +132,9 @@ sitemap: false
             "in": "header",
             "required": false,
             "description": "Optional ETag from a previous response for conditional HTTP 304 caching.",
-            "schema": { "type": "string" }
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -104,22 +142,40 @@ sitemap: false
             "description": "Canonical identity and biography payload",
             "content": {
               "application/json": {
-                "schema": { "$ref": "#/components/schemas/ProfileResponse" }
+                "schema": {
+                  "$ref": "#/components/schemas/ProfileResponse"
+                }
               }
             }
           },
           "404": {
             "description": "Resource not found on this origin.",
             "content": {
-              "application/problem+json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } },
-              "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } }
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
             }
           },
           "500": {
             "description": "Unexpected upstream CDN or origin error.",
             "content": {
-              "application/problem+json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } },
-              "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } }
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
             }
           }
         }
@@ -128,7 +184,9 @@ sitemap: false
     "/api/v1/collaboration.json": {
       "get": {
         "operationId": "getCollaborationCatalog",
-        "tags": ["Collaboration"],
+        "tags": [
+          "Collaboration"
+        ],
         "summary": "Retrieve collaboration tracks, AI GTM packages, and booking URLs",
         "description": "Returns all six collaboration pillars, instant booking URLs (Intro, Passionfroot, Naano, 8x), AI Go-To-Market (GTM) audience ICP metrics, launch bundles, creator media kit, brand partners, buyer comparison matrices, and structured FAQs.",
         "parameters": [
@@ -137,7 +195,9 @@ sitemap: false
             "in": "header",
             "required": false,
             "description": "Optional ETag from a previous response for conditional HTTP 304 caching.",
-            "schema": { "type": "string" }
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -145,22 +205,40 @@ sitemap: false
             "description": "Collaboration, booking, and GTM partnership metadata",
             "content": {
               "application/json": {
-                "schema": { "$ref": "#/components/schemas/CollaborationResponse" }
+                "schema": {
+                  "$ref": "#/components/schemas/CollaborationResponse"
+                }
               }
             }
           },
           "404": {
             "description": "Resource not found on this origin.",
             "content": {
-              "application/problem+json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } },
-              "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } }
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
             }
           },
           "500": {
             "description": "Unexpected upstream CDN or origin error.",
             "content": {
-              "application/problem+json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } },
-              "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } }
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
             }
           }
         }
@@ -169,16 +247,20 @@ sitemap: false
     "/api/v1/articles.json": {
       "get": {
         "operationId": "listTechnicalArticles",
-        "tags": ["Knowledge"],
+        "tags": [
+          "Knowledge"
+        ],
         "summary": "List all indexed technical AI, ML, Cloud TPU, and open-source articles",
-        "description": "Returns a paginated-envelope catalog of 35 indexed engineering essays with titles, canonical URLs, full Markdown twin URLs, publication dates, categories, summaries, and tags.",
+        "description": "Returns a paginated-envelope catalog of 36 indexed engineering essays with titles, canonical URLs, full Markdown twin URLs, publication dates, categories, summaries, and tags.",
         "parameters": [
           {
             "name": "If-None-Match",
             "in": "header",
             "required": false,
             "description": "Optional ETag from a previous response for conditional HTTP 304 caching.",
-            "schema": { "type": "string" }
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -186,22 +268,40 @@ sitemap: false
             "description": "Indexed technical articles with pagination metadata",
             "content": {
               "application/json": {
-                "schema": { "$ref": "#/components/schemas/ArticleListResponse" }
+                "schema": {
+                  "$ref": "#/components/schemas/ArticleListResponse"
+                }
               }
             }
           },
           "404": {
             "description": "Resource not found on this origin.",
             "content": {
-              "application/problem+json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } },
-              "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } }
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
             }
           },
           "500": {
             "description": "Unexpected upstream CDN or origin error.",
             "content": {
-              "application/problem+json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } },
-              "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } }
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
             }
           }
         }
@@ -210,7 +310,9 @@ sitemap: false
     "/api/v1/speaking.json": {
       "get": {
         "operationId": "getSpeakingCatalog",
-        "tags": ["Collaboration"],
+        "tags": [
+          "Collaboration"
+        ],
         "summary": "Retrieve keynote video, signature talk abstracts, and conference appearances",
         "description": "Returns Jigyasa Grover's featured Google I/O keynote metadata, signature conference talk abstracts, global appearance ledger, and 21-country speaking footprint.",
         "parameters": [
@@ -219,7 +321,9 @@ sitemap: false
             "in": "header",
             "required": false,
             "description": "Optional ETag from a previous response for conditional HTTP 304 caching.",
-            "schema": { "type": "string" }
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -227,22 +331,40 @@ sitemap: false
             "description": "Speaking topics and global conference appearance catalog",
             "content": {
               "application/json": {
-                "schema": { "$ref": "#/components/schemas/SpeakingResponse" }
+                "schema": {
+                  "$ref": "#/components/schemas/SpeakingResponse"
+                }
               }
             }
           },
           "404": {
             "description": "Resource not found on this origin.",
             "content": {
-              "application/problem+json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } },
-              "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } }
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
             }
           },
           "500": {
             "description": "Unexpected upstream CDN or origin error.",
             "content": {
-              "application/problem+json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } },
-              "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } }
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
             }
           }
         }
@@ -251,7 +373,9 @@ sitemap: false
     "/api/v1/publications.json": {
       "get": {
         "operationId": "getPublications",
-        "tags": ["Knowledge"],
+        "tags": [
+          "Knowledge"
+        ],
         "summary": "Retrieve book metadata, academic citations, and peer-reviewed papers",
         "description": "Returns Sculpting Data for ML ISBNs and citation metadata, Cornell Tech syllabus and policy citations, 8 reviewed or endorsed technical books, and SSRN, Springer, and ACM research publications.",
         "parameters": [
@@ -260,7 +384,9 @@ sitemap: false
             "in": "header",
             "required": false,
             "description": "Optional ETag from a previous response for conditional HTTP 304 caching.",
-            "schema": { "type": "string" }
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -268,22 +394,40 @@ sitemap: false
             "description": "Books, reviews, and peer-reviewed research publications",
             "content": {
               "application/json": {
-                "schema": { "$ref": "#/components/schemas/PublicationsResponse" }
+                "schema": {
+                  "$ref": "#/components/schemas/PublicationsResponse"
+                }
               }
             }
           },
           "404": {
             "description": "Resource not found on this origin.",
             "content": {
-              "application/problem+json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } },
-              "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } }
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
             }
           },
           "500": {
             "description": "Unexpected upstream CDN or origin error.",
             "content": {
-              "application/problem+json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } },
-              "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } }
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
             }
           }
         }
@@ -292,7 +436,9 @@ sitemap: false
     "/api/v1/projects.json": {
       "get": {
         "operationId": "listProjects",
-        "tags": ["Knowledge"],
+        "tags": [
+          "Knowledge"
+        ],
         "summary": "List selected AI systems, open-source repositories, and GitHub profile metrics",
         "description": "Returns original AI systems and benchmarks (TorchTPU Doctor, Proof of Work, Google ADK agents), upstream Hugging Face peft contributions, and public GitHub metrics in a standard list envelope.",
         "parameters": [
@@ -301,7 +447,9 @@ sitemap: false
             "in": "header",
             "required": false,
             "description": "Optional ETag from a previous response for conditional HTTP 304 caching.",
-            "schema": { "type": "string" }
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -309,22 +457,40 @@ sitemap: false
             "description": "Projects and GitHub open-source portfolio",
             "content": {
               "application/json": {
-                "schema": { "$ref": "#/components/schemas/ProjectListResponse" }
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectListResponse"
+                }
               }
             }
           },
           "404": {
             "description": "Resource not found on this origin.",
             "content": {
-              "application/problem+json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } },
-              "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } }
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
             }
           },
           "500": {
             "description": "Unexpected upstream CDN or origin error.",
             "content": {
-              "application/problem+json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } },
-              "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } }
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
             }
           }
         }
@@ -333,7 +499,9 @@ sitemap: false
     "/api/v1/courses.json": {
       "get": {
         "operationId": "getCoursesAndWorkshops",
-        "tags": ["Collaboration"],
+        "tags": [
+          "Collaboration"
+        ],
         "summary": "Retrieve LinkedIn Learning courses, live corporate workshops, and capability domains",
         "description": "Returns 4 LinkedIn Learning courses (~45K learners), Udacity and Interview Kickstart curricula, 4 live corporate AI workshops, 6 production capability domains, and enterprise training clients.",
         "parameters": [
@@ -342,7 +510,9 @@ sitemap: false
             "in": "header",
             "required": false,
             "description": "Optional ETag from a previous response for conditional HTTP 304 caching.",
-            "schema": { "type": "string" }
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -350,22 +520,40 @@ sitemap: false
             "description": "Courses and corporate AI workshop catalog",
             "content": {
               "application/json": {
-                "schema": { "$ref": "#/components/schemas/CoursesResponse" }
+                "schema": {
+                  "$ref": "#/components/schemas/CoursesResponse"
+                }
               }
             }
           },
           "404": {
             "description": "Resource not found on this origin.",
             "content": {
-              "application/problem+json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } },
-              "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } }
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
             }
           },
           "500": {
             "description": "Unexpected upstream CDN or origin error.",
             "content": {
-              "application/problem+json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } },
-              "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } }
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
             }
           }
         }
@@ -374,16 +562,20 @@ sitemap: false
     "/agent-context.json": {
       "get": {
         "operationId": "getFullAgentContext",
-        "tags": ["Discovery"],
+        "tags": [
+          "Discovery"
+        ],
         "summary": "Retrieve the complete consolidated single-fetch agent context JSON",
-        "description": "Returns the complete machine-readable bundle combining identity, collaboration, publications, speaking, projects, videos, comparisons, FAQs, and all 35 indexed articles in one GET request.",
+        "description": "Returns the complete machine-readable bundle combining identity, collaboration, publications, speaking, projects, videos, comparisons, FAQs, and all 36 indexed articles in one GET request.",
         "parameters": [
           {
             "name": "If-None-Match",
             "in": "header",
             "required": false,
             "description": "Optional ETag from a previous response for conditional HTTP 304 caching.",
-            "schema": { "type": "string" }
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -391,22 +583,40 @@ sitemap: false
             "description": "Full consolidated agent context payload",
             "content": {
               "application/json": {
-                "schema": { "$ref": "#/components/schemas/AgentContextResponse" }
+                "schema": {
+                  "$ref": "#/components/schemas/AgentContextResponse"
+                }
               }
             }
           },
           "404": {
             "description": "Resource not found on this origin.",
             "content": {
-              "application/problem+json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } },
-              "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } }
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
             }
           },
           "500": {
             "description": "Unexpected upstream CDN or origin error.",
             "content": {
-              "application/problem+json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } },
-              "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } }
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
             }
           }
         }
@@ -415,7 +625,9 @@ sitemap: false
     "/assets/data/cinema-catalog.json": {
       "get": {
         "operationId": "getVideoCatalog",
-        "tags": ["Knowledge"],
+        "tags": [
+          "Knowledge"
+        ],
         "summary": "List featured keynotes, Google developer films, podcasts, and 9:16 Reels",
         "description": "Returns the structured array of video entries powering the Screening Room and Cinema Lightbox, including video_id, mode (wide or vertical), channel, title, summary, and canonical URL.",
         "parameters": [
@@ -424,7 +636,9 @@ sitemap: false
             "in": "header",
             "required": false,
             "description": "Optional ETag from a previous response for conditional HTTP 304 caching.",
-            "schema": { "type": "string" }
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -434,7 +648,9 @@ sitemap: false
               "application/json": {
                 "schema": {
                   "type": "array",
-                  "items": { "$ref": "#/components/schemas/VideoItem" }
+                  "items": {
+                    "$ref": "#/components/schemas/VideoItem"
+                  }
                 }
               }
             }
@@ -442,15 +658,31 @@ sitemap: false
           "404": {
             "description": "Resource not found on this origin.",
             "content": {
-              "application/problem+json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } },
-              "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } }
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
             }
           },
           "500": {
             "description": "Unexpected upstream CDN or origin error.",
             "content": {
-              "application/problem+json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } },
-              "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } }
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
             }
           }
         }
@@ -461,74 +693,239 @@ sitemap: false
     "schemas": {
       "ErrorResponse": {
         "type": "object",
-        "required": ["type", "title", "status", "code", "message"],
+        "required": [
+          "type",
+          "title",
+          "status",
+          "code",
+          "message"
+        ],
         "properties": {
-          "type": { "type": "string", "format": "uri", "description": "RFC 9457 problem type URI." },
-          "title": { "type": "string", "description": "Short human-readable summary of the error." },
-          "status": { "type": "integer", "description": "HTTP status code (e.g., 404 or 500)." },
-          "code": { "type": "string", "description": "Stable machine-readable error code (e.g., resource_not_found)." },
-          "message": { "type": "string", "description": "Detailed explanation of the error." },
-          "hint": { "type": "string", "description": "Actionable recovery hint pointing to /openapi.json or /llms.txt." }
+          "type": {
+            "type": "string",
+            "format": "uri",
+            "description": "RFC 9457 problem type URI."
+          },
+          "title": {
+            "type": "string",
+            "description": "Short human-readable summary of the error."
+          },
+          "status": {
+            "type": "integer",
+            "description": "HTTP status code (e.g., 404 or 500)."
+          },
+          "code": {
+            "type": "string",
+            "description": "Stable machine-readable error code (e.g., resource_not_found)."
+          },
+          "message": {
+            "type": "string",
+            "description": "Detailed explanation of the error."
+          },
+          "hint": {
+            "type": "string",
+            "description": "Actionable recovery hint pointing to /openapi.json or /llms.txt."
+          }
         }
       },
       "PaginationMeta": {
         "type": "object",
-        "required": ["total", "limit", "has_more", "next_cursor"],
+        "required": [
+          "total",
+          "limit",
+          "has_more",
+          "next_cursor"
+        ],
         "properties": {
-          "total": { "type": "integer", "minimum": 0, "description": "Total number of records in the collection." },
-          "limit": { "type": "integer", "minimum": 0, "description": "Number of records included in this page." },
-          "has_more": { "type": "boolean", "description": "Whether additional pages are available via next_cursor." },
-          "next_cursor": { "type": ["string", "null"], "description": "Opaque cursor for the next page, or null when all records are returned." }
+          "total": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Total number of records in the collection."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Number of records included in this page."
+          },
+          "has_more": {
+            "type": "boolean",
+            "description": "Whether additional pages are available via next_cursor."
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Opaque cursor for the next page, or null when all records are returned."
+          }
         }
       },
       "ApiIndexResponse": {
         "type": "object",
-        "required": ["api_version", "status", "base_url", "documentation_url", "openapi_url", "endpoints"],
+        "required": [
+          "api_version",
+          "status",
+          "base_url",
+          "documentation_url",
+          "openapi_url",
+          "endpoints"
+        ],
         "properties": {
-          "api_version": { "type": "string" },
-          "status": { "type": "string" },
-          "base_url": { "type": "string", "format": "uri" },
-          "documentation_url": { "type": "string", "format": "uri" },
-          "openapi_url": { "type": "string", "format": "uri" },
-          "authentication": { "type": "object" },
-          "versioning_and_deprecation": { "type": "object" },
-          "error_model": { "type": "object" },
-          "endpoints": { "type": "object", "additionalProperties": { "type": "string", "format": "uri" } },
-          "agent_discovery": { "type": "object", "additionalProperties": { "type": "string", "format": "uri" } }
+          "api_version": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "base_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "documentation_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "openapi_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "authentication": {
+            "type": "object"
+          },
+          "versioning_and_deprecation": {
+            "type": "object"
+          },
+          "error_model": {
+            "type": "object"
+          },
+          "endpoints": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "agent_discovery": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "format": "uri"
+            }
+          }
         }
       },
       "ProfileResponse": {
         "type": "object",
-        "required": ["api_version", "entity_id", "canonical_url", "name", "short_bio_50", "medium_bio_150", "full_bio", "career", "education", "same_as"],
+        "required": [
+          "api_version",
+          "entity_id",
+          "canonical_url",
+          "name",
+          "short_bio_50",
+          "medium_bio_150",
+          "full_bio",
+          "career",
+          "education",
+          "same_as"
+        ],
         "properties": {
-          "api_version": { "type": "string" },
-          "entity_id": { "type": "string", "format": "uri" },
-          "canonical_url": { "type": "string", "format": "uri" },
-          "name": { "type": "string" },
-          "pronunciation": { "type": "string" },
-          "pronunciation_ipa": { "type": "string" },
-          "location": { "type": "string" },
-          "headline": { "type": "string" },
-          "current_role": { "type": "string" },
-          "current_org": { "type": "string" },
-          "award_badge": { "type": "string" },
-          "short_bio_50": { "type": "string" },
-          "medium_bio_150": { "type": "string" },
-          "full_bio": { "type": "string" },
-          "metrics": { "type": "array", "items": { "type": "object" } },
-          "education": { "type": "array", "items": { "type": "object" } },
-          "career": { "type": "array", "items": { "type": "object" } },
-          "ecosystem_roles": { "type": "array", "items": { "type": "object" } },
-          "awards": { "type": "array", "items": { "type": "object" } },
-          "same_as": { "type": "array", "items": { "type": "string", "format": "uri" } },
+          "api_version": {
+            "type": "string"
+          },
+          "entity_id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "canonical_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "name": {
+            "type": "string"
+          },
+          "pronunciation": {
+            "type": "string"
+          },
+          "pronunciation_ipa": {
+            "type": "string"
+          },
+          "location": {
+            "type": "string"
+          },
+          "headline": {
+            "type": "string"
+          },
+          "current_role": {
+            "type": "string"
+          },
+          "current_org": {
+            "type": "string"
+          },
+          "award_badge": {
+            "type": "string"
+          },
+          "short_bio_50": {
+            "type": "string"
+          },
+          "medium_bio_150": {
+            "type": "string"
+          },
+          "full_bio": {
+            "type": "string"
+          },
+          "metrics": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "education": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "career": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "ecosystem_roles": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "awards": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "same_as": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
           "press_photos": {
             "type": "array",
             "items": {
               "type": "object",
-              "required": ["label", "url"],
+              "required": [
+                "label",
+                "url"
+              ],
               "properties": {
-                "label": { "type": "string" },
-                "url": { "type": "string", "format": "uri" }
+                "label": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                }
               }
             }
           }
@@ -536,140 +933,459 @@ sitemap: false
       },
       "CollaborationResponse": {
         "type": "object",
-        "required": ["api_version", "work_with_me_url", "pricing_url", "booking_platforms", "pillars"],
+        "required": [
+          "api_version",
+          "work_with_me_url",
+          "pricing_url",
+          "booking_platforms",
+          "pillars"
+        ],
         "properties": {
-          "api_version": { "type": "string" },
-          "work_with_me_url": { "type": "string", "format": "uri" },
-          "pricing_url": { "type": "string", "format": "uri" },
-          "pricing_md_url": { "type": "string", "format": "uri" },
-          "media_kit_url": { "type": "string", "format": "uri" },
-          "booking_platforms": { "type": "object" },
-          "pillars": { "type": "array", "items": { "type": "object" } },
-          "gtm_and_ai_marketing": { "type": "object" },
-          "partnership_surfaces": { "type": "array", "items": { "type": "object" } },
-          "partnership_packages": { "type": "array", "items": { "type": "object" } },
-          "creator_kit": { "type": "object" },
-          "brand_partners": { "type": "array", "items": { "type": "string" } },
-          "buyer_comparisons": { "type": "object" },
-          "faqs": { "type": "object" }
+          "api_version": {
+            "type": "string"
+          },
+          "work_with_me_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "pricing_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "pricing_md_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "media_kit_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "booking_platforms": {
+            "type": "object"
+          },
+          "pillars": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "gtm_and_ai_marketing": {
+            "type": "object"
+          },
+          "partnership_surfaces": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "partnership_packages": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "creator_kit": {
+            "type": "object"
+          },
+          "brand_partners": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "buyer_comparisons": {
+            "type": "object"
+          },
+          "faqs": {
+            "type": "object"
+          }
         }
       },
       "ArticleItem": {
         "type": "object",
-        "required": ["title", "url", "path", "date", "category"],
+        "required": [
+          "title",
+          "url",
+          "path",
+          "date",
+          "category"
+        ],
         "properties": {
-          "title": { "type": "string" },
-          "seo_title": { "type": "string" },
-          "url": { "type": "string", "format": "uri" },
-          "path": { "type": "string" },
-          "markdown_url": { "type": "string", "format": "uri" },
-          "date": { "type": "string", "format": "date" },
-          "last_modified": { "type": "string", "format": "date" },
-          "category": { "type": "string" },
-          "summary": { "type": "string" },
-          "tags": { "type": "array", "items": { "type": "string" } }
+          "title": {
+            "type": "string"
+          },
+          "seo_title": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "path": {
+            "type": "string"
+          },
+          "markdown_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "last_modified": {
+            "type": "string",
+            "format": "date"
+          },
+          "category": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
         }
       },
       "ArticleListResponse": {
         "type": "object",
-        "required": ["api_version", "feed_url", "pagination", "items"],
+        "required": [
+          "api_version",
+          "feed_url",
+          "pagination",
+          "items"
+        ],
         "properties": {
-          "api_version": { "type": "string" },
-          "feed_url": { "type": "string", "format": "uri" },
-          "archive_index_url": { "type": "string", "format": "uri" },
-          "pagination": { "$ref": "#/components/schemas/PaginationMeta" },
-          "items": { "type": "array", "items": { "$ref": "#/components/schemas/ArticleItem" } }
+          "api_version": {
+            "type": "string"
+          },
+          "feed_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "archive_index_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/PaginationMeta"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ArticleItem"
+            }
+          }
         }
       },
       "SpeakingResponse": {
         "type": "object",
-        "required": ["api_version", "speaking_url", "signature_talks", "appearances", "countries", "pagination"],
+        "required": [
+          "api_version",
+          "speaking_url",
+          "signature_talks",
+          "appearances",
+          "countries",
+          "pagination"
+        ],
         "properties": {
-          "api_version": { "type": "string" },
-          "speaking_url": { "type": "string", "format": "uri" },
-          "press_url": { "type": "string", "format": "uri" },
-          "featured_keynote": { "type": "object" },
-          "signature_talks": { "type": "array", "items": { "type": "object" } },
-          "appearances": { "type": "array", "items": { "type": "object" } },
-          "countries": { "type": "array", "items": { "type": "string" } },
-          "pagination": { "$ref": "#/components/schemas/PaginationMeta" }
+          "api_version": {
+            "type": "string"
+          },
+          "speaking_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "press_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "featured_keynote": {
+            "type": "object"
+          },
+          "best_for": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "available_formats": {
+            "type": "string"
+          },
+          "signature_talks": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "appearances": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "countries": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/PaginationMeta"
+          }
         }
       },
       "PublicationsResponse": {
         "type": "object",
-        "required": ["api_version", "publications_url", "featured_book", "research_publications"],
+        "required": [
+          "api_version",
+          "publications_url",
+          "featured_book",
+          "research_publications"
+        ],
         "properties": {
-          "api_version": { "type": "string" },
-          "publications_url": { "type": "string", "format": "uri" },
-          "featured_book": { "type": "object" },
-          "academic_and_policy_impact": { "type": "array", "items": { "type": "object" } },
-          "reviewed_books": { "type": "array", "items": { "type": "object" } },
-          "research_publications": { "type": "array", "items": { "type": "object" } }
+          "api_version": {
+            "type": "string"
+          },
+          "publications_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "featured_book": {
+            "type": "object"
+          },
+          "academic_and_policy_impact": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "reviewed_books": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "research_publications": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
         }
       },
       "ProjectListResponse": {
         "type": "object",
-        "required": ["api_version", "projects_url", "github", "pagination", "items"],
+        "required": [
+          "api_version",
+          "projects_url",
+          "github",
+          "pagination",
+          "items"
+        ],
         "properties": {
-          "api_version": { "type": "string" },
-          "projects_url": { "type": "string", "format": "uri" },
-          "github": { "type": "object" },
-          "pagination": { "$ref": "#/components/schemas/PaginationMeta" },
-          "items": { "type": "array", "items": { "type": "object" } }
+          "api_version": {
+            "type": "string"
+          },
+          "projects_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "github": {
+            "type": "object"
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/PaginationMeta"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
         }
       },
       "CoursesResponse": {
         "type": "object",
-        "required": ["api_version", "teaching_url", "courses", "workshops", "pagination"],
+        "required": [
+          "api_version",
+          "teaching_url",
+          "courses",
+          "workshops",
+          "pagination"
+        ],
         "properties": {
-          "api_version": { "type": "string" },
-          "teaching_url": { "type": "string", "format": "uri" },
-          "linkedin_learning_profile": { "type": "string", "format": "uri" },
-          "total_learners": { "type": "string" },
-          "total_bookmarks": { "type": "string" },
-          "avg_rating": { "type": "string" },
-          "training_clients": { "type": "array", "items": { "type": "string" } },
-          "engagement_modes": { "type": "array", "items": { "type": "object" } },
-          "capability_domains": { "type": "array", "items": { "type": "object" } },
-          "workshops": { "type": "array", "items": { "type": "object" } },
-          "courses": { "type": "array", "items": { "type": "object" } },
-          "pagination": { "$ref": "#/components/schemas/PaginationMeta" }
+          "api_version": {
+            "type": "string"
+          },
+          "teaching_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "linkedin_learning_profile": {
+            "type": "string",
+            "format": "uri"
+          },
+          "total_learners": {
+            "type": "string"
+          },
+          "total_bookmarks": {
+            "type": "string"
+          },
+          "avg_rating": {
+            "type": "string"
+          },
+          "training_clients": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "engagement_modes": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "capability_domains": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "workshops": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "courses": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/PaginationMeta"
+          }
         }
       },
       "AgentContextResponse": {
         "type": "object",
-        "required": ["schema_version", "entity_id", "identity", "collaboration", "speaking", "articles"],
+        "required": [
+          "schema_version",
+          "entity_id",
+          "identity",
+          "collaboration",
+          "speaking",
+          "articles"
+        ],
         "properties": {
-          "schema_version": { "type": "string" },
-          "protocol": { "type": "string" },
-          "entity_id": { "type": "string", "format": "uri" },
-          "canonical_url": { "type": "string", "format": "uri" },
-          "identity": { "type": "object" },
-          "collaboration": { "type": "object" },
-          "learning_tracks": { "type": "array", "items": { "type": "object" } },
-          "publications": { "type": "object" },
-          "speaking": { "type": "object" },
-          "projects": { "type": "array", "items": { "type": "object" } },
-          "github": { "type": "object" },
-          "awards": { "type": "array", "items": { "type": "object" } },
-          "buyer_comparisons": { "type": "object" },
-          "faqs": { "type": "object" },
-          "videos": { "type": "object" },
-          "articles": { "type": "array", "items": { "$ref": "#/components/schemas/ArticleItem" } }
+          "schema_version": {
+            "type": "string"
+          },
+          "protocol": {
+            "type": "string"
+          },
+          "entity_id": {
+            "type": "string",
+            "format": "uri"
+          },
+          "canonical_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "identity": {
+            "type": "object"
+          },
+          "collaboration": {
+            "type": "object"
+          },
+          "learning_tracks": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "publications": {
+            "type": "object"
+          },
+          "speaking": {
+            "type": "object"
+          },
+          "projects": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "github": {
+            "type": "object"
+          },
+          "awards": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "buyer_comparisons": {
+            "type": "object"
+          },
+          "faqs": {
+            "type": "object"
+          },
+          "videos": {
+            "type": "object"
+          },
+          "articles": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ArticleItem"
+            }
+          }
         }
       },
       "VideoItem": {
         "type": "object",
-        "required": ["video_id", "title", "mode", "url"],
+        "required": [
+          "video_id",
+          "title",
+          "mode",
+          "url"
+        ],
         "properties": {
-          "video_id": { "type": "string" },
-          "title": { "type": "string" },
-          "channel": { "type": "string" },
-          "badge": { "type": "string" },
-          "mode": { "type": "string", "enum": ["wide", "vertical"] },
-          "start": { "type": "integer" },
-          "summary": { "type": "string" },
-          "url": { "type": "string", "format": "uri" }
+          "video_id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "channel": {
+            "type": "string"
+          },
+          "badge": {
+            "type": "string"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "wide",
+              "vertical"
+            ]
+          },
+          "start": {
+            "type": "integer"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          }
         }
       }
     }

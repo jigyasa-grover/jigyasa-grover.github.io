@@ -21,6 +21,7 @@ EXTERNAL_SUBREPOS = {
 }
 
 EXPECTED_POST_URLS = [
+    "/OpenSourceInTheEraOfAI/",
     "/TechnicalAdvisoryBoardsDevToolsGTM/",
     "/TorchTPUDoctor/",
     "/ProofOfWork/",
@@ -63,6 +64,7 @@ EXPECTED_ROUTES = [
     "/trust-at-top-speed/",
     "/torchtpu-doctor/",
     "/devtools-gtm-advisory-boards/",
+    "/open-source-in-the-era-of-ai/",
     "/startup-on-a-shoestring/",
     "/colab-vscode-extension/",
     "/experience/",
@@ -130,6 +132,7 @@ EXPECTED_ROUTES = [
     "/DifferentialPrivacy.md",
     "/TorchTPUDoctor.md",
     "/TechnicalAdvisoryBoardsDevToolsGTM.md",
+    "/OpenSourceInTheEraOfAI.md",
     "/docs/llms.txt",
     "/blog/llms.txt",
     "/projects/llms.txt",
@@ -158,6 +161,7 @@ EXPECTED_ROUTES = [
     "/api/v1/courses.json",
     "/llms-full.txt",
     "/agent-context.json",
+    "/OpenSourceInTheEraOfAI/index.md",
     "/TechnicalAdvisoryBoardsDevToolsGTM/index.md",
     "/TorchTPUDoctor/index.md",
     "/ProofOfWork/index.md",
@@ -715,7 +719,7 @@ def main() -> None:
                     errors.append(f"MISSING KEY '{key}' in /agent-context.json")
             if "gtm_and_ai_marketing" not in agent_ctx.get("collaboration", {}):
                 errors.append("MISSING 'gtm_and_ai_marketing' in /agent-context.json collaboration")
-            if len(agent_ctx.get("articles", [])) < 35:
+            if len(agent_ctx.get("articles", [])) < 36:
                 errors.append("UNEXPECTEDLY FEW ARTICLES in /agent-context.json")
         except Exception as exc:
             errors.append(f"INVALID JSON in /agent-context.json: {exc}")
@@ -869,6 +873,7 @@ def main() -> None:
                 errors.append(f"UNCLOSED CODE FENCE IN /{md_core}")
 
     for md_rel in (
+        "OpenSourceInTheEraOfAI/index.md",
         "TechnicalAdvisoryBoardsDevToolsGTM/index.md",
         "TorchTPUDoctor/index.md",
         "ProofOfWork/index.md",

@@ -7,7 +7,7 @@ sitemap: false
 title: "Press, Media & Speaker Kit — Jigyasa Grover"
 description: "Approved 50-word, 150-word, and full 3-paragraph speaker bios, high-resolution press portraits, 14x awards, and media features in Forbes, Business Insider, VentureBeat, CACM, LeadDev, and Google I/O."
 canonical: "https://jigyasa-grover.github.io/press/"
-last-updated: "2026-11-29"
+last-updated: "2026-12-01"
 ---
 
 # Press, Media & Speaker Kit — Jigyasa Grover
@@ -30,9 +30,11 @@ last-updated: "2026-11-29"
 
 ## High-Resolution Press Portraits
 
-- Studio Headshot (Square): https://jigyasa-grover.github.io/assets/images/press/jigyasa-grover-studio-headshot.jpg
-- Fireside & Panel Stage: https://jigyasa-grover.github.io/assets/images/press/jigyasa-grover-panel-stage.jpg
-- Codemotion Milan 2026 Speaker Portrait: https://jigyasa-grover.github.io/assets/images/press/jigyasa-grover-codemotion-speaker-2026.jpg
+- Studio Headshot (Square, 2000×2000): https://jigyasa-grover.github.io/assets/images/press/jigyasa-grover-studio-headshot.jpg
+- Fireside & Panel Stage (2048×1365): https://jigyasa-grover.github.io/assets/images/press/jigyasa-grover-panel-stage.jpg
+- Codemotion Milan 2026 Speaker Portrait (1536×1536): https://jigyasa-grover.github.io/assets/images/press/jigyasa-grover-codemotion-speaker-2026.jpg
+- Driving AI 2026 Copenhagen Keynote Portrait (1215×2160): https://jigyasa-grover.github.io/assets/images/press/jigyasa-grover-driving-ai-keynote-2026.jpg
+- Google I/O Main Stage (1600×900): https://jigyasa-grover.github.io/images/google_io_feature.jpg
 
 ## 14× Industry & Open-Source Awards
 
@@ -41,6 +43,6 @@ last-updated: "2026-11-29"
 
 ## Selected Media & Broadcast Features
 
-{% for m in site.data.recognition.media_features limit:25 %}- **{{ m.date }} · {{ m.outlet }}:** {{ m.title }}{% if m.url %} — {{ m.url }}{% endif %}
+{% for m in site.data.recognition.media_features limit:25 %}- **{{ m.date }} · {{ m.outlet }}:** {{ m.title }}{% if m.url %} — {{ m.url }}{% endif %}{% if m.secondary_links %}{% for sl in m.secondary_links %} · {{ sl.label }}: {{ sl.url }}{% endfor %}{% endif %}
 {% endfor %}
 

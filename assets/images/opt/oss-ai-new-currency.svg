@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" role="img" aria-labelledby="title-curr desc-curr">
+  <title id="title-curr">The New Currency of Open Source: 2015 Friction-Filtered vs. 2026 Verification-First</title>
+  <desc id="desc-curr">Comparison matrix of five structural shifts in open source from 2015 to 2026 (Proof of Work, Bottleneck, Trust Model, Repo Audience, Scope of Openness) plus a three-card Hugging Face and PyTorch case study showing peft #4099 merged, torch_tpu #6127 benchmark report, and transformers #50267 closed cleanly.</desc>
+
+  <defs>
+    <style>
+      .bg { fill: #FAF8F5; }
+      .eyebrow { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; font-weight: 600; letter-spacing: 1.8px; fill: #9A1B38; }
+      .title { font-family: Georgia, "Times New Roman", serif; font-size: 29px; font-weight: 700; fill: #141413; }
+      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 14px; fill: #5F5B53; }
+      .col-hdr { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11.5px; font-weight: 700; letter-spacing: 1.1px; }
+      .dim-lbl { font-family: Georgia, "Times New Roman", serif; font-size: 15px; font-weight: 700; fill: #141413; }
+      .old-txt { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 13px; fill: #5F5B53; }
+      .new-txt { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; fill: #141413; }
+      .arrow { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 16px; font-weight: 700; fill: #9A1B38; }
+      .case-eyebrow { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11px; font-weight: 700; letter-spacing: 1.3px; fill: #373530; }
+      .badge { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10.5px; font-weight: 700; letter-spacing: 0.8px; }
+      .repo { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 13px; font-weight: 700; fill: #141413; }
+      .card-desc { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 12px; fill: #373530; }
+    </style>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1200" height="660" class="bg" rx="6"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="658.5" fill="none" stroke="#E4DFD5" stroke-width="1.5" rx="6"/>
+
+  <!-- Header -->
+  <text x="44" y="46" class="eyebrow">STRUCTURAL REWRITE · FROM SYNTAX SCARCITY TO VERIFICATION DISCIPLINE</text>
+  <text x="44" y="82" class="title">The New Currency of Open Source (2015 vs. 2026+)</text>
+  <text x="44" y="106" class="subtitle">Why the scarce signal shifted from typing code to reproducible diagnosis, restraint, and respecting maintainer bandwidth.</text>
+  <line x1="44" y1="122" x2="1156" y2="122" stroke="#E4DFD5" stroke-width="1.25"/>
+
+  <!-- Table Header Strip -->
+  <rect x="44" y="138" width="1112" height="34" rx="4" fill="#F2EFE9" stroke="#E4DFD5" stroke-width="1"/>
+  <text x="64" y="160" class="col-hdr" fill="#373530">DIMENSION</text>
+  <text x="270" y="160" class="col-hdr" fill="#5F5B53">2015 · FRICTION-FILTERED ERA</text>
+  <text x="722" y="160" class="col-hdr" fill="#1B4D44">2026+ · VERIFICATION-FIRST ERA</text>
+
+  <!-- Row 1 -->
+  <rect x="44" y="180" width="1112" height="50" rx="4" fill="#FFFFFF" stroke="#E4DFD5" stroke-width="1"/>
+  <text x="64" y="210" class="dim-lbl">Proof of Work</text>
+  <text x="270" y="210" class="old-txt">Surviving local setup, IRC threads &amp; starter PRs</text>
+  <text x="688" y="211" text-anchor="middle" class="arrow">→</text>
+  <text x="722" y="210" class="new-txt">Reproducible traces, evals &amp; clear design intent</text>
+
+  <!-- Row 2 -->
+  <rect x="44" y="236" width="1112" height="50" rx="4" fill="#FFFFFF" stroke="#E4DFD5" stroke-width="1"/>
+  <text x="64" y="266" class="dim-lbl">Core Bottleneck</text>
+  <text x="270" y="266" class="old-txt">Writing syntax, boilerplate &amp; wiring CI pipelines</text>
+  <text x="688" y="267" text-anchor="middle" class="arrow">→</text>
+  <text x="722" y="266" class="new-txt">Human review bandwidth, taste &amp; maintenance</text>
+
+  <!-- Row 3 -->
+  <rect x="44" y="292" width="1112" height="50" rx="4" fill="#FFFFFF" stroke="#E4DFD5" stroke-width="1"/>
+  <text x="64" y="322" class="dim-lbl">Trust Model</text>
+  <text x="270" y="322" class="old-txt">Implicit "trust and verify" (effort = spam filter)</text>
+  <text x="688" y="323" text-anchor="middle" class="arrow">→</text>
+  <text x="722" y="322" class="new-txt">Explicit trust (Vouch), issue gating &amp; strict CI</text>
+
+  <!-- Row 4 -->
+  <rect x="44" y="348" width="1112" height="50" rx="4" fill="#FFFFFF" stroke="#E4DFD5" stroke-width="1"/>
+  <text x="64" y="378" class="dim-lbl">Repo Audience</text>
+  <text x="270" y="378" class="old-txt">Human developers reading READMEs &amp; wikis</text>
+  <text x="688" y="379" text-anchor="middle" class="arrow">→</text>
+  <text x="722" y="378" class="new-txt">Humans + coding agents reading AGENTS.md / SKILL.md</text>
+
+  <!-- Row 5 -->
+  <rect x="44" y="404" width="1112" height="50" rx="4" fill="#FFFFFF" stroke="#E4DFD5" stroke-width="1"/>
+  <text x="64" y="434" class="dim-lbl">Scope of Openness</text>
+  <text x="270" y="434" class="old-txt">Source code repositories under OSI licenses</text>
+  <text x="688" y="435" text-anchor="middle" class="arrow">→</text>
+  <text x="722" y="434" class="new-txt">Code + weights + data provenance + evals (OSAID 1.0)</text>
+
+  <!-- Bottom Case Study Panel -->
+  <line x1="44" y1="474" x2="1156" y2="474" stroke="#CCC5B8" stroke-width="1.25"/>
+  <text x="44" y="498" class="case-eyebrow">IN PRACTICE (NOV 2026): KNOWING WHAT TO MERGE, WHAT TO REPORT, AND WHEN TO CLOSE</text>
+
+  <!-- Card 1: Merged -->
+  <rect x="44" y="512" width="356" height="124" rx="6" fill="#FFFFFF" stroke="#1B4D44" stroke-width="1.75"/>
+  <rect x="60" y="525" width="132" height="22" rx="11" fill="#EAF2F0" stroke="#9BC4BC" stroke-width="1"/>
+  <text x="126" y="540" text-anchor="middle" class="badge" fill="#1B4D44">MERGED UPSTREAM</text>
+  <text x="60" y="568" class="repo">huggingface/peft #4099</text>
+  <text x="60" y="590" class="card-desc">Isolated silent 'cpu' fallback in infer_device()</text>
+  <text x="60" y="608" class="card-desc">on Cloud TPU; shipped minimal torch.accelerator</text>
+  <text x="60" y="626" class="card-desc">patch + CI unit tests. Real library bug fixed.</text>
+
+  <!-- Card 2: Benchmark Report -->
+  <rect x="422" y="512" width="356" height="124" rx="6" fill="#FFFFFF" stroke="#5F5B53" stroke-width="1.5"/>
+  <rect x="438" y="525" width="160" height="22" rx="11" fill="#F2EFE9" stroke="#CCC5B8" stroke-width="1"/>
+  <text x="518" y="540" text-anchor="middle" class="badge" fill="#373530">REPRODUCIBLE TRACE</text>
+  <text x="438" y="568" class="repo">google-pytorch/torch_tpu #6127</text>
+  <text x="438" y="590" class="card-desc">Published exact Qwen2.5-0.5B LoRA timings and</text>
+  <text x="438" y="608" class="card-desc">TorchDispatchMode stack traces on TPU v6e-1.</text>
+  <text x="438" y="626" class="card-desc">Shared evidence before proposing runtime changes.</text>
+
+  <!-- Card 3: Respectful Non-Merge -->
+  <rect x="800" y="512" width="356" height="124" rx="6" fill="#FFFFFF" stroke="#9A1B38" stroke-width="1.5"/>
+  <rect x="816" y="525" width="154" height="22" rx="11" fill="#F7ECEF" stroke="#DFBCC5" stroke-width="1"/>
+  <text x="893" y="540" text-anchor="middle" class="badge" fill="#9A1B38">CLOSED BY CONTRACT</text>
+  <text x="816" y="568" class="repo">huggingface/transformers #50267</text>
+  <text x="816" y="590" class="card-desc">Maintainers confirmed eager syncs are expected;</text>
+  <text x="816" y="608" class="card-desc">torch.compile is the zero-sync path. Closed cleanly</text>
+  <text x="816" y="626" class="card-desc">&amp; kept eager debug patch in TorchTPU Doctor.</text>
+</svg>

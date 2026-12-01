@@ -8,6 +8,8 @@ sitemap: false
   "speaking_url": "{{ site.url }}/speaking/",
   "press_url": "{{ site.url }}/press/",
   "featured_keynote": {{ site.data.speaking.featured_video | jsonify }},
+  "best_for": {{ site.data.speaking.best_for | jsonify }},
+  "available_formats": {{ site.data.speaking.available_formats | jsonify }},
   "signature_talks": {{ site.data.speaking.signature_talks | jsonify }},
   "appearances": {{ site.data.speaking.appearances | jsonify }},
   "countries": {{ site.data.speaking.countries | jsonify }},

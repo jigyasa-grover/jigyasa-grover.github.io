@@ -203,7 +203,7 @@ creator_kit:
     - channel: "GitHub & Technical Blog"
       handle: "@jigyasa-grover"
       url: "https://github.com/jigyasa-grover"
-      reach: "76+ repos · 245+ PRs & issues · 35 indexed deep dives"
+      reach: "76+ repos · 245+ PRs & issues · 36 indexed deep dives"
       audience_fit: "Hands-on PyTorch, Cloud TPU, Google ADK, MCP & production ML builders"
       formats: "Runnable reference apps, Colab notebooks, Agent Skills, GEO/SEO essays"
     - channel: "LinkedIn Learning"

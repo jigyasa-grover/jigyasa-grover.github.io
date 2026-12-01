@@ -52,6 +52,10 @@ sitemap: false
         "url": "{{ site.url }}/assets/images/press/jigyasa-grover-codemotion-speaker-2026.jpg"
       },
       {
+        "label": "Driving AI 2026 Copenhagen Keynote Portrait",
+        "url": "{{ site.url }}/assets/images/press/jigyasa-grover-driving-ai-keynote-2026.jpg"
+      },
+      {
         "label": "Google I/O 2024 Main Stage Feature",
         "url": "{{ site.url }}/assets/images/opt/google_io_feature.jpg"
       }
@@ -81,6 +85,8 @@ sitemap: false
   },
   "speaking": {
     "featured_keynote": {{ site.data.speaking.featured_video | jsonify }},
+    "best_for": {{ site.data.speaking.best_for | jsonify }},
+    "available_formats": {{ site.data.speaking.available_formats | jsonify }},
     "signature_talks": {{ site.data.speaking.signature_talks | jsonify }},
     "appearances": {{ site.data.speaking.appearances | jsonify }},
     "countries": {{ site.data.speaking.countries | jsonify }}

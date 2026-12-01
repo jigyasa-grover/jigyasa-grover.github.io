@@ -5,9 +5,9 @@ sitemap: false
 ---
 ---
 title: "Technical AI & ML Engineering Blog — Jigyasa Grover"
-description: "35 indexed AI engineering essays covering Cloud TPU optimization, DevTools GTM, Google ADK, LLM evaluation, ranking, and data-centric ML, all with full Markdown twins."
+description: "36 indexed AI engineering and open-source essays covering Cloud TPU optimization, DevTools GTM, Google ADK, LLM evaluation, ranking, and data-centric ML, all with full Markdown twins."
 canonical: "https://jigyasa-grover.github.io/blog/"
-last-updated: "2026-11-26"
+last-updated: "2026-12-01"
 ---
 
 # Technical AI & ML Engineering Blog — Jigyasa Grover
@@ -16,7 +16,7 @@ last-updated: "2026-11-26"
 - **RSS / Atom Feed:** https://jigyasa-grover.github.io/feed.xml
 - **Section LLM Index:** https://jigyasa-grover.github.io/blog/llms.txt
 
-## Indexed Technical Articles (35 Essays)
+## Indexed Technical Articles (36 Essays)
 
 {% for post in site.posts %}{% unless post.url == "/archive/" or post.archival %}{% assign m = site.data.posts_meta[post.url] %}- **[{{ post.title }}](https://jigyasa-grover.github.io{{ post.url }})** ({{ post.date | date: "%Y-%m-%d" }}{% if m.category %} · {{ m.category }}{% endif %}){% if m.md_url %} · [Full Markdown](https://jigyasa-grover.github.io{{ m.md_url }}){% endif %}{% if m.summary %}: {{ m.summary }}{% endif %}
 {% endunless %}{% endfor %}

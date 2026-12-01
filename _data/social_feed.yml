@@ -106,9 +106,9 @@ posts:
     contexts: ["highlights", "partnerships", "home"]
     hide_media_on_highlights: true
     image: "/assets/images/opt/codemotion_speaker_2026.jpg"
-    width: 576
-    height: 1024
-    focal: "center 44%"
+    width: 1080
+    height: 1080
+    focal: "center 22%"
     video_id: "5AflJGyIZt4"
     video_mode: "vertical"
     excerpt: "Flew to Milan to stand on one of Europe's largest developer stages at Codemotion and tell a packed auditorium when NOT to build an AI agent."
@@ -116,6 +116,26 @@ posts:
     cta: "Play Reel"
     external_cta: "Instagram"
     url: "https://www.instagram.com/p/DfigH-XuRoe/"
+
+  - platform: "instagram"
+    platform_label: "Instagram Reel"
+    handle: "@jigyasagroverofficial"
+    date: "Aug 2026"
+    sponsored: false
+    badge: "Keynote Reel · Copenhagen"
+    contexts: ["highlights", "partnerships", "home"]
+    hide_media_on_highlights: true
+    image: "/assets/images/opt/driving_ai_keynote_2026.jpg"
+    width: 675
+    height: 1200
+    focal: "center 14%"
+    video_id: "rFWuOgIPBR8"
+    video_mode: "vertical"
+    excerpt: "Everyone's adding agents to everything right now, so I keynoted Driving AI 2026 in Copenhagen (Danish Society of Engineers / IDA) asking the opposite question: when should you NOT build an agent?"
+    tag: "Driving AI · Copenhagen"
+    cta: "Play Reel"
+    external_cta: "Instagram"
+    url: "https://www.instagram.com/p/DciI8j4uZgD/"
 
   - platform: "linkedin"
     platform_label: "LinkedIn"

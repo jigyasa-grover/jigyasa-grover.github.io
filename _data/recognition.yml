@@ -724,6 +724,9 @@ media_features:
     tags: ["Live Television", "Broadcast News", "Text-to-Video AI"]
     cta_label: "Watch NTD Broadcast Segment"
     url: "https://www.ntd.com/meta-introduces-ai-text-to-video-creator_849271.html"
+    secondary_links:
+      - label: "Ticker News Australia Live TV Clip"
+        url: "https://www.youtube.com/shorts/-NVc001WxYY"
 
   - id: "leaddev-comet-engineering-features"
     outlet: "LeadDev · Comet ML · Connective Tissue · Diem"
@@ -819,6 +822,11 @@ media_features:
     tags: ["IBTimes", "Opensource.com", "International Press"]
     cta_label: "Read Top Article on Opensource.com"
     url: "https://opensource.com/article/19/10/python-programming-paradigms"
+    secondary_links:
+      - label: "CIO (Red Hat Summit Highlights)"
+        url: "https://www.cio.com/article/234981/six-highlights-of-red-hat-summit-2017.html"
+      - label: "International Business Times"
+        url: "https://www.ibtimes.com/diversity-tech-open-source-networks-have-sexism-problem-2547192"
 
   - id: "un-itu-thecube-broadcasts-2017"
     outlet: "United Nations ITU (EN/ES/ZH) & SiliconANGLE theCUBE"
@@ -838,15 +846,27 @@ media_features:
     tags: ["UN ITU Magazine", "SiliconANGLE theCUBE", "Open Source"]
     cta_label: "Watch UN ITU Documentary"
     url: "https://www.youtube.com/watch?v=1QlhArGZbfU"
+    secondary_links:
+      - label: "UN ITU News Magazine (PDF)"
+        url: "https://www.itu.int/bibar/ITUJournal/DocLibrary/ITU011-2017-03-en.pdf"
+      - label: "SiliconANGLE theCUBE Interview"
+        url: "https://www.youtube.com/watch?v=wLvTRzDOaJw"
 
 visual_highlights:
   - title: "Codemotion Milan 2026 — Speaker"
     subtitle: "Delivering 'When NOT to Build an Agent' in Milan, Italy (Oct 2026)"
     image: "/assets/images/opt/codemotion_speaker_2026.jpg"
-    width: 576
-    height: 1024
-    focal: "center 44%"
+    width: 1080
+    height: 1080
+    focal: "center 22%"
     url: "https://www.instagram.com/p/DfigH-XuRoe/"
+  - title: "Driving AI 2026 (Copenhagen) — Keynote Speaker"
+    subtitle: "Keynoting the Danish Society of Engineers (IDA) annual AI conference in Copenhagen (May 2026)"
+    image: "/assets/images/opt/driving_ai_keynote_2026.jpg"
+    width: 675
+    height: 1200
+    focal: "center 14%"
+    url: "https://www.instagram.com/p/DciI8j4uZgD/"
   - title: "Google Gemini Early Access Dinner (2026)"
     subtitle: "Google Developer Advisory Board & AI/ML GDE Ecosystem"
     image: "/assets/images/opt/gemini_dinner_2026.jpg"
@@ -1158,12 +1178,12 @@ brand_partner_logos:
     proof_label: "Read Feature ↗"
     url: "https://www.forbes.com/sites/rdaniel-foster/2026/01/24/conversational-video-ai-teaching-machines-the-art-of-being-human/"
   - name: "Business Insider"
-    category: "Tech & Career Features"
+    category: "Big Tech ML Career Profile"
     logo: "/assets/images/brands/business-insider.svg"
     width: 176
     height: 36
     proof_label: "Read Profile ↗"
-    url: "https://www.businessinsider.com/lessons-from-the-secret-contributed-big-tech-success-2025-3"
+    url: "https://www.businessinsider.com/resume-tips-meta-internship-x-machine-learning-engineer-tech-career-2025-5"
   - name: "VentureBeat"
     category: "Women in AI & Transform"
     logo: "/assets/images/brands/venturebeat.svg"
@@ -1183,8 +1203,8 @@ brand_partner_logos:
     logo: "/assets/images/brands/ticker-news.svg"
     width: 144
     height: 36
-    proof_label: "Broadcast →"
-    url: "/press/"
+    proof_label: "Live TV Clip ↗"
+    url: "https://www.youtube.com/shorts/-NVc001WxYY"
 
 advisory_client_logos:
   - name: "Google"

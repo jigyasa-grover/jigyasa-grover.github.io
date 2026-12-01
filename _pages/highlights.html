@@ -3,16 +3,18 @@ layout: page
 title: "Watch, Reels & Visual Highlights"
 heading: "Interactive screening room, 9:16 reels, stage gallery, and community milestones."
 eyebrow: "Watch & Visual Archive"
-lead: "100+ talks, official Google developer films, podcasts, YouTube Shorts, and tagged Instagram Reels produced by or featuring Jigyasa Grover."
+lead: "100+ talks, official Google developer films, podcasts, YouTube Shorts, and tagged Instagram Reels produced by or
+featuring Jigyasa Grover."
 hero_cta_label: "Full Press & Awards Kit →"
 hero_cta_url: "/press/"
 seo_title: "Watch Jigyasa Grover Videos: Keynotes, AI Reels & Talks"
-description: "Watch 80+ Jigyasa Grover videos inline: Google I/O keynote (~150K views), Google Cloud documentaries, 70+ AI Shorts, podcasts & Instagram Reels (300K+ views)."
+description: "Watch 80+ Jigyasa Grover videos inline: Google I/O keynote (~150K views), Google Cloud documentaries, 70+
+AI Shorts, podcasts & Instagram Reels (300K+ views)."
 faq_key: "highlights"
-last_modified_at: 2026-11-27
+last_modified_at: 2026-12-01
 permalink: /highlights/
 redirect_from:
-  - /featured/
+- /featured/
 ---
 {% assign vids = site.data.videos %}
 
@@ -29,17 +31,10 @@ redirect_from:
       <button type="button" class="btn btn--accent btn--compact" data-cinema-shuffle>
         <span aria-hidden="true">🎲</span> Surprise Me
       </button>
-      <a
-        class="btn btn--primary btn--compact"
-        href="{{ vids.featured_films[0].url }}"
-        target="_blank"
-        rel="noopener"
-        data-cinema="{{ vids.featured_films[0].video_id }}"
-        data-cinema-start="{{ vids.featured_films[0].start }}"
-        data-cinema-mode="wide"
-        data-cinema-title="{{ vids.featured_films[0].title | escape }}"
-        data-cinema-channel="{{ vids.featured_films[0].channel | escape }}"
-      >
+      <a class="btn btn--primary btn--compact" href="{{ vids.featured_films[0].url }}" target="_blank" rel="noopener"
+        data-cinema="{{ vids.featured_films[0].video_id }}" data-cinema-start="{{ vids.featured_films[0].start }}"
+        data-cinema-mode="wide" data-cinema-title="{{ vids.featured_films[0].title | escape }}"
+        data-cinema-channel="{{ vids.featured_films[0].channel | escape }}">
         <span aria-hidden="true">▶</span> Start Screening
       </a>
     </div>
@@ -63,13 +58,15 @@ redirect_from:
 </section>
 
 <!-- 1. Interactive Screening Room: Long-Form Films, Keynotes & Podcasts -->
-<section id="screening-room" class="content-section--bordered mb-xl" aria-labelledby="screening-room-heading" data-watch-hub>
+<section id="screening-room" class="content-section--bordered mb-xl" aria-labelledby="screening-room-heading"
+  data-watch-hub>
   <div class="section-header">
     <div>
       <div class="eyebrow">Interactive Screening Room · {{ vids.featured_films.size }} Curated Broadcasts</div>
       <h2 id="screening-room-heading">Keynotes, Google films, documentaries &amp; podcasts</h2>
     </div>
-    <a class="section-header__link" href="https://www.youtube.com/@JigyasaGrover/playlists" target="_blank" rel="noopener">
+    <a class="section-header__link" href="https://www.youtube.com/@JigyasaGrover/playlists" target="_blank"
+      rel="noopener">
       All 64+ YouTube playlists ↗
     </a>
   </div>
@@ -77,25 +74,27 @@ redirect_from:
   <div class="watch-toolbar">
     <div class="watch-toolbar__filters">
       <div class="filter-pills" role="group" aria-label="Filter videos by ownership or topic">
-        <button type="button" class="filter-btn is-active" data-watch-filter="all" aria-pressed="true">All ({{ vids.featured_films.size }})</button>
-        <button type="button" class="filter-btn" data-watch-filter="role:featured" aria-pressed="false">Featured In</button>
-        <button type="button" class="filter-btn" data-watch-filter="role:produced" aria-pressed="false">Produced by Me</button>
-        <button type="button" class="filter-btn" data-watch-filter="cat:google" aria-pressed="false">Google Ecosystem</button>
-        <button type="button" class="filter-btn" data-watch-filter="cat:keynotes" aria-pressed="false">Keynotes &amp; Talks</button>
-        <button type="button" class="filter-btn" data-watch-filter="cat:podcasts" aria-pressed="false">Podcasts &amp; Interviews</button>
-        <button type="button" class="filter-btn" data-watch-filter="cat:opensource" aria-pressed="false">Open Source &amp; UN</button>
+        <button type="button" class="filter-btn is-active" data-watch-filter="all" aria-pressed="true">All ({{
+          vids.featured_films.size }})</button>
+        <button type="button" class="filter-btn" data-watch-filter="role:featured" aria-pressed="false">Featured
+          In</button>
+        <button type="button" class="filter-btn" data-watch-filter="role:produced" aria-pressed="false">Produced by
+          Me</button>
+        <button type="button" class="filter-btn" data-watch-filter="cat:google" aria-pressed="false">Google
+          Ecosystem</button>
+        <button type="button" class="filter-btn" data-watch-filter="cat:keynotes" aria-pressed="false">Keynotes &amp;
+          Talks</button>
+        <button type="button" class="filter-btn" data-watch-filter="cat:podcasts" aria-pressed="false">Podcasts &amp;
+          Interviews</button>
+        <button type="button" class="filter-btn" data-watch-filter="cat:opensource" aria-pressed="false">Open Source
+          &amp; UN</button>
       </div>
     </div>
 
     <div class="watch-toolbar__search">
       <label class="sr-only" for="watch-search-input">Search talks, documentaries, and channels</label>
-      <input
-        type="search"
-        id="watch-search-input"
-        class="search-input"
-        placeholder="Search ADK, Racing Coach, Gemini, PyCon…"
-        data-watch-search
-      />
+      <input type="search" id="watch-search-input" class="search-input"
+        placeholder="Search ADK, Racing Coach, Gemini, PyCon…" data-watch-search />
     </div>
   </div>
 
@@ -105,36 +104,17 @@ redirect_from:
     {% for v in vids.featured_films %}
     {% assign thumb_src = v.thumbnail | default: "" %}
     {% if thumb_src == "" %}
-      {% assign thumb_src = "https://i.ytimg.com/vi/" | append: v.video_id | append: "/hqdefault.jpg" %}
+    {% assign thumb_src = "https://i.ytimg.com/vi/" | append: v.video_id | append: "/hqdefault.jpg" %}
     {% endif %}
-    <article
-      class="cinema-card{% unless v.featured_initial %} is-collapsed-initial{% endunless %}"
-      data-watch-item
-      data-role="{{ v.role_type }}"
-      data-category="{{ v.category }}"
+    <article class="cinema-card{% unless v.featured_initial %} is-collapsed-initial{% endunless %}" data-watch-item
+      data-role="{{ v.role_type }}" data-category="{{ v.category }}"
       data-initial="{% if v.featured_initial %}true{% else %}false{% endif %}"
-      data-search="{{ v.title | escape }} {{ v.channel | escape }} {{ v.badge | escape }} {{ v.summary | escape }} {{ v.date | escape }}"
-    >
-      <a
-        class="cinema-card__media"
-        href="{{ v.url }}"
-        target="_blank"
-        rel="noopener"
-        data-cinema="{{ v.video_id }}"
-        {% if v.start %}data-cinema-start="{{ v.start }}"{% endif %}
-        data-cinema-mode="wide"
-        data-cinema-title="{{ v.title | escape }}"
-        data-cinema-channel="{{ v.channel | escape }}"
-        data-cinema-badge="{{ v.badge | escape }}"
-        data-cinema-summary="{{ v.summary | escape }}"
-      >
-        <img
-          src="{{ thumb_src }}"
-          width="480"
-          height="270"
-          loading="lazy"
-          alt="{{ v.title }} — {{ v.channel }}"
-        />
+      data-search="{{ v.title | escape }} {{ v.channel | escape }} {{ v.badge | escape }} {{ v.summary | escape }} {{ v.date | escape }}">
+      <a class="cinema-card__media" href="{{ v.url }}" target="_blank" rel="noopener" data-cinema="{{ v.video_id }}" {%
+        if v.start %}data-cinema-start="{{ v.start }}" {% endif %} data-cinema-mode="wide"
+        data-cinema-title="{{ v.title | escape }}" data-cinema-channel="{{ v.channel | escape }}"
+        data-cinema-badge="{{ v.badge | escape }}" data-cinema-summary="{{ v.summary | escape }}">
+        <img src="{{ thumb_src }}" width="480" height="270" loading="lazy" alt="{{ v.title }} — {{ v.channel }}" />
         <span class="cinema-card__pill cinema-card__pill--{{ v.role_type }}">
           {% if v.role_type == "produced" %}Produced{% else %}Featured In{% endif %}
         </span>
@@ -150,16 +130,9 @@ redirect_from:
           <span>{{ v.date }}</span>
         </div>
         <h3 class="cinema-card__title">
-          <a
-            href="{{ v.url }}"
-            target="_blank"
-            rel="noopener"
-            data-cinema="{{ v.video_id }}"
-            {% if v.start %}data-cinema-start="{{ v.start }}"{% endif %}
-            data-cinema-mode="wide"
-            data-cinema-title="{{ v.title | escape }}"
-            data-cinema-channel="{{ v.channel | escape }}"
-          >{{ v.title }}</a>
+          <a href="{{ v.url }}" target="_blank" rel="noopener" data-cinema="{{ v.video_id }}" {% if v.start
+            %}data-cinema-start="{{ v.start }}" {% endif %} data-cinema-mode="wide"
+            data-cinema-title="{{ v.title | escape }}" data-cinema-channel="{{ v.channel | escape }}">{{ v.title }}</a>
         </h3>
         <p class="cinema-card__summary">{{ v.summary }}</p>
       </div>
@@ -168,18 +141,12 @@ redirect_from:
         <span class="mono-tag">{{ v.badge }}</span>
         <div class="cinema-card__links">
           {% if v.playlist_id %}
-          <a href="https://www.youtube.com/playlist?list={{ v.playlist_id }}" target="_blank" rel="noopener">Playlist ↗</a>
+          <a href="https://www.youtube.com/playlist?list={{ v.playlist_id }}" target="_blank" rel="noopener">Playlist
+            ↗</a>
           {% endif %}
-          <a
-            href="{{ v.url }}"
-            target="_blank"
-            rel="noopener"
-            data-cinema="{{ v.video_id }}"
-            {% if v.start %}data-cinema-start="{{ v.start }}"{% endif %}
-            data-cinema-mode="wide"
-            data-cinema-title="{{ v.title | escape }}"
-            data-cinema-channel="{{ v.channel | escape }}"
-          >Watch ▶</a>
+          <a href="{{ v.url }}" target="_blank" rel="noopener" data-cinema="{{ v.video_id }}" {% if v.start
+            %}data-cinema-start="{{ v.start }}" {% endif %} data-cinema-mode="wide"
+            data-cinema-title="{{ v.title | escape }}" data-cinema-channel="{{ v.channel | escape }}">Watch ▶</a>
         </div>
       </div>
     </article>
@@ -212,11 +179,16 @@ redirect_from:
 
   <div class="watch-toolbar watch-toolbar--compact">
     <div class="filter-pills" role="group" aria-label="Filter vertical Shorts and Reels">
-      <button type="button" class="filter-btn is-active" data-reel-filter="all" aria-pressed="true">All Reels ({{ vids.shorts.size }})</button>
-      <button type="button" class="filter-btn" data-reel-filter="agentic" aria-pressed="false">Agentic AI &amp; Code</button>
-      <button type="button" class="filter-btn" data-reel-filter="google" aria-pressed="false">Google Launches &amp; Track</button>
-      <button type="button" class="filter-btn" data-reel-filter="stages" aria-pressed="false">Keynotes, Studios &amp; Collabs</button>
-      <button type="button" class="filter-btn" data-reel-filter="featured" aria-pressed="false">Partner &amp; Tagged</button>
+      <button type="button" class="filter-btn is-active" data-reel-filter="all" aria-pressed="true">All Reels ({{
+        vids.shorts.size }})</button>
+      <button type="button" class="filter-btn" data-reel-filter="agentic" aria-pressed="false">Agentic AI &amp;
+        Code</button>
+      <button type="button" class="filter-btn" data-reel-filter="google" aria-pressed="false">Google Launches &amp;
+        Track</button>
+      <button type="button" class="filter-btn" data-reel-filter="stages" aria-pressed="false">Keynotes, Studios &amp;
+        Collabs</button>
+      <button type="button" class="filter-btn" data-reel-filter="featured" aria-pressed="false">Partner &amp;
+        Tagged</button>
     </div>
 
     <div class="reels-channel-links">
@@ -228,26 +200,16 @@ redirect_from:
 
   <div class="reel-strip" data-reel-strip tabindex="0" aria-label="Vertical Shorts and Reels carousel">
     {% for s in vids.shorts %}
-    <a
-      class="reel-card"
-      href="{{ s.url }}"
-      target="_blank"
-      rel="noopener"
-      data-reel-item
-      data-reel-cat="{{ s.category }}"
-      data-reel-role="{{ s.role_type }}"
-      data-cinema="{{ s.video_id }}"
-      data-cinema-mode="vertical"
-      data-cinema-title="{{ s.title | escape }}"
-      data-cinema-channel="{% if s.partner %}@JigyasaGrover × {{ s.partner | escape }}{% else %}@JigyasaGrover{% endif %}"
-    >
-      <img
-        src="https://i.ytimg.com/vi/{{ s.video_id }}/hqdefault.jpg"
-        width="480"
-        height="360"
-        loading="lazy"
-        alt="{{ s.title }} — vertical video by Jigyasa Grover"
-      />
+    <a class="reel-card" href="{{ s.url }}" target="_blank" rel="noopener" data-reel-item
+      data-reel-cat="{{ s.category }}" data-reel-role="{{ s.role_type }}" data-cinema="{{ s.video_id }}"
+      data-cinema-mode="vertical" data-cinema-title="{{ s.title | escape }}"
+      data-cinema-channel="{% if s.partner %}@JigyasaGrover × {{ s.partner | escape }}{% else %}@JigyasaGrover{% endif %}">
+      {% assign reel_thumb = s.thumbnail | default: "" %}
+      {% if reel_thumb == "" %}
+      {% assign reel_thumb = "https://i.ytimg.com/vi/" | append: s.video_id | append: "/hqdefault.jpg" %}
+      {% endif %}
+      <img src="{{ reel_thumb }}" width="480" height="360" loading="lazy"
+        alt="{{ s.title }} — vertical video by Jigyasa Grover" />
       <div class="reel-card__shade"></div>
       <div class="reel-card__top">
         <span class="reel-card__badge">{% if s.role_type == "featured" %}Featured{% else %}Short{% endif %}</span>
@@ -270,10 +232,12 @@ redirect_from:
         <h3 class="ig-tagged-panel__title">Cross-posted keynote reels &amp; tagged partner features</h3>
       </div>
       <div class="btn-group">
-        <a class="btn btn--secondary btn--compact" href="https://www.instagram.com/jigyasagroverofficial/" target="_blank" rel="noopener">
+        <a class="btn btn--secondary btn--compact" href="https://www.instagram.com/jigyasagroverofficial/"
+          target="_blank" rel="noopener">
           @jigyasagroverofficial ↗
         </a>
-        <a class="btn btn--secondary btn--compact" href="https://www.instagram.com/jigyasagroverofficial/tagged/" target="_blank" rel="noopener">
+        <a class="btn btn--secondary btn--compact" href="https://www.instagram.com/jigyasagroverofficial/tagged/"
+          target="_blank" rel="noopener">
           Tagged Videos (/tagged/) ↗
         </a>
       </div>
@@ -293,18 +257,14 @@ redirect_from:
 
   <div class="gallery-grid">
     {% for item in site.data.recognition.visual_highlights %}
-    <a class="gallery-card" href="{{ item.url }}" {% if item.url contains 'http' %}target="_blank" rel="noopener"{% endif %}>
-      <img
-        src="{{ item.image }}"
-        width="{{ item.width }}"
-        height="{{ item.height }}"
-        loading="lazy"
-        {% if item.focal %}style="object-position: {{ item.focal }};"{% endif %}
-        alt="{{ item.title }} — {{ item.subtitle }}"
-      />
+    <a class="gallery-card" href="{{ item.url }}" {% if item.url contains 'http' %}target="_blank" rel="noopener" {%
+      endif %}>
+      <img src="{{ item.image }}" width="{{ item.width }}" height="{{ item.height }}" loading="lazy" {% if item.focal
+        %}style="object-position: {{ item.focal }};" {% endif %} alt="{{ item.title }} — {{ item.subtitle }}" />
       <div class="gallery-card__body">
         <h3 class="gallery-card__title">{{ item.title }}</h3>
-        <p class="gallery-card__sub">{{ item.subtitle }} {% if item.url contains 'youtube.com' %}▶ Play{% elsif item.url contains 'http' %}↗{% else %}→{% endif %}</p>
+        <p class="gallery-card__sub">{{ item.subtitle }} {% if item.url contains 'youtube.com' %}▶ Play{% elsif item.url
+          contains 'http' %}↗{% else %}→{% endif %}</p>
       </div>
     </a>
     {% endfor %}
@@ -321,7 +281,8 @@ redirect_from:
 <div class="contact-panel split-panel mb-xl">
   <div>
     <h2 class="split-panel__title">Looking for the full 14× awards list, press tearsheets, or speaker bios?</h2>
-    <p class="split-panel__desc">Visit the Press &amp; Media Kit for complete citations and high-resolution headshots.</p>
+    <p class="split-panel__desc">Visit the Press &amp; Media Kit for complete citations and high-resolution headshots.
+    </p>
   </div>
   <a class="btn btn--primary" href="/press/">Open Press &amp; Media Kit →</a>
 </div>

@@ -1,3 +1,23 @@
+"/OpenSourceInTheEraOfAI/":
+  category: "Open Source & Python"
+  tags: ["Open Source", "Generative AI", "Hugging Face", "GSoC", "FOSSASIA"]
+  featured: true
+  home_spotlight: true
+  seo_title: "Open Source in the Era of AI: FOSSASIA, GSoC to Hugging Face"
+  og_image: "/assets/images/opt/open-source-ai-era-cover.jpg"
+  og_image_alt: "Side-by-side real-receipt diptych comparing Jigyasa Grover's May 2015 Google Summer of Code FOSSASIA acceptance in Google Melange with her November 2026 merged pull request in huggingface/peft"
+  summary: "Eleven years from FOSSASIA & GSoC to Hugging Face peft and PyTorch: why AI's throughput asymmetry makes diagnosis and restraint open source's new currency."
+  md_url: "/OpenSourceInTheEraOfAI/index.md"
+  faqs:
+    - q: "What is the Throughput Asymmetry affecting open-source software in the era of AI?"
+      a: "Generative AI drove code-authoring time down by roughly 52% and pushed AI agents past 40% of GitHub pull requests by September 2026, yet human review bandwidth stayed flat. With 25% to 31% of incoming PRs flagged as low-quality AI slop and 64% of large-project maintainers reporting longer reviews, effort-based backpressure broke down."
+    - q: "How has generative AI impacted Google Summer of Code (GSoC) proposals and mentorship?"
+      a: "Official Google Open Source Blog metrics show GSoC proposals jumped 3.6x from 6,409 in 2015 to 23,371 in 2026 against roughly 2,000 volunteer mentors (rising from 3.4 to 11.7 proposals per mentor). Research in arXiv:2610.38167 notes that polished AI-assisted proposals and starter PRs have become weaker proof of readiness, pushing mentors toward forensic review and threatening the mentee-to-mentor renewal loop."
+    - q: "How are open-source maintainers adapting to AI-generated pull requests in 2026?"
+      a: "Maintainers are shifting from implicit trust-and-verify queues to explicit trust and verification gates: curl ended its bug bounty after valid reports fell below 5%, Mitchell Hashimoto built Vouch (VOUCHED.td) for Ghostty, Godot mandated human-authored code and communication, Ladybird, Hono, and tldraw restricted external PRs, and Processing rewrote AGENTS.md to turn coding agents into onboarding guides."
+    - q: "What makes a high-signal open-source contribution in the AI era?"
+      a: "High-signal contributions lead with reproducible diagnosis, hardware or profiler traces, evaluation suites, and restraint rather than diff volume. For example, porting a LoRA loop to Cloud TPU surfaced a real bug merged in huggingface/peft#4099 alongside eager-mode host syncs in huggingface/transformers#50267 that were cleanly closed once maintainers confirmed torch.compile is the intended zero-sync path."
+
 "/TechnicalAdvisoryBoardsDevToolsGTM/":
   category: "Agentic Infrastructure"
   tags: ["DevTools GTM", "Technical Advisory Board", "Developer Marketing", "Responsible AI", "AI Startups"]

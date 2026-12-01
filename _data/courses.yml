@@ -168,10 +168,10 @@ workshops:
   - title: "When (and How) to Build Production AI Agents"
     duration: "Half-Day or Full-Day Lab"
     audience: "Backend, Platform & Applied AI Engineers"
-    abstract: "Separate deterministic workflows from genuine multi-agent autonomy, then build with Google ADK, MCP tools, and token circuit breakers."
+    abstract: "Includes 'The Production Readiness Audit' capstone: take one live enterprise AI initiative, replace brittle agent steps with deterministic workflows where warranted, define mandatory safety invariants and ground-truth metrics, and build with Google ADK, MCP tools, and token circuit breakers to leave with a ship-or-pause rubric."
     tools:
-      - "Google ADK"
-      - "LangGraph & MCP"
+      - "Production Readiness Audit"
+      - "Google ADK & MCP"
       - "Token Circuit Breakers"
   - title: "Evaluating, Red-Teaming & Guardrailing LLM Systems"
     duration: "Half-Day Technical Workshop"

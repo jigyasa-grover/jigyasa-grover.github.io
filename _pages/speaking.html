@@ -10,7 +10,7 @@ seo_title: "AI Keynote & Conference Speaker — Jigyasa Grover"
 description: "Invite Jigyasa Grover (Google I/O Keynote feature, Sessionize Top 3% Speaker, Uber ML Tech Lead) for AI keynotes, Agentic AI talks & executive panels."
 og_image: "/assets/images/opt/google_io_feature.jpg"
 faq_key: "speaking"
-last_modified_at: 2026-11-22
+last_modified_at: 2026-12-01
 permalink: /speaking/
 ---
 
@@ -61,7 +61,7 @@ permalink: /speaking/
   <div>
     <h2>Grounded in real architecture, not hype</h2>
     <p>
-      From being introduced on the <strong>Google I/O</strong> main stage by Sundar Pichai to delivering technical sessions at <strong>Codemotion Milan</strong>, <strong>Open Source Summit Europe</strong>, <strong>AGNTCon + MCPCon</strong>, and <strong>API Days</strong>, every talk centers on real architectural trade-offs, production postmortems, and concrete mental models.
+      From being introduced on the <strong>Google I/O</strong> main stage by Sundar Pichai to keynoting <strong>Driving AI Copenhagen (IDA)</strong> and delivering technical sessions at <strong>Codemotion Milan</strong>, <strong>Open Source Summit Europe</strong>, <strong>AGNTCon + MCPCon</strong>, and <strong>API Days</strong>, every talk centers on real architectural trade-offs, production postmortems, and concrete mental models.
     </p>
     <div class="btn-group mt-md">
       <a class="btn btn--accent" href="/work-with-me/?topic=Speaking%20%26%20Workshops#contact">Invite Me to Speak →</a>
@@ -76,10 +76,10 @@ permalink: /speaking/
   <div class="gallery-card">
     <img
       src="/assets/images/opt/codemotion_speaker_2026.jpg"
-      width="576"
-      height="1024"
+      width="1080"
+      height="1080"
       loading="lazy"
-      style="object-position: center 44%;"
+      style="object-position: center 22%;"
       alt="Jigyasa Grover holding her speaker badge at Codemotion Milan 2026"
     />
     <div class="gallery-card__body">
@@ -88,20 +88,29 @@ permalink: /speaking/
     </div>
   </div>
 
-  <div class="gallery-card">
+  <a
+    class="gallery-card"
+    href="https://www.instagram.com/p/DciI8j4uZgD/"
+    target="_blank"
+    rel="noopener"
+    data-cinema="rFWuOgIPBR8"
+    data-cinema-mode="vertical"
+    data-cinema-title="Driving AI 2026 Keynote — Copenhagen (Danish Society of Engineers / IDA)"
+    data-cinema-channel="@JigyasaGrover"
+  >
     <img
-      src="/assets/images/opt/tedai_sf.jpg"
-      width="880"
-      height="1100"
+      src="/assets/images/opt/driving_ai_keynote_2026.jpg"
+      width="675"
+      height="1200"
       loading="lazy"
-      style="object-position: center 22%;"
-      alt="Jigyasa Grover at TEDAI San Francisco and Microsoft for Startups"
+      style="object-position: center 14%;"
+      alt="Jigyasa Grover keynoting Driving AI 2026 in Copenhagen for the Danish Society of Engineers (IDA)"
     />
     <div class="gallery-card__body">
-      <div class="gallery-card__title">TEDAI San Francisco</div>
-      <p class="gallery-card__sub">Keynotes &amp; founder summits</p>
+      <div class="gallery-card__title">Driving AI Copenhagen · May 2026</div>
+      <p class="gallery-card__sub">Keynote · Danish Society of Engineers (IDA) ▶</p>
     </div>
-  </div>
+  </a>
 
   <div class="gallery-card">
     <img
@@ -119,6 +128,36 @@ permalink: /speaking/
   </div>
 </div>
 
+<!-- Event Fit & Available Formats -->
+{% if site.data.speaking.best_for %}
+<section class="content-section--bordered" aria-labelledby="speaking-fit-heading">
+  <div class="eyebrow">Best For · Event &amp; Audience Calibration</div>
+  <h2 id="speaking-fit-heading">Built for executive offsites, technical flagships &amp; security forums</h2>
+
+  <div class="project-grid project-grid--3col mt-md">
+    {% for item in site.data.speaking.best_for %}
+    <article class="project-dossier">
+      <div>
+        <div class="project-dossier__meta">
+          <span>{{ item.number }}</span>
+          <span>{{ item.kicker }}</span>
+        </div>
+        <h3 class="project-dossier__title project-dossier__title--md">{{ item.title }}</h3>
+        <p class="project-dossier__summary">{{ item.summary }}</p>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+
+  {% if site.data.speaking.available_formats %}
+  <div class="callout-strip mt-lg">
+    <div class="eyebrow mb-xs">Available Formats</div>
+    <p class="mb-0">{{ site.data.speaking.available_formats }}</p>
+  </div>
+  {% endif %}
+</section>
+{% endif %}
+
 <!-- Signature Keynote & Talk Topics -->
 <section class="content-section--bordered" aria-labelledby="signature-talks-heading">
   <div class="eyebrow">Current Repertoire</div>
@@ -135,9 +174,16 @@ permalink: /speaking/
         <h3 class="project-dossier__title">{{ talk.title }}</h3>
         <p class="project-dossier__summary">{{ talk.abstract }}</p>
       </div>
-      <p class="dossier-footnote">
-        <strong>Stages:</strong> {{ talk.stages }}
-      </p>
+      <div>
+        <p class="dossier-footnote">
+          <strong>Stages:</strong> {{ talk.stages }}
+        </p>
+        {% if talk.video_url %}
+        <div class="dossier-links mt-xs">
+          <a href="{{ talk.video_url }}" target="_blank" rel="noopener">▶ {{ talk.video_label | default: "Watch Sample Clip" }} ↗</a>
+        </div>
+        {% endif %}
+      </div>
     </article>
     {% endfor %}
   </div>
@@ -149,7 +195,7 @@ permalink: /speaking/
   <h2 id="speaking-ledger-heading">Upcoming &amp; recent conferences</h2>
 
   <div class="ledger mt-md">
-    {% for a in site.data.speaking.appearances limit:8 %}
+    {% for a in site.data.speaking.appearances limit:10 %}
     <div class="ledger-row">
       <div class="ledger-row__date">
         {{ a.date }}
@@ -167,14 +213,14 @@ permalink: /speaking/
             {{ a.event }}
           {% endif %}
         </div>
-        <p class="ledger-row__sub">{{ a.role }}</p>
+        <p class="ledger-row__sub">{{ a.role }}{% if a.session_url %} · <a href="{{ a.session_url }}" target="_blank" rel="noopener">Session ↗</a>{% endif %}</p>
       </div>
       <div class="ledger-row__aside">{{ a.location }}</div>
     </div>
     {% endfor %}
   </div>
 
-  {% if site.data.speaking.appearances.size > 8 %}
+  {% if site.data.speaking.appearances.size > 10 %}
   <details class="ledger-more">
     <summary class="ledger-more__summary">
       <span class="ledger-more__label-closed">Show all {{ site.data.speaking.appearances.size }} global stage &amp; summit appearances</span>
@@ -182,7 +228,7 @@ permalink: /speaking/
       <span class="ledger-more__icon" aria-hidden="true">↓</span>
     </summary>
     <div class="ledger ledger--nested">
-      {% for a in site.data.speaking.appearances offset:8 %}
+      {% for a in site.data.speaking.appearances offset:10 %}
       <div class="ledger-row">
         <div class="ledger-row__date">{{ a.date }}</div>
         <div>
@@ -195,7 +241,7 @@ permalink: /speaking/
               {{ a.event }}
             {% endif %}
           </div>
-          <p class="ledger-row__sub">{{ a.role }}</p>
+          <p class="ledger-row__sub">{{ a.role }}{% if a.session_url %} · <a href="{{ a.session_url }}" target="_blank" rel="noopener">Session ↗</a>{% endif %}</p>
         </div>
         <div class="ledger-row__aside">{{ a.location }}</div>
       </div>

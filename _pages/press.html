@@ -9,7 +9,7 @@ hero_cta_url: "/work-with-me/?topic=Media%20%26%20Interviews#contact"
 seo_title: "Press, Media & Speaker Kit — Jigyasa Grover"
 description: "Official press kit, interactive media clippings (Forbes, Business Insider, Google I/O, ACM, Observer), 14× awards & speaker bios for Jigyasa Grover."
 faq_key: "press"
-last_modified_at: 2026-11-29
+last_modified_at: 2026-12-01
 permalink: /press/
 ---
 {% assign id = site.data.identity %}
@@ -197,7 +197,7 @@ permalink: /press/
             <button type="button" class="press-clip__title-btn" data-open-clip="{{ forloop.index0 }}">{{ m.title }}</button>
           {% endif %}
         </div>
-        <p class="ledger-row__sub">{{ m.outlet }} · <span class="press-ledger-row__type">{{ m.type }}</span></p>
+        <p class="ledger-row__sub">{{ m.outlet }} · <span class="press-ledger-row__type">{{ m.type }}</span>{% if m.secondary_links %}{% for sl in m.secondary_links %} · <a href="{{ sl.url }}" target="_blank" rel="noopener">{{ sl.label }} ↗</a>{% endfor %}{% endif %}</p>
       </div>
       <div class="press-ledger-row__actions">
         <button type="button" class="btn btn--secondary btn--compact" data-open-clip="{{ forloop.index0 }}">Preview</button>
@@ -381,11 +381,11 @@ permalink: /press/
       </div>
     </a>
 
-    <a class="gallery-card" href="/assets/images/opt/gemini_dinner_2026.jpg" target="_blank" rel="noopener">
-      <img src="/assets/images/opt/gemini_dinner_2026.jpg" width="1080" height="1080" loading="lazy" style="object-position: center 28%;" alt="Jigyasa Grover at Google Gemini Early Access showcase" />
+    <a class="gallery-card" href="/assets/images/press/jigyasa-grover-driving-ai-keynote-2026.jpg" target="_blank" rel="noopener">
+      <img src="/assets/images/opt/driving_ai_keynote_2026.jpg" width="675" height="1200" loading="lazy" style="object-position: center 14%;" alt="Jigyasa Grover keynoting Driving AI 2026 in Copenhagen for the Danish Society of Engineers (IDA)" />
       <div class="gallery-card__body">
-        <div class="gallery-card__title">Ecosystem Portrait (2026)</div>
-        <p class="gallery-card__sub">Download Google Gemini event photo ↗</p>
+        <div class="gallery-card__title">Driving AI Keynote (2026)</div>
+        <p class="gallery-card__sub">Download Copenhagen keynote photo ↗</p>
       </div>
     </a>
 
@@ -398,7 +398,7 @@ permalink: /press/
     </a>
 
     <a class="gallery-card" href="/assets/images/press/jigyasa-grover-codemotion-speaker-2026.jpg" target="_blank" rel="noopener">
-      <img src="/assets/images/opt/codemotion_speaker_2026.jpg" width="576" height="1024" loading="lazy" style="object-position: center 44%;" alt="Jigyasa Grover holding her speaker badge at Codemotion Milan 2026" />
+      <img src="/assets/images/opt/codemotion_speaker_2026.jpg" width="1080" height="1080" loading="lazy" style="object-position: center 22%;" alt="Jigyasa Grover holding her speaker badge at Codemotion Milan 2026" />
       <div class="gallery-card__body">
         <div class="gallery-card__title">Keynote Speaker Portrait</div>
         <p class="gallery-card__sub">Download Codemotion Milan photo ↗</p>
