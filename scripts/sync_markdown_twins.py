@@ -132,7 +132,20 @@ class HTMLToGFM(HTMLParser):
             if src:
                 self._emit(f"\n\n![{alt}]({src})\n\n")
         elif tag == "figcaption":
-            self._emit("\n*")
+            self._emit("\n\n*")
+        elif tag in ("header", "footer", "section", "article"):
+            self._emit("\n\n")
+        elif tag == "div":
+            cls = ad.get("class") or ""
+            if any(k in cls for k in (
+                "ed-eyebrow", "ed-title", "ed-sub", "ed-tl-era", "ed-tl-track",
+                "ed-kpi-val", "ed-kpi-label", "ed-kpi-scope",
+                "ed-conflict__marker", "ed-conflict__body",
+                "ed-resp-cite", "ed-matrix-top", "ed-matrix-ex", "ed-matrix-body",
+                "ed-funnel-tier", "ed-funnel-title", "ed-funnel-body",
+                "ed-play-col",
+            )):
+                self._emit("\n")
         elif tag == "table":
             self.in_table = True
             self.table_rows = []
@@ -184,6 +197,8 @@ class HTMLToGFM(HTMLParser):
                 self._emit(label)
         elif tag == "figcaption":
             self._emit("*\n\n")
+        elif tag in ("header", "footer", "section", "article"):
+            self._emit("\n\n")
         elif tag in ("td", "th") and self.curr_cell is not None and self.curr_row is not None:
             cell = " ".join("".join(self.curr_cell).split()).replace("|", "\\|")
             self.curr_row.append(cell)
@@ -240,17 +255,34 @@ def normalize_prose_em_dashes(md: str) -> str:
     return "\n".join(out_lines)
 
 
+def _convert_html_fragment_to_gfm(match: re.Match[str]) -> str:
+    frag = match.group(0)
+    conv = HTMLToGFM()
+    conv.feed(frag)
+    md = unescape(conv.get_markdown()).strip()
+    return f"\n\n{md}\n\n" if md else "\n\n"
+
+
 def convert_post_body(raw_body: str) -> str:
     body = raw_body.strip()
     html_block_count = len(re.findall(r"<(?:p|h[1-6]|div|figure|table|ul|ol|blockquote)\b", body, re.I))
-    if html_block_count < 3:
-        # Pure Markdown post: strip any inline <details>/<summary>/HTML comments lightly and preserve verbatim
+    body_without_figures = re.sub(r"<figure\b[^>]*>.*?</figure>", "", body, flags=re.S | re.I)
+    is_markdown_authored = bool(re.search(r"^##\s+", body_without_figures, re.M)) and not bool(
+        re.search(r"<p[\s>]", body_without_figures, re.I)
+    )
+
+    if html_block_count < 3 or is_markdown_authored:
+        # Markdown post (possibly containing embedded <figure> editorial components):
+        # preserve Markdown verbatim while converting embedded HTML figures cleanly to GFM
         clean = re.sub(r"<!--.*?-->", "", body, flags=re.S)
+        clean = re.sub(r"<figure\b[^>]*>.*?</figure>", _convert_html_fragment_to_gfm, clean, flags=re.S | re.I)
+        # Strip Kramdown inline attribute lists like {: width="1600" height="900" .class}
+        clean = re.sub(r"\{:[^}\n]+\}", "", clean)
+        clean = re.sub(r"<sup>(.*?)</sup>", r"^\1", clean, flags=re.I)
         clean = re.sub(r"\n{3,}", "\n\n", clean).strip()
         return normalize_prose_em_dashes(clean)
 
     # WordPress HTML or mixed HTML+Markdown post
-    # First protect fenced code blocks if mixed
     conv = HTMLToGFM()
     conv.feed(body)
     clean = unescape(conv.get_markdown())

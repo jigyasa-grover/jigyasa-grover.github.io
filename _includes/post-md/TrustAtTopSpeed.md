@@ -48,6 +48,7 @@ We quickly found that one model couldn't do it all. You can't have a deep reason
 - **Predictive Geofencing**. Best coaching comes *before* you need it. We defined geofences around every corner using Haversine distance. This allowed the AI to trigger "Feed Forward" advice, *"APPROACHING Turn 4: Smooth release"*, exactly 200 meters before the braking zone.
 
 [![Split-brain Gemini Nano edge reflex and Cloud Run telemetry reasoning architecture for the AI Racing Coach](https://jigyasa-grover.github.io/assets/images/wp-archive/2025/image-68f4e07f.png)](https://jigyasa-grover.github.io/assets/images/wp-archive/2025/image-68f4e07f.png)
+
 **Credits: Vikram Tiwari**
 
 ## **The Workflow: From Noob to Pro** ⚡️

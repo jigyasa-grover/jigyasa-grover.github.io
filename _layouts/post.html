@@ -20,18 +20,14 @@ layout: default
       <div class="post-meta-bar">
         {% if meta and meta.category %}
           <span class="post-category">{{ meta.category }}</span>
-          <span aria-hidden="true">·</span>
         {% elsif page.archival %}
           <span class="post-category">Early Open-Source Archive (2015–17)</span>
-          <span aria-hidden="true">·</span>
         {% endif %}
         {% if page.url == "/archive/" %}
           <span>Complete Early Open-Source &amp; GSoC Archive (2015–2017)</span>
         {% else %}
           <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
-          <span aria-hidden="true">·</span>
           <span>{{ read_mins }} min read</span>
-          <span aria-hidden="true">·</span>
           <span>By <a class="link-inherit" href="/about" rel="author">Jigyasa Grover</a></span>
         {% endif %}
       </div>
@@ -78,8 +74,13 @@ layout: default
 
       {% unless page.url == "/archive/" %}
       <aside id="post-toc-aside" class="post-sidebar" aria-label="Table of contents" hidden>
-        <div class="toc-heading">On this page</div>
-        <ul id="post-toc-list" class="toc-list"></ul>
+        <details id="post-toc-details" class="toc-disclosure" open>
+          <summary class="toc-heading">
+            <span>On this page</span>
+            <span id="post-toc-count" class="toc-count" aria-hidden="true"></span>
+          </summary>
+          <ul id="post-toc-list" class="toc-list"></ul>
+        </details>
       </aside>
       {% endunless %}
     </div>

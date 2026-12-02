@@ -82,6 +82,7 @@ batch size: 32
 ```
 
 [![Google Gemini API supervised model tuning workflow diagram](https://jigyasa-grover.github.io/assets/images/wp-archive/2024/image-3-0a60acfe.png)](https://jigyasa-grover.github.io/assets/images/wp-archive/2024/image-3-0a60acfe.png)
+
 **Check out this [guide](https://ai.google.dev/docs/model_tuning_guidance) by Google for more on tuning the text model behind the Gemini API text service. **
 
 It took ~34 minutes to fine-tune the model with a learning rate of 0.00002. Here is a snapshot of the loss vs epoch curve and other details for the model `tunedModels/news-headline--category-generator-pvv2y3`.

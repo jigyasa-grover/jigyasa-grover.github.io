@@ -54,20 +54,71 @@
   var tocList = document.getElementById("post-toc-list");
 
   if (prose) {
-    // Ensure prose images have non-empty alt attributes and lazy loading
+    // Ensure prose images have non-empty alt attributes; keep hero cover eager for fast LCP
+    // and enable lightweight click-to-zoom lightbox on technical screenshots & diagrams
     var proseImgs = prose.querySelectorAll("img");
+    var lightboxDialog = null;
+    var lightboxImg = null;
+    var lightboxCap = null;
+    var ensureLightbox = function () {
+      if (lightboxDialog) return lightboxDialog;
+      lightboxDialog = document.createElement("dialog");
+      lightboxDialog.className = "img-lightbox";
+      lightboxDialog.setAttribute("aria-label", "Expanded image view");
+      lightboxDialog.innerHTML =
+        '<div class="img-lightbox__bar"><span>Click outside or press Esc to close</span><button type="button" class="img-lightbox__close">Close ×</button></div>' +
+        '<div class="img-lightbox__stage"><img alt="" /><p class="img-lightbox__cap"></p></div>';
+      document.body.appendChild(lightboxDialog);
+      lightboxImg = lightboxDialog.querySelector("img");
+      lightboxCap = lightboxDialog.querySelector(".img-lightbox__cap");
+      lightboxDialog.querySelector(".img-lightbox__close").addEventListener("click", function () {
+        lightboxDialog.close();
+      });
+      lightboxDialog.addEventListener("click", function (ev) {
+        if (ev.target === lightboxDialog) lightboxDialog.close();
+      });
+      return lightboxDialog;
+    };
+
     proseImgs.forEach(function (img, idx) {
-      if (!img.getAttribute("loading")) {
+      if (idx === 0) {
+        if (!img.getAttribute("fetchpriority")) {
+          img.setAttribute("fetchpriority", "high");
+        }
+      } else if (!img.getAttribute("loading")) {
         img.setAttribute("loading", "lazy");
       }
       if (!img.getAttribute("alt") || img.getAttribute("alt").trim() === "") {
         img.setAttribute("alt", "Technical illustration " + (idx + 1) + " from article by Jigyasa Grover");
       }
+      if (typeof HTMLDialogElement !== "undefined" && !img.closest("a")) {
+        img.setAttribute("data-zoomable", "true");
+        img.setAttribute("tabindex", "0");
+        var openZoom = function () {
+          var dlg = ensureLightbox();
+          lightboxImg.src = img.currentSrc || img.src;
+          lightboxImg.alt = img.alt || "";
+          lightboxCap.textContent = img.alt || "";
+          if (typeof dlg.showModal === "function") {
+            dlg.showModal();
+          }
+        };
+        img.addEventListener("click", openZoom);
+        img.addEventListener("keydown", function (ev) {
+          if (ev.key === "Enter" || ev.key === " ") {
+            ev.preventDefault();
+            openZoom();
+          }
+        });
+      }
     });
 
     if (tocAside && tocList) {
       var headings = prose.querySelectorAll("h2, h3");
+      var tocDetails = document.getElementById("post-toc-details");
+      var tocCount = document.getElementById("post-toc-count");
       if (headings.length >= 2) {
+        var tocLinksById = {};
         headings.forEach(function (h, index) {
           if (!h.id) {
             var slug = (h.textContent || "section")
@@ -83,18 +134,112 @@
           var a = document.createElement("a");
           a.href = "#" + h.id;
           a.textContent = h.textContent;
+          a.addEventListener("click", function () {
+            if (tocDetails && window.matchMedia("(max-width: 960px)").matches) {
+              tocDetails.removeAttribute("open");
+            }
+          });
           li.appendChild(a);
           tocList.appendChild(li);
+          tocLinksById[h.id] = a;
         });
+
+        if (tocCount) {
+          tocCount.textContent = headings.length + " sections";
+        }
+
+        if (tocDetails) {
+          var mqTablet = window.matchMedia("(max-width: 960px)");
+          var syncTocDisclosure = function (matches) {
+            if (matches) {
+              tocDetails.removeAttribute("open");
+            } else {
+              tocDetails.setAttribute("open", "");
+            }
+          };
+          syncTocDisclosure(mqTablet.matches);
+          if (mqTablet.addEventListener) {
+            mqTablet.addEventListener("change", function (e) {
+              syncTocDisclosure(e.matches);
+            });
+          }
+        }
+
+        // Scroll-spy active heading highlight (handles both smooth reading and instant jumps)
+        var headingArr = Array.prototype.slice.call(headings);
+        var activeId = null;
+        var setActiveToc = function (id) {
+          if (!id || id === activeId) return;
+          if (activeId && tocLinksById[activeId]) {
+            tocLinksById[activeId].classList.remove("is-active");
+            tocLinksById[activeId].removeAttribute("aria-current");
+          }
+          activeId = id;
+          var link = tocLinksById[id];
+          if (link) {
+            link.classList.add("is-active");
+            link.setAttribute("aria-current", "location");
+            if (tocAside.scrollHeight > tocAside.clientHeight) {
+              var linkTop = link.offsetTop;
+              var linkBot = linkTop + link.offsetHeight;
+              if (linkTop < tocAside.scrollTop + 24 || linkBot > tocAside.scrollTop + tocAside.clientHeight - 24) {
+                tocAside.scrollTop = Math.max(0, linkTop - tocAside.clientHeight / 3);
+              }
+            }
+          }
+        };
+        var rafPending = false;
+        var syncActiveFromScroll = function () {
+          rafPending = false;
+          var current = headingArr[0];
+          for (var i = 0; i < headingArr.length; i++) {
+            if (headingArr[i].getBoundingClientRect().top <= 135) {
+              current = headingArr[i];
+            } else {
+              break;
+            }
+          }
+          if (current) setActiveToc(current.id);
+        };
+        window.addEventListener("scroll", function () {
+          if (!rafPending) {
+            rafPending = true;
+            window.requestAnimationFrame(syncActiveFromScroll);
+          }
+        }, { passive: true });
+        syncActiveFromScroll();
+
         tocAside.hidden = false;
       }
     }
 
+    // Wrap wide prose tables with responsive horizontal scroll hint on mobile
+    prose.querySelectorAll(":scope > table").forEach(function (tbl) {
+      var wrap = document.createElement("div");
+      wrap.className = "table-scroll-wrap";
+      var scroller = document.createElement("div");
+      scroller.className = "table-scroll-inner";
+      tbl.parentNode.insertBefore(wrap, tbl);
+      scroller.appendChild(tbl);
+      wrap.appendChild(scroller);
+      var updateOverflow = function () {
+        var overflow = scroller.scrollWidth - scroller.clientWidth > 6;
+        var atEnd = scroller.scrollLeft + scroller.clientWidth >= scroller.scrollWidth - 6;
+        wrap.classList.toggle("is-scrollable", overflow);
+        wrap.classList.toggle("is-scrolled-end", !overflow || atEnd);
+      };
+      scroller.addEventListener("scroll", updateOverflow, { passive: true });
+      window.addEventListener("resize", updateOverflow, { passive: true });
+      updateOverflow();
+    });
+
     var codeBlocks = prose.querySelectorAll("pre");
     codeBlocks.forEach(function (pre) {
       if (pre.classList.contains("wp-block-preformatted")) return;
+      if (pre.classList.contains("no-copy") || pre.closest(".no-copy")) return;
       var rawText = pre.innerText || pre.textContent || "";
       if (/[┌┐└┘├┤┬┴┼─│]/.test(rawText)) return;
+      if (/^<{7}\s/m.test(rawText) && /^={7}$/m.test(rawText) && /^>{7}\s/m.test(rawText)) return;
 
       var wrapper = pre.parentElement;
       if (!wrapper) return;

@@ -1,257 +1,483 @@
 {% raw %}
-> **In 2015, the friction of reading source code, mailing lists, and CI logs was open source's built-in proof-of-work filter. In 2026, AI drove code generation toward zero cost, shifting open source's scarcest currency from writing code to reproducible diagnosis, restraint, and respecting maintainer review bandwidth.**
+![Merge Conflict: Open Source in the Era of AI, hand-drawn wax crayon and colored-pencil editorial caricature of Jigyasa Grover with her teal latte cup surrounded by sketched carmine and teal git branches, fluttering pull-request pages, and paper airplanes](https://jigyasa-grover.github.io/assets/images/opt/open-source-ai-era-cover.jpg)
 
-On May 2, 2015, at one o'clock in the morning in New Delhi, I refreshed a Google Melange page, saw my name beside my **Google Summer of Code** proposal for **FOSSASIA**, and immediately woke up my parents and sister with a phone call. In my [blog post that night](https://jigyasa-grover.github.io/google-summer-of-code-2015-dreams-do-come-true/), I wrote that I had never felt so accomplished in my 19 years.
+> In 2015, the friction of reading source code, mailing lists, and CI logs served as open source's built-in proof-of-work filter. In 2026, generative AI drove code production toward zero cost while human review stayed scarce, turning diagnosis, verification, and restraint into open source's real currency.
 
-Eleven years later, in November 2026, I opened an upstream pull request to **[`huggingface/peft`](https://github.com/huggingface/peft/pull/4099)** so LoRA adapters would stop silently falling back to CPU on Cloud TPUs, filed hardware dispatcher traces with **[`google-pytorch/torch_tpu`](https://github.com/google-pytorch/torch_tpu/issues/6127)**, and closed a companion pull request on **[`huggingface/transformers`](https://github.com/huggingface/transformers/pull/50267)** without merging after a crisp, collegial exchange with the runtime maintainers.
+Last November, I clicked *Create pull request* on [`huggingface/transformers`](https://github.com/huggingface/transformers/pull/50267) to submit a three-line Cloud TPU speedup. Before the form asked what my patch fixed, a bold **Code Agent Policy** filled the editor: the repository was flooded with low-quality agent pull requests, and first-time contributors using coding agents would be closed without review.
 
-On paper, both moments belong under the same label: "open-source contributions." In reality, the software world separating those two commits feels almost unrecognizable.
+Eleven years earlier, at 1:00 AM on May 2, 2015 in India, I had refreshed Google Melange, seen my name next to a **Google Summer of Code** project for **FOSSASIA**, and woken up my family to celebrate. Back then, maintainers hunted for newcomers willing to wrestle with a broken build. Today, maintainers erect barricades just to find the humans inside their queues.
 
-![Side-by-side real receipts from May 2015 Google Summer of Code Melange acceptance under FOSSASIA to November 2026 merged pull request huggingface/peft #4099](https://jigyasa-grover.github.io/assets/images/opt/open-source-ai-era-cover.jpg)
+![Before-and-after real receipts from May 2015 Google Summer of Code Melange acceptance under FOSSASIA to November 2026 merged pull request huggingface/peft #4099](https://jigyasa-grover.github.io/assets/images/opt/oss-ai-2015-to-2026-receipts.jpg)
 
-*Eleven years apart, zero synthetic filler: May 2015 Google Melange acceptance for FOSSASIA's `sQuick` on the left, and November 2026 merged upstream pull request `huggingface/peft#4099` on the right.*
+*Eleven years apart, zero synthetic filler: May 2015 Google Melange acceptance for FOSSASIA's sQuick above, and November 2026 merged upstream pull request `huggingface/peft#4099` below.*
 
-Most commentary about AI and open source today snaps to one of two unhelpful extremes: nostalgic lamentation (*"AI ruined open source"*) or breathless hype (*"AI turns everyone into a 10x contributor"*). Having lived on both sides of the merge button for over a decade (two-time GSoC student, Google Code-In mentor, Pharo Consortium GSoC Organization Administrator, Red Hat Women in Open Source Award recipient, PyCon US Financial Aid Co-Chair, Linux Foundation program committee member, and now an active 2026 contributor across Hugging Face and PyTorch), I see something more structural happening underneath the noise.
+I have spent eleven years on both sides of the merge button, from GSoC student and Pharo Consortium org admin to PyCon US Financial Aid Co-Chair, Linux Foundation program committee member, and upstream Hugging Face and PyTorch contributor. What is straining open source is not bad AI syntax; coding agents often emit cleaner boilerplate than a tired human at midnight.
 
-What we are living through is a **Throughput Asymmetry**: code authoring got dramatically cheaper while human review, architectural judgment, and long-term maintenance stayed expensive. Everything currently breaking in open source, and everything exciting about where it goes next, traces back to that single imbalance.
+The structural fault line is a **Throughput Asymmetry**: writing a plausible diff now costs pennies, while reviewing, testing, and maintaining it for five years still demands scarce human judgment. Opening a PR and reviewing one have always pulled in opposite directions. AI turned that quiet tension into an open merge conflict.
 
-![Eleven Years Across Both Sides of the Merge Button: Jigyasa Grover's cross-ecosystem open-source timeline from 2014 to 2026](https://jigyasa-grover.github.io/assets/images/opt/oss-ai-timeline-2014-2026.svg)
+Eleven Years Across Both Sides
 
-*Eleven years across both sides of the merge button: 76+ public repositories and 245+ upstream pull requests and issues across 32 external repositories, from Pharo Smalltalk and FOSSASIA to Linux Foundation, Python Software Foundation, Hugging Face, and PyTorch.*
+Building Code vs. Stewarding Communities (2015–2026)
+
+      Opening PRs & Shipping Code
+      Mentoring, Reviewing & Stewardship
+
+-
+
+2015–16
+
+**2× GSoC (FOSSASIA)**sQuick in Pharo, `loklak_server` (86 PRs/issues), Learn Smalltalk in Y Minutes.
+
+**GCI Mentor**Reviewed teenage first-timers in FOSSASIA & Learn IT, Girl!
+
+-
+
+2017–18
+
+**Research Porting**Ported `cormas/cormas` (IRD Paris) & `hashkat/hashkat` (NRC Canada).
+
+**Pharo Org Admin**Ran Pharo GSoC cohort; Red Hat OSS Award; OS101 keynote.
+
+-
+
+2019–21
+
+**Arctic Code Vault**2020 GitHub pre-LLM archive across FOSSASIA & Learn X in Y Minutes.
+
+**PyCon US Co-Chair**3 yrs Financial Aid Co-Chair; co-authored *Sculpting Data for ML*.
+
+-
+
+2024–26
+
+**HF & PyTorch**Merged `peft#4099`, profiled `torch_tpu#6127` & `transformers#50267`.
+
+**Ecosystem Governance**Linux Foundation PCs, Google gDAB, LeadDev OSS safety writing.
+
+*Eleven years on both sides of the merge button: 245+ upstream PRs and issues alongside a decade of mentoring and stewardship.*
 
 ---
 
-## 1. How Much Effort It Used to Take (and What That Friction Quietly Did)
+## 1. What Friction Quietly Protected
 
-If your first programming experience included an AI assistant that can summarize a 200-file codebase in four seconds, it is easy to forget just how much sheer physical and cognitive grit entering open source used to require.
+If your first programming experience included an agent that maps a 200-file repo in four seconds, it is easy to forget how much raw friction entering open source once demanded.
 
-My own on-ramp began in late 2014 during my undergraduate years at Delhi Technological University. I created `@jigyasa-grover` on GitHub, self-taught Git from *Pro Git* and Roger Dudler's guide, and published one of my earliest posts, [*Getting started with Git!*](https://jigyasa-grover.github.io/getting-started-with-git/), largely to lock down concepts I had only just grasped.
+In late 2014, as an undergrad at Delhi Technological University, I self-taught Git from [*Pro Git*](https://git-scm.com/book/en/v2) and wandered into **[Pharo](https://pharo.org/)** and **[FOSSASIA](https://fossasia.org/)**. Learning a live Smalltalk VM meant idling in `#pharo` IRC across time zones, reading [*Pharo by Example*](https://books.pharo.org/pharo-by-example/), and learning from mentors **Sean P. DeNigris** and **Martin Bähr (`eMBee`)**. Sean's note from [March 2015](https://jigyasa-grover.github.io/starting-with-smalltalk-pharo-spec/) stuck with me:
 
-From there, I wandered into **Pharo** (a live, reflective open-source descendant of Smalltalk) and **FOSSASIA**. As I later joked in a [September 2018 origin thread on X](https://x.com/jigyasa_grover/status/1042525278793289728), back then `'Pharo'` sounded like *"something I'd rather associate with Egyptian Mummies than anything tech."* There was no agent to explain an unfamiliar image-based VM or generate boilerplate UI layouts. Learning meant idling in `#pharo` IRC channels across time zones, reading the *Smalltalk-80 Blue Book* and *Pharo by Example*, and hand-building small desktop apps (a Tic-Tac-Toe game, a Rolling Dice app, a Lights Out puzzle, a Contact Manager, a SiteMap Generator) just to demonstrate that I understood how live objects and the Spec UI framework worked.
+> "You have in your hands, not a programming language, but a live, dynamic, turtles-all-the-way-down environment... if you put in enough time and effort to actually think in it, it will help you program better in any language you use."
 
-One note from my early mentor **Sean P. DeNigris** (a Smalltalk developer and firefighter in the United States) still sits in my [March 2015 archive](https://jigyasa-grover.github.io/starting-with-smalltalk-pharo-spec/):
-
-> *"You have in your hands, not a programming language, but a live, dynamic, turtles-all-the-way-down environment... if you put in enough time and effort to actually think in it, it will help you program better in any language you use."*
-
-![Original May 2015 Google Summer of Code Melange acceptance listing for sQuick under FOSSASIA with mentors Sean DeNigris and eMBee](https://jigyasa-grover.github.io/assets/images/wp-archive/2015/acc-b7b6573c.png)
-
-*The May 2015 Google Melange screenshot that triggered a 1:00 AM phone call to my family: `sQuick - Offline Text Search Tool` under FOSSASIA with mentors Sean DeNigris and Martin Bähr (`eMBee`).*
-
-Getting selected felt big enough on campus that our college newspaper, *DTU Times*, ran a printed clipping celebrating the undergraduates accepted into GSoC that summer. Looking at a physical newspaper cutout in 2026 feels like uncovering a fossil from another internet altogether.
-
-![Original August 2015 printed DTU Times campus newspaper clipping listing Jigyasa Grover among Delhi Technological University students selected for Google Summer of Code](https://jigyasa-grover.github.io/assets/images/opt/oss-ai-dtu-times-2015.jpg)
-
-*August 2015 ([shared on X](https://x.com/jigyasa_grover/status/631741254179553280)): a printed DTU Times campus newspaper clipping listing our university's Google Summer of Code cohort, a small reminder of how much weight a single summer slot carried.*
-
-Looking back through my 2015 and 2016 archive, the mechanical ceremony behind every milestone is striking:
-
-- **Building from bare metal docs (`GSoC 2015`):** Under **FOSSASIA** admins Mario Behling and Hong Phuc Dang, and mentors Martin Bähr and Sean DeNigris, I built [`searchQuick` (`sQuick`)](https://jigyasa-grover.github.io/squick-apprise-one-googlesummerofcode-fossasia/), an offline text search utility in Pharo 4.0. I wrote a [16-step guide](https://jigyasa-grover.github.io/ci-automated-build-for-your-pharo-application/) just on registering for **CI Inria**, waiting two days for email approval to join `pharo-contribution`, copying a Jenkins `JobTemplate`, and hand-editing `Execute Shell` scripts to automate nightly builds.
-- **Documenting what was missing:** Because beginner documentation was sparse, writing down what I learned was itself a durable contribution. I authored chapters for *Fun with Pharo* and *Pharo in Progress*, and wrote the official **[Learn Smalltalk in Y Minutes](https://learnxinyminutes.com/smalltalk/)** guide (`adambard/learnxinyminutes-docs`, 12.4K+ GitHub stars).
+Every step required mechanical grit. Building sQuick in GSoC 2015 meant waiting two days for email approval on **CI Inria** just to hand-edit Jenkins shell scripts, alongside authoring **[Learn Smalltalk in Y Minutes](https://learnxinyminutes.com/smalltalk/)**. Returning in 2016 with **Michael Peter Christen** on [`loklak/loklak_server`](https://github.com/loklak/loklak_server) (86 PRs and issues), I spent Community Bonding patching onboarding docs so the next student wouldn't lose a week to local setup.
 
 ![Original August 2015 Jenkins Execute Shell build configuration on ci.inria.fr for Pharo continuous integration](https://jigyasa-grover.github.io/assets/images/wp-archive/2015/screenshot-from-2015-08-08-163906-13196ca9.png)
 
-*August 2015: hand-crafting Jenkins `Execute shell` commands on `ci.inria.fr` after waiting for email approval just to get automated Pharo builds running.*
+*August 2015: hand-editing Jenkins shell scripts on `ci.inria.fr` after waiting two days for email approval. Tedious, and almost impossible to spam.*
 
-- **Scaling across repositories (`GSoC 2016`):** Returning for a second summer with FOSSASIA on **[`loklak/loklak_server`](https://github.com/loklak/loklak_server)** alongside **Michael Peter Christen**, I authored **86 pull requests and issues** building Java search harvesters (Weibo, Hacker News, Meetup, WordPress, MediaWiki GeoData, and LocationWiseTime), alongside **55+ pull requests and issues across 14 FOSSASIA repositories** (including Open Event Server, SUSI AI Server, and Yaydoc). Before shipping my main harvesters, I deployed five test servers on Heroku plus instances on Cloud9 and Digital Ocean, and added one-click deploy buttons so the next contributor wouldn't lose a week to environment setup.
+That friction quietly did two essential jobs. First, wrestling with CI logs and live object images forced real apprenticeship. Second, it acted as an **implicit spam filter**: nobody survived three weeks of mailing lists and broken builds without genuine intent.
 
-![Original May 2016 Loklak GitHub README showing build passing badge, Gitter chat, and one-click deploy buttons for Heroku, Scalingo, Bluemix, and Docker Cloud](https://jigyasa-grover.github.io/assets/images/wp-archive/2016/screenshot-from-2016-05-27-014926-f27762e7.png)
-
-*May 2016: the `loklak` GitHub README with one-click deploy buttons added during Community Bonding so new contributors could spin up test instances without fighting local setup for days.*
-
-None of that ceremony was romantic in the moment. Yet looking back with eleven years of hindsight, **that friction quietly performed two essential functions.**
-
-First, it was a real apprenticeship. Debugging Jenkins console output, reading unfamiliar Java scrapers line by line, and publishing twenty-plus weekly progress dispatches forced genuine mental models. Second, it acted as an **implicit spam filter**. Nobody spent three weeks reading mailing lists, configuring Smalltalk images, and verifying local builds unless they had real intent.
-
-Because maintainers could trust that intent, they invested back with extraordinary generosity. Open source became a literal passport:
-
-![Jigyasa Grover at FOSSASIA OpenTech Summit 2016 in Singapore alongside FOSSASIA founders Mario Behling and Hong Phuc Dang](https://jigyasa-grover.github.io/assets/images/wp-archive/2016/25722794870_a1e645584d_o-7058d5e0.jpg)
-
-*Meeting my online mentors and community in person at [FOSSASIA OpenTech Summit 2016](https://jigyasa-grover.github.io/event-apprise-fossasia-opentech-summit-2016/) in Singapore alongside founders Mario Behling and Hong Phuc Dang.*
-
-**Mentee to mentor within months:** Right after GSoC 2015, FOSSASIA invited me to mentor 13-to-17-year-old students in **[Google Code-In 2015](https://jigyasa-grover.github.io/mentoring-google-code-in-2015-providing-support-guidance/)** and **Learn IT, Girl!**. One student from across a tense geopolitical border submitted a task titled *"Peace Pledge: No! To war and distrust."* That single review thread taught me more about why open source endures than any license text ever could.
+Because maintainers could trust that intent, they invested back generously. Months after GSoC 2015, FOSSASIA invited me to mentor teenagers in **Google Code-In**. Reviewing a student's hand-written patch on `fossasia/gci15.fossasia.org`, I could see exactly where their mental model slipped. Their effort was legible, turning review time into an investment in a person rather than a tax on my evening.
 
 ![Original January 2016 GitHub pull request thread on fossasia/gci15.fossasia.org #340 showing mentor jig08 merging a Google Code-In student's commit and exchanging thank-you notes](https://jigyasa-grover.github.io/assets/images/wp-archive/2016/screenshot-from-2016-01-08-221240-08f4dd8b.png)
 
-*January 2016 (`fossasia/gci15.fossasia.org#340`): what a first-time contributor pull request thread looked like before automated PR spam, a teenager excited to land their commit and a mentor glad to welcome them in.*
+*January 2016 (`fossasia/gci15.fossasia.org#340`): legible human effort made mentoring energizing rather than forensic.*
 
-**Research labs and global stages:** Open-source commits opened doors to Ottawa as a Mitacs Globalink Research Scholar at the National Research Council of Canada (53 PRs and issues in C++, Python, and WebGL on **[`hashkat/hashkat`](https://github.com/hashkat/hashkat)**), to IRD in Paris building spatial multi-agent interfaces in Pharo for **[`cormas/cormas`](https://github.com/cormas/cormas)** (25+ PRs and an ACM IWST publication presented in Maribor, Slovenia), to the San Diego Supercomputer Center during my master's at UC San Diego (`loris-imageserver/loris` and `kashifrazzaqui/json-streamer`), and to Boston for the **[2017 Red Hat Women in Open Source Academic Award](https://jigyasa-grover.github.io/winning-red-hat-women-in-open-source-academic-award-2017-the-summit-a-week-in-boston-and-more/)**.
+Those commits carried me to porting [`cormas/cormas`](https://github.com/cormas/cormas) in Paris, modeling social networks on [`hashkat/hashkat`](https://github.com/hashkat/hashkat) in Ottawa, winning the **2017 Red Hat Women in Open Source Academic Award**, and administering the **Pharo Consortium's** GSoC cohort, followed later by three years as **PyCon US Financial Aid Co-Chair**, GitHub's **[Arctic Code Vault](https://archiveprogram.github.com/arctic-vault/)**, writing on OSS safety for **[LeadDev](https://leaddev.com/software-quality/using-open-source-safely-and-effectively)**, and Linux Foundation committees.
 
-![Jigyasa Grover on stage at Red Hat Summit 2017 in Boston receiving the Red Hat Women in Open Source Academic Award](https://jigyasa-grover.github.io/assets/images/wp-archive/2017/18341720_1338373192975886_9037540316727938953_n-cae680e6.jpg)
+![Jigyasa Grover on stage at Red Hat Summit 2017 in Boston receiving the Red Hat Women in Open Source Academic Award](https://jigyasa-grover.github.io/assets/images/wp-archive/2017/18341720_1338373192975886_9037540316727938953_n-cae680e6.jpg) ![October 2017 tweet showing Jigyasa Grover's Google Summer of Code Mentor Summit Pharo Consortium badge stacked with Former Student, GCI Mentor, Org Admin, and Tabs ribbons alongside gSoc(ks)](https://jigyasa-grover.github.io/assets/images/wp-archive/2017/screen-shot-2017-11-06-at-4-49-33-pm-29d82974.png)
 
-*On the main stage at Red Hat Summit 2017 in Boston receiving the Women in Open Source Academic Award, a direct result of mentors who trusted a newcomer's early commits.*
+*Left (May 2017): Red Hat Women in Open Source Academic Award in Boston. Right (Oct 2017): Pharo Org Admin badge at the Google Mentor Summit, when a thoughtful written proposal still served as solid proof of readiness.*
 
-That same autumn, I switched seats entirely, walking into Sunnyvale for the **[Google Mentor Summit 2017](https://jigyasa-grover.github.io/weekend-trippin-google-mentor-summit-2017/)** representing **Pharo Consortium** as an Organization Administrator. My conference badge ribbon stack still tells the whole progression better than a resume bullet ever could: `Former Student`, `GCI Mentor`, `First Time Mentor`, `Org Admin`, `I Brought Chocolate!`, and (naturally) `Tabs!`.
-
-![October 2017 tweet showing Jigyasa Grover's Google Summer of Code Mentor Summit Pharo Consortium badge stacked with Former Student, GCI Mentor, Org Admin, and Tabs ribbons alongside gSoc(ks)](https://jigyasa-grover.github.io/assets/images/opt/gsoc-2017-mentor-summit-ribbons.jpg)
-
-*October 2017 ([archived from X](https://x.com/jigyasa_grover/status/919594755087929344)): switching seats from two-time GSoC student to Pharo Consortium Organization Administrator, captured in a literal stack of Mentor Summit ribbons and `gSoc(ks)`.*
-
-**From student contributor to ecosystem steward:** Open source also shaped my industry career in ways I never could have scripted. Reflecting on [ten years on Twitter/X in April 2025](https://x.com/jigyasa_grover/status/1917613977003253843), I realized the journey had come completely full circle: *"from a naive student creating a Twitter account to see the world out there and connect with my global open source buddies, to working on this very app's algorithms, and riding all its ups & downs!"* Along the way, that same community stewardship led to keynoting **Open Source 101** in 2018 and serving three years on the Python Software Foundation team as **PyCon US Financial Aid Co-Chair**, handing scholarship checks to first-time attendees who reminded me of my 2015 self.
-
-![May 2019 PyCon Cleveland badge reading Jigyasa Grover, PyCon Financial Co-Chair, ML Engineer at Twitter, Inc. with a Program Committee ribbon](https://jigyasa-grover.github.io/assets/images/opt/oss-ai-pycon-2019-finaid-badge.jpg)
-
-*May 2019 ([PyCon Cleveland on X](https://x.com/jigyasa_grover/status/1124044623083601926)): checking in as PyCon US Financial Aid Co-Chair and Program Committee member while working as an ML Engineer at Twitter.*
-
-In July 2020, just before generative coding assistants went mainstream, GitHub preserved a snapshot of public repositories on film in Svalbard and added the **Arctic Code Vault Contributor** badge to my profile, listing `adambard/learnxinyminutes-docs`, `vicky002/AlgoWiki`, and `fossasia/open-event-server`. Today that badge reads like a literal pre-LLM time capsule from the final season when nearly every commit on GitHub was still typed by human hands.
-
-![July 2020 GitHub profile screenshot showing Jigyasa Grover's Arctic Code Vault Contributor badge listing adambard/learnxinyminutes-docs, vicky002/AlgoWiki, and fossasia/open-event-server](https://jigyasa-grover.github.io/assets/images/opt/oss-ai-github-arctic-vault-2020.png)
-
-*July 2020 ([archived from X](https://x.com/jigyasa_grover/status/1284616371716808704)): a pre-LLM time capsule, early hand-written open-source commits archived on film in the Arctic Circle.*
-
-The thread continued through writing on safe open-source adoption for **[LeadDev](https://leaddev.com/software-quality/using-open-source-safely-and-effectively)**, curating AI and open-source tracks on **Linux Foundation** program committees (OSS North America, OSS Europe, OSS India, OSS Korea, and `AI_dev`), and seeing my Pharo and GSoC journey projected onto the main stage in Google Open Source's **All Things Open 2024 "20 Years of GSoC"** keynote.
-
-![November 2024 All Things Open main-stage photo from Google Open Source's 20 Years of GSoC keynote spotlighting Jigyasa Grover discovering Pharo and her NRC Canada and IRD France internships](https://jigyasa-grover.github.io/assets/images/opt/oss-ai-ato-20-years-gsoc-2024.jpg)
-
-*November 2024 ([spotlighted by `@GoogleOSS`](https://x.com/GoogleOSS/status/1854985596478906538) and [reflected on here](https://x.com/jigyasa_grover/status/1855688504057241786)): a full-circle moment on the All Things Open stage during Google's "20 Years of GSoC" keynote, nearly a decade after discovering Pharo.*
-
-That entire flywheel ran on a delicate balance: **effort created signal, and signal earned mentorship.** Over the last two years, generative AI broke that balance in half.
+That whole flywheel rested on one unspoken bargain: **effort created signal, and signal earned mentorship.** Over the last two years, generative AI snapped that bargain in half.
 
 ---
 
-## 2. The Throughput Asymmetry: What Actually Broke in 2025–2026
+## 2. The 2025–2026 Rupture
 
-Generative AI did not break open source because AI writes bad syntax. In fact, modern coding agents often write *cleaner* syntax than an exhausted human at midnight. AI broke open source because it shattered the **symmetry between producing a contribution and verifying it.**
+When generating a plausible 300-line pull request takes twenty seconds, the balance between authoring code and verifying it collapses.
 
-Look at the verified 2026 ecosystem telemetry side by side:
+Structural Imbalance
 
-![The Throughput Asymmetry infographic comparing GSoC 2015-2026 proposal surges against flat mentor pools alongside GitHub Octoverse 2026, Linux Foundation Research, and curl metrics](https://jigyasa-grover.github.io/assets/images/opt/oss-ai-throughput-asymmetry.svg)
+Throughput Asymmetry: Why Review Queues Broke
 
-*Left: Official Google Open Source Blog GSoC metrics show a 3.6x surge in proposals against a flat pool of ~2,000 mentors. Right: 2026 ecosystem benchmarks from GitHub Octoverse, Linux Foundation Research, and curl quantify the exact review bottleneck.*
+Illustrative comparison of authoring cost against fixed human review bandwidth and rising verification debt.
 
-The numbers tell a remarkably consistent story across completely independent institutions:
+*Illustrative model (not to scale): zero-cost machine supply collides with fixed volunteer hours and forensic verification debt.*
 
-- **Exploding machine-drafted supply:** According to **[GitHub Octoverse 2026](https://github.blog/news-insights/octoverse/octoverse-2026-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/)**, developers pushed 34.3 billion commits and merged 1.3 billion pull requests globally. By September 2026, **AI agents initiated over 40% of all pull requests** on GitHub (roughly 110 million in that single month), leaping from 17% just six months earlier in March 2026.
-- **Faster writing, slower reviewing:** In its October 2026 study, [***Navigating Open Source Software Development in the Generative AI Era***](https://www.linuxfoundation.org/research/oss-development-gen-ai-era-2026), **Linux Foundation Research** documented the paradox directly. While generative AI cut code-authoring time by an estimated **52%**, maintainers estimated that **25%** of all incoming pull requests (and **31%** on large projects with 50+ contributors) were low-quality "AI slop." Among large projects, **64% of maintainers reported that code reviews now take significantly longer**, yet only **35%** of projects had formal policies governing AI usage.
+Independent 2026 telemetry confirms the squeeze. **[GitHub Octoverse 2026](https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/)** recorded 34.3 billion commits and 1.3 billion merged PRs **across public and private repositories** in the 12 months ending September 2026, with agents initiating over 40% of pull requests by September (up from 17% in March). Private enterprise repos drive much of that volume, yet public open-source queues absorbed the spillover directly.
 
-Even before coding agents arrived, as I noted in an [October 2026 review thread on X](https://x.com/jigyasa_grover/status/2105710278822552037), contributors rarely open pull requests in the "right" order, so reconstructing what a change actually touches across forks and modules is already half the review work before you even read the code. When producing a plausible-looking 300-line diff takes twenty seconds, **reviewing code from a stranger becomes harder, not easier.** A beginner's hand-written bug is transparent; you can spot the exact mental gap and teach into it. An unverified agent diff hides subtle architectural mistakes behind fluent prose, confident PR descriptions, and tests that sometimes mock away the very invariant they claim to check.
+In parallel, **[Linux Foundation Research (October 2026)](https://www.linuxfoundation.org/research/oss-development-gen-ai-era-2026)** documented **19% to 52% time savings** across development tasks (up to 52% on code authoring), colliding with slower review times and a surge in estimated "AI slop." Only **45%** of surveyed projects had a formal AI policy (35% permitting AI-assisted contributions with rules, 10% banning them), leaving **55%** without one.
 
-Across 2026, prominent maintainers across every layer of the stack responded by changing the rules of engagement:
+Verified 2026 Telemetry
 
-- **`curl` ended its bug bounty (January 2026):** Daniel Stenberg published [*"The end of the curl bug-bounty"*](https://daniel.haxx.se/blog/2026/01/26/the-end-of-the-curl-bug-bounty/), permanently closing a seven-year HackerOne program that had paid over $100,000 across real vulnerabilities. AI-generated vulnerability reports pushed valid submission rates from roughly 15% down to **below 5%**, burning core maintainer hours debunking hallucinated security claims.
-- **`tldraw` auto-closed external PRs (January 2026):** In [*"Stay away from my trash!"*](https://tldraw.dev/blog/stay-away-from-my-trash), Steve Ruiz described closing external pull requests after contributors began feeding even rough internal issue notes into coding agents, creating automated loops of low-context issues colliding with low-context diffs. His question crystallized the debate: *"If writing the code is the easy part, why would I want someone else to write it?"*
-- **`Ghostty` built explicit trust (`Vouch`, early 2026):** Mitchell Hashimoto drew a sharp line that deserves to be framed above every repository's `CONTRIBUTING.md`: ***"This is not an anti-AI stance. This is an anti-idiot stance."*** Ghostty's own maintainers use AI tools every day; what broke was unvetted drive-by PRs with zero human ownership. Hashimoto built **[`mitchellh/vouch`](https://github.com/mitchellh/vouch)** (`VOUCHED.td`), replacing implicit "trust and verify" with an explicit web-of-trust file where contributors must be vouched for before opening pull requests.
-- **`Ladybird` (June 2026) and `Hono` (October 2026) restricted external PRs:** Andreas Kling [closed public pull requests on the Ladybird browser](https://ladybird.org/posts/changing-how-we-develop-ladybird/) because a security-critical engine parsing untrusted internet input can no longer treat a large patch as proof of human effort and good-faith intent. Four months later, Yusuke Wada turned off external pull requests on **Hono**, a web framework with tens of millions of weekly downloads, asking the community for sharp, well-defined bug reports instead of unreviewed agent diffs.
-- **`Godot` required human authorship and human communication (June 2026):** After lead maintainer Rémi Verschelde described triaging AI slop pull requests as *"draining and demoralizing,"* the Godot Foundation [updated its contribution policies](https://godotengine.org/article/changes-to-our-contribution-policies/) to mandate human-authored code and human-written issue and PR discussions. Volunteer maintainers donate their evenings to collaborate with people, not to act as unpaid QA for stateless prompts.
+Open Source Under Throughput Asymmetry
 
-### The GSoC Mirror: 2015–2016 vs. 2025–2026
+-
 
-Nowhere do I feel this shift more personally than in **Google Summer of Code**. Official statistics published on the **Google Open Source Blog** over the past decade expose the exact math squeezing volunteer mentors:
+>40%
 
-| GSoC Edition | Unique Applicants | Proposals Submitted | Accepted Contributors | Volunteer Mentors | Approx. Proposals per Mentor | Proposals per Accepted Slot |
-| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **2015** *(my first GSoC)* | 4,425 | **6,409** | 1,051 | 1,903 | **~3.4** | **6.1** |
-| **2016** *(my second GSoC)* | 5,107 | **7,543** | 1,206 | 2,524 | **~3.0** | **6.3** |
-| **2025** | 15,240 | **23,559** | 1,280 | ~2,100+ | **~11.2** | **18.4** |
-| **2026** | 15,245 | **23,371** | 1,141 | ~2,000+ | **~11.7** | **20.5** |
+GitHub PRs initiated by agents
 
-Proposal volume jumped **3.6x** between my first summer and 2026, while both accepted slots and volunteer mentors stayed nearly flat. Roughly the same 2,000 volunteers are now sorting through nearly four times as many proposals.
+Sept 2026, public + private repos (17% in Mar)
 
-In October 2026, researchers from Oregon State University, Virginia Commonwealth University, and Google (including Stephanie Taylor, whom I first met in person at FOSSASIA Summit in Singapore back in 2016) published **[*"Mentorship, Interrupted: How GenAI Disrupts the GSoC Pipeline and Why Mentors Matter More"*](https://arxiv.org/abs/2610.38167)** (`arXiv:2610.38167`). Studying multi-year program discussions alongside interviews with mentors and organization administrators, their core finding mirrors what maintainers everywhere are experiencing:
+-
 
-1. **Polished artifacts stopped proving readiness.** Proposals, introductory essays, and tiny starter patches became *"weaker evidence of what newcomers could do."*
-2. **Mentors got pushed into forensic auditing.** Spending 20% to 30% more time verifying whether an applicant actually ran the code or copy-pasted review feedback into a chatbot drains the joy out of teaching.
-3. **The renewal loop is fragile.** Open source renews itself because today's mentees become tomorrow's mentors (exactly how I went from GSoC 2015 student to Google Code-In mentor to Pharo Org Admin). When organizations sit out cycles or step back from core repositories (for example, [Wagtail paused GSoC proposals on Wagtail core for 2027](https://wagtail.org/gsoc-apply) to curb spam incentives and guide newcomers toward approachable ecosystem projects), the apprenticeship pipeline narrows for everyone.
+25–31%
 
-There is also a quieter casualty: the **`good first issue`** label. Ten years ago, a 15-line starter bug gave a nervous student a safe excuse to clone a repository, survive local setup, and talk to a real maintainer. Today, an automated prompt can clear that ticket in twenty seconds without teaching the submitter anything about the codebase, consuming the stepping stone meant for the next genuine learner.
+Incoming OSS PRs estimated as slop
 
-![Original January 2017 GitHub screenshot of fossasia/gci16.fossasia.org showing 1,001 commits and 133 contributors from a single Google Code-In season](https://jigyasa-grover.github.io/assets/images/opt/oss-ai-fossasia-gci16-1001-commits.jpg)
+LF Research: 25% all repos, 31% large (50+ devs)
 
-*January 2017 ([archived from X](https://x.com/jigyasa_grover/status/816696274657439745)): `fossasia/gci16.fossasia.org` crossing 1,001 commits across 133 teenage first-time contributors, from an era when small starter pull requests still doubled as real human apprenticeships.*
+-
+
+64%
+
+Large-project maintainers report longer reviews
+
+50+ contributor projects (55% lack formal AI policy)
+
+-
+
+<5%
+
+curl security bug-bounty reports valid
+
+Down from ~15% before ending 7-yr HackerOne bounty
+
+*Sources: [GitHub Octoverse 2026](https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/), [Linux Foundation Research](https://www.linuxfoundation.org/research/oss-development-gen-ai-era-2026) (Oct 2026), and [Daniel Stenberg on curl](https://daniel.haxx.se/blog/2026/01/26/the-end-of-the-curl-bug-bounty/) (Jan 2026).*
+
+We survived a dress rehearsal six years ago. During **Hacktoberfest 2020**, free t-shirt incentives triggered a global flood of trivial README PRs until DigitalOcean switched from default opt-out to opt-in (`hacktoberfest` topic or `hacktoberfest-accepted` label). Coding agents did not invent misaligned incentives; they industrialized Hacktoberfest 100× year-round.
+
+Not every project breaks at the same speed. Using **Nadia Eghbal's** taxonomy from [***Working in Public***](https://stripe.press/book/working-in-public), **Stadiums** (millions of users backed by one to three core maintainers, such as `curl`, `tldraw`, `Hono`, and `Ghostty`) crack first. Corporate **Federations** can fund triage staff and CI automation; small **Clubs** rely on shared social context. Solo-maintained Stadiums sit directly in the blast radius.
+
+Reviewing an unverified agent diff from a stranger is harder than reviewing a beginner's bug. A beginner's mistake exposes the exact conceptual gap you can teach into. An agent diff hides broken invariants behind fluent prose and tests that sometimes mock away the very edge case they claim to verify.
+
+Sincere newcomers pay the price too. Put what an honest contributor feels beside what an exhausted reviewer sees in 2026:
+
+<<<<<<< contributor
+
+I read the codebase for two weeks, reproduced the bug on real hardware, and wrote this patch myself. Could you take a look?
+
+=======
+
+I have more open PRs than weekend hours, and this diff reads identically to twenty generated ones I closed last month.
+
+>>>>>>> maintainer
+
+*An illustrative composite of the two voices heard across open source in 2026, not a quote from a single thread.*
+
+Neither side is wrong. AI did not make contributing cheaper for honest newcomers; it made **being believed** more expensive. A thoughtful first patch from a 19-year-old in India now looks, on the surface, identical to a nine-second prompt output.
+
+Across 2026, prominent maintainers across every layer of the stack moved away from default-open queues. When `tldraw` closed external PRs, Steve Ruiz asked the defining question: *"If writing the code is the easy part, why would I want someone else to write it?"*
+
+When the Godot Foundation updated its policy on June 30, it drew a nuanced human line: banning vibe coding, large AI diffs, and AI-written issue prose while still permitting disclosed minor assistance like autocomplete or regex. Volunteer maintainers donate their evenings to collaborate with people, not to act as unpaid QA for stateless prompts.
+
+2026 Rule Changes
+
+Six Projects, One Direction: From Default-Open to Explicit Trust
+
+- Jan 2026**[curl](https://daniel.haxx.se/blog/2026/01/26/the-end-of-the-curl-bug-bounty/)** retired its 7-yr HackerOne bounty (>$100K paid, 87 real flaws) after valid security reports fell under 5%.
+
+- Jan 2026**[tldraw](https://tldraw.dev/blog/stay-away-from-my-trash)** auto-closed external PRs to halt low-context agent loops.
+
+- Feb 2026**[Ghostty](https://github.com/mitchellh/vouch)** launched `VOUCHED.td` alongside [`AI_POLICY.md`](https://github.com/ghostty-org/ghostty/blob/main/AI_POLICY.md): contributors must be vouched for before opening PRs.
+
+- Jun 2026**[Ladybird](https://ladybird.org/posts/changing-how-we-develop-ladybird/)** closed public PRs to safeguard browser security review bandwidth.
+
+- Jun 2026**[Godot](https://godotengine.org/article/contribution-policy-2026/)** banned vibe coding & AI prose; disclosed minor uses (autocomplete, regex) permitted.
+
+- Oct 2026**[Hono](https://github.com/honojs/hono)** disabled external PRs in favor of reproducible bug reports.
+
+> "This is not an anti-AI stance. This is an anti-idiot stance."
+
+**Mitchell Hashimoto**, creator of Ghostty & `mitchellh/vouch`. Ghostty's own maintainers use AI daily; what broke was drive-by diffs with zero human accountability.
+
+*From curl and tldraw in Q1 through Ladybird and Godot in Q2 to Hono in Q4, maintainers converged on explicit trust gates.*
+
+### The Positive Ledger: Where AI Actually Helps Maintainers
+
+Focusing only on defense misses half the story. Used deliberately, models are already lifting real weight off maintainers:
+
+- **Half of maintainers use AI for triage:** The [October 2026 Linux Foundation report](https://www.linuxfoundation.org/research/oss-development-gen-ai-era-2026) found **50% of maintainers** already use generative AI for issue deduplication, reproduction checks, and initial review triage.
+- **Autonomous defense finding real zero-days:** Against curl's wave of fake vulnerability reports sits genuine AI security defense. Google Project Zero and DeepMind's **[Big Sleep](https://projectzero.google/2024/10/from-naptime-to-big-sleep.html)** agent found an exploitable stack buffer underflow in an unreleased SQLite branch that even continuous fuzzing via **[OSS-Fuzz](https://github.com/google/oss-fuzz)** missed, letting maintainers patch it the same day.
+- **Drudgery automation:** CVE backports across release branches, cross-architecture CI triage, dependency migrations, and localized docs are steadily becoming agent-assisted when guarded by deterministic tests.
+
+### The GSoC Mirror: 2015–2026
+
+Nowhere is the human squeeze clearer than in **Google Summer of Code**. Comparing only 2015 to 2026 leaves an obvious objection: in **2022**, Google expanded GSoC beyond university students to **all open-source newcomers aged 18+**. Did eligibility growth cause the flood?
+
+Official **[Google Open Source Blog](https://opensource.googleblog.com/)** statistics settle the question. Proposals *fell* in 2022 after eligibility expanded, grew modestly in 2023–2024, and then hit a **2.59× vertical cliff in a single year** in 2025. Worse, mentors did not stay flat: volunteer capacity peaked at **2,800+ in 2024** and **dropped roughly 29% (~800 volunteers lost)** over the next two cycles right as the proposal wave hit.
+
+| Year | Proposals | Accepted | Mentors &amp; Admins | Proposals / Mentor |
+| :--- | ---: | ---: | ---: | ---: |
+| **2015** | 6,409 | 1,051 | 1,903 | ~3.4 |
+| **2016** | 7,543 | 1,206 | 2,524 | ~3.0 |
+| **2022** | 5,155 | 1,209 | 1,882 | ~2.7 |
+| **2023** | 7,723 | 967 | 2,400+ | ~3.2 |
+| **2024** | 9,107 | 1,220 | **2,800+** | ~3.3 |
+| **2025** | **23,559** | 1,280 | 2,100+ | **~11.2** |
+| **2026** | **23,371** | 1,141 | 2,000+ | **~11.7** |
+
+Official Google Open Source Blog Data
+
+GSoC Proposals Hit a 2.6× Cliff While Mentors Fell 29%
+
+Expanding eligibility to 18+ non-students in 2022 did not trigger the surge. Agentic drafting in 2025–2026 did, coinciding with active mentor attrition.
+
+*Source: [Google Open Source Blog](https://opensource.googleblog.com/) GSoC statistics (2015–2026). Note axis break between 2016 and 2022.*
+
+In October 2026, researchers from Oregon State University, VCU, and Google published **[*"Mentorship, Interrupted"*](https://arxiv.org/abs/2610.38167)** (`arXiv:2610.38167`), confirming three fractures: glossy proposals stopped proving readiness; mentors spent 20% to 30% more time doing forensic verification; and organizations started pulling core repos out of spam-prone tracks (as [Wagtail paused GSoC proposals on Wagtail core](https://wagtail.org/gsoc-apply)). Meanwhile, coding agents quietly hollowed out the **`good first issue`** label, clearing 15-line starter bugs in twenty seconds and burning the stepping stone meant for genuine learners.
 
 ---
 
-## 3. Now: What High-Signal Open Source Looks Like Across Hugging Face and PyTorch
+## 3. High-Signal Open Source in Practice: Hugging Face & PyTorch
 
-If typing boilerplate is no longer the valuable part of contributing to open source, what *does* high-signal contribution look like in 2026?
+When native PyTorch TPU support ([`torch_tpu`](https://github.com/google-pytorch/torch_tpu)) was open-sourced at PyTorch Conference 2026, I ported a standard Hugging Face `transformers` + `peft` LoRA fine-tuning loop (`Qwen/Qwen2.5-0.5B-Instruct`) onto a Cloud TPU `v6e-1` VM. Ask most coding agents for a PyTorch TPU script today and training-cutoff drift shows up immediately: they emit legacy `torch_xla` boilerplate or internal `PrivateUse1` hooks like `torch.tpu.is_available()`. In Python, a related failure mode, where models hallucinate *non-existent* package names that attackers preemptively register on PyPI, even spawned a new supply-chain attack the PSF's [Seth Larson](https://sethmlarson.dev/) named **[slopsquatting](https://socket.dev/blog/slopsquatting-how-ai-hallucinations-are-fueling-a-new-class-of-supply-chain-attacks)**.
 
-My own upstream work across **Hugging Face** and **PyTorch** in November 2026 turned out to be the clearest case study I could ask for.
+Even after cleaning up imports, my baseline script ran with zero errors while losing **2,537× in step throughput** (`47.3 s/step` instead of `18.6 ms/step`). Ragged batch lengths under `padding=True` triggered 44 to 77 second StableHLO XLA recompilations on every step under `torch.compile(backend="tpu", dynamic=False)`. Bucketing sequences to 128-multiples dropped eager execution to `456.5 ms/step`; eliminating all 18 host syncs across 6 bucketed steps (6 from `loss.item()` plus 12 inside `transformers`, two per forward pass) cut eager latency 2.06× to `221.5 ms/step`; and compiling that static-shape graph reached **`18.6 ms/step`**.
 
-When native PyTorch support for Google Cloud TPUs (`torch_tpu`) was open-sourced at PyTorch Conference 2026, I wanted to port a standard Hugging Face `transformers` + `peft` LoRA fine-tuning loop (`Qwen/Qwen2.5-0.5B-Instruct`) onto a Cloud TPU `v6e-1` VM. Ask almost any coding agent to write a PyTorch TPU LoRA script today and it will happily emit syntactically crisp code in three seconds, while quietly hallucinating legacy `torch_xla` calls or internal `torch.tpu.is_available()` hooks.
+Cloud TPU v6e-1 · Qwen2.5-0.5B LoRA
 
-Even after cleaning up the imports, my baseline script ran without throwing a single exception while silently losing **2,537x in step throughput** (`47.3 seconds/step` instead of `18.6 ms/step`). Untangling why had zero to do with typing fast and everything to do with empirical systems diagnosis, restraint, and respecting upstream architecture:
+Where the 47.3 Seconds Actually Went (Log Scale)
 
-### 1. Patching a Verified Upstream Bug (`huggingface/peft#4099`, Merged)
+*Measured on Cloud TPU `v6e-1` (`torch_tpu 0.2.0`). Full notebook and AST scanner in [TorchTPU Doctor](https://jigyasa-grover.github.io/TorchTPUDoctor/).*
 
-Tracing execution showed that `peft.utils.other.infer_device()` walked a hardcoded vendor allowlist (`cuda`, `mps`, `mlu`, `xpu`, `npu`) and silently fell back to `'cpu'` on TPU VMs. I filed [`huggingface/peft#4101`](https://github.com/huggingface/peft/issues/4101) and opened **[`huggingface/peft#4099`](https://github.com/huggingface/peft/pull/4099)** adding device-agnostic `torch.accelerator` (`PrivateUse1`) routing plus CI unit tests. Because the root cause was minimal (`+33` lines across 2 files), hardware-verified, and backed by 10 green checks, it merged cleanly.
+Untangling that waterfall produced three distinct upstream outcomes that illustrate what earns trust today:
+
+### Patching a Verified Bug (`huggingface/peft#4099`)
+
+Tracing execution showed `peft.utils.other.infer_device()` walked a hardcoded vendor allowlist (`cuda`, `mps`, `mlu`, `xpu`, `npu`) and fell back to `'cpu'` on TPU VMs. I opened **[`huggingface/peft#4099`](https://github.com/huggingface/peft/pull/4099)** (linked to tracking issue [`#4101`](https://github.com/huggingface/peft/issues/4101)) adding `torch.accelerator` routing and unit tests. Narrow (+33 lines, 2 files), hardware-verified, and backed by 10 passing checks, it merged cleanly.
 
 ![Live GitHub screenshot of merged pull request huggingface/peft #4099 adding torch.accelerator TPU backend support to infer_device with 10 passing checks](https://jigyasa-grover.github.io/assets/images/opt/oss-ai-hf-peft-4099.png)
 
-*November 2026 (`huggingface/peft#4099`): a narrow, hardware-verified upstream bug fix (`+33` lines, 2 files, 10 checks passing) merged cleanly into `huggingface:main`.*
+*November 2026 (`huggingface/peft#4099`): narrow, hardware-verified upstream bug fix (+33 lines, 2 files, 10 checks passing) merged into `huggingface:main`.*
 
-### 2. Sharing Reproducible Evidence Before Proposing Changes (`google-pytorch/torch_tpu#6127`)
+### Filing Reproducible Traces Even When Closed (`google-pytorch/torch_tpu#6127`)
 
-Instrumenting PyTorch's dispatcher with `TorchDispatchMode` caught two hidden TPU-to-CPU boolean syncs (`aten::_local_scalar_dense`) on every eager forward pass inside `transformers.masking_utils._ignore_causal_mask_sdpa`. I published exact `v6e-1` timings and stack traces in **[`google-pytorch/torch_tpu#6127`](https://github.com/google-pytorch/torch_tpu/issues/6127)** so maintainers on both sides could inspect the exact bottleneck without guesswork.
+Instrumenting PyTorch's dispatcher with `TorchDispatchMode` caught two TPU-to-CPU boolean syncs (`aten::_local_scalar_dense`) per eager forward pass inside `transformers.masking_utils._ignore_causal_mask_sdpa`, which I documented in **[`google-pytorch/torch_tpu#6127`](https://github.com/google-pytorch/torch_tpu/issues/6127)**.
+
+Notice the grey **`Closed as not planned`** badge below. That was the exact right call: maintainer `yilingyuan` confirmed eager Python control-flow syncs are documented expected behavior (`torch.compile` is the intended zero-sync path) and `peft.infer_device()` lived on Hugging Face's side. Clean hardware traces gave both teams a definitive answer in minutes.
 
 ![Live GitHub screenshot of google-pytorch/torch_tpu issue #6127 documenting TorchDispatchMode stack traces and silent host syncs on Cloud TPU v6e-1](https://jigyasa-grover.github.io/assets/images/opt/oss-ai-torch-tpu-6127.png)
 
-*November 2026 (`google-pytorch/torch_tpu#6127`): leading with exact versions, hardware specs, and `TorchDispatchMode` stack traces rather than hand-waving.*
+*November 2026 (`google-pytorch/torch_tpu#6127`): exact hardware traces followed by a clean `Closed as not planned` once runtime scope was confirmed.*
 
-### 3. Knowing When NOT to Push a Merge (`huggingface/transformers#50267`, Closed Cleanly)
+### Knowing When Not to Merge (`huggingface/transformers#50267`)
 
-I opened **[`huggingface/transformers#50267`](https://github.com/huggingface/transformers/pull/50267)** demonstrating a 2.06x eager debugging speedup (`456.5 ms/step` down to `221.5 ms/step`, dropping host syncs from 12 to 0) by short-circuiting those boolean syncs on TPU. Look closely at the bottom of the screenshot below: even `huggingface/transformers`'s own pull request template now opens with a **`Code Agent Policy`** warning that the repository is overwhelmed by low-quality agent-generated PRs and asking first-time contributors and autonomous agents not to submit them. After runtime maintainers confirmed that eager Python control-flow syncs are expected behavior and `torch.compile(backend="tpu")` is the intended zero-sync production path, we closed `#50267` cleanly. I kept the eager debugging patch inside my standalone **[TorchTPU Doctor](https://jigyasa-grover.github.io/TorchTPUDoctor/)** toolkit (documented in my [November 2026 walkthrough thread on X](https://x.com/jigyasa_grover/status/2117381709805322730)) rather than lobbying to add special-case complexity to `transformers` core, and packaged the lessons into a drop-in **`SKILL.md`** so future coding agents stop repeating stale `torch_xla` idioms.
+I also opened **[`huggingface/transformers#50267`](https://github.com/huggingface/transformers/pull/50267)** showing the 2.06× eager speedup (`456.5 ms` → `221.5 ms/step`, dropping the 12 `transformers` syncs across 6 bucketed steps to 0). Look at the **Code Agent Policy** embedded directly in the PR body below.
+
+Once maintainers confirmed `torch.compile(backend="tpu")` is the intended zero-sync contract, we closed `#50267` without merging. I kept the eager debugging patch inside **[TorchTPU Doctor](https://jigyasa-grover.github.io/TorchTPUDoctor/)** rather than adding special-case complexity to `transformers` core, and shipped a drop-in **`SKILL.md`** so coding agents stop emitting stale `torch_xla` idioms.
 
 ![Live GitHub screenshot of closed pull request huggingface/transformers #50267 showing benchmark numbers and Hugging Face Transformers' official Code Agent Policy](https://jigyasa-grover.github.io/assets/images/opt/oss-ai-hf-transformers-50267.png)
 
-*November 2026 (`huggingface/transformers#50267`): notice the official `Code Agent Policy` embedded directly in the `transformers` PR template, alongside a measured `+3 -1` PR closed cleanly once maintainers confirmed the intended compiler contract.*
+*November 2026 (`huggingface/transformers#50267`): the official Code Agent Policy right beside a measured +3 / -1 diff closed cleanly once maintainers confirmed the compiler contract.*
 
-In 2015, success meant getting as many PRs merged as possible. In 2026, **a cleanly closed PR backed by real profiler traces can be just as healthy an open-source outcome as a merged one**, because it clarifies the boundary between a library bug and a runtime contract without inflating long-term maintenance debt.
+In 2015, success meant stacking merged PRs. In 2026, **a cleanly closed PR backed by real profiler traces is just as healthy as a merged one**, because it clarifies library boundaries without inflating maintenance debt.
 
-![The New Currency of Open Source: comparing 2015 friction-filtered norms against 2026+ verification-first norms alongside the Hugging Face peft, torch_tpu, and transformers case study](https://jigyasa-grover.github.io/assets/images/opt/oss-ai-new-currency.svg)
+What Earns Trust
 
-*The structural shift across five dimensions of open source, grounded in November 2026 upstream practice across `huggingface/peft`, `google-pytorch/torch_tpu`, and `huggingface/transformers`.*
+The New Currency of Open Source
 
-At the same time, **Hugging Face** highlights a second transformation that goes far beyond pull requests: **the definition of "open source" itself has expanded.** With more than **3 million public models** hosted on the Hub, modern open infrastructure is no longer just `.py` or `.c` files; it spans weights, datasets, adapters, evaluation harnesses, and inference kernels.
+| Dimension | 2015 · Friction-Gated | 2026 · Verification-Gated |
+| --- | --- | --- |
+| Proof of work | Diff volume & green CI checks | Reproducible traces, benchmarks & restraint |
+| Bottleneck | Writing syntax & local setup | Review bandwidth & invariant verification |
+| Trust model | Implicit ("trust and verify") | Explicit (vouching, issue-first, CI gates) |
+| Repo audience | Human contributors | Humans & coding agents |
+| Scope of "open" | Source code & OSI licenses | Code, weights, datasets, evals & provenance |
 
-That expansion makes the **Open Source Initiative's [Open Source AI Definition (OSAID 1.0)](https://opensource.org/ai/)** essential reading. **Open weights** (downloadable parameters like Llama, Gemma, Qwen, or DeepSeek, often shipped under custom community licenses or without full corpus disclosures) are extraordinarily useful engineering artifacts, yet they are distinct from full **Open Source AI**, which requires training and inference code, weights, OSI-approved licensing without field-of-use caps, and sufficiently detailed training data provenance to recreate an equivalent system. Having co-authored [*Sculpting Data for ML*](https://jigyasa-grover.github.io/BOOK-LAUNCH-Sculpting-Data-for-ML/), this evolution feels completely natural: once data and weights *are* the program, openness cannot stop at source code.
+*How trust signals, bottlenecks, and openness itself evolved between 2015 and 2026.*
+
+### Open Weights, OSAID 1.0, and the Licensing Crack
+
+Hugging Face now hosts over **[3 million public models](https://huggingface.co/models)**, proving open infrastructure spans weights, datasets, adapters, and evals. Calling every downloadable checkpoint "open source" blurs three distinct legal tiers:
+
+1. **Custom-licensed open weights:** Meta's Llama (700M MAU cap) and Google's Gemma (custom Terms of Use) are powerful engineering artifacts, but sit outside OSI approval.
+2. **OSI-licensed open weights:** DeepSeek (MIT) and most Qwen 2.5/3 checkpoints (Apache 2.0) ship under permissive licenses while withholding full training corpora.
+3. **Full Open Source AI:** Projects like **[AllenAI OLMo](https://github.com/allenai/OLMo)**, **[LLM360](https://www.llm360.ai/)**, and Switzerland's **[Apertus](https://huggingface.co/swiss-ai)** publish code, weights, and open data curation pipelines together.
+
+Even the Open Source Initiative's **[OSAID 1.0](https://opensource.org/ai/)** drew sharp pushback. Because OSAID requires *"Data Information"* rather than downloadable raw training corpora, voices across the Free Software Foundation, Debian circles, and Signal president Meredith Whittaker warned it risks legitimizing corporate "openwashing." Supply-chain security moved to the model layer too: replacing arbitrary-code `pickle` checkpoints with **[`safetensors`](https://github.com/safetensors/safetensors)** and auditing poisoned LoRA adapters are now baseline hygiene.
+
+Traditional software licenses are cracking simultaneously. In 2016, I hand-typed an LGPL 2.1 header above my `loklak` harvester like signing a shared ledger. In March 2026, decade-long **[`chardet`](https://github.com/chardet/chardet/releases/tag/7.0.0)** maintainer **Dan Blanchard** rewrote the LGPL Python library in five days using Claude Code, cited `<1.3%` structural similarity, and relicensed `chardet 7.0.0` under MIT/0BSD. Original author **Mark Pilgrim**, absent from the internet since 2011, broke fifteen years of silence to file **[Issue #327](https://github.com/chardet/chardet/issues/327)** (*"No right to relicense this project"*).
+
+A traditional legal clean room isolates people who read the original code from people who write the replacement. As Pilgrim's objection underscored, AI breaks that firewall twice: the maintainer directing the rewrite already knows the LGPL codebase, and an LLM pretrained on public GitHub already encodes the LGPL corpus in its weights *even if you never paste a single line of original source into the prompt*.
+
+Behind `chardet` sits an even bigger legal time bomb: under current [U.S. Copyright Office guidance](https://www.copyright.gov/ai/), purely AI-generated code lacks human copyrightability. What does a Developer Certificate of Origin (`Signed-off-by`) or Apache CLA warrant when 80% of a PR came from a frontier model?
 
 ---
 
-## 4. How I See the Future of Open Source
+## 4. The New Architecture of Open Source
 
-Strip away the panic on one side and the boosterism on the other, and five durable shifts are already taking shape.
+### The Barbell Bifurcation and the Private-Fork Threat
 
-### 1. Proof of Verification Replaces Diff Volume
-Green GitHub contribution graphs and raw PR counts are finished as proxies for engineering depth. Earlier this year, when I built **[Proof of Work](https://jigyasa-grover.github.io/ProofOfWork/)** to evaluate coding practicums from process rather than static output, I noted that shipping working code has never been easier and never meant less.
+The deepest structural shift of 2026 is not PR spam; it is what happens to open-source demand when an agent generates a tailored 400-line helper in thirty seconds. Open source is splitting into a **barbell**:
 
-In open source, the contributors who earn trust over the next five years will lead with **verification artifacts**: minimal reproductions, profiler traces, deterministic test harnesses, `Pass^k` reliability suites, and crisp architectural trade-off notes written *before* opening a pull request. Back in 2018, when I keynoted Open Source 101 and published [*Dive into Open Source – Go Beyond Coding*](https://jigyasa-grover.github.io/dive-into-open-source-go-beyond-coding/), I argued that bug reproduction, testing, documentation, and community triage were first-class contributions rather than side quests. AI just turned that advice into the core craft of open source.
+- **Commodity wrappers shrink:** Thin glue libraries and micro-packages are increasingly inlined rather than installed via `pip` or `npm`.
+- **Hard-to-verify infrastructure becomes 10× more vital:** Compilers, cryptographic engines, browsers, databases, accelerator backends like `torch_tpu`, and public eval suites cannot be casually vibe-coded. Their moat is years of edge-case testing, hardware certification, and formal invariants.
 
-### 2. Explicit Trust Without Pulling Up the Ladder
-Projects will not return to unguarded, default-open pull request queues. Explicit vouching systems like `Vouch`, issue-first workflows, cooldown windows, and strict CI gates that auto-close non-compliant diffs are here to stay.
+There is a sharper counter-thesis hiding inside Steve Ruiz's question (*"If writing code is easy, why take outside PRs?"*). If coding agents also make it trivial for companies to maintain **private AI-rebased forks** instead of waiting weeks for upstream review, AI threatens not just PR quality, but the *incentive to upstream fixes at all*. Shared patches dry up and ecosystems fracture into private copies unless upstream review stays fast and predictable.
 
-Our collective responsibility is making sure explicit trust does not harden into an insider-only guild that locks out the next 19-year-old undergrad in Delhi, Lagos, São Paulo, or Hanoi who doesn't yet know a maintainer personally. Open source already struggled with representation long before AI arrived, a point that stopped the room when I cited GitHub's contributor demographics during my 2018 Open Source 101 keynote.
+### Proof of Verification Replaces Diff Volume
 
-![Original February 17, 2018 live tweet from Chris Lorch at Open Source 101 reacting to Jigyasa Grover highlighting GitHub's 2017 survey showing 3 percent women and 1 percent non-binary open-source contributors](https://jigyasa-grover.github.io/assets/images/wp-archive/2018/screen-shot-2018-02-27-at-12-17-18-pm-743f8b25.png)
+Green contribution graphs and raw PR counts are finished as proxies for depth. Building **[Proof of Work](https://jigyasa-grover.github.io/ProofOfWork/)** to grade coding practicums from debugging process confirmed it: shipping working code has never been easier and never meant less. Trust now follows **verification artifacts**: minimal reproductions, hardware traces, differential tests, and **Pass^k** reliability suites (the probability all *k* consecutive runs succeed) written *before* opening a PR.
 
-*February 2018 (live audience reaction from `#OpenSource101` in my [Keynotin' at Open Source 101](https://jigyasa-grover.github.io/keynotin-at-open-source-101/) archive): representation in open source was already fragile long before AI slop arrived, which is exactly why explicit-trust gates must stay paired with inclusive mentorship bridges.*
+The bright side is huge. Throughput asymmetry only bites when a *human* is the verifier. Wherever a machine checks the work (strict types, fuzzers, differential tests, proof assistants like **[Lean](https://lean-lang.org/)**), generating ten patches is cheap and rejecting nine is cheaper still.
 
-Structured mentorship programs like GSoC and Outreachy matter *more* in an explicit-trust world, not less, precisely because they offer transparent, inclusive bridges into vetted communities. They simply have to evolve away from grading glossy written proposals toward evaluating **real-time reasoning, code review judgment, and iterative debugging** (aligning with the AIM framework introduced in `arXiv:2610.38167`).
+### Explicit Trust, the Non-Native English Paradox, and the 2030 Maintainer Cliff
 
-### 3. Maintainer-First Economics and Code Review as Onboarding
-For twenty years, open-source programs optimized for *recruiting more submitters* while treating volunteer maintainers as an infinite public utility. Throughput asymmetry makes that model unsustainable.
+Default-open pull request queues are not returning. Yet tightening gates exposes three structural blind spots most policy posts miss.
 
-Healthy ecosystems will shift incentives directly toward **maintainers and reviewers**: funding stewardship rather than bounty-driven patch floods, investing in deterministic static analysis and strong typing so machines filter mechanical noise first, and redesigning onboarding around **reviewing code**. Asking a newcomer to audit an AI-generated patch, reproduce its edge cases locally, and defend a merge-or-reject recommendation in their own words is remarkably hard to fake, and it builds the exact architectural taste modern software engineering demands.
+First is the **Non-Native English Speaker Paradox**. Representation was already fragile before AI: [GitHub's 2017 Open Source Survey](https://opensourcesurvey.org/2017/) counted 3% women and 1% non-binary survey respondents, and the [Linux Foundation DEI report](https://www.linuxfoundation.org/research/the-2021-linux-foundation-report-on-diversity-equity-and-inclusion-in-open-source) still found 82% men, 14% women, and 4% non-binary contributors, with only 74% of women and 62% of non-binary developers feeling welcome (versus 85% of men).
 
-### 4. Repositories Authored for Both Humans and Coding Agents
-Every public repository now has two audiences: human developers and coding agents. Pretending agents are not cloning your repo does not keep them away; it just leaves them guessing from stale training weights.
+LLMs lowered the English-fluency barrier for brilliant engineers across India, Nigeria, Brazil, and Vietnam. Blanket rules banning "AI-assisted PR descriptions and issue prose" risk disproportionately flagging non-native speakers who simply polish grammar with an LLM. **Gate on reproducible technical evidence, not prose policing.**
 
-Constructive patterns like the **Processing Foundation's `AGENTS.md` rewrite** (`processing/processing4#1453`), which instructs coding agents reading the repo to act as onboarding guides pointing contributors toward contribution guidelines and human discussion before writing code, show a smarter path. Pairing clear human documentation with concise `AGENTS.md`, `SKILL.md`, and `llms.txt` contracts turns agents from noisy spam multipliers into respectful guides for repository norms.
+Second is **Vouch's security blind spot**. Explicit vouching (`mitchellh/vouch`) stops drive-by slop cold, but it does not stop an adversary running autonomous personas that land months of helpful test PRs across 50 repos to earn vouch tokens before slipping in a backdoor, automating **XZ Utils** at agent scale. Social trust still needs deterministic supply-chain checks underneath.
 
-### 5. Open Source Moves Up the Stack Into Public-Good AI Infrastructure
-Writing another commodity utility wrapper matters far less when any developer can generate one in minutes. What matters *more* than ever is shared, inspectable infrastructure where no single vendor should hold a monopoly: **open evaluation suites, transparent and culturally grounded datasets, interoperable accelerator backends across PyTorch and Hugging Face, supply-chain provenance standards, and reproducible scientific tooling.**
+Third is the **2030 Senior Maintainer Cliff**. AI is hollowing out `good first issue` tickets in open source *and* junior tasks inside tech companies at the same time. Structured bridges like GSoC and **[Outreachy](https://www.outreachy.org/)** matter more than ever, provided projects replace default-open queues with a concrete **3-Tier Repro-First Contribution Funnel**:
+
+Stealable Maintainer Operating Model
+
+The 3-Tier Repro-First Contribution Funnel
+
+1.
+
+Tier 0 · Machine Gate
+
+Automated Repro & Eval CI
+
+Every submission must run a containerized failing test, benchmark, or schema check before touching a human inbox.
+
+2.
+
+Tier 1 · Open Entry Ramp
+
+Verification-Only Contributions
+
+Newcomers earn trust through bug reproductions, hardware traces, test cases, and adversarial reviews of agent diffs.
+
+3.
+
+Tier 2 · Vouched Lane
+
+Core & Architectural PRs
+
+Contributors with proven Tier 1 verification records unlock core feature PRs, vouch tokens, and maintainer mentorship.
+
+*Keep the entry ramp wide open on verification while protecting core architectural review bandwidth.*
+
+### The Tailwind Paradox and Maintainer-First Economics
+
+In January 2026, Adam Wathan disclosed in **[`tailwindlabs/tailwindcss.com#2388`](https://github.com/tailwindlabs/tailwindcss.com/pull/2388)** that Tailwind Labs had laid off **75% of its engineering team**. Despite record npm downloads, docs traffic fell ~40% and revenue ~80% as developers asked LLMs instead of visiting Tailwind's site.
+
+Crucially, PR `#2388` *was* a request asking Tailwind to add **`/llms.txt`**, which Wathan **rejected** because making docs easier for LLMs to scrape accelerates the exact funnel collapse threatening the company.
+
+That defines the **Tailwind Paradox**. For **volunteer and foundation projects** without a doc-ad funnel, publishing `AGENTS.md`, `SKILL.md`, and `llms.txt` is pure upside because it stops agents from hallucinating stale APIs. For **commercial OSS companies** funded through documentation traffic, unmonetized `llms.txt` severs customer acquisition; sustainability has to move into paid MCP servers, enterprise governance, hosted tiers, or usage-linked licensing.
+
+Practitioner Framework
+
+2×2 Maintainer Governance Matrix for the AI Era
+
+-
+
+**Stadiums (1–3 Maintainers)**Vouch / Issue-First
+
+curl, tldraw, Hono, Ghostty
+
+**Risk:** Burnout from drive-by diffs.
+**Playbook:** Require approved issue before PRs; adopt `VOUCHED.td`; auto-close unlinked diffs.
+
+-
+
+**Security-Critical Infra**Maintainer-Only + Fuzz
+
+Ladybird, crypto, parsers, kernels
+
+**Risk:** Subtle backdoors or XZ-scale personas.
+**Playbook:** Restrict external PRs; pair human review with OSS-Fuzz/Big Sleep & signed provenance.
+
+-
+
+**Corporate Federations**Machine-Verifier CI
+
+PyTorch, Hugging Face, Kubernetes
+
+**Risk:** Plausible diffs hiding perf/HW cliffs.
+**Playbook:** Enforce benchmark CI, agent-policy PR templates, and `SKILL.md` contracts.
+
+-
+
+**Learning Communities**Review-as-Onboarding
+
+GSoC orgs, Processing, Outreachy
+
+**Risk:** Agents burning `good first issue` ramps.
+**Playbook:** Turn `AGENTS.md` into a mentor; grade newcomers on live bug triage & PR reviews.
+
+*Match contribution gates to review bandwidth and threat model rather than copying another repo's policy wholesale.*
+
+### Repositories Authored for Humans and Agents
+
+Ignoring coding agents leaves them guessing from outdated training weights. The **Processing Foundation's `AGENTS.md` rewrite** ([`processing/processing4#1453`](https://github.com/processing/processing4/pull/1453)) models a smarter path: instructing agents reading the repo to pause, point contributors to `CONTRIBUTING.md`, and guide them through understanding the issue before touching code.
+
+Here is an 8-rule template volunteer and foundation repos can drop into `AGENTS.md` today:
+
+```markdown
+# AGENTS.md — Repository Contract for Coding Agents
+1. STOP before editing code: summarize CONTRIBUTING.md and ask which
+   open issue the human reproduced locally.
+2. NEVER open a PR or issue comment autonomously without explicit human
+   review of every line.
+3. Require a minimal failing test or hardware/profiler trace before
+   proposing any bug or performance fix.
+4. Preserve public APIs and runtime contracts; do not add workarounds
+   without maintainer sign-off.
+5. Do not loosen assertions or mock away invariants to make CI pass.
+6. Run the local test, lint, and typecheck suite and paste exact output.
+7. Disclose substantive AI assistance honestly; the human author owns
+   every line and all follow-up review.
+8. If the contributor is new, guide them through reproducing the issue
+   rather than writing the final patch for them.
+```
+
+### What Enterprises and AI Labs Owe Upstream
+
+Most of this conversation addresses individuals and maintainers while letting the largest beneficiaries off the hook: **enterprises and frontier AI labs**. If your engineering org deploys AI assistants that bypass open-source docs while depending on volunteers for security fixes, free-riding is direct supply-chain risk. Three moves separate responsible leaders from extractive ones:
+
+1. **Tie AI budgets to upstream funding:** Join the **[Open Source Pledge](https://opensourcepledge.com/)** ($2,000+/dev/year transparently paid to maintainers) or back public-good maintenance modeled on Germany's **[Sovereign Tech Agency](https://www.sovereign.tech/)** (€60M+ invested across foundational open infrastructure).
+2. **Ban unreviewed external agent PRs internally:** Make submitting raw, unverified agent diffs to public open-source repos a corporate engineering violation.
+3. **Fund verification infrastructure upstream:** Contribute shared open evaluation suites, continuous fuzzing compute, and hardware CI runners to volunteer ecosystems.
 
 ---
 
 ## Closing Thought
 
-Every so often I still think back to that 1:00 AM phone call in May 2015, and to the maintainers in Beijing, New York, Berlin, Singapore, and Paris who spent their unpaid evenings reviewing clumsy Smalltalk and Java pull requests from a college student they had never met.
+Every so often I still think back to that 1:00 AM phone call in May 2015, and to the mentors who gave up their unpaid evenings to review clumsy Smalltalk and Java patches from a college student they had never met.
 
-Martin, Sean, and Michael did not review my commits because they were short on keystrokes. Every single one of them could have written my entire summer project faster by themselves. They reviewed my code because **open source was never just a factory for free syntax.** It was a commons built on curiosity, mutual trust, and growing the next generation of builders.
+None of them reviewed my commits because they were short on keystrokes; any one of them could have written my entire summer project faster alone. They showed up because **open source was never just a factory for free syntax.** It was a commons built on curiosity, mutual trust, and growing the next generation of builders.
 
-AI has stripped away the illusion that typing code was ever the scarce part. Now we have to protect what always mattered on purpose: **understanding the system, verifying claims on real hardware, showing restraint when a patch does not belong upstream, and respecting the humans who carry the maintenance pager.**
+Both Branches, Merged
 
-If we upgrade our trust models and our verification discipline without losing that human core, open source in the era of AI will not fade out. It will mature into its most consequential decade yet.
+How to Resolve the Conflict Today
+
+#### If you open PRs
+
+- **Reproduce first:** bring failing tests, hardware traces, or profiler numbers before proposing a diff.
+
+- **Respect the house rules:** read `CONTRIBUTING.md` and `AGENTS.md`; accept clean closures gracefully.
+
+- **Own every line:** use any AI tool you like, but understand the invariant and answer review questions yourself.
+
+#### If you maintain repos
+
+- **Gate on evidence, not prose:** verify reproductions and tests instead of policing non-native English grammar.
+
+- **Keep an entry ramp open:** swap `good first issue` trivia for code-review onboarding and clear agent contracts.
+
+- **Automate mechanical triage:** deploy strict typechecks, fuzzers, and CI verifiers so humans review architecture.
+
+*Practical discipline for both sides of the merge button.*
+
+Somewhere in a GitHub queue tonight, a nervous 19-year-old has re-read their diff three times, verified every test locally, and is hovering over *Create pull request*. Whether open source still works a decade from now comes down to one concrete test: can we build verification gates strong enough to stop the flood without closing the door on them?
 
 ---
 
-*Whether you maintain an open-source project, mentor GSoC cohorts, or ship upstream AI tooling, I would love to compare notes on what is actually working in your repositories. Reach out on [LinkedIn](https://www.linkedin.com/in/jigyasa-grover/), [X](https://x.com/jigyasa_grover), or [GitHub](https://github.com/jigyasa-grover).*
+*Whether you maintain an open-source project, mentor GSoC cohorts, or lead enterprise AI engineering, I would love to compare notes on what works in your repositories. Reach out on [LinkedIn](https://www.linkedin.com/in/jigyasa-grover/), [X](https://x.com/jigyasa_grover), or [GitHub](https://github.com/jigyasa-grover).*
 {% endraw %}
