@@ -6,17 +6,21 @@
   seo_title: "Merge Conflict: Open Source in the Era of AI"
   og_image: "/assets/images/opt/open-source-ai-era-cover.jpg"
   og_image_alt: "Merge Conflict: Open Source in the Era of AI, hand-drawn wax crayon and colored-pencil editorial caricature of Jigyasa Grover with her teal latte cup surrounded by sketched carmine and teal git branches, fluttering pull-request pages, and paper airplanes"
-  summary: "Eleven years from GSoC to Hugging Face: why AI’s throughput asymmetry makes verification, restraint, and explicit trust open source’s new currency."
+  summary: "From GSoC 2015 to Hugging Face 2026: why AI’s throughput asymmetry makes verification, restraint, and explicit trust open source’s new currency."
   md_url: "/OpenSourceInTheEraOfAI/index.md"
+  related:
+    - "/TorchTPUDoctor/"
+    - "/ProofOfWork/"
+    - "/TechnicalAdvisoryBoardsDevToolsGTM/"
   faqs:
     - q: "What is the Throughput Asymmetry affecting open-source software in the era of AI?"
       a: "Generative AI drove 19% to 52% time savings across development tasks and pushed AI agents past 40% of GitHub pull requests across public and private repos by September 2026, yet human review bandwidth stayed fixed. With maintainers estimating 25% of incoming PRs (31% on projects with 50+ contributors) are low-quality AI slop, 64% of large-project maintainers reporting longer reviews, and 55% of projects still lacking a formal AI policy (only 45% have one: 35% permitting AI, 10% banning it), effort-based backpressure broke down."
     - q: "How has generative AI impacted Google Summer of Code (GSoC) proposals and mentorship?"
-      a: "Official Google Open Source Blog metrics across 2015–2026 rule out the 2022 non-student expansion as the cause (proposals fell to 5,155 in 2022 before reaching 9,107 in 2024). In 2025, proposals jumped 2.59x in a single year to 23,559 (holding at 23,371 in 2026) while volunteer mentors dropped roughly 29% from a 2024 peak of 2,800+ down to 2,000+ (arXiv:2610.38167)."
+      a: "Official Google Open Source Blog metrics across 2015–2026 rule out the 2022 non-student expansion as the cause (proposals fell to 5,155 in 2022 before reaching 9,107 in 2024). In 2025, proposals jumped 2.59x in a single year to 23,559 (holding at 23,371 in 2026) while volunteer mentors dropped roughly 29% from a 2024 peak of 2,800+ down to 2,000+, pushing proposals per mentor from ~3.3x to ~11.7x as interviewed mentors estimated 20% to 30% extra review time even on disclosed AI work (arXiv:2610.38167)."
     - q: "How are open-source maintainers adapting to AI-generated pull requests in 2026?"
-      a: "Maintainers are matching gates to project structure: curl retired its seven-year HackerOne security bug bounty after valid reports fell under 5%, Mitchell Hashimoto built Vouch (VOUCHED.td) for Ghostty, Godot banned vibe coding and AI-written PR prose while allowing minor disclosed uses, Ladybird, Hono, and tldraw restricted external PRs, Processing turned AGENTS.md into an onboarding mentor, and 50% of maintainers now use AI for triage."
+      a: "Maintainers are matching gates to project structure: curl retired its seven-year HackerOne security bug bounty after valid reports fell under 5%; Ghostty published AI_POLICY.md in January 2026 followed by mitchellh/vouch (VOUCHED.td) in February; Godot banned vibe coding and AI-written issue prose while allowing minor disclosed uses; Ladybird, Hono, and tldraw restricted external PRs; Processing rewrote AGENTS.md as an onboarding mentor; and Linux Foundation Research reported 78% openness to GenAI for issue tracking and review tagging."
     - q: "What makes a high-signal open-source contribution in the AI era?"
-      a: "High-signal contributions lead with reproducible diagnosis, hardware or profiler traces, evaluation suites, and restraint rather than diff volume. Porting a Cloud TPU LoRA loop cut step time 2,537x (47.3 s ragged XLA compile thrash to 456.5 ms bucketed eager, 221.5 ms eager without host syncs, and 18.6 ms compiled steady-state), yielding a merged fix in huggingface/peft#4099 alongside cleanly closed runtime findings in torch_tpu#6127 and transformers#50267."
+      a: "High-signal contributions lead with reproducible diagnosis, hardware or profiler traces, evaluation suites, and restraint rather than diff volume. Porting a Cloud TPU LoRA loop cut step latency from 47.3 s/step of ragged XLA compile thrash down to 456.5 ms/step bucketed eager, 221.5 ms/step after eliminating 12 hidden transformers host syncs, and 18.6 ms/step in cached post-warmup torch.compile steady state (2,537x faster than ragged thrash once bucket compilation is amortized), yielding a merged fix in huggingface/peft#4099 alongside cleanly closed runtime findings in torch_tpu#6127 and transformers#50267."
 
 "/TechnicalAdvisoryBoardsDevToolsGTM/":
   category: "Agentic Infrastructure"

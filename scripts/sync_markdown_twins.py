@@ -77,6 +77,10 @@ class HTMLToGFM(HTMLParser):
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         ad = dict(attrs)
         if tag in ("script", "style", "iframe", "noscript", "svg"):
+            if tag == "svg" and self.skip_depth == 0:
+                aria_label = " ".join((ad.get("aria-label") or "").split())
+                if aria_label:
+                    self._emit(f"\n\n*[Diagram: {aria_label}]*\n\n")
             self.skip_depth += 1
             return
         if self.skip_depth > 0:
@@ -137,15 +141,12 @@ class HTMLToGFM(HTMLParser):
             self._emit("\n\n")
         elif tag == "div":
             cls = ad.get("class") or ""
-            if any(k in cls for k in (
-                "ed-eyebrow", "ed-title", "ed-sub", "ed-tl-era", "ed-tl-track",
-                "ed-kpi-val", "ed-kpi-label", "ed-kpi-scope",
-                "ed-conflict__marker", "ed-conflict__body",
-                "ed-resp-cite", "ed-matrix-top", "ed-matrix-ex", "ed-matrix-body",
-                "ed-funnel-tier", "ed-funnel-title", "ed-funnel-body",
-                "ed-play-col",
-            )):
+            if "ed-" in cls:
                 self._emit("\n")
+        elif tag == "span":
+            cls = ad.get("class") or ""
+            if "ed-" in cls and (not self.out or not self.out[-1].endswith((" ", "\n"))):
+                self._emit(" ")
         elif tag == "table":
             self.in_table = True
             self.table_rows = []
@@ -199,6 +200,9 @@ class HTMLToGFM(HTMLParser):
             self._emit("*\n\n")
         elif tag in ("header", "footer", "section", "article"):
             self._emit("\n\n")
+        elif tag == "span":
+            if self.curr_cell is not None or self.out:
+                pass
         elif tag in ("td", "th") and self.curr_cell is not None and self.curr_row is not None:
             cell = " ".join("".join(self.curr_cell).split()).replace("|", "\\|")
             self.curr_row.append(cell)
@@ -231,9 +235,11 @@ class HTMLToGFM(HTMLParser):
 
     def get_markdown(self) -> str:
         text = "".join(self.out)
-        # Clean stray empty bold/italic markers and excessive whitespace
+        # Clean stray empty bold/italic markers, orphaned list newlines, and excessive whitespace
         text = re.sub(r"\*\*\s*\*\*", "", text)
         text = re.sub(r"[ \t]+\n", "\n", text)
+        text = re.sub(r"(?m)^([ \t]*(?:-|\d+\.))[ \t]*\n+(?=\S)", r"\1 ", text)
+        text = re.sub(r"(?m)^\s*-\s*$", "", text)
         text = re.sub(r"\n{3,}", "\n\n", text)
         return text.strip()
 

@@ -169,13 +169,14 @@
         var headingArr = Array.prototype.slice.call(headings);
         var activeId = null;
         var setActiveToc = function (id) {
-          if (!id || id === activeId) return;
+          if (id === activeId) return;
           if (activeId && tocLinksById[activeId]) {
             tocLinksById[activeId].classList.remove("is-active");
             tocLinksById[activeId].removeAttribute("aria-current");
           }
-          activeId = id;
-          var link = tocLinksById[id];
+          activeId = id || null;
+          if (!activeId) return;
+          var link = tocLinksById[activeId];
           if (link) {
             link.classList.add("is-active");
             link.setAttribute("aria-current", "location");
@@ -191,7 +192,7 @@
         var rafPending = false;
         var syncActiveFromScroll = function () {
           rafPending = false;
-          var current = headingArr[0];
+          var current = null;
           for (var i = 0; i < headingArr.length; i++) {
             if (headingArr[i].getBoundingClientRect().top <= 135) {
               current = headingArr[i];
@@ -199,7 +200,7 @@
               break;
             }
           }
-          if (current) setActiveToc(current.id);
+          setActiveToc(current ? current.id : null);
         };
         window.addEventListener("scroll", function () {
           if (!rafPending) {

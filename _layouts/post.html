@@ -13,7 +13,7 @@ layout: default
       <span aria-hidden="true">/</span>
       <a href="/blog/">Writing</a>
       <span aria-hidden="true">/</span>
-      <span>Article</span>
+      <span aria-current="page">{{ page.title }}</span>
     </nav>
 
     <header class="post-header">
@@ -25,6 +25,17 @@ layout: default
         {% endif %}
         {% if page.url == "/archive/" %}
           <span>Complete Early Open-Source &amp; GSoC Archive (2015–2017)</span>
+        {% elsif post_cat == "Open Source & Python" %}
+          <div class="reader-flywheel__eyebrow">AI Ecosystems, Keynotes &amp; Enterprise Advisory</div>
+          <div class="reader-flywheel__title">Navigating AI-era engineering workflows, developer adoption, or conference keynotes?</div>
+          <p class="reader-flywheel__desc">
+            Invite Jigyasa for an engineering keynote, book a 1:1 architecture or DevTools GTM consultation, or bring a hands-on agentic AI workshop to your organization.
+          </p>
+          <div class="btn-group">
+            <a class="btn btn--primary btn--compact" href="/speaking/">Keynotes &amp; Panels →</a>
+            <a class="btn btn--secondary btn--compact" href="/advisory/">Enterprise &amp; Startup Advisory →</a>
+            <a class="btn btn--secondary btn--compact" href="/teaching/">Team AI Workshops →</a>
+          </div>
         {% else %}
           <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
           <span>{{ read_mins }} min read</span>
@@ -149,6 +160,17 @@ layout: default
             <a class="btn btn--secondary btn--compact" href="/advisory/">ML &amp; Ranking Advisory →</a>
             <a class="btn btn--secondary btn--compact" href="/speaking/">Keynotes &amp; Talks →</a>
           </div>
+        {% elsif post_cat == "Open Source & Python" %}
+          <div class="reader-flywheel__eyebrow">AI Ecosystems, Keynotes &amp; Enterprise Advisory</div>
+          <div class="reader-flywheel__title">Navigating AI-era engineering workflows, developer adoption, or conference keynotes?</div>
+          <p class="reader-flywheel__desc">
+            Invite Jigyasa for an engineering keynote, book a 1:1 architecture or DevTools GTM consultation, or bring a hands-on agentic AI workshop to your organization.
+          </p>
+          <div class="btn-group">
+            <a class="btn btn--primary btn--compact" href="/speaking/">Keynotes &amp; Panels →</a>
+            <a class="btn btn--secondary btn--compact" href="/advisory/">Enterprise &amp; Startup Advisory →</a>
+            <a class="btn btn--secondary btn--compact" href="/teaching/">Team AI Workshops →</a>
+          </div>
         {% else %}
           <div class="reader-flywheel__eyebrow">Keep Learning &amp; Collaborate</div>
           <div class="reader-flywheel__title">Enjoyed this technical deep dive?</div>
@@ -187,23 +209,48 @@ layout: default
       <div class="ledger">
         {% assign shown = 0 %}
         {% assign shown_urls = page.url | append: "|" %}
-        {% if meta and meta.category %}
-          {% for post in site.posts %}
-            {% if post.url != page.url and post.url != "/archive/" and post.archival != true and shown < 3 %}
-              {% assign pmeta = site.data.posts_meta[post.url] %}
-              {% if pmeta and pmeta.category == meta.category %}
-                {% assign shown = shown | plus: 1 %}
-                {% assign shown_urls = shown_urls | append: post.url | append: "|" %}
-                <div class="ledger-row">
-                  <div class="ledger-row__date">{{ post.date | date: "%b %Y" }}</div>
-                  <div>
-                    <div class="ledger-row__title"><a href="{{ post.url }}">{{ post.title }}</a></div>
-                    {% if pmeta.summary %}<p class="ledger-row__sub">{{ pmeta.summary }}</p>{% endif %}
+        {% if meta and meta.related %}
+          {% for rel_url in meta.related %}
+            {% for post in site.posts %}
+              {% if post.url == rel_url and shown < 3 %}
+                {% assign url_token = post.url | append: "|" %}
+                {% unless shown_urls contains url_token %}
+                  {% assign pmeta = site.data.posts_meta[post.url] %}
+                  {% assign shown = shown | plus: 1 %}
+                  {% assign shown_urls = shown_urls | append: post.url | append: "|" %}
+                  <div class="ledger-row">
+                    <div class="ledger-row__date">{{ post.date | date: "%b %Y" }}</div>
+                    <div>
+                      <div class="ledger-row__title"><a href="{{ post.url }}">{{ post.title }}</a></div>
+                      {% if pmeta and pmeta.summary %}<p class="ledger-row__sub">{{ pmeta.summary }}</p>{% endif %}
+                    </div>
+                    <div class="ledger-row__aside">{% if pmeta %}{{ pmeta.category }}{% endif %}</div>
                   </div>
-                  <div class="ledger-row__aside">{{ pmeta.category }}</div>
-                </div>
+                {% endunless %}
               {% endif %}
-            {% endif %}
+            {% endfor %}
+          {% endfor %}
+        {% endif %}
+        {% if meta and meta.category and shown < 3 %}
+          {% for post in site.posts %}
+            {% assign url_token = post.url | append: "|" %}
+            {% unless shown_urls contains url_token %}
+              {% if post.url != page.url and post.url != "/archive/" and post.archival != true and shown < 3 %}
+                {% assign pmeta = site.data.posts_meta[post.url] %}
+                {% if pmeta and pmeta.category == meta.category %}
+                  {% assign shown = shown | plus: 1 %}
+                  {% assign shown_urls = shown_urls | append: post.url | append: "|" %}
+                  <div class="ledger-row">
+                    <div class="ledger-row__date">{{ post.date | date: "%b %Y" }}</div>
+                    <div>
+                      <div class="ledger-row__title"><a href="{{ post.url }}">{{ post.title }}</a></div>
+                      {% if pmeta.summary %}<p class="ledger-row__sub">{{ pmeta.summary }}</p>{% endif %}
+                    </div>
+                    <div class="ledger-row__aside">{{ pmeta.category }}</div>
+                  </div>
+                {% endif %}
+              {% endif %}
+            {% endunless %}
           {% endfor %}
         {% endif %}
         {% if shown < 3 %}
