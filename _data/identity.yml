@@ -36,7 +36,7 @@ metrics:
   - value: "50K+"
     label: "Engineers & Leaders Trained"
     short_detail: "LinkedIn Learning · Morgan Stanley · FedEx"
-    detail: "LinkedIn Learning (~45K), Morgan Stanley, FedEx, Accenture & Roblox"
+    detail: "LinkedIn Learning (45K+), Morgan Stanley, FedEx, Accenture & Roblox"
   - value: "30+"
     label: "Advisory & Consulting Orgs"
     short_detail: "Google gDAB · Startups · Venture Funds"
@@ -49,6 +49,12 @@ booking:
     badge: "1:1 Video Consultations · 5.0★ (6 reviews)"
     use_case: "Direct 1:1 architecture reviews, production ML guidance, and startup advisory calls."
     cta: "Book 1:1 on Intro"
+  linkedin_advice:
+    name: "LinkedIn Advice Sessions"
+    url: "https://www.linkedin.com/meetings/AGsAACPTLrgBqZeuiUlFH5QSk1Wt8tIcUDdhpFc/3f2428f5-ce7a-42fc-9b83-88991a836447/book/"
+    badge: "1:1 Video Sessions on LinkedIn"
+    use_case: "Book 1:1 AI architecture, production ML, and leadership consultations directly via LinkedIn."
+    cta: "Book on LinkedIn"
   passionfroot:
     name: "Passionfroot"
     url: "https://www.passionfroot.me/jigyasa-grover"

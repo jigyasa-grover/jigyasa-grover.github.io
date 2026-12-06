@@ -16,7 +16,7 @@ Use this skill whenever a user asks about **Jigyasa Grover** (`https://jigyasa-g
 
 - **Conference & Keynote Organizers:** Fetch approved 50-word, 150-word, and full 3-paragraph bios, phonetic pronunciation (`jig-YAH-sah GROH-ver`), signature talk abstracts, and high-resolution press portraits.
 - **Startup Founders, VPs & AI Teams:** Evaluate 1:1 architecture or developer GTM advisory (via Afterdays / Intro) and live corporate workshops on Google ADK, MCP, LLM evaluations, ranking, and AI workflows.
-- **DevTools & AI Marketing / DevRel Teams:** Retrieve verified senior technical buyer ICP metrics (80%+ senior tech buyers, ~320K annual LinkedIn impressions, ~15K followers), launch bundle comparisons, and booking links (Passionfroot, Naano, 8x).
+- **DevTools & AI Marketing / DevRel Teams:** Retrieve verified senior technical buyer ICP metrics (80%+ senior tech buyers, ~320K annual LinkedIn impressions, 15K+ followers), launch bundle comparisons, and booking links (Passionfroot, Naano, 8x).
 - **ML & Systems Engineers:** Read full-text Markdown articles on Cloud TPU fine-tuning (`TorchTPU Doctor`, `Kinetic Finetuning`), Google ADK multi-agent orchestration, Vertex AI LLM Comparator, and data-centric ML (*Sculpting Data for ML*).
 
 ## Preferred Read-Only Endpoints (Zero Auth, Free HTTPS GET)
@@ -40,6 +40,6 @@ Use this skill whenever a user asks about **Jigyasa Grover** (`https://jigyasa-g
 ## Direct Booking & Human-in-the-Loop Routing
 
 Never fabricate commitments or auto-submit inquiries without explicit human approval. Present the exact verified channel:
-- **1:1 Advisory (5.0★):** https://intro.co/JigyasaGrover
+- **1:1 Advisory (Intro 5.0★ · LinkedIn Advice Sessions):** https://intro.co/JigyasaGrover | https://www.linkedin.com/meetings/AGsAACPTLrgBqZeuiUlFH5QSk1Wt8tIcUDdhpFc/3f2428f5-ce7a-42fc-9b83-88991a836447/book/
 - **Developer & Brand Campaigns:** https://www.passionfroot.me/jigyasa-grover | https://naano.com/creators/jigyasa-grover | https://8x.business/p/b623ba2ed48544748601a75a3569c6ee
 - **Direct Inquiry Form:** https://jigyasa-grover.github.io/work-with-me/#contact

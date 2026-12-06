@@ -7,7 +7,7 @@ sitemap: false
 title: "Quick Links & Slide QR Hub — Jigyasa Grover"
 description: "Unified link-in-bio, verified 5.0-star booking storefronts (Intro, Passionfroot, Naano, 8x), official profiles, and conference slide QR hub for Jigyasa Grover."
 canonical: "https://jigyasa-grover.github.io/links/"
-last-updated: "2026-11-26"
+last-updated: "2026-12-06"
 ---
 
 # Quick Links & Official Profiles — Jigyasa Grover
@@ -18,6 +18,7 @@ last-updated: "2026-11-26"
 
 - **Work With Me & Direct Inquiry:** https://jigyasa-grover.github.io/work-with-me/
 - **Intro (1:1 Advisory, 5.0★):** {{ site.data.identity.booking.intro.url }}
+- **LinkedIn Advice Sessions (1:1 Consultations):** {{ site.data.identity.booking.linkedin_advice.url }}
 - **Passionfroot (Brand Campaigns):** {{ site.data.identity.booking.passionfroot.url }}
 - **Naano (LinkedIn/X Creator):** {{ site.data.identity.booking.naano.url }}
 - **8x (AI Launch Series):** {{ site.data.identity.booking.eightx.url }}

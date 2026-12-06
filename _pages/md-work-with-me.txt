@@ -7,7 +7,7 @@ sitemap: false
 title: "Work With Jigyasa Grover — AI Advisory, Speaking, Training & Partnerships"
 description: "Six collaboration tracks, instant booking platforms (Intro, Passionfroot, Naano, 8x), engagement pricing modes, and direct inquiry channel for Jigyasa Grover."
 canonical: "https://jigyasa-grover.github.io/work-with-me/"
-last-updated: "2026-11-26"
+last-updated: "2026-12-06"
 ---
 
 # Work With Jigyasa Grover
@@ -21,6 +21,7 @@ All advisory, speaking, corporate AI training, and creator partnerships are cond
 ## Direct Booking Platforms
 
 - **Intro (1:1 Consultations, 5.0★):** {{ site.data.identity.booking.intro.url }} — {{ site.data.identity.booking.intro.use_case }}
+- **LinkedIn Advice Sessions (1:1 Consultations):** {{ site.data.identity.booking.linkedin_advice.url }} — {{ site.data.identity.booking.linkedin_advice.use_case }}
 - **Passionfroot (Brand & Dev Campaigns):** {{ site.data.identity.booking.passionfroot.url }} — {{ site.data.identity.booking.passionfroot.use_case }}
 - **Naano (LinkedIn & X Campaigns):** {{ site.data.identity.booking.naano.url }} — {{ site.data.identity.booking.naano.use_case }}
 - **8x (AI Launch Series):** {{ site.data.identity.booking.eightx.url }} — {{ site.data.identity.booking.eightx.use_case }}

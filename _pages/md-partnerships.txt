@@ -7,7 +7,7 @@ sitemap: false
 title: "AI Go-To-Market (GTM), Developer Marketing & Brand Partnerships — Jigyasa Grover"
 description: "Practitioner-led AI DevTool creator campaigns, runnable GitHub demos, GEO/SEO technical essays, and 9:16 creator video reaching an 80%+ senior technical buyer ICP."
 canonical: "https://jigyasa-grover.github.io/partnerships/"
-last-updated: "2026-11-26"
+last-updated: "2026-12-06"
 ---
 
 # {{ site.data.partnerships.gtm_positioning.headline }}

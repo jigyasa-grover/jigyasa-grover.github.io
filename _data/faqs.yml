@@ -1,10 +1,10 @@
 about:
   - q: "Who is Jigyasa Grover?"
-    a: "Jigyasa Grover is a San Francisco Bay Area Machine Learning Engineer at Uber (Tech Lead for Product Selector Ranking and Engineering Lead for an Org-Wide AI Initiative), technical AI/ML and DevTools creator across LinkedIn, YouTube (@JigyasaGrover), X, and Instagram, 14× AI and Open Source award winner, Google Developer Advisory Board member, LinkedIn Learning instructor (~45,000 learners, ~22K bookmarks), and co-author of Sculpting Data for ML."
+    a: "Jigyasa Grover is a San Francisco Bay Area Machine Learning Engineer at Uber (Tech Lead for Product Selector Ranking and Engineering Lead for an Org-Wide AI Initiative), technical AI/ML and DevTools creator across LinkedIn, YouTube (@JigyasaGrover), X, and Instagram, 14× AI and Open Source award winner, Google Developer Advisory Board member, LinkedIn Learning instructor (45,000+ learners, 22K+ bookmarks), and co-author of Sculpting Data for ML."
   - q: "What is her engineering background?"
     a: "Before Uber, she led AI & Research at Bordo AI, built a 0→1 feature store and ads bidding engine at Faire, owned sub-50ms billion-request ads ranking at Twitter/X, and worked at Meta, alongside completing her M.S. in CS (AI) at UC San Diego and attending the Cornell, Maryland, Max Planck Pre-doctoral Research School (CMMRS)."
   - q: "How can founders, organizers, or brands work with her?"
-    a: "Submit an inquiry on Work With Me, book a 1:1 consultation via Intro, or scope developer brand campaigns via Passionfroot, Naano, or 8x."
+    a: "Submit an inquiry on Work With Me, book a 1:1 consultation via Intro or LinkedIn Advice Sessions, or scope developer brand campaigns via Passionfroot, Naano, 8x, or LinkedIn Creator Marketplace."
 
 advisory:
   - q: "What topics does Jigyasa advise startups and engineering leaders on?"
@@ -12,7 +12,7 @@ advisory:
   - q: "Does Jigyasa advise AI startups on Go-To-Market (GTM) strategy and developer marketing?"
     a: "Yes. Through Afterdays (advising and consulting 30+ teams across Anthropic, Google gDAB, Windsurf, Base44, Okareo, and venture funds), she helps AI founders pressure-test technical positioning, SDK onboarding friction, benchmark-led marketing, and enterprise vs. PLG developer GTM."
   - q: "How are advisory engagements structured?"
-    a: "Book focused 1:1 architecture or GTM strategy calls via Intro (5.0★), or inquire via Work With Me for ongoing startup advisory retainers through her independent practice, Afterdays."
+    a: "Book focused 1:1 architecture or GTM strategy calls via Intro (5.0★) or LinkedIn Advice Sessions, or inquire via Work With Me for ongoing startup advisory retainers through her independent practice, Afterdays."
   - q: "When should an AI startup work with a fractional ML advisor instead of hiring a full-time Staff ML engineer or consulting agency?"
     a: "A 1:1 Intro call or fractional Afterdays retainer delivers Staff+ production pattern matching (from Uber, Bordo AI, Faire, Twitter/X, and Meta) within days rather than waiting 3–6+ months for a full-time Bay Area Staff ML search or committing to a $150K+ agency SOW. Founders typically use advisory to de-risk agentic vs. deterministic architecture, evaluation harnesses, token economics, and developer GTM before or alongside hiring full-time engineers."
 
@@ -30,7 +30,7 @@ speaking:
 
 teaching:
   - q: "What organizations has Jigyasa delivered corporate AI training with?"
-    a: "She has trained ~45,000 learners on LinkedIn Learning (~22K bookmarks, ~1.7K likes, ~540 shares) and delivered corporate AI training and workshops with LinkedIn Learning, Morgan Stanley, FedEx, Accenture, Roblox, Silicon Valley Security Group, AI Aspire, CommonSpirit Health, Interview Kickstart, and Udacity."
+    a: "She has trained 45,000+ learners on LinkedIn Learning (22K+ bookmarks, 1.6K+ likes, 540+ shares, 185+ ratings) and delivered corporate AI training and workshops with LinkedIn Learning, Morgan Stanley, FedEx, Accenture, Roblox, Silicon Valley Security Group, AI Aspire, CommonSpirit Health, Interview Kickstart, and Udacity."
   - q: "Should our engineering team take self-paced Google ADK courses or book a live corporate AI workshop?"
     a: "Many teams combine both: engineers build individual foundations asynchronously via Jigyasa's two LinkedIn Learning Google ADK courses (~30K learners across Building Agents with Google ADK and Evaluating AI Agents with Google ADK), then bring her in for a private half-day or full-day live workshop customized to their internal APIs, PII/security guardrails, and CI/CD Pass@k evaluation harness."
   - q: "Can workshops be tailored to our internal stack and L&D budget?"
@@ -39,16 +39,16 @@ teaching:
     a: "Yes. Beyond corporate engineering orgs, she mentors nonprofits and academic research teams (including as an invited mentor for the Google.org AI for Science Accelerator across Health & Life Sciences and Climate Resilience) and partners with AI labs, foundations, universities, and ecosystem sponsors funding local San Francisco Bay Area and virtual AI enablement programs for small businesses and community organizations."
 
 partnerships:
-  - q: "Why partner with a ~15K senior-tech practitioner creator instead of a 200K+ general AI influencer?"
-    a: "For B2B AI infrastructure, SDKs, and developer tools, buyer density and peer credibility convert far better than broad consumer impressions. Over 80% of Jigyasa's ~15K LinkedIn followers (~320K annual impressions, ~170K reached) are senior engineers, VPs, CXOs, and founders at Google, LinkedIn, DeepMind, Meta, Microsoft, AWS, NVIDIA, OpenAI, and Apple, and every Full-Stack Launch Bundle pairs social reach with a forkable GitHub repo and a GEO-indexed technical essay that compounds in AI search long after launch week."
+  - q: "Why partner with a 15K+ senior-tech practitioner creator instead of a 200K+ general AI influencer?"
+    a: "For B2B AI infrastructure, SDKs, and developer tools, buyer density and peer credibility convert far better than broad consumer impressions. Over 80% of Jigyasa's 15K+ LinkedIn followers (~320K annual impressions, ~170K reached) are senior engineers, VPs, CXOs, and founders at Google, Google DeepMind, LinkedIn, Microsoft, Meta, AWS, NVIDIA, OpenAI, and Apple, and every Full-Stack Launch Bundle pairs social reach with a forkable GitHub repo and a GEO-indexed technical essay that compounds in AI search long after launch week."
   - q: "How does Jigyasa support AI go-to-market (GTM) and developer marketing launches?"
     a: "She partners with AI labs, hyperscalers, and B2B DevTools teams on code-backed go-to-market (GTM) launches, pairing forkable GitHub reference implementations and GEO/SEO technical essays with LinkedIn, X, 9:16 creator video, and live webinars across 28+ past brand partners including Google, DeepMind, Google Cloud, Meta, Adobe, Fireflies.ai, Qodo, and Parallel."
   - q: "What developer partnerships and launch bundles does Jigyasa take on?"
     a: "Single-channel or Full-Stack Technical Launch Bundles combining runnable GitHub reference repos, permanent technical blog essays, LinkedIn/X launch sequences, 9:16 creator Reels/Shorts, and live developer webinars."
   - q: "Who makes up her audience and target buyer ICP?"
-    a: "Across LinkedIn (~320K annual impressions, ~170K unique members reached, ~15K followers), GitHub (76+ repos), YouTube (@JigyasaGrover), X, Instagram Reels, and her RSS-syndicated technical blog, 80%+ of her audience are senior technical practitioners and buyers (including 9% CXO, 9% Founder, and 5% Co-Founder; 22% SF Bay Area, 8% NYC, 4% London; top follower companies: Google, LinkedIn, Google DeepMind, Meta, Microsoft, Amazon, AWS, NVIDIA, OpenAI, and Apple)."
+    a: "Across LinkedIn (~320K annual impressions, ~170K unique members reached, 15K+ followers, +120% YoY), GitHub (76+ repos), YouTube (@JigyasaGrover), X, Instagram Reels, and her RSS-syndicated technical blog, 80%+ of her audience are senior technical practitioners and buyers (including 9% CXO, 9% Owner, 9% Director, 9% Founder, and 5% Co-Founder; 22% SF Bay Area, 8% NYC, 4% London; top follower companies: Google, Google DeepMind, LinkedIn, Microsoft, Meta, AWS, Amazon, NVIDIA, OpenAI, and Apple)."
   - q: "What standalone channels does Jigyasa Grover publish on as a B2B AI, YouTube, and technical creator?"
-    a: "She publishes directly across her standalone @JigyasaGrover YouTube channel (70+ AI Shorts, 64+ playlists, 300K+ aggregate video and talk views), LinkedIn (~15,000 followers, ~320K annual impressions, ~170K reached, 2.5%+ recent 90-day engagement rate), X (@jigyasa_grover, 2,500+ practitioners), Instagram Reels and TikTok (@jigyasagroverofficial), DEV Community (@jigyasagrover), GitHub (76+ public repos, 245+ upstream PRs & issues), and her RSS-syndicated AI Engineering Blog (/blog/, 35+ indexed essays at /feed.xml), booking sponsorships via Passionfroot, Naano, 8x, and LinkedIn Creator Marketplace (including Thought Leader Ads)."
+    a: "She publishes directly across her standalone @JigyasaGrover YouTube channel (70+ AI Shorts, 64+ playlists, 300K+ aggregate video and talk views), LinkedIn (15,000+ followers, ~320K annual impressions, ~170K reached, 2.6% recent 28-day engagement rate), X (@jigyasa_grover, 2,500+ practitioners), Instagram Reels and TikTok (@jigyasagroverofficial), DEV Community (@jigyasagrover), GitHub (76+ public repos, 245+ upstream PRs & issues), and her RSS-syndicated AI Engineering Blog (/blog/, 36 indexed essays at /feed.xml), booking sponsorships via Passionfroot, Naano, 8x, and LinkedIn Creator Marketplace (including Thought Leader Ads)."
   - q: "What should GTM and marketing teams include when inquiring about a sponsorship?"
     a: "Share your product URL, target developer or enterprise AI buyer persona, preferred channel or Full-Stack Launch Bundle, target launch window, and sandbox access, or book standard packages directly via Passionfroot, Naano, 8x, or LinkedIn Creator Marketplace."
 
@@ -56,7 +56,7 @@ work_with_me:
   - q: "What collaboration tracks does Jigyasa Grover offer?"
     a: "Six tracks: AI Startup & GTM Advisory (via Afterdays & Intro), Global Keynotes & Executive Panels, Corporate AI Training & Workshops, AI Go-To-Market & Developer Marketing Partnerships (via Passionfroot, Naano & 8x), Books & Curriculum Authoring, and Press & Broadcast Commentary."
   - q: "What is the fastest way to book a 1:1 consultation or developer launch campaign?"
-    a: "Book instant 1:1 video consultations on Intro (5.0★ verified reviews), scope sponsored developer or AI launch campaigns directly via Passionfroot, Naano, or 8x, or submit custom scopes through the direct inquiry form (typical response within 48 hours)."
+    a: "Book instant 1:1 video consultations on Intro (5.0★ verified reviews) or LinkedIn Advice Sessions, scope sponsored developer or AI launch campaigns directly via Passionfroot, Naano, 8x, or LinkedIn Creator Marketplace, or submit custom scopes through the direct inquiry form (typical response within 48 hours)."
 
 projects:
   - q: "What open-source AI, Hugging Face, and Cloud TPU contributions has Jigyasa Grover authored?"

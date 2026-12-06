@@ -1,10 +1,10 @@
 linkedin_learning_profile: "https://www.linkedin.com/learning/instructors/jigyasa-grover"
-total_learners: "~45,000"
-total_bookmarks: "~22,000"
-total_likes: "~1.7K"
-total_shares: "~540"
+total_learners: "45,000+"
+total_bookmarks: "22,000+"
+total_likes: "1.6K+"
+total_shares: "540+"
 avg_rating: "4.6–4.8★"
-total_ratings: "180+"
+total_ratings: "185+"
 
 training_clients:
   - "LinkedIn Learning"
@@ -70,8 +70,8 @@ courses:
     provider: "LinkedIn Learning"
     year: "2026"
     updated: "2026-06-30"
-    learners: "~1.4K learners"
-    bookmarks: 688
+    learners: "1.4K+ learners"
+    bookmarks: 700
     likes: 56
     shares: 20
     rating_value: 4.8
@@ -89,12 +89,12 @@ courses:
     provider: "LinkedIn Learning"
     year: "2025"
     updated: "2025-08-19"
-    learners: "~29K learners"
-    bookmarks: 16937
+    learners: "28K+ learners"
+    bookmarks: 16959
     likes: 1290
-    shares: 195
+    shares: 196
     rating_value: 4.6
-    rating_count: 91
+    rating_count: 95
     level: "Intermediate"
     url: "https://www.linkedin.com/learning/hands-on-ai-building-agents-with-the-google-agent-development-toolkit-adk"
     repo_url: "https://github.com/LinkedInLearning/hands-on-ai-building-agents-with-google-s-agent-development-toolkit-adk-2743271"
@@ -109,11 +109,11 @@ courses:
     year: "2025"
     updated: "2025-05-02"
     learners: "~11K learners"
-    bookmarks: 3613
-    likes: 221
+    bookmarks: 3626
+    likes: 222
     shares: 194
     rating_value: 4.6
-    rating_count: 54
+    rating_count: 59
     level: "Intermediate / Senior"
     url: "https://www.linkedin.com/learning/integrating-ai-into-the-product-architecture"
     summary: "Systems blueprint for embedding foundation and classical ML models, balancing latency SLAs, caching, RAG vs. fine-tuning, and observability."
@@ -126,12 +126,12 @@ courses:
     provider: "LinkedIn Learning"
     year: "2025"
     updated: "2025-05-21"
-    learners: "~4.5K learners"
-    bookmarks: 724
+    learners: "4.6K+ learners"
+    bookmarks: 729
     likes: 49
-    shares: 130
+    shares: 132
     rating_value: 4.6
-    rating_count: 30
+    rating_count: 31
     level: "Professional Certificate"
     url: "https://www.linkedin.com/learning/welcome-to-the-building-ai-products-implementing-responsible-ai-professional-certificate"
     summary: "Engineering practices for privacy-preserving ML, bias auditing, PII redaction, red-teaming, and human-in-the-loop UX."

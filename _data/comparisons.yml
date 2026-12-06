@@ -11,7 +11,7 @@ partnerships:
     - "Paid Social Ads & DevRel Agencies"
   rows:
     - factor: "Senior Buyer ICP Density"
-      jigyasa: "80%+ senior technical buyers (~15K LinkedIn followers, ~320K annual impressions; 9% CXO, 9% Founder, 5% Co-Founder across Google, Meta, AWS, NVIDIA, OpenAI & Apple)."
+      jigyasa: "80%+ senior technical buyers (15K+ LinkedIn followers, ~320K annual impressions; 9% CXO, 9% Owner, 9% Founder, 5% Co-Founder across Google, DeepMind, Microsoft, Meta, AWS, NVIDIA, OpenAI & Apple)."
       alt1: "High raw reach, but mixed consumer/generalist audience with lower Staff+ engineer and VP buyer density."
       alt2: "Title targeting available, but strong developer ad-blocker usage and banner fatigue."
     - factor: "Runnable Code & Proof"
@@ -32,7 +32,7 @@ teaching:
   heading: "Self-paced Google ADK courses vs. live corporate workshops vs. advisory"
   columns:
     - "Decision Factor"
-    - "Self-Paced Courses (LinkedIn Learning · ~45K)"
+    - "Self-Paced Courses (LinkedIn Learning · 45K+)"
     - "Private Corporate Workshop (Live Team Lab)"
     - "1:1 Architecture Advisory (Afterdays)"
   rows:
@@ -41,7 +41,7 @@ teaching:
       alt1: "Engineering orgs (15–100+ builders) moving internal workflows from prompt prototypes to evaluated production agents."
       alt2: "Founders, VPs, and Tech Leads resolving specific ranking, latency, eval, or AI GTM decisions quickly."
     - factor: "Stack Customization"
-      jigyasa: "Standardized hands-on GitHub companion repos and reproducible labs (~22K bookmarks, 4.6–4.8★)."
+      jigyasa: "Standardized hands-on GitHub companion repos and reproducible labs (22K+ bookmarks, 4.6–4.8★)."
       alt1: "Customized around your internal APIs, data governance, PII guardrails, and CI/CD Pass@k evaluation harness."
       alt2: "Direct critique of your live design docs, feature pipelines, eval metrics, and roadmap."
     - factor: "How Teams Combine With Google / Kaggle Labs"

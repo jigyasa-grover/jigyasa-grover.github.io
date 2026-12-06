@@ -7,14 +7,14 @@ sitemap: false
 title: "AI Startup, Technical & GTM Advisory — Jigyasa Grover (Afterdays)"
 description: "Independent AI startup, ranking, agentic architecture, and developer GTM advisory via Afterdays across 30+ organizations, plus instant 1:1 bookings on Intro (5.0 stars)."
 canonical: "https://jigyasa-grover.github.io/advisory/"
-last-updated: "2026-11-26"
+last-updated: "2026-12-06"
 ---
 
 # AI Startup, Technical & GTM Advisory (Afterdays)
 
 Independent technical and developer Go-To-Market (GTM) advisory operated by **Jigyasa Grover** via **Afterdays** (founded 2015, San Francisco Bay Area) across 30+ startups, enterprises, and venture funds.
 
-- **Instant 1:1 Advisory (5.0★ verified):** {{ site.data.identity.booking.intro.url }}
+- **Instant 1:1 Advisory (Intro 5.0★ · LinkedIn Advice Sessions):** {{ site.data.identity.booking.intro.url }} · {{ site.data.identity.booking.linkedin_advice.url }}
 - **Direct Retainer Inquiry:** https://jigyasa-grover.github.io/work-with-me/?topic=Advisory%20%26%20Consulting#contact
 - **Collaboration JSON API:** https://jigyasa-grover.github.io/api/v1/collaboration.json
 

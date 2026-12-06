@@ -503,7 +503,7 @@ sitemap: false
           "Collaboration"
         ],
         "summary": "Retrieve LinkedIn Learning courses, live corporate workshops, and capability domains",
-        "description": "Returns 4 LinkedIn Learning courses (~45K learners), Udacity and Interview Kickstart curricula, 4 live corporate AI workshops, 6 production capability domains, and enterprise training clients.",
+        "description": "Returns 4 LinkedIn Learning courses (45K+ learners), Udacity and Interview Kickstart curricula, 4 live corporate AI workshops, 6 production capability domains, and enterprise training clients.",
         "parameters": [
           {
             "name": "If-None-Match",

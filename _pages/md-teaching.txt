@@ -5,9 +5,9 @@ sitemap: false
 ---
 ---
 title: "Corporate AI Training & Courses — Jigyasa Grover"
-description: "Live corporate AI workshops (Morgan Stanley, FedEx, Accenture, Roblox), sponsor-funded SMB and SF community AI programs, and 4 LinkedIn Learning courses (~45K learners)."
+description: "Live corporate AI workshops (Morgan Stanley, FedEx, Accenture, Roblox), sponsor-funded SMB and SF community AI programs, and 4 LinkedIn Learning courses (45K+ learners)."
 canonical: "https://jigyasa-grover.github.io/teaching/"
-last-updated: "2026-11-26"
+last-updated: "2026-12-06"
 ---
 
 # Corporate AI Training & Courses — Jigyasa Grover

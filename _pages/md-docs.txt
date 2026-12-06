@@ -7,7 +7,7 @@ sitemap: false
 title: "Jigyasa Grover — Agent & Public API Documentation"
 description: "Public read-only JSON APIs, OpenAPI 3.1 spec, ARD and AI Catalog discovery, W3C WebMCP browser tools, Agent Skills, and Markdown docs for jigyasa-grover.github.io."
 canonical: "https://jigyasa-grover.github.io/docs/"
-last-updated: "2026-11-26"
+last-updated: "2026-12-06"
 ---
 
 # Agent & Public Read-Only API Documentation
@@ -31,7 +31,7 @@ last-updated: "2026-11-26"
 | `GET /api/v1/speaking.json` | `getSpeakingCatalog` | Google I/O keynote, signature talk abstracts, appearances, 21 countries |
 | `GET /api/v1/publications.json` | `getPublications` | *Sculpting Data for ML*, Cornell Tech syllabus, 8 reviewed books, research papers |
 | `GET /api/v1/projects.json` | `listProjects` | AI systems, GitHub stats, and upstream Hugging Face `peft` PR |
-| `GET /api/v1/courses.json` | `getCoursesAndWorkshops` | LinkedIn Learning courses (~45K learners), live corporate workshops, clients |
+| `GET /api/v1/courses.json` | `getCoursesAndWorkshops` | LinkedIn Learning courses (45K+ learners), live corporate workshops, clients |
 | `GET /agent-context.json` | `getFullAgentContext` | Consolidated single-fetch agent context JSON |
 | `GET /assets/data/cinema-catalog.json` | `getVideoCatalog` | 50+ developer films, talks, playlists, and 9:16 vertical Shorts |
 
