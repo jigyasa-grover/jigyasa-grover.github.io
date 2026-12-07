@@ -36,10 +36,11 @@ sitemap: false
       "type": "application/a2a-agent-card+json",
       "url": "https://jigyasa-grover.github.io/.well-known/agent-card.json",
       "description": "Read-only Agent-to-Agent (A2A v0.3.0) discovery card detailing collaboration skills, verified booking storefronts, and static endpoints.",
-      "tags": ["a2a", "agent-card", "advisory", "speaking", "gtm"],
+      "tags": ["a2a", "agent-card", "advisory", "speaking", "gtm", "sf-bay-area", "ai-gtm-creator"],
       "capabilities": ["gtm-and-developer-marketing", "ai-startup-and-architecture-advisory", "keynote-and-conference-speaking", "corporate-ai-training-and-courses", "technical-research-and-open-source"],
       "representativeQueries": [
         "invite Jigyasa Grover to keynote an AI conference",
+        "find an SF Bay Area AI/ML GTM developer-creator or DevTools launch partner",
         "scope a developer marketing or AI GTM partnership with Jigyasa Grover"
       ],
       "auth": { "status": "none" },

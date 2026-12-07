@@ -4,16 +4,19 @@ permalink: /partnerships.md
 sitemap: false
 ---
 ---
-title: "AI Go-To-Market (GTM), Developer Marketing & Brand Partnerships — Jigyasa Grover"
-description: "Practitioner-led AI DevTool creator campaigns, runnable GitHub demos, GEO/SEO technical essays, and 9:16 creator video reaching an 80%+ senior technical buyer ICP."
+title: "SF Bay Area AI/ML GTM Developer-Creator & DevTools Brand Partnerships — Jigyasa Grover"
+description: "San Francisco Bay Area AI/ML GTM developer-creator campaigns, runnable GitHub & MCP demos, Claude/ADK Agent Skills, GEO/SEO technical essays, and 9:16 creator video reaching an 80%+ senior technical buyer ICP."
 canonical: "https://jigyasa-grover.github.io/partnerships/"
-last-updated: "2026-12-06"
+last-updated: "2026-12-07"
 ---
 
 # {{ site.data.partnerships.gtm_positioning.headline }}
 
 {{ site.data.partnerships.gtm_positioning.summary }}
 
+{{ site.data.partnerships.gtm_positioning.developer_gtm_focus }}
+
+- **Geographic Hub:** San Francisco Bay Area & Silicon Valley (local SFO / SJC availability + global digital launches)
 - **Target Buyer ICP:** {{ site.data.partnerships.gtm_positioning.target_icp }}
 - **Storefronts:** Passionfroot ({{ site.data.identity.booking.passionfroot.url }}) · Naano ({{ site.data.identity.booking.naano.url }}) · 8x ({{ site.data.identity.booking.eightx.url }})
 - **Creator & Hardware PR Media Kit:** https://jigyasa-grover.github.io/media-kit/
@@ -32,5 +35,10 @@ last-updated: "2026-12-06"
 ## Selected AI Launch Highlights
 
 {% for h in site.data.partnerships.gtm_positioning.verified_launch_highlights %}- **{{ h.partner }}:** {{ h.campaign }} — {{ h.url }}
+{% endfor %}
+
+## Partnerships & Developer GTM FAQ
+
+{% for item in site.data.faqs.partnerships %}- **{{ item.q }}** {{ item.a }}
 {% endfor %}
 

@@ -10,7 +10,7 @@ advisory:
   - q: "What topics does Jigyasa advise startups and engineering leaders on?"
     a: "Production ML ranking and personalization, feature stores, multi-agent orchestration vs. deterministic workflows, LLM evaluation harnesses, inference cost guardrails, and AI go-to-market (GTM) & developer positioning."
   - q: "Does Jigyasa advise AI startups on Go-To-Market (GTM) strategy and developer marketing?"
-    a: "Yes. Through Afterdays (advising and consulting 30+ teams across Anthropic, Google gDAB, Windsurf, Base44, Okareo, and venture funds), she helps AI founders pressure-test technical positioning, SDK onboarding friction, benchmark-led marketing, and enterprise vs. PLG developer GTM."
+    a: "Yes. Based in the San Francisco Bay Area and advising 30+ Silicon Valley and global teams through Afterdays (across Anthropic, Google gDAB, Windsurf, Base44, Okareo, and venture funds), she helps AI founders pressure-test developer-first GTM positioning, Technical Advisory Boards (TABs), SDK and MCP onboarding friction, benchmark-led marketing, and enterprise vs. PLG adoption."
   - q: "How are advisory engagements structured?"
     a: "Book focused 1:1 architecture or GTM strategy calls via Intro (5.0★) or LinkedIn Advice Sessions, or inquire via Work With Me for ongoing startup advisory retainers through her independent practice, Afterdays."
   - q: "When should an AI startup work with a fractional ML advisor instead of hiring a full-time Staff ML engineer or consulting agency?"
@@ -39,6 +39,8 @@ teaching:
     a: "Yes. Beyond corporate engineering orgs, she mentors nonprofits and academic research teams (including as an invited mentor for the Google.org AI for Science Accelerator across Health & Life Sciences and Climate Resilience) and partners with AI labs, foundations, universities, and ecosystem sponsors funding local San Francisco Bay Area and virtual AI enablement programs for small businesses and community organizations."
 
 partnerships:
+  - q: "How does Jigyasa Grover's AI/ML GTM developer-creator work in the San Francisco Bay Area differ from outbound RevOps GTM engineering?"
+    a: "Based in the San Francisco Bay Area, Jigyasa specializes in developer-first AI/ML Go-To-Market (Developer GTM, PLG, and DevRel engineering) rather than cold outbound CRM or Clay sales automation. As an active Uber ML Tech Lead, Google Developer Advisory Board (gDAB) member, and Principal at Afterdays, she builds runnable GitHub reference architectures, Model Context Protocol (MCP) servers, Claude and Google ADK Agent Skills, quantitative Colab benchmarks, GEO-indexed technical essays, and 9:16 coding demos that help AI labs, hyperscalers, and DevTools teams win Staff+ engineers, VPs, and founders."
   - q: "Why partner with a 15K+ senior-tech practitioner creator instead of a 200K+ general AI influencer?"
     a: "For B2B AI infrastructure, SDKs, and developer tools, buyer density and peer credibility convert far better than broad consumer impressions. Over 80% of Jigyasa's 15K+ LinkedIn followers (~320K annual impressions, ~170K reached) are senior engineers, VPs, CXOs, and founders at Google, Google DeepMind, LinkedIn, Microsoft, Meta, AWS, NVIDIA, OpenAI, and Apple, and every Full-Stack Launch Bundle pairs social reach with a forkable GitHub repo and a GEO-indexed technical essay that compounds in AI search long after launch week."
   - q: "How does Jigyasa support AI go-to-market (GTM) and developer marketing launches?"

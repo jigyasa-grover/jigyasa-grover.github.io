@@ -63,10 +63,10 @@
   slug: "/partnerships/"
   home_featured: true
   short_title: "AI GTM & Brand Partnerships"
-  title: "AI GTM, Marketing & Creator Partner"
+  title: "AI/ML GTM, Developer Marketing & Creator Partner"
   audience: "AI Platforms · Cloud · DevTools · B2B AI"
-  home_hook: "AI go-to-market launches, code-backed demos, and developer marketing reaching 80%+ senior tech buyers."
-  summary: "Practitioner-led AI go-to-market (GTM) launches, developer marketing, reference apps, and creator video reaching an audience of 80%+ senior engineers and tech leaders."
+  home_hook: "SF Bay Area AI/ML GTM creator launches, runnable SDK/MCP demos, and developer marketing reaching 80%+ senior tech buyers."
+  summary: "San Francisco Bay Area practitioner-led AI/ML go-to-market (GTM) creator launches, developer marketing, MCP/Agent Skills reference apps, and 9:16 video reaching 80%+ senior engineers and tech leaders."
   deliverables:
     - "Full-stack AI GTM launches: runnable GitHub repos & blog deep dives"
     - "Developer marketing, SDK teardowns & LinkedIn/X launch campaigns"

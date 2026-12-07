@@ -1,6 +1,7 @@
 gtm_positioning:
-  headline: "AI DevTool Creator, Go-To-Market (GTM) & Developer Relations Partnerships"
-  summary: "Practitioner-led AI DevTool creator campaigns, go-to-market (GTM) execution, developer relations (DevRel) partnerships, and technical advisory built by an active Uber ML Tech Lead, Google Developer Advisory Board (gDAB) member, and 14× AI Award Winner."
+  headline: "San Francisco Bay Area AI/ML GTM Developer-Creator, DevTools Go-To-Market & DevRel Partnerships"
+  summary: "San Francisco Bay Area AI/ML GTM developer-creator campaigns, developer-first go-to-market (GTM) engineering, DevRel launches, and technical advisory built by Jigyasa Grover, active Uber ML Tech Lead, Google Developer Advisory Board (gDAB) member, and 14× AI Award Winner."
+  developer_gtm_focus: "Developer-First AI GTM vs. Outbound RevOps GTM: While RevOps GTM engineers automate outbound sales and CRM enrichment (Clay, AI SDRs), Jigyasa architects developer-led AI/ML GTM assets in the San Francisco Bay Area, shipping forkable GitHub reference repos, Model Context Protocol (MCP) servers, Claude and Google ADK Agent Skills, Colab benchmarks, GEO/SEO architecture teardowns, and 9:16 coding demos that drive bottom-up SDK and enterprise technical buyer adoption."
   target_icp: "80%+ senior technical decision-makers and buyers (Staff+ ML & Software Engineers, Engineering Directors, VPs of AI/Engineering, Founders, and C-Suite executives) across Google, Google DeepMind, LinkedIn, Microsoft, Meta, AWS, Amazon, NVIDIA, OpenAI, and Apple."
   reach_metrics:
     - "80%+ senior technical & executive buyer audience (9% CXO, 9% Owner, 9% Director, 9% Founder, 5% Co-Founder; 22% SF Bay Area, 8% NYC, 4% London)"
@@ -17,10 +18,10 @@ gtm_positioning:
       summary: "Turn model releases, APIs, and agent frameworks into runnable proof by combining forkable GitHub repos, architectural blog essays, LinkedIn/X launch sequences, and 9:16 creator Reels/Shorts."
       tags: ["Launch Bundles", "Passionfroot · Naano · 8x", "LinkedIn Creator Marketplace"]
     - number: "02"
-      kicker: "DevRel & PLG"
-      title: "Developer Marketing, SDK Adoption & Agent Skills"
-      summary: "Accelerate bottom-up developer adoption through hands-on MCP servers, Claude/ADK Agent Skills, Colab notebooks, and friction-tested onboarding walkthroughs."
-      tags: ["Developer Marketing", "MCP & Agent Skills", "Runnable Repos"]
+      kicker: "DevRel & PLG Engineering"
+      title: "Developer-First GTM, SDK Adoption, MCP & Agent Skills"
+      summary: "Accelerate bottom-up AI/ML developer adoption through production MCP servers, Claude and Google ADK Agent Skills, Colab notebooks, and friction-tested SDK onboarding walkthroughs."
+      tags: ["Developer GTM", "MCP & Agent Skills", "Runnable Repos"]
     - number: "03"
       kicker: "Category & GEO Authority"
       title: "Technical Positioning & AI Search (GEO) Visibility"

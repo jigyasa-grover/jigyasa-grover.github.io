@@ -61,8 +61,10 @@ Pronunciation: {{ site.data.identity.pronunciation }} ({{ site.data.identity.pro
 - Brand & Technical Content Partners: {{ site.data.recognition.brand_partners | join: ", " }}
 
 ### AI Go-To-Market (GTM), Developer Marketing & Launch Bundles
+- **Geographic Base:** San Francisco Bay Area, California, USA (SFO / SJC local & global digital launches)
 - **Headline:** {{ site.data.partnerships.gtm_positioning.headline }}
 - **Overview:** {{ site.data.partnerships.gtm_positioning.summary }}
+- **Developer-First AI GTM vs. Outbound RevOps GTM:** {{ site.data.partnerships.gtm_positioning.developer_gtm_focus }}
 - **Target Buyer ICP:** {{ site.data.partnerships.gtm_positioning.target_icp }}
 - **GTM Motions Supported:**
 {% for m in site.data.partnerships.gtm_positioning.gtm_motions %}  - **{{ m.title }}** ({{ m.kicker }}): {{ m.summary }}

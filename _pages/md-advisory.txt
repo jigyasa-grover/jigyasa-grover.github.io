@@ -4,10 +4,10 @@ permalink: /advisory.md
 sitemap: false
 ---
 ---
-title: "AI Startup, Technical & GTM Advisory — Jigyasa Grover (Afterdays)"
-description: "Independent AI startup, ranking, agentic architecture, and developer GTM advisory via Afterdays across 30+ organizations, plus instant 1:1 bookings on Intro (5.0 stars)."
+title: "SF Bay Area AI Startup, Technical & DevTools GTM Advisory — Jigyasa Grover (Afterdays)"
+description: "San Francisco Bay Area independent AI startup, ranking, agentic architecture, Technical Advisory Board (TAB), and developer GTM advisory via Afterdays across 30+ organizations, plus instant 1:1 bookings on Intro (5.0 stars)."
 canonical: "https://jigyasa-grover.github.io/advisory/"
-last-updated: "2026-12-06"
+last-updated: "2026-12-07"
 ---
 
 # AI Startup, Technical & GTM Advisory (Afterdays)

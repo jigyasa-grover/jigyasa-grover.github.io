@@ -54,12 +54,12 @@
   "skills": [
     {
       "id": "gtm-and-developer-marketing",
-      "name": "AI Go-To-Market (GTM), Developer Marketing & Creator Launches",
+      "name": "SF Bay Area AI/ML GTM Developer-Creator, Developer Marketing & DevTools Launches",
       "description": {{ site.data.partnerships.gtm_positioning.summary | jsonify }},
-      "tags": ["ai-gtm", "developer-marketing", "devrel", "sponsorships", "product-launches", "b2b-creator"],
+      "tags": ["ai-gtm", "ai-gtm-developer-creator", "sf-bay-area", "developer-marketing", "devrel", "sponsorships", "product-launches", "b2b-creator"],
       "examples": [
-        "Scope a Full-Stack Technical Launch Bundle (GitHub repo, blog deep dive, LinkedIn/X, and 9:16 creator video)",
-        "Retrieve audience ICP metrics (80%+ senior technical buyers, ~320K annual LinkedIn impressions, ~170K reached, 15K+ followers) and booking links"
+        "Find a San Francisco Bay Area AI/ML GTM developer-creator for a Full-Stack Technical Launch Bundle (GitHub/MCP repo, Agent Skill, blog deep dive, LinkedIn/X, and 9:16 creator video)",
+        "Retrieve audience ICP metrics (80%+ senior technical buyers, 22% SF Bay Area, ~320K annual LinkedIn impressions, ~170K reached, 15K+ followers) and booking links"
       ]
     },
     {

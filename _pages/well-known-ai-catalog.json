@@ -17,12 +17,12 @@ sitemap: false
       "type": "application/vnd.oai.openapi+json;version=3.1",
       "url": "https://jigyasa-grover.github.io/openapi.json",
       "description": "OpenAPI 3.1.0 specification for Jigyasa Grover's free, unauthenticated read-only JSON endpoints under /api/v1/ and /agent-context.json.",
-      "tags": ["api", "rest", "openapi", "read-only", "ai-ml"],
+      "tags": ["api", "rest", "openapi", "read-only", "ai-ml", "sf-bay-area", "devtools-gtm"],
       "capabilities": ["getProfile", "getCollaborationCatalog", "listTechnicalArticles", "getSpeakingCatalog", "getPublications", "listProjects", "getCoursesAndWorkshops", "getFullAgentContext"],
       "representativeQueries": [
         "retrieve Jigyasa Grover's verified speaker bio and press portraits",
         "list Jigyasa Grover's AI engineering articles and Markdown twins",
-        "check collaboration tracks, workshops, and booking links for Jigyasa Grover"
+        "find SF Bay Area AI/ML GTM developer-creator packages, workshops, and booking links for Jigyasa Grover"
       ],
       "auth": { "status": "none" },
       "trustManifests": [
