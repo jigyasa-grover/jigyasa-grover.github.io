@@ -15,12 +15,12 @@ hero_lead: "San Francisco Bay Area Machine Learning Tech Lead at Uber, technical
 
 short_bio_50: "14-time award-winning AI Tech Lead and 'Sculpting Data for ML' co-author Jigyasa Grover drives global rider personalization and agentic AI at Uber after building large-scale ML systems at Twitter/X, Meta, and Faire. Handpicked for Google's I/O keynote, she serves on Google's Developer Advisory Board, teaches on LinkedIn Learning, and advises Silicon Valley startups and enterprises."
 
-medium_bio_150: "14-time award-winning AI Tech Lead and 'Sculpting Data for ML' co-author Jigyasa Grover drives global rider personalization and org-wide agentic AI at Uber in San Francisco after building large-scale ML systems at Twitter/X, Meta, and Faire. Handpicked by Google for its I/O keynote and Gemini launch, she serves on Google's Developer Advisory Board while advising Silicon Valley startups, enterprises, and venture funds. Through LinkedIn Learning and corporate workshops for teams at Morgan Stanley, FedEx, Accenture, and SVSG, she has trained tens of thousands of engineers and leaders worldwide, and her book is assigned at Cornell Tech. A UC San Diego alumna, Max Planck research fellow, and Google Developer Expert, Jigyasa has been featured in Forbes, Business Insider, Communications of the ACM, and VentureBeat, spoken on 200+ stages across 21+ countries including Harvard and the United Nations, and made open-source contributions across Hugging Face, Apache, FOSSASIA, and the Python Software Foundation."
+medium_bio_150: "14-time award-winning AI Tech Lead and 'Sculpting Data for ML' co-author Jigyasa Grover drives global Product Selector Ranking and org-wide agentic AI at Uber in San Francisco after building large-scale ML systems at Twitter/X, Meta, and Faire. Handpicked by Google for its I/O keynote and Gemini launch, she serves on Google's Developer Advisory Board while advising Silicon Valley startups, enterprises, and venture funds via Afterdays. Through LinkedIn Learning (45,000+ learners) and corporate programs, including partnering with Andrew Ng's AI Aspire via Afterdays to lead a 2-week in-person NYC engineering bootcamp at Morgan Stanley alongside FedEx, Accenture, Roblox, and SVSG, she trains engineers and leaders worldwide, and her book is assigned at Cornell Tech. A UC San Diego alumna, Max Planck research fellow, and Google Developer Expert, she has spoken on 200+ stages across 21 countries and contributed across Hugging Face, Apache, FOSSASIA, and Python."
 
 full_bio: |-
-  14-time award-winning AI Tech Lead and 'Sculpting Data for ML' co-author Jigyasa Grover drives global rider personalization and org-wide agentic AI at Uber in San Francisco after building large-scale ML systems at Twitter/X, Meta, and Faire. Handpicked by Google for its I/O keynote and Gemini launch, she serves on Google's Developer Advisory Board while advising Silicon Valley startups, enterprises, and venture funds on production machine learning and AI strategy.
+  14-time award-winning AI Tech Lead and 'Sculpting Data for ML' co-author Jigyasa Grover drives global Product Selector Ranking and org-wide agentic AI at Uber in San Francisco after building large-scale ML systems at Twitter/X, Meta, and Faire. Handpicked by Google for its I/O keynote and Gemini launch, she serves on Google's Developer Advisory Board while advising Silicon Valley startups, enterprises, and venture funds on production machine learning and AI strategy through her independent practice, Afterdays.
 
-  As a LinkedIn Learning instructor and corporate AI educator for engineering teams at Morgan Stanley, FedEx, Accenture, and SVSG, Jigyasa has trained tens of thousands of engineers and leaders worldwide on production ML and agentic AI systems, while her book is assigned at Cornell Tech. A Google Developer Expert, Women Techmakers Ambassador, and World Economic Forum Global Shaper, she has been featured in Forbes, Business Insider, Communications of the ACM, VentureBeat, Observer, and MIT Sloan Management Review with BCG, and has spoken on 200+ stages across 21+ countries, including Harvard University, the United Nations, and Linux Foundation summits.
+  As a LinkedIn Learning instructor (45,000+ learners, 22,000+ bookmarks) and corporate AI educator, Jigyasa partnered with Andrew Ng's AI Aspire via Afterdays to lead a 2-week in-person Production GenAI Engineering Bootcamp for Morgan Stanley in New York City, alongside delivering enterprise programs with FedEx, Accenture, Roblox, CommonSpirit Health, Interview Kickstart, and SVSG, while her book is assigned at Cornell Tech. A Google Developer Expert, Women Techmakers Ambassador, and World Economic Forum Global Shaper, she has been featured in Forbes, Business Insider, Communications of the ACM, VentureBeat, Observer, and MIT Sloan Management Review with BCG, and has spoken on 200+ stages across 21 countries, including Harvard University, the United Nations, and Linux Foundation summits.
 
   The UC San Diego alumna and Cornell, Maryland, Max Planck research fellow has earned competitive grants from the Canadian, Norwegian, and French governments, the Linux Foundation, and leading technology organizations. A GitHub Arctic Code Vault contributor with open-source contributions across Hugging Face, Apache, FOSSASIA, and the Python Software Foundation, Jigyasa mentors next-generation builders through the Google.org AI for Science Accelerator while helping shape responsible AI governance across global industry and academic boards.
 
@@ -35,8 +35,8 @@ metrics:
     detail: "Google I/O Keynote, Cloud Next, OSS Summit, UN & Harvard"
   - value: "50K+"
     label: "Engineers & Leaders Trained"
-    short_detail: "LinkedIn Learning · Morgan Stanley · FedEx"
-    detail: "LinkedIn Learning (45K+), Morgan Stanley, FedEx, Accenture & Roblox"
+    short_detail: "LinkedIn Learning · Morgan Stanley · AI Aspire"
+    detail: "LinkedIn Learning (45K+), Morgan Stanley × AI Aspire, FedEx, Accenture & Roblox"
   - value: "30+"
     label: "Advisory & Consulting Orgs"
     short_detail: "Google gDAB · Startups · Venture Funds"
@@ -100,6 +100,7 @@ same_as:
   - "https://www.passionfroot.me/jigyasa-grover"
   - "https://naano.com/creators/jigyasa-grover"
   - "https://8x.business/p/b623ba2ed48544748601a75a3569c6ee"
+  - "https://www.lenovo.com/creator/member/KOVKBMEnx6"
   - "https://jigyasagrover.wordpress.com/"
   - "https://medium.com/@jigyasagrover"
   - "https://dev.to/jigyasagrover"
@@ -140,17 +141,18 @@ career:
     location: "San Francisco, CA"
     summary: "End-to-end technical lead (directing 3 ML Engineers and 1 Data Engineer) for global Product Selector Ranking serving ~750M to 950M daily requests across 500+ cities, plus org-wide agentic ML tooling."
     highlights:
-      - "Architected a shared-bottom DCNv2 Mixture-of-Experts (MoE) and parallel product tower ranking architecture, achieving 2× GPU utilization (44% → 98%) and cutting 8× NVIDIA A100 training time from 42.4h to 15.6h alongside multi-GPU B200 scaling."
-      - "Co-designed a Pareto-optimal (MGDA + Frank-Wolfe) T5 (Text-to-Text Transfer Transformer) sequential cross-vertical user representation foundation model across Rides and Eats."
-      - "Built three 0→1 internal agentic developer systems: an AI-Assisted On-Call Triage & Causal Alert-Clustering Platform, an LLM-Powered Ranking Explainer Agent with automated reward-signal graders, and a Dynamic Experiment Config Automator."
+      - "Architected a shared-bottom DCNv2 Mixture-of-Experts (MoE) and parallel product tower ranking architecture with PCGrad and dual-branch DIN/BST user-sequence transformers, achieving 2× GPU utilization (44% → 98%, 1 of 8 exemplar teams org-wide) and cutting 8× NVIDIA A100 training time from 42.4h to 15.6h alongside 16× A100 (~36h → ~15h weekly retrain) and multi-GPU B200 scaling."
+      - "Uncovered and resolved four silent production ML infrastructure defects (including a 32-bit string-indexer overflow >2^31 rows), redesigned precision@k statistical detectors (cutting false alarms 15.8% → 5.3% and lifting detection 38.1% → 85.7%, SNR 2.4× → 16.3×), and co-designed a Pareto-optimal (MGDA + Frank-Wolfe) T5 (Text-to-Text Transfer Transformer) cross-vertical user representation foundation model."
+      - "Built three 0→1 internal agentic developer systems: an AI-Assisted On-Call Triage & Causal Alert-Clustering Platform (14 parallel telemetry/lineage connectors, >15 min → ~3 min warm publish, 80%+ lower LLM cost, 951/951 backtested match), an LLM-Powered Ranking Explainer Agent (80–90% investigation automation), and a Dynamic Experiment Config Automator."
   - role: "Principal AI Strategist, Educator & Advisor"
     org: "Afterdays"
     period: "2015 – Present"
     location: "San Francisco Bay Area"
-    summary: "11-year independent AI advisory, corporate education, developer content, and global keynote practice partnering with 30+ enterprises, AI startups, and venture funds."
+    summary: "11-year independent AI advisory, corporate education, B2B developer GTM content, and global keynote practice partnering with 30+ enterprises, AI startups, and venture funds."
     highlights:
       - "Advised and consulted across Google, Meta, Apple, Microsoft, Anthropic, Amazon Fresh, Spotify, Adobe, Grammarly, Figma, Atlassian, Coinbase, Remitly, Superhuman, Windsurf, Base44, HP, Southwest Airlines, Neutrogena, Eero, Innodata, Diem AI, Bezoku AI, Okareo, Optica Labs AI, BackOps AI, Founders Circle Capital, Capital Hill Ventures, Preston-Werner Ventures, and Fusion Hill."
-      - "Delivered hands-on AI architecture and agentic engineering programs reaching 50,000+ engineers and leaders across LinkedIn Learning, Morgan Stanley, FedEx, Accenture, Roblox, Silicon Valley Security Group, AI Aspire, CommonSpirit Health, Interview Kickstart, and 200+ stages in 21 countries."
+      - "Partnered with Andrew Ng's AI Aspire to lead a 2-week in-person Production GenAI Engineering Bootcamp in New York City for Morgan Stanley (pod-based workflow automation across ACLs, P99 latency, deterministic guardrails, and evals), reaching 50,000+ engineers and leaders across LinkedIn Learning (45K+ learners), FedEx (via Udacity), Accenture, Roblox, CommonSpirit Health, Interview Kickstart, CreativePro, SVSG, and 200+ stages in 21 countries."
+      - "Executed code-backed B2B developer GTM and launch campaigns across 29+ AI labs, hyperscalers, and DevTools including Google, Google DeepMind, Google Cloud, Adobe, Fireflies.ai, Qodo, Parallel Web Systems, ChatAndBuild, SenseLab (a16z Speedrun), Opaque Systems, Pensieve, Guidde, and Appsmith."
   - role: "Lead Engineer, AI & Research"
     org: "Bordo AI"
     period: "Jan 2024 – Mar 2025"
@@ -233,14 +235,17 @@ ecosystem_roles:
     links:
       - label: "Google.org AI for Science"
         url: "https://www.google.org/impact-challenges/ai-science/"
-  - role: "Principal AI Strategist & Startup Advisor"
+  - role: "Principal AI Strategist, Enterprise Educator & Startup Advisor"
     org: "Afterdays (Independent Practice · 2015–Present)"
     status: "Active"
-    detail: "Consulted and advised 30+ teams across Google, Meta, Apple, Microsoft, Anthropic, Amazon Fresh, Spotify, Adobe, Grammarly, Figma, Atlassian, Coinbase, Remitly, Superhuman, Windsurf, Base44, HP, Southwest Airlines, Neutrogena, Eero, Innodata, Diem AI, Bezoku AI, Okareo, Optica Labs AI, BackOps AI, Founders Circle Capital, Capital Hill Ventures, Preston-Werner Ventures, and Fusion Hill."
+    detail: "Partnered with Andrew Ng's AI Aspire on enterprise GenAI engineering bootcamps (including a 2-week in-person NYC pod bootcamp at Morgan Stanley) and consulted or advised 30+ teams across Google, Meta, Apple, Microsoft, Anthropic, Amazon Fresh, Spotify, Adobe, Grammarly, Figma, Atlassian, Coinbase, Remitly, Superhuman, Windsurf, Base44, HP, Southwest Airlines, Neutrogena, Eero, Innodata, Diem AI, Bezoku AI, Okareo, Optica Labs AI, BackOps AI, Founders Circle Capital, Capital Hill Ventures, Preston-Werner Ventures, and Fusion Hill."
+    links:
+      - label: "Afterdays × AI Aspire"
+        url: "https://www.linkedin.com/feed/update/urn:li:activity:7523121887259029504/"
   - role: "Governance & Industry Advisory Boards"
     org: "Global Policy, Data & Academic Institutions"
     status: "Active"
-    detail: "AI Assurance Council, World Economic Forum Global Shapers (Palo Alto), World Summit AI Americas Ambassador, Super Week 2026 Board (Pre-Super Bowl STEAM & Sports Innovation), Corinium Global Intelligence (Business of Data Global Advisory Board), VigiTrust Global Advisory Board, AI Forum (London), Pacelearn Advisory Council, Noēsis Collaborative / HumanConnections.AI, Goanna Collective, MLconf Data Insiders, and Las Positas College Computer Studies Board."
+    detail: "AI Assurance Council, World Economic Forum Global Shapers (Palo Alto), World Summit AI Global AI Ambassador, Super Week 2026 Board (Pre-Super Bowl STEAM & Sports Innovation), Corinium Global Intelligence (Business of Data Global Advisory Board), VigiTrust Global Advisory Board, AI Forum (London), Pacelearn Advisory Council, Noēsis Collaborative / HumanConnections.AI, Goanna Collective, Lenovo Creator Community, Executive Keynotes Roster, MLconf Data Insiders, and Las Positas College Computer Studies Board."
     links:
       - label: "Corinium Advisory Board"
         url: "https://www.coriniumintelligence.com/global-advisory-board"

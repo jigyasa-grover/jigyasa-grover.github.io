@@ -36,6 +36,7 @@
     var cleanPath = rawPath;
     var cleanLocation = window.location.href;
     var is404Page = {{ page.url == "/404.html" | jsonify }};
+    {% if page.url == "/404.html" %}var is404Page = true;{% else %}var is404Page = false;{% endif %}
 
     if (!is404Page) {
       try {

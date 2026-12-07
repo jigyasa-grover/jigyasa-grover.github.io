@@ -5,7 +5,7 @@
   <details class="faq-item" {% if forloop.first %}open{% endif %}>
     <summary>{{ item.q }}</summary>
     <div class="faq-item__answer">
-      <p>{{ item.a }}</p>
+      {{ item.a | markdownify }}
     </div>
   </details>
   {% endfor %}

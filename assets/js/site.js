@@ -93,7 +93,10 @@
       }
       if (typeof HTMLDialogElement !== "undefined" && !img.closest("a")) {
         img.setAttribute("data-zoomable", "true");
+        img.setAttribute("role", "button");
+        img.setAttribute("aria-haspopup", "dialog");
         img.setAttribute("tabindex", "0");
+        img.setAttribute("aria-label", (img.getAttribute("alt") || "Image") + " (click or press Enter to enlarge)");
         var openZoom = function () {
           var dlg = ensureLightbox();
           lightboxImg.src = img.currentSrc || img.src;

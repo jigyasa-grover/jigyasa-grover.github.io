@@ -989,7 +989,9 @@ brand_partners:
   - "Fireflies.ai"
   - "Qodo"
   - "Parallel Web Systems"
+  - "ChatAndBuild"
   - "SenseLab (a16z Speedrun)"
+  - "AI Aspire"
   - "Opaque Systems"
   - "Pensieve"
   - "Guidde"
@@ -1079,6 +1081,20 @@ brand_partner_logos:
     height: 36
     proof_label: "Read Thread ↗"
     url: "https://x.com/jigyasa_grover/status/2115293448869753316"
+  - name: "ChatAndBuild"
+    category: "Agentic Memory Series"
+    logo: "/assets/images/brands/chatandbuild.svg"
+    width: 164
+    height: 36
+    proof_label: "4-Part Series ↗"
+    url: "https://lnkd.in/p/gU5dYmyx"
+  - name: "AI Aspire"
+    category: "Afterdays Training Partner"
+    logo: "/assets/images/brands/ai-aspire.svg"
+    width: 128
+    height: 36
+    proof_label: "NYC Bootcamp ↗"
+    url: "https://www.linkedin.com/feed/update/urn:li:activity:7523121887259029504/"
   - name: "SenseLab (a16z Speedrun)"
     category: "Multi-Agent Memory"
     logo: "/assets/images/brands/senselab.svg"
@@ -1392,6 +1408,10 @@ home_ecosystem_tiers:
       - name: "Morgan Stanley"
         logo: "/assets/images/brands/morgan-stanley.svg"
         width: 156
+        height: 36
+      - name: "AI Aspire"
+        logo: "/assets/images/brands/ai-aspire.svg"
+        width: 128
         height: 36
       - name: "FedEx"
         logo: "/assets/images/brands/fedex.svg"

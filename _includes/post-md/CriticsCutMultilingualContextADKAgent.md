@@ -169,6 +169,16 @@ Intelligent agents must also be:
 
 Google ADK provides a strong foundation to build such systems. This project illustrates the capabilities achievable with just a few lines of code. Future expansions could include voice-based or mobile integrations, feasible with ADK’s modular framework.
 
+## Production Evolution & Related Reading
+
+Since publishing this initial Gemini 2.0 + Google ADK prototype, the exact same pre-response guardrail patterns have scaled cleanly into production agentic workflows:
+
+- **Privacy & PII Engineering:** Explore how deterministic Presidio PII redaction fits into a broader defense-in-depth strategy alongside [Privacy-Preserving Machine Learning](https://jigyasa-grover.github.io/PrivacyPreservingML1/) and [Differential Privacy in ML](https://jigyasa-grover.github.io/DifferentialPrivacy/).
+
+- **Automated Agent Evaluation at Scale:** For moving from ad-hoc post-generation checks to golden datasets, trajectory assertions, and CI/CD Pass@k suites, see my LinkedIn Learning courses [*Building Agents with Google ADK* and *Evaluating AI Agents with Google ADK*](https://jigyasa-grover.github.io/teaching/).
+
+- **Multi-Agent Production Patterns:** See how bounded state machines and structured evaluation loops extend this blueprint in [Startup on a Shoestring (Multi-Agent Google ADK)](https://jigyasa-grover.github.io/StartupOnAShoestring/) and [Evaluating LLMs with Vertex AI LLM Comparator](https://jigyasa-grover.github.io/SmarterThanA5thGrader-LLMComparatorOnGoogleVertexAI/).
+
 >
 > Hope you enjoyed this piece, check out the entire code on [github](https://github.com/jigyasa-grover/critics-cut) 🎓
 

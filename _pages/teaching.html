@@ -9,7 +9,7 @@ hero_cta_url: "/work-with-me/?topic=Corporate%20AI%20Training#contact"
 seo_title: "Jigyasa Grover AI Courses & Corporate Workshops (45K+)"
 description: "Take Jigyasa Grover's 4 LinkedIn Learning AI courses (Google ADK, Responsible AI, Architecture; 45K+ learners, 4.6–4.8★) or book custom enterprise workshops."
 faq_key: "teaching"
-last_modified_at: 2026-12-06
+last_modified_at: 2026-12-07
 permalink: /teaching/
 redirect_from:
 - /workshops/
@@ -38,6 +38,25 @@ redirect_from:
       {% endfor %}
     </div>
   </div>
+
+  {% if cdata.featured_bootcamp %}
+  <div class="bundle-callout mb-lg" aria-labelledby="featured-bootcamp-heading">
+    <div>
+      <div class="eyebrow mb-xs">{{ cdata.featured_bootcamp.eyebrow }}</div>
+      <h3 id="featured-bootcamp-heading" class="bundle-callout__title">{{ cdata.featured_bootcamp.title }}</h3>
+      <p class="bundle-callout__desc mb-sm">{{ cdata.featured_bootcamp.summary }}</p>
+      <div class="tag-row mb-0">
+        {% for tag in cdata.featured_bootcamp.tags %}
+        <span class="mono-tag">{{ tag }}</span>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="btn-group">
+      <a class="btn btn--secondary btn--compact" href="{{ cdata.featured_bootcamp.proof_url }}" target="_blank" rel="noopener">{{ cdata.featured_bootcamp.proof_label }}</a>
+      <a class="btn btn--accent btn--compact" href="/work-with-me/?topic=Corporate%20AI%20Training#contact">Scope a Pod Bootcamp →</a>
+    </div>
+  </div>
+  {% endif %}
 
   <div class="mode-strip mb-lg" aria-label="Team engagement formats">
     {% for mode in cdata.engagement_modes %}
@@ -131,7 +150,7 @@ redirect_from:
     <div>
       <div class="eyebrow">On-Demand Curriculum · {{ cdata.total_learners }} Learners · {{ cdata.total_bookmarks }} Bookmarks · {{ cdata.total_likes }} Likes · {{ cdata.avg_rating }} ({{
         cdata.total_ratings }} Ratings)</div>
-      <h2 id="courses-catalog-heading">LinkedIn Learning &amp; Udacity Courses</h2>
+      <h2 id="courses-catalog-heading">LinkedIn Learning Courses &amp; Enterprise Curricula</h2>
     </div>
     <div class="btn-group">
       <a class="btn btn--secondary btn--compact" href="https://www.youtube.com/shorts/WMSSAYHlMYo" target="_blank"

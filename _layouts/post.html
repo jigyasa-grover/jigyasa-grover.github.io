@@ -3,7 +3,8 @@ layout: default
 ---
 {% assign meta = site.data.posts_meta[page.url] %}
 {% assign words = content | strip_html | number_of_words %}
-{% assign read_mins = words | divided_by: 210 | plus: 1 %}
+{% assign calc_mins = words | divided_by: 210 | plus: 1 %}
+{% assign read_mins = page.prose_read_mins | default: calc_mins %}
 {% assign canonical_url = site.url | append: page.url %}
 
 <article class="post-shell">
@@ -25,19 +26,13 @@ layout: default
         {% endif %}
         {% if page.url == "/archive/" %}
           <span>Complete Early Open-Source &amp; GSoC Archive (2015–2017)</span>
-        {% elsif post_cat == "Open Source & Python" %}
-          <div class="reader-flywheel__eyebrow">AI Ecosystems, Keynotes &amp; Enterprise Advisory</div>
-          <div class="reader-flywheel__title">Navigating AI-era engineering workflows, developer adoption, or conference keynotes?</div>
-          <p class="reader-flywheel__desc">
-            Invite Jigyasa for an engineering keynote, book a 1:1 architecture or DevTools GTM consultation, or bring a hands-on agentic AI workshop to your organization.
-          </p>
-          <div class="btn-group">
-            <a class="btn btn--primary btn--compact" href="/speaking/">Keynotes &amp; Panels →</a>
-            <a class="btn btn--secondary btn--compact" href="/advisory/">Enterprise &amp; Startup Advisory →</a>
-            <a class="btn btn--secondary btn--compact" href="/teaching/">Team AI Workshops →</a>
-          </div>
         {% else %}
           <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+          {% assign pub_day = page.date | date: "%Y-%m-%d" %}
+          {% assign mod_day = page.last_modified_at | date: "%Y-%m-%d" %}
+          {% if page.last_modified_at and mod_day != pub_day %}
+            <span>Updated <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{{ page.last_modified_at | date: "%b %-d, %Y" }}</time></span>
+          {% endif %}
           <span>{{ read_mins }} min read</span>
           <span>By <a class="link-inherit" href="/about" rel="author">Jigyasa Grover</a></span>
         {% endif %}
@@ -106,7 +101,7 @@ layout: default
           <details class="faq-item" {% if forloop.first %}open{% endif %}>
             <summary>{{ item.q }}</summary>
             <div class="faq-item__answer">
-              <p>{{ item.a }}</p>
+              {{ item.a | markdownify }}
             </div>
           </details>
           {% endfor %}

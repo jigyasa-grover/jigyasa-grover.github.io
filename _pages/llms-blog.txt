@@ -3,7 +3,7 @@ layout: null
 permalink: /blog/llms.txt
 sitemap: false
 ---
-# Jigyasa Grover — Technical AI & ML Blog (Section Index)
+# Jigyasa Grover — Technical Writing & AI Engineering Blog (Section Index)
 
 > 36 indexed production AI, open source, Cloud TPU optimization, DevTools GTM, Google ADK, LLM evaluation, ranking, and data-centric ML essays (all with full-text Markdown twins).
 

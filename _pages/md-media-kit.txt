@@ -7,7 +7,7 @@ sitemap: false
 title: "Creator Media Kit, VIP Events & Hardware PR — Jigyasa Grover"
 description: "San Francisco Bay Area VIP AI events, embargoed hardware and AI device PR reviews, API/compute credits, conference Creator-in-Residence packages, and verified audience demographics."
 canonical: "https://jigyasa-grover.github.io/media-kit/"
-last-updated: "2026-12-06"
+last-updated: "2026-12-07"
 ---
 
 # Creator Media Kit, VIP Events & Hardware PR — Jigyasa Grover

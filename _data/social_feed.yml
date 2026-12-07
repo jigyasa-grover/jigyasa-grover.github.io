@@ -22,6 +22,31 @@ channels:
 
 posts:
   - platform: "linkedin"
+    platform_label: "LinkedIn Series"
+    handle: "in/jigyasa-grover"
+    date: "Nov 2026"
+    sponsored: true
+    partner: "ChatAndBuild"
+    badge: "Living Brain · 4-Part Launch Series"
+    contexts: ["partnerships", "highlights"]
+    excerpt: "Why agent intelligence still resets every time you switch models or harnesses, and how ChatAndBuild's Living Brain compiles policy-governed, source-linked memory across Claude, ChatGPT, Cursor, and Codex via MCP."
+    tag: "#LivingBrainPartner · #ad"
+    cta: "Read on LinkedIn"
+    url: "https://lnkd.in/p/gU5dYmyx"
+
+  - platform: "linkedin"
+    platform_label: "LinkedIn"
+    handle: "in/jigyasa-grover"
+    date: "Nov 2026"
+    sponsored: false
+    badge: "Afterdays × AI Aspire · NYC Bootcamp"
+    contexts: ["highlights", "home"]
+    excerpt: "Full-circle milestone: Afterdays partnered with Andrew Ng's AI Aspire to lead a 2-week in-person Production GenAI Engineering Bootcamp for Morgan Stanley teams in New York City."
+    tag: "Afterdays × AI Aspire"
+    cta: "Read on LinkedIn"
+    url: "https://www.linkedin.com/feed/update/urn:li:activity:7523121887259029504/"
+
+  - platform: "linkedin"
     platform_label: "LinkedIn Carousel"
     handle: "in/jigyasa-grover"
     date: "Nov 2026"

@@ -7,9 +7,9 @@ gtm_positioning:
     - "~320K annual LinkedIn impressions (+71% YoY, 72% out-of-network), ~170K unique members reached (15,000+ followers, +120% YoY; 2.6% recent ER; 2.0%–3.6% sponsored launch ER)"
     - "Top 10 follower companies: Google (4%), Google DeepMind (1%), LinkedIn (1%), Microsoft (1%), Meta (1%), AWS, Amazon, NVIDIA, OpenAI, and Apple"
     - "76+ public GitHub repositories & 245+ external upstream PRs & issues (including a merged Hugging Face peft Cloud TPU fix)"
-    - "35+ SEO & GEO-indexed technical deep-dive essays"
-    - "28+ AI lab, hyperscaler, DevTools & media brand partners (LinkedIn Creator Marketplace & Thought Leader Ads supported)"
-    - "30+ AI startups, enterprises & VCs advised via Afterdays (including Anthropic & Google gDAB)"
+    - "36 SEO & GEO-indexed technical deep-dive essays"
+    - "30+ AI lab, hyperscaler, DevTools & media brand partners (LinkedIn Creator Marketplace & Thought Leader Ads supported)"
+    - "30+ AI startups, enterprises & VCs advised via Afterdays (plus Afterdays × Andrew Ng's AI Aspire corporate bootcamps)"
   gtm_motions:
     - number: "01"
       kicker: "Full-Funnel Launch"
@@ -50,6 +50,12 @@ gtm_positioning:
     - partner: "Fireflies.ai"
       campaign: "Voice and meeting intelligence AI workflow launch spotlight"
       url: "https://x.com/jigyasa_grover/status/2120834106783306142"
+    - partner: "ChatAndBuild (Living Brain)"
+      campaign: "4-part B2B launch series on model-agnostic MCP and SDK persistent agent memory"
+      url: "https://lnkd.in/p/gU5dYmyx"
+    - partner: "SenseLab (Sensei & Speedrun)"
+      campaign: "Multi-channel LinkedIn and X launch breakdowns on continual multi-agent memory"
+      url: "https://www.linkedin.com/feed/update/urn:li:share:7531053658248019968"
 
 surfaces:
   - number: "01"
@@ -234,10 +240,6 @@ creator_kit:
     - label: "Independent Personal Capacity"
       detail: "All creator reviews, event appearances, and brand partnerships are conducted independently in Jigyasa's personal capacity, separate from her employer and unpaid community roles (Google gDAB / GDE)."
   event_briefing_calendar:
-    - window: "Dec 2026"
-      event: "API Days Paris"
-      location: "Paris, France"
-      status: "Confirmed Speaker · Open for Press Briefings & Collabs"
     - window: "Jan 2027"
       event: "CES 2027"
       location: "Las Vegas, NV"

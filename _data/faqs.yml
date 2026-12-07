@@ -30,7 +30,7 @@ speaking:
 
 teaching:
   - q: "What organizations has Jigyasa delivered corporate AI training with?"
-    a: "She has trained 45,000+ learners on LinkedIn Learning (22K+ bookmarks, 1.6K+ likes, 540+ shares, 185+ ratings) and delivered corporate AI training and workshops with LinkedIn Learning, Morgan Stanley, FedEx, Accenture, Roblox, Silicon Valley Security Group, AI Aspire, CommonSpirit Health, Interview Kickstart, and Udacity."
+    a: "She has trained 45,000+ learners on LinkedIn Learning (22K+ bookmarks, 1.6K+ likes, 540+ shares, 185+ ratings) and delivered corporate AI training and engineering bootcamps with Morgan Stanley (a 2-week in-person NYC pod-based bootcamp via Afterdays × Andrew Ng's AI Aspire), FedEx (via Udacity), Accenture, Roblox, CommonSpirit Health, Interview Kickstart, CreativePro, and Silicon Valley Security Group."
   - q: "Should our engineering team take self-paced Google ADK courses or book a live corporate AI workshop?"
     a: "Many teams combine both: engineers build individual foundations asynchronously via Jigyasa's two LinkedIn Learning Google ADK courses (~30K learners across Building Agents with Google ADK and Evaluating AI Agents with Google ADK), then bring her in for a private half-day or full-day live workshop customized to their internal APIs, PII/security guardrails, and CI/CD Pass@k evaluation harness."
   - q: "Can workshops be tailored to our internal stack and L&D budget?"

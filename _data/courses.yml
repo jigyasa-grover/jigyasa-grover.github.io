@@ -9,15 +9,15 @@ total_ratings: "185+"
 training_clients:
   - "LinkedIn Learning"
   - "Morgan Stanley"
+  - "AI Aspire"
   - "FedEx"
   - "Accenture"
   - "Roblox"
   - "CommonSpirit Health"
   - "Udacity"
+  - "Interview Kickstart"
   - "CreativePro"
   - "Silicon Valley Security Group"
-  - "AI Aspire"
-  - "Interview Kickstart"
 
 training_client_logos:
   - name: "LinkedIn Learning"
@@ -27,6 +27,10 @@ training_client_logos:
   - name: "Morgan Stanley"
     logo: "/assets/images/brands/morgan-stanley.svg"
     width: 156
+    height: 36
+  - name: "AI Aspire"
+    logo: "/assets/images/brands/ai-aspire.svg"
+    width: 128
     height: 36
   - name: "FedEx"
     logo: "/assets/images/brands/fedex.svg"
@@ -48,6 +52,10 @@ training_client_logos:
     logo: "/assets/images/brands/udacity.svg"
     width: 112
     height: 36
+  - name: "Interview Kickstart"
+    logo: "/assets/images/brands/interview-kickstart.svg"
+    width: 186
+    height: 36
   - name: "CreativePro"
     logo: "/assets/images/brands/creativepro.svg"
     width: 152
@@ -56,14 +64,18 @@ training_client_logos:
     logo: "/assets/images/brands/svsg.svg"
     width: 96
     height: 36
-  - name: "AI Aspire"
-    logo: "/assets/images/brands/ai-aspire.svg"
-    width: 128
-    height: 36
-  - name: "Interview Kickstart"
-    logo: "/assets/images/brands/interview-kickstart.svg"
-    width: 186
-    height: 36
+
+featured_bootcamp:
+  eyebrow: "Featured Enterprise Delivery · Afterdays × AI Aspire (Founded by Andrew Ng)"
+  title: "Morgan Stanley 2-Week In-Person Production GenAI Engineering Bootcamp (New York City)"
+  summary: "Through Afterdays' partnership with Andrew Ng's AI Aspire, led a two-week in-person engineering bootcamp in New York City (Nov 2026) training Morgan Stanley engineering pods to automate live internal workflows (morning architectural instruction paired with post-lunch project builds) anchored on four prototype-to-production pillars: query-level data permissions (ACLs before retrieval), P99 tail latency under load, deterministic guardrails outside system prompts, and ground-truth evaluations before fine-tuning."
+  tags:
+    - "Afterdays × AI Aspire"
+    - "2-Week NYC Pod Bootcamp"
+    - "Query-Level ACLs & P99 Latency"
+    - "Deterministic Guardrails & Evals"
+  proof_label: "View Partnership Post ↗"
+  proof_url: "https://www.linkedin.com/feed/update/urn:li:activity:7523121887259029504/"
 
 courses:
   - title: "Evaluating AI Agents with Google ADK"
@@ -139,6 +151,19 @@ courses:
       - "Responsible AI"
       - "Privacy & Red-Teaming"
       - "GenAIOps"
+
+  - title: "Production GenAI Engineering Pod Bootcamp (Morgan Stanley NYC)"
+    provider: "Afterdays × AI Aspire (Andrew Ng)"
+    year: "2026"
+    updated: "2026-11-15"
+    learners: "2-Week In-Person NYC Cohort"
+    level: "Enterprise Engineering"
+    url: "https://www.linkedin.com/feed/update/urn:li:activity:7523121887259029504/"
+    summary: "Two-week in-person pod-based engineering bootcamp in New York City automating enterprise workflows across query-level ACLs, P99 latency, deterministic guardrails, and ground-truth evaluations."
+    topics:
+      - "Afterdays × AI Aspire"
+      - "Enterprise GenAI"
+      - "ACLs, Guardrails & Evals"
 
   - title: "Cloud Platform Engineering & Production AI (Enterprise Curriculum)"
     provider: "Udacity × FedEx"

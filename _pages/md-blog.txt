@@ -4,13 +4,13 @@ permalink: /blog.md
 sitemap: false
 ---
 ---
-title: "Technical AI & ML Engineering Blog — Jigyasa Grover"
+title: "Technical Writing & AI Engineering Blog — Jigyasa Grover"
 description: "36 indexed AI engineering and open-source essays covering Cloud TPU optimization, DevTools GTM, Google ADK, LLM evaluation, ranking, and data-centric ML, all with full Markdown twins."
 canonical: "https://jigyasa-grover.github.io/blog/"
-last-updated: "2026-12-01"
+last-updated: "2026-12-06"
 ---
 
-# Technical AI & ML Engineering Blog — Jigyasa Grover
+# Technical Writing & AI Engineering Blog — Jigyasa Grover
 
 - **Articles JSON API:** https://jigyasa-grover.github.io/api/v1/articles.json
 - **RSS / Atom Feed:** https://jigyasa-grover.github.io/feed.xml

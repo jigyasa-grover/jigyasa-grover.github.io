@@ -5,7 +5,7 @@ sitemap: false
 ---
 # Jigyasa Grover — Corporate AI Training & Courses (Section Index)
 
-> Live corporate AI workshops (Morgan Stanley, FedEx, Accenture, Roblox, CommonSpirit Health), sponsor-funded SMB and SF Bay Area community programs, and 4 LinkedIn Learning courses (45K+ learners).
+> Live corporate AI workshops & multi-week engineering bootcamps (including Morgan Stanley 2-week NYC pod bootcamp via Afterdays × Andrew Ng's AI Aspire, FedEx via Udacity, Accenture, Roblox, CommonSpirit Health), sponsor-funded SMB and SF Bay Area community programs, and 4 LinkedIn Learning courses (45K+ learners).
 
 - [Corporate Training & Courses (HTML)](https://jigyasa-grover.github.io/teaching/) · [Teaching (Markdown)](https://jigyasa-grover.github.io/teaching.md)
 - [Courses JSON API](https://jigyasa-grover.github.io/api/v1/courses.json)

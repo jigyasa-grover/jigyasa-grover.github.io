@@ -4,6 +4,7 @@ type: blog
 title: Critic’s Cut 🎥 Powering Multilingual, Context-Aware Movie Reviews with ADK & Gemini 2.0
 comments: true
 mathjax: false
+last_modified_at: 2026-12-07
 redirect_from:
   - /CriticsCutBuildingASafeMultilingualMovieReviewAgentUsingGoogleADKGemini/
   - /blog/critics-cut-adk-gemini/
@@ -153,6 +154,13 @@ movie_review_agent = Agent(
 </ul>
 <p>Google ADK provides a strong foundation to build such systems. This project illustrates the capabilities achievable with just a few lines of code. Future expansions could include voice-based or mobile integrations, feasible with ADK’s modular framework.</p>
 
+<h2 class="wp-block-heading">Production Evolution &amp; Related Reading</h2>
+<p>Since publishing this initial Gemini 2.0 + Google ADK prototype, the exact same pre-response guardrail patterns have scaled cleanly into production agentic workflows:</p>
+<ul>
+<li><strong>Privacy &amp; PII Engineering:</strong> Explore how deterministic Presidio PII redaction fits into a broader defense-in-depth strategy alongside <a href="/PrivacyPreservingML1/">Privacy-Preserving Machine Learning</a> and <a href="/DifferentialPrivacy/">Differential Privacy in ML</a>.</li>
+<li><strong>Automated Agent Evaluation at Scale:</strong> For moving from ad-hoc post-generation checks to golden datasets, trajectory assertions, and CI/CD Pass@k suites, see my LinkedIn Learning courses <a href="/teaching/"><em>Building Agents with Google ADK</em> and <em>Evaluating AI Agents with Google ADK</em></a>.</li>
+<li><strong>Multi-Agent Production Patterns:</strong> See how bounded state machines and structured evaluation loops extend this blueprint in <a href="/StartupOnAShoestring/">Startup on a Shoestring (Multi-Agent Google ADK)</a> and <a href="/SmarterThanA5thGrader-LLMComparatorOnGoogleVertexAI/">Evaluating LLMs with Vertex AI LLM Comparator</a>.</li>
+</ul>
 
 <br>
 <figure class="wp-block-pullquote"><blockquote><p>Hope you enjoyed this piece, check out the entire code on <a href="https://github.com/jigyasa-grover/critics-cut" target="_blank" rel="noreferrer noopener">github</a> 🎓</p></blockquote></figure>

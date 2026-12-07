@@ -73,11 +73,12 @@ signature_talks:
 
 appearances:
   - date: "Dec 2026"
+    start_date: "2026-12-01"
+    end_date: "2026-12-03"
     event: "API Days Paris"
     location: "Paris, France"
     role: "Speaker · Designing APIs for Agentic Systems"
     url: "https://www.apidays.global/events/paris"
-    status: "Upcoming"
   - date: "Oct 2026"
     event: "Codemotion Milan"
     location: "Milan, Italy"

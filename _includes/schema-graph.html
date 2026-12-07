@@ -219,7 +219,7 @@
       "agentInteractionStatistic": {
         "@type": "InteractionCounter",
         "interactionType": "https://schema.org/WriteAction",
-        "userInteractionCount": 91
+        "userInteractionCount": 93
       },
       "hasCredential": [
         {
@@ -351,7 +351,8 @@
     }
     {% if page.layout == "post" %},
     {% assign post_words = page.content | strip_html | number_of_words %}
-    {% assign post_mins = post_words | divided_by: 210 | plus: 1 %}
+    {% assign calc_post_mins = post_words | divided_by: 210 | plus: 1 %}
+    {% assign post_mins = page.prose_read_mins | default: calc_post_mins %}
     {
       "@type": "BlogPosting",
       "@id": {{ canonical_url | append: "#article" | jsonify }},
@@ -372,7 +373,15 @@
       "isPartOf": {
         "@id": "https://jigyasa-grover.github.io/#website"
       },
-      "image": {{ social_image | jsonify }},
+      "image": {
+        "@type": "ImageObject",
+        "url": {{ social_image | jsonify }}{% if is_default_og %},
+        "width": 1200,
+        "height": 630{% elsif og_dims %},
+        "width": {{ og_dims.width }},
+        "height": {{ og_dims.height }}{% endif %}{% if social_image_alt %},
+        "caption": {{ social_image_alt | jsonify }}{% endif %}
+      },
       "inLanguage": "en-US",
       "isAccessibleForFree": true,
       "speakable": {
@@ -383,9 +392,13 @@
       "keywords": {{ post_meta.tags | join: ", " | jsonify }},
       "articleSection": {{ post_meta.category | jsonify }},
       "about": [
-        {% for tag in post_meta.tags %}{"@type": "Thing", "name": {{ tag | jsonify }}}{% unless forloop.last %},{% endunless %}
-        {% endfor %}
+        {% if post_meta.entities %}{% for ent in post_meta.entities %}{"@type": {{ ent.type | default: "Thing" | jsonify }}, "name": {{ ent.name | jsonify }}{% if ent.sameAs %}, "sameAs": {{ ent.sameAs | jsonify }}{% endif %}}{% unless forloop.last %},{% endunless %}
+        {% endfor %}{% else %}{% for tag in post_meta.tags %}{"@type": "Thing", "name": {{ tag | jsonify }}}{% unless forloop.last %},{% endunless %}
+        {% endfor %}{% endif %}
       ]
+      {% endif %}
+      {% if post_meta and post_meta.citations %},
+      "citation": {{ post_meta.citations | jsonify }}
       {% endif %}
       {% if post_meta and post_meta.md_url %},
       "encoding": {
@@ -551,7 +564,7 @@
       "@type": "Blog",
       "@id": "https://jigyasa-grover.github.io/blog/#blog",
       "url": "https://jigyasa-grover.github.io/blog/",
-      "name": "Jigyasa Grover — AI Engineering Blog & Technical Journal",
+      "name": "Technical Writing & AI Engineering Blog — Jigyasa Grover",
       "description": {{ schema_desc | jsonify }},
       "inLanguage": "en-US",
       "webFeed": "https://jigyasa-grover.github.io/feed.xml",
@@ -746,23 +759,25 @@
       }
     },
     {% assign upcoming_stage = site.data.speaking.appearances | where: "status", "Upcoming" | first %}
-    {% if upcoming_stage %}
+    {% assign schema_stage = upcoming_stage | default: site.data.speaking.appearances.first %}
+    {% if schema_stage %}
     {
       "@type": "Event",
-      "@id": "https://jigyasa-grover.github.io/speaking/#upcoming-event",
-      "name": {{ upcoming_stage.event | jsonify }},
-      "description": {{ upcoming_stage.role | jsonify }},
-      "startDate": "2026-12-01",
+      "@id": "https://jigyasa-grover.github.io/speaking/{% if upcoming_stage %}#upcoming-event{% else %}#recent-event{% endif %}",
+      "name": {{ schema_stage.event | jsonify }},
+      "description": {{ schema_stage.role | jsonify }},
+      "startDate": {{ schema_stage.start_date | default: "2026-12-01" | jsonify }},
+      {% if schema_stage.end_date %}"endDate": {{ schema_stage.end_date | jsonify }},{% endif %}
       "eventStatus": "https://schema.org/EventScheduled",
       "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
       "location": {
         "@type": "Place",
-        "name": {{ upcoming_stage.location | jsonify }}
+        "name": {{ schema_stage.location | jsonify }}
       },
       "performer": {
         "@id": "https://jigyasa-grover.github.io/#person"
-      }{% if upcoming_stage.url %},
-      "url": {{ upcoming_stage.url | jsonify }}{% endif %}
+      }{% if schema_stage.url %},
+      "url": {{ schema_stage.url | jsonify }}{% endif %}
     },
     {% endif %}
     {
@@ -1075,7 +1090,7 @@
           "name": {{ item.q | jsonify }},
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": {{ item.a | jsonify }}
+            "text": {{ item.a | markdownify | strip_html | normalize_whitespace | replace: "&amp;", "&" | replace: "&lt;", "<" | replace: "&gt;", ">" | replace: "&quot;", '"' | replace: "&#39;", "'" | jsonify }}
           }
         }{% unless forloop.last %},{% endunless %}
         {% endfor %}
@@ -1092,7 +1107,7 @@
           "name": {{ item.q | jsonify }},
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": {{ item.a | jsonify }}
+            "text": {{ item.a | markdownify | strip_html | normalize_whitespace | replace: "&amp;", "&" | replace: "&lt;", "<" | replace: "&gt;", ">" | replace: "&quot;", '"' | replace: "&#39;", "'" | jsonify }}
           }
         }{% unless forloop.last %},{% endunless %}
         {% endfor %}
