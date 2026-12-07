@@ -354,7 +354,7 @@ Default-open pull request queues are not returning. Yet representation in open s
 
 ![Jigyasa Grover at the Women Who Code Bengaluru chapter inaugural event alongside Women Who Code leadership and community builders](https://jigyasa-grover.github.io/assets/images/opt/oss-ai-wwc-bengaluru-launch.jpg)
 
-**Women Who Code · Bengaluru** Inaugural chapter launch with community builders.
+**Women Who Code · Bengaluru** Inaugural chapter launch with local leaders.
 
 *Representation was already razor-thin before AI policies existed; careless prose bans risk locking out the exact global contributors growing open source next.*
 
@@ -406,8 +406,9 @@ jobs:
         env:
           PR_BODY: ${{ github.event.pull_request.body }}
         run: |
-          printf '%s\n' "$PR_BODY" \
-            | grep -Eiq '(fix(es|ed)?|clos(e|es|ed)|resolv(e|es|ed)|refs?)[[:space:]]+(([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)?#[0-9]+|https://github\.com/[^[:space:]]+/issues/[0-9]+)' \
+          KW='(fix(es|ed)?|clos(e|es|ed)|resolv(e|es|ed)|refs?)'
+          REF='([^[:space:]]*#[0-9]+|https://github\.com/[^[:space:]]+/issues/[0-9]+)'
+          printf '%s\n' "$PR_BODY" | grep -Eiq "${KW}[[:space:]]+${REF}" \
             || { echo "Link an issue (e.g., Fixes #123 or Resolves #123)"; exit 1; }
           git diff --name-only "origin/${GITHUB_BASE_REF}...HEAD" \
             | grep -Eq '^(tests/|repro/|benchmarks/)' \
