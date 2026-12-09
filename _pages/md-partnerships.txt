@@ -7,7 +7,7 @@ sitemap: false
 title: "SF Bay Area AI/ML GTM Developer-Creator & DevTools Brand Partnerships — Jigyasa Grover"
 description: "San Francisco Bay Area AI/ML GTM developer-creator campaigns, runnable GitHub & MCP demos, Claude/ADK Agent Skills, GEO/SEO technical essays, and 9:16 creator video reaching an 80%+ senior technical buyer ICP."
 canonical: "https://jigyasa-grover.github.io/partnerships/"
-last-updated: "2026-12-07"
+last-updated: "2026-12-09"
 ---
 
 # {{ site.data.partnerships.gtm_positioning.headline }}

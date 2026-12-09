@@ -5,7 +5,7 @@ sitemap: false
 ---
 # Jigyasa Grover — San Francisco Bay Area AI/ML GTM Developer-Creator & DevTools Partnerships (Section Index)
 
-> San Francisco Bay Area AI/ML GTM developer-creator campaigns, developer-first Go-To-Market (GTM) engineering (runnable GitHub & MCP repos, Claude/ADK Agent Skills, GEO/SEO deep dives, and 9:16 creator video) reaching an 80%+ senior technical buyer ICP (~320K annual LinkedIn impressions, 15K+ followers).
+> San Francisco Bay Area AI/ML GTM developer-creator campaigns, developer-first Go-To-Market (GTM) engineering (runnable GitHub & MCP repos, Claude/ADK Agent Skills, GEO/SEO deep dives, and 9:16 creator video) reaching an 80%+ senior technical buyer ICP (325K+ annual LinkedIn impressions, 15.1K+ followers).
 
 - [AI GTM & Brand Partnerships (HTML)](https://jigyasa-grover.github.io/partnerships/) · [Partnerships (Markdown)](https://jigyasa-grover.github.io/partnerships.md)
 - [Technical Advisory Boards as a GTM Channel for AI & Developer Tools](https://jigyasa-grover.github.io/TechnicalAdvisoryBoardsDevToolsGTM/) · [Full Markdown](https://jigyasa-grover.github.io/TechnicalAdvisoryBoardsDevToolsGTM/index.md)
