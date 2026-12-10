@@ -196,6 +196,8 @@ In October 2026, researchers from Oregon State University, VCU, and Google publi
 
 That verification fatigue is reshaping onboarding altogether. In October 2026, Wagtail announced it will [exclude Wagtail core from GSoC 2027](https://github.com/wagtail/wagtail/issues/14705) to protect core review capacity. Meanwhile, coding agents emptied out the **`good first issue`** label, clearing 15-line starter bugs in twenty seconds and burning the stepping stone meant for genuine learners.
 
+In December 2026, Google's [GSoC 2027 launch](https://opensource.googleblog.com/2026/12/collaborate-code-create-gsoc-2027-is-here.html) and updated mentor guidance redesigned program mechanics directly around those findings: requiring every mentoring organization to publish an explicit **AI policy**, cutting the contributor cap from **three proposals to two**, and recommending **2–3 sentence project idea prompts** because detailed specs let LLMs auto-generate convincing proposals. Coupled with **contact-before-PR** guidance, **3–4 prerequisites plus live comprehension interviews**, and explicit backing to **fail code-only contributors who skip community engagement**, open source's flagship apprenticeship program formally moved from friction-gated prose to verification-gated mentorship.
+
 ---
 
 ## 3. High-Signal Open Source in Practice: Profiling PyTorch on Cloud TPUs
@@ -447,7 +449,7 @@ Put team capacity, threat model, and onboarding goals together, and no single AI
 | --- | --- | --- | --- |
 | Lean Team · High Defense | **Stadiums (1–3 Maintainers)** (Vouch / Issue-First) | curl, Hono, Ghostty | **Risk:** Burnout from drive-by diffs. **Playbook:** Require approved issue before PRs; adopt `VOUCHED.td`; auto-close unlinked diffs. |
 | Funded Org · High Defense | **Security-Critical & Commercial OSS** (Maintainer-Only + Fuzz) | Ladybird, tldraw, crypto, kernels | **Risk:** Subtle backdoors, XZ-scale personas, or roadmap drag. **Playbook:** Restrict external PRs; pair human review with OSS-Fuzz/Big Sleep & signed provenance. |
-| Lean Team · Onboarding Focus | **Learning Communities** (Review-as-Onboarding) | GSoC orgs, Processing, Outreachy | **Risk:** Agents burning `good first issue` ramps. **Playbook:** Turn `AGENTS.md` into a mentor; grade newcomers on live bug triage & PR reviews. |
+| Lean Team · Onboarding Focus | **Learning Communities** (Review-as-Onboarding) | GSoC orgs, Processing, Outreachy | **Risk:** Agents burning `good first issue` ramps. **Playbook:** Turn `AGENTS.md` into a mentor; keep idea prompts brief (2–3 sentences); grade newcomers on live bug triage, PR reviews & short comprehension checks. |
 | Funded Org · Scale & Velocity | **Corporate Federations** (Machine-Verifier CI) | PyTorch, Hugging Face, Kubernetes | **Risk:** Plausible diffs hiding perf/HW cliffs. **Playbook:** Enforce benchmark CI, agent-policy PR templates, and `SKILL.md` contracts. |
 
 *Match contribution gates to maintainer bandwidth and primary objective rather than copying another repo's policy wholesale.*

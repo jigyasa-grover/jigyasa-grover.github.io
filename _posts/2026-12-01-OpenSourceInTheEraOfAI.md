@@ -3,7 +3,7 @@ layout: post
 type: blog
 title: "Merge Conflict: Open Source in the Era of AI"
 date: 2026-12-01 08:00:00 +0000
-last_modified_at: 2026-12-07
+last_modified_at: 2026-12-09
 prose_read_mins: 22
 comments: true
 og_image: "/assets/images/opt/open-source-ai-era-cover.jpg"
@@ -434,6 +434,8 @@ Official [Google Open Source Blog](https://opensource.googleblog.com/) statistic
 In October 2026, researchers from Oregon State University, VCU, and Google published [*"Mentorship, Interrupted"*](https://arxiv.org/abs/2610.38167) (arXiv:2610.38167), analyzing every GSoC mentor mailing-list thread from November 2022 through March 2026 alongside 15 mentor interviews. Glossy proposals stopped proving readiness, and even disclosed GenAI patches triggered extra verification (one interviewed mentor estimated **20% to 30% extra review time**).
 
 That verification fatigue is reshaping onboarding altogether. In October 2026, Wagtail announced it will [exclude Wagtail core from GSoC 2027](https://github.com/wagtail/wagtail/issues/14705) to protect core review capacity. Meanwhile, coding agents emptied out the **`good first issue`** label, clearing 15-line starter bugs in twenty seconds and burning the stepping stone meant for genuine learners.
+
+In December 2026, Google's [GSoC 2027 launch](https://opensource.googleblog.com/2026/12/collaborate-code-create-gsoc-2027-is-here.html) and updated mentor guidance redesigned program mechanics directly around those findings: requiring every mentoring organization to publish an explicit **AI policy**, cutting the contributor cap from **three proposals to two**, and recommending **2–3 sentence project idea prompts** because detailed specs let LLMs auto-generate convincing proposals. Coupled with **contact-before-PR** guidance, **3–4 prerequisites plus live comprehension interviews**, and explicit backing to **fail code-only contributors who skip community engagement**, open source's flagship apprenticeship program formally moved from friction-gated prose to verification-gated mentorship.
 
 ---
 
@@ -905,7 +907,7 @@ Put team capacity, threat model, and onboarding goals together, and no single AI
           <div class="ed-matrix-ex">GSoC orgs, Processing, Outreachy</div>
           <div class="ed-matrix-body">
             <p class="ed-matrix-row"><strong>Risk:</strong> Agents burning <code>good first issue</code> ramps.</p>
-            <p class="ed-matrix-row"><strong>Playbook:</strong> Turn <code>AGENTS.md</code> into a mentor; grade newcomers on live bug triage &amp; PR reviews.</p>
+            <p class="ed-matrix-row"><strong>Playbook:</strong> Turn <code>AGENTS.md</code> into a mentor; keep idea prompts brief (2–3 sentences); grade newcomers on live bug triage, PR reviews &amp; short comprehension checks.</p>
           </div>
         </div>
         <div class="ed-matrix-cell">
