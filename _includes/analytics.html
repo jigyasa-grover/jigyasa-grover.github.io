@@ -1,11 +1,17 @@
 {% if site.google_analytics_ga4 %}
-<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics_ga4 }}"></script>
 <script>
   (function () {
+    var prodHost = "{{ site.url | remove: 'https://' | remove: 'http://' | split: '/' | first | downcase }}";
+    var currentHost = (typeof window !== "undefined" && window.location && window.location.hostname)
+      ? window.location.hostname.toLowerCase()
+      : "";
+    var isProdHost = Boolean(prodHost && currentHost === prodHost);
     var isAutomated = typeof navigator !== "undefined" && navigator.webdriver === true;
+    var trackingDisabled = !isProdHost || isAutomated;
+
     window.dataLayer = window.dataLayer || [];
     function gtag() {
-      if (isAutomated) return;
+      if (trackingDisabled) return;
       window.dataLayer.push(arguments);
     }
     window.gtag = gtag;
@@ -20,7 +26,7 @@
     };
 
     window.jgTrack = function (eventName, params) {
-      if (isAutomated || !eventName) return;
+      if (trackingDisabled || !eventName) return;
       try {
         var payload = Object.assign({ transport_type: "beacon" }, params || {});
         var aiSrc = window.jgGetAiEngine();
@@ -30,12 +36,16 @@
         gtag("event", eventName, payload);
       } catch (e) {}
     };
-    if (isAutomated) return;
+    if (trackingDisabled) return;
+
+    var gtagScript = document.createElement("script");
+    gtagScript.async = true;
+    gtagScript.src = "https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics_ga4 }}";
+    (document.head || document.documentElement).appendChild(gtagScript);
 
     var rawPath = (window.location.pathname || "/").replace(/\/{2,}/g, "/");
     var cleanPath = rawPath;
     var cleanLocation = window.location.href;
-    var is404Page = {{ page.url == "/404.html" | jsonify }};
     {% if page.url == "/404.html" %}var is404Page = true;{% else %}var is404Page = false;{% endif %}
 
     if (!is404Page) {

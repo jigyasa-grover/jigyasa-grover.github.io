@@ -1158,10 +1158,11 @@
         host === "intro.co" ||
         host === "passionfroot.me" ||
         host === "naano.com" ||
-        host === "8x.business"
+        host === "8x.business" ||
+        (host === "linkedin.com" && parsed.pathname.indexOf("/meetings/") === 0)
       ) {
         trackEvent("book_consultation_click", {
-          platform: host,
+          platform: host === "linkedin.com" ? "linkedin_advice" : host,
           link_url: href,
           source_path: srcPath
         });
