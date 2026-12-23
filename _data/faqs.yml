@@ -99,3 +99,19 @@ highlights:
     a: "Watch 80+ talks, official Google developer films, podcasts, and 9:16 vertical Shorts inline on /highlights/ or directly on her YouTube channel (@JigyasaGrover, 64+ playlists, 70+ Shorts, 300K+ aggregate views) and Instagram (@jigyasagroverofficial)."
   - q: "Which official Google, cloud, and conference films feature Jigyasa Grover?"
     a: "Highlights include her Google I/O 2024 main keynote feature introduced by Sundar Pichai (~150K views), Google's official Gemini Omni Flash launch video, Google Cloud Tech's on-track AI Racing Coach documentary, Google Cloud Live Next '26 developer recap, Linux Foundation Open Source Summit talks, and UN ITU features."
+
+pricing:
+  - q: "Which resources and APIs on jigyasa-grover.github.io are free ($0 USD)?"
+    a: "All 36 indexed technical AI/ML essays, full Markdown twins, 76+ public GitHub repositories, open Kaggle benchmark datasets, the torchtpu-doctor Agent Skill, and all read-only /api/v1/*.json and OpenAPI 3.1 endpoints are permanently free ($0 USD) with zero authentication or signup required."
+  - q: "How are 1:1 AI advisory calls and DevTools GTM partner campaigns priced?"
+    a: "1:1 architecture, ranking, and DevTools GTM calls display live per-session rates on Intro (5.0★) and LinkedIn Advice Sessions. Sponsored developer launches, runnable GitHub reference builds, and LinkedIn/X/video campaigns display published package cards on Passionfroot, Naano, and 8x, with custom multi-part launch bundles scoped directly."
+  - q: "How are corporate AI workshops, keynotes, and Afterdays retainers scoped?"
+    a: "Corporate AI bootcamps (90-minute executive briefings, half-day intensives, full-day labs, or multi-week cohorts), global keynotes, and recurring Afterdays startup advisory retainers are custom-scoped by team size, stack, and format via Work With Me, and all workshops qualify for enterprise L&D budgets."
+
+docs:
+  - q: "Do the public JSON APIs and Markdown endpoints on jigyasa-grover.github.io require an API key or authentication?"
+    a: "No. Every /api/v1/*.json endpoint, /openapi.json, /agent-context.json, /llms.txt, /llms-full.txt, and every page or article Markdown twin (.md) is a free ($0 USD), unauthenticated, read-only HTTPS GET resource."
+  - q: "How should AI agents and search crawlers retrieve facts from jigyasa-grover.github.io?"
+    a: "Start with /llms.txt or /agents.md for navigation, fetch /api/v1/profile.json, /api/v1/collaboration.json, or /agent-context.json for structured JSON grounded in _data/*.yml, or request any page's clean text/markdown twin (such as /about.md, /partnerships.md, or /TorchTPUDoctor/index.md) instead of scraping HTML."
+  - q: "Does jigyasa-grover.github.io support Agent Discovery standards like A2A, WebMCP, ARD, and Agent Skills?"
+    a: "Yes. The site publishes /.well-known/agent-card.json (A2A v0.3.0), /.well-known/mcp.json (W3C WebMCP document.modelContext), /.well-known/ard.json (ARD v1.0), /.well-known/ai-catalog.json, /.well-known/api-catalog (RFC 9727), /.well-known/agent-skills/index.json (Agent Skills v0.2.0), and NLWeb /schemamap.xml."

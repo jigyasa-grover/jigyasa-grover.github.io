@@ -3,7 +3,7 @@
 {% assign post_meta = site.data.posts_meta[page.url] %}
 {% assign clean_path = page.url | replace: "index.html", "" %}
 {% assign canonical_url = site.url | append: clean_path %}
-{% assign page_lastmod = page.last_modified_at | default: "2026-11-22" %}
+{% assign page_lastmod = page.last_modified_at | default: "2026-12-22" %}
 {% assign is_entity_hub = false %}
 {% if page.url == "/" or page.url == "/about" %}
   {% assign is_entity_hub = true %}
@@ -187,7 +187,7 @@
             "name": "LinkedIn",
             "url": "https://www.linkedin.com/in/jigyasa-grover/"
           },
-          "userInteractionCount": 14729
+          "userInteractionCount": 15119
         },
         {
           "@type": "InteractionCounter",
@@ -207,7 +207,7 @@
             "name": "LinkedIn Learning",
             "url": "https://www.linkedin.com/learning/instructors/jigyasa-grover"
           },
-          "userInteractionCount": 44913
+          "userInteractionCount": 45276
         },
         {
           "@type": "InteractionCounter",
@@ -298,6 +298,12 @@
         },
         {
           "@type": "Offer",
+          "name": "1:1 AI & ML Consultation (LinkedIn Advice Sessions)",
+          "url": {{ id.booking.linkedin_advice.url | jsonify }},
+          "availability": "https://schema.org/InStock"
+        },
+        {
+          "@type": "Offer",
           "name": "AI Go-To-Market & Developer Content Campaigns (Passionfroot, Naano, 8x)",
           "url": {{ id.booking.passionfroot.url | jsonify }},
           "availability": "https://schema.org/InStock"
@@ -334,9 +340,11 @@
       "sameAs": [
         "https://g.co/kgs/Lvk5yk",
         "https://www.linkedin.com/in/jigyasa-grover/",
+        "https://www.linkedin.com/learning/instructors/jigyasa-grover",
         "https://github.com/jigyasa-grover",
         "https://x.com/jigyasa_grover",
         "https://www.youtube.com/@JigyasaGrover",
+        "https://intro.co/JigyasaGrover",
         "https://www.passionfroot.me/jigyasa-grover",
         "https://scholar.google.com/citations?user=CwlnmQQAAAAJ"
       ]
@@ -969,7 +977,8 @@
         "audienceType": "AI Founders, VPs of Engineering, Product Leaders, and Venture Capital Investors"
       },
       "sameAs": [
-        "https://intro.co/JigyasaGrover"
+        "https://intro.co/JigyasaGrover",
+        {{ id.booking.linkedin_advice.url | jsonify }}
       ]
     }
     {% endif %}
@@ -1081,6 +1090,12 @@
           "@type": "Offer",
           "name": "1:1 AI Architecture & GTM Advisory Call (Intro)",
           "url": {{ id.booking.intro.url | jsonify }},
+          "availability": "https://schema.org/InStock"
+        },
+        {
+          "@type": "Offer",
+          "name": "1:1 AI & ML Consultation (LinkedIn Advice Sessions)",
+          "url": {{ id.booking.linkedin_advice.url | jsonify }},
           "availability": "https://schema.org/InStock"
         },
         {

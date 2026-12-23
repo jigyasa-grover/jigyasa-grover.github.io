@@ -219,7 +219,7 @@
   seo_title: "Multilingual Safety-Gated Agent in Google ADK — Jigyasa Grover"
   og_image: "/assets/images/wp-archive/2025/image-7b993ce9.jpg"
   og_image_alt: "Critic's Cut multilingual safety-gated movie review agent architecture in Google ADK"
-  summary: "Building Critic's Cut: a multilingual movie review agent using Google's Agent Development Kit (ADK), Google Search tool, and post-generation Presidio PII checks."
+  summary: "Building Critic's Cut: a multilingual movie review agent with Google ADK, live Google Search grounding, and post-generation Presidio PII safety gates."
   repo_url: "https://github.com/jigyasa-grover/critics-cut"
   md_url: "/CriticsCutMultilingualContextADKAgent/index.md"
   related:
@@ -301,6 +301,11 @@
   og_image: "/assets/images/wp-archive/2024/image-1-847c1ce5.png"
   og_image_alt: "Analyzing Berkeley BAIR's Compound AI Systems paradigm using Google Gemini 1.5 Pro"
   summary: "Dissecting Berkeley BAIR's shift from monolithic models to Compound AI Systems using Gemini 1.5 Pro's million-token context window and cross-modal reasoning."
+  faqs:
+    - q: "What is a Compound AI System compared to a monolithic foundation model?"
+      a: "A Compound AI System solves complex tasks by orchestrating multiple interacting components (retrievers, tool APIs, verifiers, rerankers, and one or more models) rather than relying on a single end-to-end LLM call, enabling tighter control over latency, cost, and factuality."
+    - q: "Why does long-context multimodal reasoning matter when analyzing compound AI architectures?"
+      a: "Large context windows like Gemini 1.5 Pro allow engineers to ingest full research papers, codebases, and multi-modal traces together to compare trade-offs between long-context prompting, RAG retrieval, and specialized tool calls."
 
 "/HyperPersonalizedAdsGenAI/":
   category: "Personalization & Ranking"
@@ -309,12 +314,17 @@
   seo_title: "Hyper-Personalized Ads with Gemini Pro Vision — Jigyasa Grover"
   og_image: "/assets/images/wp-archive/2024/image-9-30e43097.jpg"
   og_image_alt: "Hyper-personalized ad campaign ranking and creative synthesis using Gemini Pro Vision"
-  summary: "Bridging production ad-ranking personalization with multimodal generative synthesis using Gemini Pro Vision."
+  summary: "Bridging production ad-ranking personalization with multimodal generative creative synthesis using Google Gemini Pro Vision."
   repo_url: "https://github.com/jigyasa-grover/Hyper-Personalized-Ad-Campaigns-using-Generative-AI-Quick-Demo-using-Gemini-Pro-Vision"
   related:
     - "/research-reading-approaches-to-click-through-rate-estimation-1-x/"
     - "/research-reading-approaches-to-click-through-rate-estimation-2-x/"
     - "/research-reading-approaches-to-click-through-rate-estimation-3-x/"
+  faqs:
+    - q: "How does generative AI complement classical CTR and ads ranking models?"
+      a: "Classical ranking models score relevance, expected CTR, and bid value under tight latency budgets, while multimodal generative models synthesize or tailor creative copy and imagery per audience segment before ranking and policy review."
+    - q: "What production guardrails are required before deploying generative ad creatives?"
+      a: "Production ad systems require automated brand-safety filters, factual claim verification, privacy-safe audience aggregation, and offline/online A/B testing against strict policy and latency thresholds."
 
 "/ExploringDeepfakes/":
   category: "Responsible AI & Privacy"
@@ -324,6 +334,11 @@
   og_image: "/images/bookreview.jpg"
   og_image_alt: "Technical review of deepfake synthesis architectures, detection limits, and provenance defenses"
   summary: "Technical breakdown of generative synthetic media, deepfake synthesis architectures, detection limits, and organizational provenance defenses."
+  faqs:
+    - q: "Why do standalone deepfake detectors struggle in real-world deployment?"
+      a: "Detectors trained on known generator artifacts degrade quickly under video compression, re-encoding, and newer diffusion or audio-synthesis models, creating high false-positive or false-negative rates outside benchmark sets."
+    - q: "What defenses work better than relying solely on deepfake classification?"
+      a: "Pair forensic detection with cryptographic media provenance (such as C2PA Content Credentials), multi-factor identity verification for high-stakes voice/video approvals, and organizational synthetic-media response protocols."
 
 "/Top3MLPapers/":
   category: "Personalization & Ranking"
@@ -388,6 +403,11 @@
   featured: false
   seo_title: "Data Lakes & Feature Governance for ML — Jigyasa Grover"
   summary: "How data lakes, schema governance, and feature lineage underpin reliable downstream machine learning pipelines."
+  faqs:
+    - q: "Why do unmanaged data lakes turn into data swamps for ML teams?"
+      a: "Ingesting raw structured and unstructured feeds without schema contracts, ownership metadata, or freshness tracking creates undocumented tables whose silent changes break downstream training and feature pipelines."
+    - q: "What governance controls keep a data lake reliable for production machine learning?"
+      a: "Enforce versioned table schemas, automated data-quality checks at ingestion, point-in-time feature lineage, and clear access/PII policies so offline training tables stay consistent with online serving."
 
 "/Data-Quality/":
   category: "Data-Centric AI"
@@ -396,11 +416,16 @@
   seo_title: "Data Quality Dimensions in Production ML — Jigyasa Grover"
   og_image: "/assets/images/opt/book_cover.jpg"
   og_image_alt: "Sculpting Data for ML — Data quality dimensions for machine learning pipelines"
-  summary: "Quantifying completeness, consistency, timeliness, and validity across training and serving data pipelines."
+  summary: "Quantifying completeness, consistency, timeliness, and validity across production ML training and serving data pipelines."
   related:
     - "/Data-Cascades/"
     - "/DataCleaning-Cleanlab/"
     - "/HumanDataAnnotators/"
+  faqs:
+    - q: "What are the core data quality dimensions for production machine learning?"
+      a: "Production ML teams monitor completeness (null rates per slice), validity (schema and range conformance), consistency (identical offline and online transforms), accuracy (label fidelity), and timeliness (table freshness SLAs)."
+    - q: "Why must ML data quality be measured per slice instead of only globally?"
+      a: "Global averages easily mask localized outages such as a broken mobile client version, a missing geographic region, or an under-represented demographic subgroup until model performance has already regressed."
 
 "/Data-Centric-ML/":
   category: "Data-Centric AI"
@@ -414,6 +439,11 @@
     - "/Data-Cascades/"
     - "/DataLakes/"
     - "/BOOK-LAUNCH-Sculpting-Data-for-ML/"
+  faqs:
+    - q: "What is Data-Centric AI compared to Model-Centric AI?"
+      a: "Model-centric AI holds the dataset fixed while iterating on architectures and hyperparameters, whereas Data-Centric AI systematically improves data coverage, label consistency, feature engineering, and error-slice curation while keeping model iteration disciplined."
+    - q: "When does investing in dataset engineering yield higher ROI than switching model architectures?"
+      a: "Whenever error analysis shows mislabeled ground truth, missing edge-case slices, train-serve skew, or noisy retrieval chunks, fixing the data typically produces larger and more durable accuracy gains than training a larger model on noisy inputs."
 
 "/Data-Cascades/":
   category: "Data-Centric AI"
@@ -444,7 +474,12 @@
   seo_title: "5 Dataset Cleaning & Preprocessing Tips — Jigyasa Grover"
   og_image: "/assets/images/opt/book_cover.jpg"
   og_image_alt: "Five dataset curation and preprocessing techniques from Sculpting Data for ML"
-  summary: "Practical preprocessing, outlier handling, and signal normalization techniques from Sculpting Data for ML."
+  summary: "Five practical dataset cleaning, outlier handling, and signal normalization techniques from Sculpting Data for ML."
+  faqs:
+    - q: "What are the highest-impact preprocessing steps before training an ML model?"
+      a: "Audit missingness patterns before imputing, deduplicate records to prevent train-test leakage, cap or transform skewed outliers, standardize numerical feature scales, and verify label balance across evaluation splits."
+    - q: "How do you avoid data leakage during dataset preprocessing?"
+      a: "Fit scalers, imputers, encoders, and vocabulary tokenizers strictly on the training split inside a reproducible pipeline, then apply those frozen parameters unchanged to validation, test, and online serving inputs."
 
 "/BOOK-LAUNCH-Sculpting-Data-for-ML/":
   category: "Data-Centric AI"
@@ -501,6 +536,11 @@
     - "/OpenSourceInTheEraOfAI/"
     - "/dive-into-open-source-go-beyond-coding/"
     - "/keynotin-at-open-source-101/"
+  faqs:
+    - q: "Which programming paradigms does Python support out of the box?"
+      a: "Python is a multi-paradigm language supporting imperative, procedural, object-oriented (classes, inheritance, protocols), and functional (first-class functions, lambdas, map/filter/reduce, immutability patterns) programming styles."
+    - q: "When should Python engineers prefer functional vs. object-oriented patterns?"
+      a: "Use pure functional transforms for stateless data pipelines, feature engineering, and testable transformations, and use classes or dataclasses when encapsulating stateful services, lifecycle hooks, or domain interfaces."
 
 "/dive-into-open-source-go-beyond-coding/":
   category: "Open Source & Python"

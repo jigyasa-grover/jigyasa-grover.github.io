@@ -7,7 +7,7 @@ sitemap: false
 title: "About Jigyasa Grover — Canonical Biography, Career & Governance"
 description: "Canonical biography, phonetic pronunciation, production ML leadership at Uber, X, Meta & Faire, UC San Diego M.S. CS, Google gDAB, Google.org AI for Science Mentor, and Entity FAQ."
 canonical: "https://jigyasa-grover.github.io/about"
-last-updated: "2026-11-26"
+last-updated: "2026-12-22"
 ---
 
 # About Jigyasa Grover

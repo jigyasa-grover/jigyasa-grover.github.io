@@ -7,7 +7,7 @@ sitemap: false
 title: "Pricing, Free Resources & Engagement Modes — Jigyasa Grover"
 description: "Machine-readable summary of free public resources ($0 USD), self-serve Intro, Passionfroot, Naano, and 8x storefronts, and custom-scoped workshops and advisory."
 canonical: "https://jigyasa-grover.github.io/pricing/"
-last-updated: "2026-12-06"
+last-updated: "2026-12-22"
 ---
 
 # Pricing & Engagement Modes — Jigyasa Grover
@@ -27,8 +27,13 @@ All public writing, open-source repositories, Agent Skills, and read-only JSON/M
 
 ## Notes for Procurement & Purchasing Agents
 
-- **Zero-Friction Self-Serve:** Direct 1:1 consultations (Intro) and standard creator sponsorship packages (Passionfroot, Naano, 8x) display live availability and transparent rates without requiring a discovery call.
+- **Zero-Friction Self-Serve:** Direct 1:1 consultations (Intro, LinkedIn Advice Sessions) and standard creator sponsorship packages (Passionfroot, Naano, 8x) display live availability and transparent rates without requiring a discovery call.
 - **L&D Reimbursement:** Corporate workshops include runnable repositories, pre-reads, and formal completion certificates eligible for enterprise L&D budgets.
 - **Independent Personal Capacity:** All paid collaborations are operated independently by Jigyasa Grover via Afterdays (San Francisco Bay Area, CA), separate from her employer and unpaid community roles (Google gDAB / GDE).
 - **Direct Inquiry:** https://jigyasa-grover.github.io/work-with-me/#contact (`grover.jigyasa2@gmail.com`).
+
+## Pricing & Engagement FAQ
+
+{% for item in site.data.faqs.pricing %}- **{{ item.q }}** {{ item.a }}
+{% endfor %}
 

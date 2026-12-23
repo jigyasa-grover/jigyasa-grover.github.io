@@ -8,7 +8,8 @@ hero_cta_label: "Open OpenAPI 3.1 Spec →"
 hero_cta_url: "/openapi.json"
 seo_title: "Jigyasa Grover — Agent & Public API Documentation"
 description: "Public read-only JSON APIs, OpenAPI 3.1 spec, ARD & AI Catalog discovery, W3C WebMCP browser tools, Agent Skills, and Markdown docs for jigyasa-grover.github.io."
-last_modified_at: 2026-12-06
+faq_key: "docs"
+last_modified_at: 2026-12-22
 permalink: /docs/
 redirect_from:
   - /api/
@@ -173,7 +174,7 @@ curl -s https://jigyasa-grover.github.io/TorchTPUDoctor/index.md | head -n 30</c
         <ul class="detail-list">
           <li>Root indexes: <a href="/llms.txt">/llms.txt</a>, <a href="/llms-full.txt">/llms-full.txt</a>, <a href="/agents.md">/agents.md</a>, <a href="/index.md">/index.md</a>, and <a href="/pricing.md">/pricing.md</a>.</li>
           <li>Modular section indexes: <a href="/docs/llms.txt">/docs/llms.txt</a>, <a href="/blog/llms.txt">/blog/llms.txt</a>, <a href="/projects/llms.txt">/projects/llms.txt</a>, <a href="/speaking/llms.txt">/speaking/llms.txt</a>, <a href="/advisory/llms.txt">/advisory/llms.txt</a>, <a href="/teaching/llms.txt">/teaching/llms.txt</a>, <a href="/partnerships/llms.txt">/partnerships/llms.txt</a>.</li>
-          <li>Full-text Markdown twins for core pages (<code>/about.md</code>, <code>/speaking.md</code>, etc.) and 10 flagship engineering essays.</li>
+          <li>Full-text Markdown twins for core pages (<code>/about.md</code>, <code>/speaking.md</code>, etc.) and all 36 indexed engineering essays.</li>
         </ul>
       </div>
     </article>
@@ -195,7 +196,7 @@ curl -s https://jigyasa-grover.github.io/TorchTPUDoctor/index.md | head -n 30</c
   </div>
 </section>
 
-<section id="versioning" class="content-section--bordered content-section--last" aria-labelledby="versioning-heading">
+<section id="versioning" class="content-section--bordered" aria-labelledby="versioning-heading">
   <div class="eyebrow">Contract Stability &amp; Error Handling</div>
   <h2 id="versioning-heading" class="mb-sm">Versioning, deprecation &amp; error recovery</h2>
   <p>
@@ -204,5 +205,11 @@ curl -s https://jigyasa-grover.github.io/TorchTPUDoctor/index.md | head -n 30</c
   <p class="mb-0">
     All endpoints are served statically over HTTPS by GitHub Pages. Missing paths return HTTP <code>404</code>; agents encountering a <code>404</code> should re-discover valid paths from <a href="/openapi.json">/openapi.json</a>, <a href="/api/v1/index.json">/api/v1/index.json</a>, or <a href="/llms.txt">/llms.txt</a>. For collaboration questions, see <a href="/pricing/">Engagement Modes &amp; Pricing</a> or <a href="/work-with-me/">Work With Me</a>.
   </p>
+</section>
+
+<section class="content-section--bordered content-section--last" aria-labelledby="docs-faq-heading">
+  <div class="eyebrow">API &amp; Agent Discovery FAQ</div>
+  <h2 id="docs-faq-heading">Common questions</h2>
+  {% include faq-section.html key="docs" %}
 </section>
 
