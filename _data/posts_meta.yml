@@ -73,9 +73,13 @@
   tags: ["DevTools GTM", "Technical Advisory Board", "Developer Marketing", "Responsible AI", "AI Startups"]
   featured: true
   home_spotlight: true
-  seo_title: "Technical Advisory Boards for DevTools GTM — Jigyasa Grover"
-  summary: "Practitioner guide to Builder TABs vs. Buyer CABs for AI & DevTools: pre-GA SDK triage, Pass^k evals, FAST equity benchmarks, FTC disclosures, and PIIA rules."
+  seo_title: "Technical Advisory Boards (TABs) for AI & DevTools GTM"
+  summary: "How AI and DevTools startups run Builder TABs vs. Buyer CABs as a GTM channel: pre-GA SDK triage, Pass^k evals, FAST equity (0.25%–0.50%), FTC & PIIA rules."
   md_url: "/TechnicalAdvisoryBoardsDevToolsGTM/index.md"
+  related:
+    - "/StartupOnAShoestring/"
+    - "/OpenSourceInTheEraOfAI/"
+    - "/perceiving-python-programming-paradigms/"
   faqs:
     - q: "How does a Builder Technical Advisory Board (TAB) differ from a Buyer Customer Advisory Board (CAB)?"
       a: "A Builder TAB brings practicing Staff+ engineers and ML infra leads to stress-test SDKs, runtimes, error handling, and docs before GA, while a Buyer CAB brings VPs of Engineering, CISOs, and platform heads to uncover enterprise procurement, security, and pricing blockers. Seed DevTools startups typically start with 3 to 5 Builder advisors before adding a formal Buyer CAB."
@@ -99,6 +103,10 @@
   live_url: "https://colab.research.google.com/github/jigyasa-grover/TorchTPU-Doctor/blob/main/notebooks/torchtpu_doctor_demo.ipynb"
   skill_url: "https://raw.githubusercontent.com/jigyasa-grover/TorchTPU-Doctor/main/.agents/skills/torchtpu-doctor/SKILL.md"
   md_url: "/TorchTPUDoctor/index.md"
+  related:
+    - "/KineticFinetuningOnCloudTPU/"
+    - "/ColabVSCodeExtension/"
+    - "/OpenSourceInTheEraOfAI/"
   faqs:
     - q: "Why does a standard CUDA PyTorch LoRA script stall on Google Cloud TPU v6e?"
       a: "Three silent bottlenecks cause 44s to 77s step stalls on torch_tpu: unpatched device helpers like peft's infer_device() falling back to CPU, dynamic batch sequence padding triggering full StableHLO XLA recompilations every step, and scalar .item() or boolean host syncs inside Hugging Face transformers flushing the TPU HBM queue."
@@ -117,6 +125,10 @@
   repo_url: "https://github.com/jigyasa-grover/proof-of-work"
   live_url: "https://jigyasa-grover.github.io/proof-of-work/"
   md_url: "/ProofOfWork/index.md"
+  related:
+    - "/SmarterThanA5thGrader-LLMComparatorOnGoogleVertexAI/"
+    - "/CriticsCutMultilingualContextADKAgent/"
+    - "/BookBuddyInteractiveStorytellingUsingAGemmaBasedRAG/"
   faqs:
     - q: "How does Proof of Work evaluate engineering process instead of final code output?"
       a: "Proof of Work ingests continuous coding screen recordings with Gemini multimodal video reasoning, segmenting debugging loops, hypothesis testing, documentation lookups, and verification habits into timestamped rubric scores rather than grading only the final commit."
@@ -134,6 +146,10 @@
   summary: "Preventing quadratic token inflation and runaway self-correction loops in AI agents using Google Antigravity SDK lifecycle hooks and FastAPI SSE telemetry."
   repo_url: "https://github.com/jigyasa-grover/startup-on-a-shoestring"
   md_url: "/StartupOnAShoestring/index.md"
+  related:
+    - "/TechnicalAdvisoryBoardsDevToolsGTM/"
+    - "/TrustAtTopSpeed/"
+    - "/SmartSuitcasePackingUsingGeminiImagenOpenWeather/"
   faqs:
     - q: "What causes runaway token spend in multi-step AI agents?"
       a: "Each autonomous tool call appends full prior history and verbose tool payloads back into the prompt window, creating quadratic input-token growth and unbounded retry loops when an external tool errors."
@@ -151,6 +167,10 @@
   summary: "Supervised fine-tuning (SFT) of Google's Gemma 3 1B on a Cloud TPU v5 Lite using a single Python decorator, with zero Docker or Kubernetes YAML required."
   repo_url: "https://github.com/jigyasa-grover/kinetic-finetuning-on-cloud-tpu"
   md_url: "/KineticFinetuningOnCloudTPU/index.md"
+  related:
+    - "/TorchTPUDoctor/"
+    - "/GoodbyeToNewsCopyWriterBlock-SupervisedFineTunedGeminiPro/"
+    - "/ColabVSCodeExtension/"
   faqs:
     - q: "How can you fine-tune Gemma 3 on a Google Cloud TPU without Docker or Kubernetes YAML?"
       a: "Wrapping a standard Python training function with a Keras Kinetic decorator packages local dependencies, provisions a Cloud TPU v5 Lite slice on demand, streams logs back to your terminal, and tears down compute automatically on completion."
@@ -167,6 +187,10 @@
   og_image_alt: "Split-brain Gemini Nano + Cloud Run AI Racing Coach architecture at Thunderhill Raceway"
   summary: "Field-testing a split-brain AI Racing Coach at Thunderhill Raceway combining sub-15ms on-device Gemini Nano cues, physics safety gates, and Cloud Run."
   md_url: "/TrustAtTopSpeed/index.md"
+  related:
+    - "/SmartSuitcasePackingUsingGeminiImagenOpenWeather/"
+    - "/StartupOnAShoestring/"
+    - "/BifocalPerspectiveOfCAS/"
   faqs:
     - q: "What is a split-brain edge and cloud AI architecture?"
       a: "A split-brain AI architecture pairs deterministic physics guardrails and sub-15ms on-device inference (Gemini Nano) for immediate safety-critical cues with asynchronous cloud reasoning (Gemini on Cloud Run) for deeper post-lap telemetry synthesis."
@@ -198,6 +222,10 @@
   summary: "Building Critic's Cut: a multilingual movie review agent using Google's Agent Development Kit (ADK), Google Search tool, and post-generation Presidio PII checks."
   repo_url: "https://github.com/jigyasa-grover/critics-cut"
   md_url: "/CriticsCutMultilingualContextADKAgent/index.md"
+  related:
+    - "/PrivacyPreservingML1/"
+    - "/BookBuddyInteractiveStorytellingUsingAGemmaBasedRAG/"
+    - "/SmartSuitcasePackingUsingGeminiImagenOpenWeather/"
   faqs:
     - q: "How does Critic's Cut structure multilingual context and live search in Google ADK?"
       a: "Critic's Cut uses a Google ADK Agent powered by Gemini 2.0 Flash with the built-in google_search tool and InMemorySessionService to preserve conversational turns and respond in the user's language."
@@ -230,6 +258,10 @@
   summary: "Quantitative side-by-side LLM evaluation on Google Vertex AI using PAIR's open-source LLM Comparator across accuracy, clarity, safety, and communication rubrics."
   repo_url: "https://github.com/jigyasa-grover/Smarter-than-a-5th-Grader-Using-LLM-Comparator-on-Google-Vertex-AI"
   md_url: "/SmarterThanA5thGrader-LLMComparatorOnGoogleVertexAI/index.md"
+  related:
+    - "/ProofOfWork/"
+    - "/BifocalPerspectiveOfCAS/"
+    - "/HyperPersonalizedAdsGenAI/"
   faqs:
     - q: "Why use Google PAIR's LLM Comparator instead of single-number aggregate benchmarks?"
       a: "LLM Comparator pairs automated LLM-as-a-Judge win-rate scoring with interactive per-prompt slices and textual rationales, making it easy to pinpoint exactly where one model beats another on factual accuracy, clarity, or safety."
@@ -279,6 +311,10 @@
   og_image_alt: "Hyper-personalized ad campaign ranking and creative synthesis using Gemini Pro Vision"
   summary: "Bridging production ad-ranking personalization with multimodal generative synthesis using Gemini Pro Vision."
   repo_url: "https://github.com/jigyasa-grover/Hyper-Personalized-Ad-Campaigns-using-Generative-AI-Quick-Demo-using-Gemini-Pro-Vision"
+  related:
+    - "/research-reading-approaches-to-click-through-rate-estimation-1-x/"
+    - "/research-reading-approaches-to-click-through-rate-estimation-2-x/"
+    - "/research-reading-approaches-to-click-through-rate-estimation-3-x/"
 
 "/ExploringDeepfakes/":
   category: "Responsible AI & Privacy"
@@ -314,8 +350,12 @@
   category: "Responsible AI & Privacy"
   tags: ["Differential Privacy", "Privacy-Preserving ML", "DP-SGD", "Security"]
   featured: false
-  seo_title: "Differential Privacy in Machine Learning — Jigyasa Grover"
-  summary: "Mathematical intuition and production trade-offs behind epsilon-differential privacy, Laplace vs. Gaussian noise, DP-SGD gradient clipping, and budgets."
+  seo_title: "Differential Privacy in ML: (ε, δ), DP-SGD & Python Guide"
+  summary: "Understand (ε, δ)-differential privacy in ML with clear intuition, Local vs. Central DP trade-offs, DP-SGD gradient clipping, and a runnable Python Laplace demo."
+  related:
+    - "/PrivacyPreservingML1/"
+    - "/Data-Cascades/"
+    - "/ExploringDeepfakes/"
   faqs:
     - q: "What do epsilon and delta mean in differential privacy for machine learning?"
       a: "Epsilon (ε) bounds the privacy loss budget controlling how much one individual's record can shift output probabilities (smaller ε means stronger privacy and more noise), while delta (δ, kept well below 1/N) bounds the tiny probability that the strict ε guarantee is exceeded."
@@ -328,8 +368,12 @@
   category: "Responsible AI & Privacy"
   tags: ["Privacy-Preserving ML", "Federated Learning", "Inference Attacks", "PII Guardrails"]
   featured: false
-  seo_title: "Privacy-Preserving Machine Learning Guide — Jigyasa Grover"
-  summary: "Production guide to privacy-preserving ML: Data vs. Model Privacy, membership inference, memorization, SKAdNetwork, DP-SGD, federated learning & PII gates."
+  seo_title: "Privacy-Preserving Machine Learning: Attacks & Defenses"
+  summary: "Complete practitioner guide to privacy-preserving ML: Data vs. Model Privacy, membership inference, memorization attacks, DP-SGD, federated learning & PII gates."
+  related:
+    - "/DifferentialPrivacy/"
+    - "/CriticsCutMultilingualContextADKAgent/"
+    - "/Data-Quality/"
   faqs:
     - q: "What is the difference between Data Privacy and Model Privacy in machine learning?"
       a: "Data Privacy ensures models only train and serve on consent-scoped data without exposing raw training records or sensitive inputs/outputs, while Model Privacy protects weights, gradients, and prediction APIs from intellectual property theft and model-inversion attacks."
@@ -353,6 +397,10 @@
   og_image: "/assets/images/opt/book_cover.jpg"
   og_image_alt: "Sculpting Data for ML — Data quality dimensions for machine learning pipelines"
   summary: "Quantifying completeness, consistency, timeliness, and validity across training and serving data pipelines."
+  related:
+    - "/Data-Cascades/"
+    - "/DataCleaning-Cleanlab/"
+    - "/HumanDataAnnotators/"
 
 "/Data-Centric-ML/":
   category: "Data-Centric AI"
@@ -362,15 +410,32 @@
   og_image: "/assets/images/opt/book_cover.jpg"
   og_image_alt: "Sculpting Data for ML — Data-centric machine learning methodology"
   summary: "Why systematic dataset engineering outperforms endless hyperparameter tuning when taking ML models from benchmark notebooks to production."
+  related:
+    - "/Data-Cascades/"
+    - "/DataLakes/"
+    - "/BOOK-LAUNCH-Sculpting-Data-for-ML/"
 
 "/Data-Cascades/":
   category: "Data-Centric AI"
-  tags: ["Data Cascades", "Production ML", "Technical Debt"]
+  tags: ["Data Cascades", "Production ML", "Data-Centric AI", "Technical Debt"]
   featured: false
-  seo_title: "Preventing Data Cascades in Production ML — Jigyasa Grover"
+  seo_title: "Data Cascades in ML & AI: Causes, Detection & Prevention"
   og_image: "/assets/images/opt/book_cover.jpg"
   og_image_alt: "Preventing upstream data cascades in production machine learning systems"
-  summary: "Understanding compounding upstream data issues (data cascades) in high-stakes machine learning deployments and how to prevent them early."
+  summary: "What data cascades are in production ML and LLM pipelines, the 5 upstream triggers behind silent model failures, and Python data-health gates to prevent them."
+  related:
+    - "/Data-Centric-ML/"
+    - "/Data-Quality/"
+    - "/Polishing-Your-Dataset/"
+  faqs:
+    - q: "What is a data cascade in machine learning?"
+      a: "Coined by Google Research (Sambasivan et al., CHI 2021), a data cascade is a sequence of compounding negative downstream effects triggered by upstream data issues (such as schema drift, noisy labels, or train-serve skew) that accumulate technical debt across ML training, evaluation, and serving."
+    - q: "What are the most common causes of data cascades in production ML and LLM systems?"
+      a: "Five upstream triggers account for most production cascades: silent schema or unit changes in event logs, inconsistent human or synthetic labeling rubrics, offline-versus-online train-serve skew, distribution and feedback-loop drift, and stale or poisoned RAG chunks and tool outputs in LLM agents."
+    - q: "How do engineering teams detect and prevent data cascades early?"
+      a: "Enforce automated data-health contracts alongside model metrics: gate retraining and vector indexing on per-slice null-rate ceilings, strict schema and min/max range validation, population stability (PSI or z-score) drift checks, freshness SLAs, and clear upstream producer ownership."
+    - q: "Why do data cascades often go undetected during offline model evaluation?"
+      a: "Unlike code crashes, corrupted defaults or subtle leakage rarely throw runtime exceptions. If both training and validation splits inherit the same upstream defect or label noise, offline AUC and accuracy look healthy while online product quality and subgroup fairness silently degrade."
 
 "/Polishing-Your-Dataset/":
   category: "Data-Centric AI"
@@ -432,6 +497,10 @@
   og_image: "/assets/images/wp-archive/2019/screen-shot-2019-09-25-at-2-18-41-pm-29d65656.png"
   og_image_alt: "Imperative, procedural, object-oriented, and functional programming paradigms in Python"
   summary: "In-depth guide to imperative, procedural, object-oriented, and functional programming paradigms in Python, featured among Opensource.com's Top Articles."
+  related:
+    - "/OpenSourceInTheEraOfAI/"
+    - "/dive-into-open-source-go-beyond-coding/"
+    - "/keynotin-at-open-source-101/"
 
 "/dive-into-open-source-go-beyond-coding/":
   category: "Open Source & Python"

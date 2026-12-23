@@ -4,7 +4,7 @@ type: blog
 title: Privacy Preserving Machine Learning 🔐
 comments: true
 mathjax: false
-last_modified_at: 2026-12-07
+last_modified_at: 2026-12-22
 ---
 
 Lately, I have been digging deep into **Privacy-Preserving Machine Learning (PPML)**. My hands-on journey started in production ads ranking right after Apple introduced the [AppTrackingTransparency (ATT)](https://developer.apple.com/documentation/apptrackingtransparency) framework, requiring iOS apps to ask explicit user permission before sharing cross-app tracking data. Over the years since, working across billion-request ranking systems, post-ATT SKAdNetwork serving pipelines, and enterprise LLM agents, that shift has only accelerated into a core production engineering discipline.

@@ -4,7 +4,7 @@ type: blog
 title: Differential Privacy for Privacy-Preserving Machine Learning 🔐
 comments: true
 mathjax: false
-last_modified_at: 2026-12-07
+last_modified_at: 2026-12-22
 ---
 
 In [Part 1 of this Privacy-Preserving ML guide](/PrivacyPreservingML1/), we broke privacy-preserving machine learning into **Data Privacy + Model Privacy** and mapped out the core inference and memorization threats facing production systems. This follow-up dives into the gold standard for mathematically bounding individual data leakage in analytics and machine learning: **Differential Privacy (DP)**.

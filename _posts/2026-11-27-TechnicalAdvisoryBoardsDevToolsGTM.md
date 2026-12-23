@@ -3,7 +3,7 @@ layout: post
 type: blog
 title: "Technical Advisory Boards as a GTM Channel for AI & Developer Tools"
 date: 2026-11-27 12:00:00 -0800
-last_modified_at: 2026-11-27
+last_modified_at: 2026-12-22
 comments: true
 redirect_from:
   - /devtools-gtm-advisory-boards/
