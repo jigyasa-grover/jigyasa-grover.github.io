@@ -98,7 +98,7 @@
   seo_title: "TorchTPU Doctor: torch_tpu Profiler (2,537× LoRA Speedup)"
   og_image: "/assets/images/opt/torchtpu-doctor-cover.jpg"
   og_image_alt: "TorchTPU Doctor — 7-rule AST linter and Cloud TPU v6e PyTorch profiler by Jigyasa Grover"
-  summary: "Fix silent CPU fallbacks, host syncs & XLA recompiles in torch_tpu via TorchDispatchMode + 7-rule AST linter, cutting Cloud TPU v6e LoRA step time 2,537×."
+  summary: "Open-source PyTorch torch_tpu profiler (GitHub + Agent Skill): fix silent CPU fallbacks, host syncs & XLA recompiles for a 2,537× Cloud TPU v6e LoRA speedup."
   repo_url: "https://github.com/jigyasa-grover/TorchTPU-Doctor"
   live_url: "https://colab.research.google.com/github/jigyasa-grover/TorchTPU-Doctor/blob/main/notebooks/torchtpu_doctor_demo.ipynb"
   skill_url: "https://raw.githubusercontent.com/jigyasa-grover/TorchTPU-Doctor/main/.agents/skills/torchtpu-doctor/SKILL.md"
@@ -118,7 +118,7 @@
   tags: ["Agentic AI", "Gemini", "Multimodal Video", "AI Evaluation"]
   featured: true
   home_spotlight: true
-  seo_title: "Proof of Work: Agentic Video Evals with Gemini — Jigyasa Grover"
+  seo_title: "Proof of Work: Agentic Video Evals with Gemini (Open Source)"
   og_image: "/assets/images/wp-archive/2026/cover-d3562309.jpg"
   og_image_alt: "Proof of Work — Agentic video evaluation pipeline with Google Gemini"
   summary: "How Proof of Work uses Gemini's agentic video understanding to grade software engineering debugging discipline and hypothesis iteration from screen recordings."
@@ -185,7 +185,7 @@
   seo_title: "Trust at Top Speed: Gemini AI Racing Coach — Jigyasa Grover"
   og_image: "/assets/images/wp-archive/2025/image-68f4e07f.png"
   og_image_alt: "Split-brain Gemini Nano + Cloud Run AI Racing Coach architecture at Thunderhill Raceway"
-  summary: "Field-testing a split-brain AI Racing Coach at Thunderhill Raceway combining sub-15ms on-device Gemini Nano cues, physics safety gates, and Cloud Run."
+  summary: "Building an edge + cloud AI driver coaching system at Thunderhill Raceway: sub-15ms on-device Gemini Nano cues, physics safety gates, and Cloud Run telemetry."
   md_url: "/TrustAtTopSpeed/index.md"
   related:
     - "/SmartSuitcasePackingUsingGeminiImagenOpenWeather/"
