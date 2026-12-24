@@ -327,11 +327,28 @@
         img.setAttribute("aria-label", (img.getAttribute("alt") || "Image") + " (click or press Enter to enlarge)");
         var openZoom = function () {
           var dlg = ensureLightbox();
-          lightboxDeckState = null;
-          syncLightboxDeck();
-          lightboxImg.src = img.currentSrc || img.src;
-          lightboxImg.alt = img.alt || "";
-          lightboxCap.textContent = img.alt || "";
+          var gal = img.closest(".wp-gallery-grid");
+          if (gal) {
+            var galImgs = Array.prototype.slice.call(gal.querySelectorAll("img"));
+            var startIdx = Math.max(0, galImgs.indexOf(img));
+            lightboxDeckState = {
+              items: galImgs.map(function (gi, gIdx) {
+                return {
+                  src: gi.currentSrc || gi.src,
+                  alt: (gi.alt || ("Image " + (gIdx + 1))).trim()
+                };
+              }),
+              index: startIdx,
+              onStep: null
+            };
+            syncLightboxDeck();
+          } else {
+            lightboxDeckState = null;
+            syncLightboxDeck();
+            lightboxImg.src = img.currentSrc || img.src;
+            lightboxImg.alt = img.alt || "";
+            lightboxCap.textContent = img.alt || "";
+          }
           if (typeof dlg.showModal === "function") {
             dlg.showModal();
           }

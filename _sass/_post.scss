@@ -668,13 +668,37 @@
 
     figure {
       margin: 0;
+      border: 1px solid var(--rule-light);
+      border-radius: 2px;
+      background-color: var(--bg-surface);
+      padding: 0.45rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     img {
       width: 100%;
-      height: 240px;
-      object-fit: cover;
+      height: 260px;
+      max-height: 260px;
+      object-fit: contain;
       margin: 0;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      background: transparent;
+      cursor: zoom-in;
+    }
+  }
+
+  [data-theme="dark"] & .wp-gallery-grid {
+    figure {
+      background-color: #1A1917;
+      border-color: var(--rule-strong);
+    }
+
+    img {
+      filter: brightness(0.92) contrast(1.02);
     }
   }
 
