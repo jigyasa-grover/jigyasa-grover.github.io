@@ -1,0 +1,123 @@
+<svg class="zfig-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 282" width="750" height="282" role="img" aria-label="Differential privacy architecture comparing Central DP (trusted curator single noise draw) against Local DP (on-device perturbation before send), paired with the four-step DP-SGD training loop: per-sample gradients, L2 norm clipping to C, calibrated Gaussian noise addition, and Rényi DP privacy accounting.">
+  <style>
+    :where(.zfig-svg) .zfig-bg { fill: #FAF8F5; }
+    :where(.zfig-svg) .zfig-mask { fill: #FAF8F5; }
+    :where(.zfig-svg) .zfig-serif { font-family: "Newsreader", Georgia, serif; fill: #141413; }
+    :where(.zfig-svg) .zfig-sans { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #141413; }
+    :where(.zfig-svg) .zfig-sans-sec { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #373530; }
+    :where(.zfig-svg) .zfig-sans-muted { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #5F5B53; }
+    :where(.zfig-svg) .zfig-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #141413; }
+    :where(.zfig-svg) .zfig-mono-sec { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #373530; }
+    :where(.zfig-svg) .zfig-mono-muted { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #5F5B53; }
+    :where(.zfig-svg) .zfig-ink-teal { fill: #1B4D44; }
+    :where(.zfig-svg) .zfig-ink-brass { fill: #8F5706; }
+    :where(.zfig-svg) .zfig-ink-carmine { fill: #9A1B38; }
+    :where(.zfig-svg) .zfig-ink-slate { fill: #5F5B53; }
+    :where(.zfig-svg) .zfig-rule { stroke: #E4DFD5; stroke-width: 1; }
+    :where(.zfig-svg) .zfig-rule-mid { stroke: #CCC5B8; stroke-width: 1; }
+    :where(.zfig-svg) .zfig-rule-strong { stroke: #141413; stroke-width: 1.25; }
+    :where(.zfig-svg) .zfig-rule-teal { stroke: #1B4D44; stroke-width: 2; }
+    :where(.zfig-svg) .zfig-rule-brass { stroke: #D99B26; stroke-width: 2; }
+    :where(.zfig-svg) .zfig-rule-carmine { stroke: #9A1B38; stroke-width: 2; }
+    :where(.zfig-svg) .zfig-rule-ink { stroke: #141413; stroke-width: 2; }
+    :where(.zfig-svg) .zfig-arrow { stroke: #141413; stroke-width: 1.3; fill: none; stroke-linecap: square; }
+    :where(.zfig-svg) .zfig-head { fill: #141413; }
+    :where(.zfig-svg) .zfig-arrow-muted { stroke: #5F5B53; stroke-width: 1.15; fill: none; }
+    :where(.zfig-svg) .zfig-head-muted { fill: #5F5B53; }
+    :where(.zfig-svg) .zfig-node-paper { fill: #FAF8F5; stroke: #141413; stroke-width: 1.15; }
+    :where(.zfig-svg) .zfig-node-subtle { fill: #F2EFE9; stroke: #CCC5B8; stroke-width: 1; }
+    :where(.zfig-svg) .zfig-wash-subtle { fill: #F2EFE9; }
+    :where(.zfig-svg) .zfig-wash-teal { fill: #EAF2F0; }
+    :where(.zfig-svg) .zfig-wash-carmine { fill: #F7ECEF; }
+    :where(.zfig-svg) .zfig-dark-box { fill: #171715; stroke: #171715; stroke-width: 1; }
+    :where(.zfig-svg) .zfig-dark-txt { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #FAF8F5; }
+    :where(.zfig-svg) .zfig-dark-sub { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: rgba(250, 248, 245, 0.78); }
+    :where(.zfig-svg) .zfig-dark-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #FAF8F5; }
+    :where(.zfig-svg) .zfig-dot-teal { fill: #1B4D44; }
+    :where(.zfig-svg) .zfig-dot-carmine { fill: #9A1B38; }
+    :where(.zfig-svg) .zfig-dot-brass { fill: #B07314; }
+    :where(.zfig-svg) .zfig-dot-slate { fill: #757067; }
+  </style>
+
+  <rect class="zfig-bg" width="750" height="282" />
+  <!-- Top section: Where noise enters (Central vs. Local DP) -->
+  <text x="1" y="13" class="zfig-sans-muted" font-size="11.5" font-weight="600">1. Where calibrated noise enters: Central DP vs. Local DP</text>
+
+  <!-- Central DP row (y=26..74) -->
+  <text x="1" y="54" class="zfig-sans zfig-ink-teal" font-size="12" font-weight="700">Central DP</text>
+  <rect x="92" y="28" width="142" height="44" rx="2" class="zfig-node-paper" />
+  <text x="163" y="47" class="zfig-sans" font-size="11.5" font-weight="600" text-anchor="middle">Raw user records</text>
+  <text x="163" y="63" class="zfig-sans-muted" font-size="10.4" text-anchor="middle">Collected by curator</text>
+
+  <line x1="234" y1="50" x2="258" y2="50" class="zfig-arrow" />
+  <polygon points="266,50 257,46.5 257,53.5" class="zfig-head" />
+
+  <rect x="266" y="28" width="224" height="44" rx="2" class="zfig-node-subtle" />
+  <text x="378" y="47" class="zfig-sans" font-size="11.5" font-weight="700" text-anchor="middle">Trusted curator + single noise draw</text>
+  <text x="378" y="63" class="zfig-mono zfig-ink-teal" font-size="10.2" text-anchor="middle">Laplace(Δf/ε) or Normal(0, σ²)</text>
+
+  <line x1="490" y1="50" x2="514" y2="50" class="zfig-arrow" />
+  <polygon points="522,50 513,46.5 513,53.5" class="zfig-head" />
+
+  <text x="530" y="46" class="zfig-sans" font-size="11.5" font-weight="600">Higher accuracy at moderate N</text>
+  <text x="530" y="63" class="zfig-sans-muted" font-size="10.6">Requires trusting central server</text>
+
+  <!-- Local DP row (y=86..134) -->
+  <text x="1" y="112" class="zfig-sans zfig-ink-brass" font-size="12" font-weight="700">Local DP</text>
+  <rect x="92" y="86" width="204" height="44" rx="2" class="zfig-node-subtle" />
+  <text x="194" y="105" class="zfig-sans" font-size="11.5" font-weight="700" text-anchor="middle">On-device perturbation first</text>
+  <text x="194" y="121" class="zfig-mono zfig-ink-brass" font-size="10.2" text-anchor="middle">Randomized response before send</text>
+
+  <line x1="296" y1="108" x2="320" y2="108" class="zfig-arrow" />
+  <polygon points="328,108 319,104.5 319,111.5" class="zfig-head" />
+
+  <rect x="328" y="86" width="162" height="44" rx="2" class="zfig-node-paper" />
+  <text x="409" y="105" class="zfig-sans" font-size="11.5" font-weight="600" text-anchor="middle">Untrusted aggregator</text>
+  <text x="409" y="121" class="zfig-sans-muted" font-size="10.4" text-anchor="middle">Sees only noisy records</text>
+
+  <line x1="490" y1="108" x2="514" y2="108" class="zfig-arrow" />
+  <polygon points="522,108 513,104.5 513,111.5" class="zfig-head" />
+
+  <text x="530" y="104" class="zfig-sans" font-size="11.5" font-weight="600">Zero central trust assumption</text>
+  <text x="530" y="121" class="zfig-sans-muted" font-size="10.6">Needs millions of clients for signal</text>
+
+  <!-- Section divider -->
+  <line x1="0" y1="150" x2="750" y2="150" class="zfig-rule-mid" />
+
+  <!-- Bottom section: DP-SGD 4-Step Training Loop -->
+  <text x="1" y="172" class="zfig-sans-muted" font-size="11.5" font-weight="600">2. Inside neural network training: Differentially Private SGD (DP-SGD)</text>
+
+  <!-- 4 crisp steps across 750px: w=168 each, 3 arrows of 26px => 4*168 + 78 = 750 -->
+  <rect x="1" y="186" width="167" height="92" rx="2" class="zfig-node-paper" />
+  <text x="13" y="207" class="zfig-sans" font-size="12" font-weight="700">1. Per-sample grads</text>
+  <text x="13" y="227" class="zfig-sans-sec" font-size="11">Compute individual</text>
+  <text x="13" y="243" class="zfig-sans-sec" font-size="11">gradients g_i for each</text>
+  <text x="13" y="261" class="zfig-mono-muted" font-size="10.2">example i in batch</text>
+
+  <line x1="168" y1="232" x2="186" y2="232" class="zfig-arrow" />
+  <polygon points="194,232 185,228.5 185,235.5" class="zfig-head" />
+
+  <rect x="194" y="186" width="168" height="92" rx="2" class="zfig-node-subtle" />
+  <text x="206" y="207" class="zfig-sans" font-size="12" font-weight="700">2. Clip L2 norm to C</text>
+  <text x="206" y="227" class="zfig-sans-sec" font-size="11">Bound max pull any</text>
+  <text x="206" y="243" class="zfig-sans-sec" font-size="11">single record can exert</text>
+  <text x="206" y="261" class="zfig-mono zfig-ink-teal" font-size="10.2">max_grad_norm = C</text>
+
+  <line x1="362" y1="232" x2="380" y2="232" class="zfig-arrow" />
+  <polygon points="388,232 379,228.5 379,235.5" class="zfig-head" />
+
+  <rect x="388" y="186" width="168" height="92" rx="2" class="zfig-node-subtle" />
+  <text x="400" y="207" class="zfig-sans" font-size="12" font-weight="700">3. Add Gaussian noise</text>
+  <text x="400" y="227" class="zfig-sans-sec" font-size="11">Sum clipped grads and</text>
+  <text x="400" y="243" class="zfig-sans-sec" font-size="11">add calibrated noise</text>
+  <text x="400" y="261" class="zfig-mono zfig-ink-carmine" font-size="10.2">σ · C · N(0, I)</text>
+
+  <line x1="556" y1="232" x2="574" y2="232" class="zfig-arrow" />
+  <polygon points="582,232 573,228.5 573,235.5" class="zfig-head" />
+
+  <rect x="582" y="186" width="167" height="92" rx="2" class="zfig-dark-box" />
+  <text x="594" y="207" class="zfig-dark-txt" font-size="12" font-weight="700">4. Privacy accountant</text>
+  <text x="594" y="227" class="zfig-dark-sub" font-size="11">Track cumulative RDP</text>
+  <text x="594" y="243" class="zfig-dark-sub" font-size="11">loss; stop at target cap</text>
+  <text x="594" y="262" class="zfig-dark-mono" font-size="10.4" font-weight="700">(ε, δ &lt; 1/N)</text>
+</svg>

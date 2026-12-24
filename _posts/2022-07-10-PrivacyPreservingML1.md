@@ -4,7 +4,7 @@ type: blog
 title: Privacy Preserving Machine Learning 🔐
 comments: true
 mathjax: false
-last_modified_at: 2026-12-22
+last_modified_at: 2026-12-24
 ---
 
 Lately, I have been digging deep into **Privacy-Preserving Machine Learning (PPML)**. My hands-on journey started in production ads ranking right after Apple introduced the [AppTrackingTransparency (ATT)](https://developer.apple.com/documentation/apptrackingtransparency) framework, requiring iOS apps to ask explicit user permission before sharing cross-app tracking data. Over the years since, working across billion-request ranking systems, post-ATT SKAdNetwork serving pipelines, and enterprise LLM agents, that shift has only accelerated into a core production engineering discipline.
@@ -17,7 +17,11 @@ Machine learning models are only as good as the data we feed them. In consumer a
 
 At its simplest, production privacy-preserving ML splits into two complementary halves:
 
-> **Privacy-Preserving ML = Data Privacy + Model Privacy**
+> **Privacy-Preserving ML = Data Privacy + Model Privacy.** Data Privacy restricts training and inference to consent-scoped inputs without leaking raw user records; Model Privacy protects weights, gradients, and prediction endpoints against membership inference, inversion, and extraction attacks.
+{: .ed-lead-thesis}
+
+> **What holds:** Treating privacy as an architectural constraint (not a compliance bolt-on) still produces cleaner, lower-cost ML serving stacks. **What shifted:** Since 2022, the fastest-growing leak surface moved from raw feature tables to **LLM agent tool returns, RAG caches, and debug telemetry**; as covered in [Technical Advisory Boards for AI & DevTools GTM](/TechnicalAdvisoryBoardsDevToolsGTM/), regulated enterprise teams now require pre-model PII scrubbing *upstream* of the LLM call, not just post-generation output filters.
+{: .ed-revisit}
 
 1. **Data Privacy** means training and serving only on authorized, consent-scoped signals, preventing unauthorized disclosure of raw training records and their origins, and protecting sensitive inputs and outputs at inference time. As Carlini et al. demonstrated in [*The Secret Sharer*](https://dl.acm.org/doi/10.5555/3361338.3361358), neural networks can unintentionally memorize rare, high-perplexity sequences (such as credit card numbers, API keys, or personal identifiers) even after minimal exposure during training.
 2. **Model Privacy** means protecting model weights, gradients, and prediction interfaces so adversaries cannot steal proprietary intellectual property or invert outputs to reconstruct private user inputs. Even black-box prediction APIs that expose rich confidence scores or logits leak statistical fingerprints about their training corpus.
@@ -48,6 +52,8 @@ No single privacy primitive solves every threat model. Production systems combin
 | **Privacy-Preserving Attribution & Feature Minimization** | Cross-app user profiling, over-collection, and stale PII retention. | Coarser conversion labels, delayed attribution windows, and strict feature-store TTL governance. | Post-ATT mobile ads ranking (such as SKAdNetwork coarse conversion modeling) and marketplace personalization. |
 | **Input/Output Guardrails & PII Redaction** | Prompt/tool PII leakage, accidental data exfiltration, and unsafe agent outputs. | Adds deterministic post-processing latency (typically tens of milliseconds) and requires false-positive tuning. | Enterprise RAG pipelines and tool-calling LLM agents. *(See [Critic's Cut in Google ADK](/CriticsCutMultilingualContextADKAgent/).)* |
 | **Cryptographic Compute (MPC / Homomorphic Encryption / TEEs)** | Protecting inputs and weights in untrusted multi-party or cloud compute environments. | Significant compute overhead (HE/MPC) or hardware enclave constraints (TEEs). | Multi-party ad clean rooms, private inference over regulated financial or clinical records. |
+
+{% include figure-svg.html file="ppml-attacks-vs-defenses.svg" title="Privacy-Preserving ML: Lifecycle Threat vs. Defense Map" alt="Lifecycle table mapping four ML and LLM stages (training corpus, model weights and gradients, prediction API, and RAG/agent tools) to their primary privacy attack surfaces and production defense layers" caption="Mapping privacy threats to concrete defenses across the full ML and LLM lifecycle: pair training-time protections (deduplication, DP-SGD, secure aggregation) with serving-time rate limits and pre-model PII redaction." %}
 
 ---
 

@@ -319,6 +319,42 @@
     }
   }
 
+  aside.ed-revisit,
+  blockquote.ed-revisit {
+    margin: 1.5rem 0 1.9rem;
+    padding: 0.9rem 1.2rem;
+    background-color: var(--bg-subtle);
+    border: 0;
+    border-top: 1px solid var(--rule-strong);
+    border-bottom: 1px solid var(--rule-light);
+    border-left: 2.5px solid var(--brass);
+    border-radius: 0;
+    font-family: var(--font-sans);
+    font-size: 0.91rem;
+    font-style: normal;
+    line-height: 1.62;
+    color: var(--ink-secondary);
+
+    &::before {
+      content: "Revisiting in December 2026";
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 0.96rem;
+      font-style: italic;
+      font-weight: 500;
+      color: var(--brass);
+      margin-bottom: 0.3rem;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    strong {
+      color: var(--ink-primary);
+    }
+  }
+
   img {
     display: block;
     width: auto;

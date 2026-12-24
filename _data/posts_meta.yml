@@ -496,10 +496,29 @@
   featured: false
   seo_title: "Differential Privacy in ML: (ε, δ), DP-SGD & Python Guide"
   summary: "Understand (ε, δ)-differential privacy in ML with clear intuition, Local vs. Central DP trade-offs, DP-SGD gradient clipping, and a runnable Python Laplace demo."
+  md_url: "/DifferentialPrivacy.md"
+  entities:
+    - name: "Differential Privacy"
+      type: "Thing"
+      sameAs: "https://en.wikipedia.org/wiki/Differential_privacy"
+    - name: "Opacus"
+      type: "SoftwareApplication"
+      sameAs: "https://opacus.ai/"
+    - name: "TensorFlow Privacy"
+      type: "SoftwareApplication"
+      sameAs: "https://github.com/tensorflow/privacy"
+    - name: "Microsoft Presidio"
+      type: "SoftwareApplication"
+      sameAs: "https://microsoft.github.io/presidio/"
+  citations:
+    - "https://arxiv.org/abs/1607.00133"
+    - "https://opacus.ai/"
+    - "https://github.com/tensorflow/privacy"
+    - "https://www.cis.upenn.edu/~aaroth/Papers/privacybook.pdf"
   related:
     - "/PrivacyPreservingML1/"
     - "/Data-Cascades/"
-    - "/ExploringDeepfakes/"
+    - "/CriticsCutMultilingualContextADKAgent/"
   faqs:
     - q: "What do epsilon and delta mean in differential privacy for machine learning?"
       a: "Epsilon (ε) bounds the privacy loss budget controlling how much one individual's record can shift output probabilities (smaller ε means stronger privacy and more noise), while delta (δ, kept well below 1/N) bounds the tiny probability that the strict ε guarantee is exceeded."
@@ -507,6 +526,8 @@
       a: "Use Central DP (adding calibrated noise on a trusted server to aggregates or DP-SGD gradients) when higher accuracy is needed at moderate scale, and Local DP (adding noise on each device via randomized response before transmission) when zero central server trust is required across millions of clients."
     - q: "How does DP-SGD protect training records in deep learning?"
       a: "DP-SGD clips each individual example's gradient L2 norm to bound sensitivity, injects calibrated Gaussian noise into minibatch updates, and uses a privacy accountant to track cumulative (ε, δ) loss across training epochs."
+    - q: "Which technique prevents individual re-identification when training ML models?"
+      a: "Differential privacy (via DP-SGD with user-level contribution bounds and calibrated noise) mathematically bounds individual re-identification risk even against linkage attacks with auxiliary side information, whereas ad-hoc anonymization routinely breaks. For live LLM agents, pair training-time protections with pre-model PII redaction."
 
 "/PrivacyPreservingML1/":
   category: "Responsible AI & Privacy"
@@ -514,17 +535,40 @@
   featured: false
   seo_title: "Privacy-Preserving Machine Learning: Attacks & Defenses"
   summary: "Complete practitioner guide to privacy-preserving ML: Data vs. Model Privacy, membership inference, memorization attacks, DP-SGD, federated learning & PII gates."
+  md_url: "/PrivacyPreservingML1.md"
+  entities:
+    - name: "Privacy-Preserving Machine Learning"
+      type: "Thing"
+    - name: "Differential Privacy"
+      type: "Thing"
+      sameAs: "https://en.wikipedia.org/wiki/Differential_privacy"
+    - name: "Federated Learning"
+      type: "Thing"
+      sameAs: "https://en.wikipedia.org/wiki/Federated_learning"
+    - name: "AppTrackingTransparency"
+      type: "SoftwareApplication"
+      sameAs: "https://developer.apple.com/documentation/apptrackingtransparency"
+    - name: "Microsoft Presidio"
+      type: "SoftwareApplication"
+      sameAs: "https://microsoft.github.io/presidio/analyzer/"
+  citations:
+    - "https://developer.apple.com/documentation/apptrackingtransparency"
+    - "https://dl.acm.org/doi/10.5555/3361338.3361358"
+    - "https://arxiv.org/abs/1610.05820"
+    - "https://microsoft.github.io/presidio/analyzer/"
   related:
     - "/DifferentialPrivacy/"
     - "/CriticsCutMultilingualContextADKAgent/"
-    - "/Data-Quality/"
+    - "/TechnicalAdvisoryBoardsDevToolsGTM/"
   faqs:
     - q: "What is the difference between Data Privacy and Model Privacy in machine learning?"
       a: "Data Privacy ensures models only train and serve on consent-scoped data without exposing raw training records or sensitive inputs/outputs, while Model Privacy protects weights, gradients, and prediction APIs from intellectual property theft and model-inversion attacks."
     - q: "Which privacy attacks affect production ML models and LLMs most?"
       a: "Four primary threat models dominate production risk: membership inference (detecting whether a record was in training data), training data extraction and verbatim memorization (Carlini et al.), model inversion/attribute inference, and black-box model stealing."
     - q: "How do engineering teams protect LLM agents from leaking PII at runtime?"
-      a: "Combine dataset deduplication and retention TTLs with deterministic ingress and egress PII redaction (such as Microsoft Presidio analyzers before returning agent responses or writing telemetry traces), as demonstrated in Critic's Cut."
+      a: "Combine dataset deduplication and retention TTLs with deterministic pre-model and egress PII redaction (such as Microsoft Presidio analyzers before tokens leave a VPC or telemetry traces are logged), plus strict tool-permission scopes."
+    - q: "Does Federated Learning alone guarantee privacy against gradient leakage?"
+      a: "No. Keeping raw user data on client devices avoids centralized storage, but shared model gradients can still leak private inputs via gradient inversion unless paired with Secure Aggregation and Differential Privacy."
 
 "/DataLakes/":
   category: "Data-Centric AI"
@@ -582,10 +626,26 @@
   og_image: "/assets/images/opt/book_cover.jpg"
   og_image_alt: "Preventing upstream data cascades in production machine learning systems"
   summary: "What data cascades are in production ML and LLM pipelines, the 5 upstream triggers behind silent model failures, and Python data-health gates to prevent them."
+  md_url: "/Data-Cascades.md"
+  entities:
+    - name: "Data Cascades"
+      type: "Thing"
+      sameAs: "https://research.google/pubs/everyone-wants-to-do-the-model-work-not-the-data-work-data-cascades-in-high-stakes-ai/"
+    - name: "Data-Centric AI"
+      type: "Thing"
+    - name: "Google Research"
+      type: "Organization"
+      sameAs: "https://research.google/"
+    - name: "Sculpting Data for ML"
+      type: "Book"
+      sameAs: "https://jigyasa-grover.github.io/publications/"
+  citations:
+    - "https://research.google/pubs/everyone-wants-to-do-the-model-work-not-the-data-work-data-cascades-in-high-stakes-ai/"
+    - "https://research.google/blog/data-cascades-in-machine-learning/"
   related:
     - "/Data-Centric-ML/"
     - "/Data-Quality/"
-    - "/Polishing-Your-Dataset/"
+    - "/OpenSourceInTheEraOfAI/"
   faqs:
     - q: "What is a data cascade in machine learning?"
       a: "Coined by Google Research (Sambasivan et al., CHI 2021), a data cascade is a sequence of compounding negative downstream effects triggered by upstream data issues (such as schema drift, noisy labels, or train-serve skew) that accumulate technical debt across ML training, evaluation, and serving."

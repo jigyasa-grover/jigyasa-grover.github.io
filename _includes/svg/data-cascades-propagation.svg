@@ -1,0 +1,99 @@
+<svg class="zfig-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 248" width="750" height="248" role="img" aria-label="Data Cascades propagation diagram showing five upstream triggers (schema drift, labeling drift, train-serve skew, feedback shift, and stale RAG or synthetic data) leading either to silent execution and compounding retraining debt without gates, or blocked fast by a four-dimension pre-training data-health contract gate.">
+  <style>
+    :where(.zfig-svg) .zfig-bg { fill: #FAF8F5; }
+    :where(.zfig-svg) .zfig-mask { fill: #FAF8F5; }
+    :where(.zfig-svg) .zfig-serif { font-family: "Newsreader", Georgia, serif; fill: #141413; }
+    :where(.zfig-svg) .zfig-sans { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #141413; }
+    :where(.zfig-svg) .zfig-sans-sec { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #373530; }
+    :where(.zfig-svg) .zfig-sans-muted { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #5F5B53; }
+    :where(.zfig-svg) .zfig-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #141413; }
+    :where(.zfig-svg) .zfig-mono-sec { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #373530; }
+    :where(.zfig-svg) .zfig-mono-muted { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #5F5B53; }
+    :where(.zfig-svg) .zfig-ink-teal { fill: #1B4D44; }
+    :where(.zfig-svg) .zfig-ink-brass { fill: #8F5706; }
+    :where(.zfig-svg) .zfig-ink-carmine { fill: #9A1B38; }
+    :where(.zfig-svg) .zfig-ink-slate { fill: #5F5B53; }
+    :where(.zfig-svg) .zfig-rule { stroke: #E4DFD5; stroke-width: 1; }
+    :where(.zfig-svg) .zfig-rule-mid { stroke: #CCC5B8; stroke-width: 1; }
+    :where(.zfig-svg) .zfig-rule-strong { stroke: #141413; stroke-width: 1.25; }
+    :where(.zfig-svg) .zfig-rule-teal { stroke: #1B4D44; stroke-width: 2; }
+    :where(.zfig-svg) .zfig-rule-brass { stroke: #D99B26; stroke-width: 2; }
+    :where(.zfig-svg) .zfig-rule-carmine { stroke: #9A1B38; stroke-width: 2; }
+    :where(.zfig-svg) .zfig-rule-ink { stroke: #141413; stroke-width: 2; }
+    :where(.zfig-svg) .zfig-arrow { stroke: #141413; stroke-width: 1.3; fill: none; stroke-linecap: square; }
+    :where(.zfig-svg) .zfig-head { fill: #141413; }
+    :where(.zfig-svg) .zfig-arrow-muted { stroke: #5F5B53; stroke-width: 1.15; fill: none; }
+    :where(.zfig-svg) .zfig-head-muted { fill: #5F5B53; }
+    :where(.zfig-svg) .zfig-node-paper { fill: #FAF8F5; stroke: #141413; stroke-width: 1.15; }
+    :where(.zfig-svg) .zfig-node-subtle { fill: #F2EFE9; stroke: #CCC5B8; stroke-width: 1; }
+    :where(.zfig-svg) .zfig-wash-subtle { fill: #F2EFE9; }
+    :where(.zfig-svg) .zfig-wash-teal { fill: #EAF2F0; }
+    :where(.zfig-svg) .zfig-wash-carmine { fill: #F7ECEF; }
+    :where(.zfig-svg) .zfig-dark-box { fill: #171715; stroke: #171715; stroke-width: 1; }
+    :where(.zfig-svg) .zfig-dark-txt { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #FAF8F5; }
+    :where(.zfig-svg) .zfig-dark-sub { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: rgba(250, 248, 245, 0.78); }
+    :where(.zfig-svg) .zfig-dark-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #FAF8F5; }
+    :where(.zfig-svg) .zfig-dot-teal { fill: #1B4D44; }
+    :where(.zfig-svg) .zfig-dot-carmine { fill: #9A1B38; }
+    :where(.zfig-svg) .zfig-dot-brass { fill: #B07314; }
+    :where(.zfig-svg) .zfig-dot-slate { fill: #757067; }
+  </style>
+
+  <rect class="zfig-bg" width="750" height="248" />
+  <!-- Left ledger: 5 Upstream Triggers -->
+  <text x="1" y="13" class="zfig-sans-muted" font-size="11.2" font-weight="600">Upstream triggers</text>
+  <line x1="0" y1="22" x2="232" y2="22" class="zfig-rule-carmine" />
+  <text x="2" y="42" class="zfig-sans" font-size="11.5" font-weight="700">1. Schema &amp; logging drift</text>
+  <text x="2" y="58" class="zfig-sans-muted" font-size="10.5">Units flipped or nulls cast to 0</text>
+  <line x1="0" y1="67" x2="232" y2="67" class="zfig-rule" />
+  <text x="2" y="86" class="zfig-sans" font-size="11.5" font-weight="700">2. Labeling drift</text>
+  <text x="2" y="102" class="zfig-sans-muted" font-size="10.5">Ambiguous rubrics &amp; noisy labels</text>
+  <line x1="0" y1="111" x2="232" y2="111" class="zfig-rule" />
+  <text x="2" y="130" class="zfig-sans" font-size="11.5" font-weight="700">3. Train-serve skew</text>
+  <text x="2" y="146" class="zfig-sans-muted" font-size="10.5">Offline SQL vs. online feature store</text>
+  <line x1="0" y1="155" x2="232" y2="155" class="zfig-rule" />
+  <text x="2" y="174" class="zfig-sans" font-size="11.5" font-weight="700">4. Feedback-loop shift</text>
+  <text x="2" y="190" class="zfig-sans-muted" font-size="10.5">Selection bias &amp; cold-start decay</text>
+  <line x1="0" y1="199" x2="232" y2="199" class="zfig-rule" />
+  <text x="2" y="218" class="zfig-sans" font-size="11.5" font-weight="700">5. RAG / synthetic drift</text>
+  <text x="2" y="234" class="zfig-sans-muted" font-size="10.5">Stale chunks &amp; recursive AI collapse</text>
+  <line x1="0" y1="242" x2="232" y2="242" class="zfig-rule-mid" />
+  <line x1="232" y1="46" x2="248" y2="46" class="zfig-arrow-muted" />
+  <line x1="232" y1="90" x2="248" y2="90" class="zfig-arrow-muted" />
+  <line x1="232" y1="134" x2="248" y2="134" class="zfig-arrow-muted" />
+  <line x1="232" y1="178" x2="248" y2="178" class="zfig-arrow-muted" />
+  <line x1="232" y1="222" x2="248" y2="222" class="zfig-arrow-muted" />
+  <line x1="248" y1="46" x2="248" y2="222" class="zfig-arrow" />
+  <line x1="248" y1="134" x2="264" y2="134" class="zfig-arrow" />
+  <text x="282" y="13" class="zfig-sans zfig-ink-carmine" font-size="11.2" font-weight="700">Without contract gates (silent debt)</text>
+  <rect x="282" y="24" width="204" height="90" rx="2" class="zfig-node-subtle" />
+  <text x="294" y="45" class="zfig-sans" font-size="11.8" font-weight="700">Silent execution</text>
+  <text x="294" y="64" class="zfig-sans-sec" font-size="11">Zero runtime crashes;</text>
+  <text x="294" y="80" class="zfig-sans-sec" font-size="11">offline AUC/F1 stays green</text>
+  <text x="294" y="98" class="zfig-mono zfig-ink-carmine" font-size="10.2">92% of teams hit ≥ 1</text>
+  <line x1="486" y1="69" x2="510" y2="69" class="zfig-arrow" />
+  <polygon points="518,69 509,65.5 509,72.5" class="zfig-head" />
+  <rect x="518" y="24" width="231" height="90" rx="2" class="zfig-dark-box" />
+  <text x="530" y="45" class="zfig-dark-txt" font-size="11.8" font-weight="700">Compounding blast radius</text>
+  <text x="530" y="64" class="zfig-dark-sub" font-size="11">Degraded live slices &amp; RAG</text>
+  <text x="530" y="80" class="zfig-dark-sub" font-size="11">hallucinations cycle back into</text>
+  <text x="530" y="98" class="zfig-dark-mono" font-size="10.2">future retraining tables</text>
+  <line x1="264" y1="69" x2="264" y2="196" class="zfig-arrow" />
+  <line x1="264" y1="69" x2="275" y2="69" class="zfig-arrow" />
+  <polygon points="282,69 273,65.5 273,72.5" class="zfig-head" />
+  <line x1="264" y1="196" x2="275" y2="196" class="zfig-arrow" />
+  <polygon points="282,196 273,192.5 273,199.5" class="zfig-head" />
+  <text x="282" y="140" class="zfig-sans zfig-ink-teal" font-size="11.2" font-weight="700">With pre-training contract gate (fail fast)</text>
+  <line x1="282" y1="150" x2="749" y2="150" class="zfig-rule-teal" />
+  <text x="282" y="172" class="zfig-sans" font-size="11.5" font-weight="700">Completeness</text>
+  <text x="282" y="189" class="zfig-sans-sec" font-size="10.6">Slice null ceilings</text>
+  <text x="402" y="172" class="zfig-sans" font-size="11.5" font-weight="700">Schema &amp; range</text>
+  <text x="402" y="189" class="zfig-sans-sec" font-size="10.6">Types, units, enums</text>
+  <text x="522" y="172" class="zfig-sans" font-size="11.5" font-weight="700">Drift bounds</text>
+  <text x="522" y="189" class="zfig-sans-sec" font-size="10.6">PSI / KS &amp; z-shifts</text>
+  <text x="640" y="172" class="zfig-sans" font-size="11.5" font-weight="700">Freshness</text>
+  <text x="640" y="189" class="zfig-sans-sec" font-size="10.6">Table lag &amp; TTLs</text>
+  <line x1="282" y1="202" x2="749" y2="202" class="zfig-rule" />
+  <text x="282" y="222" class="zfig-sans zfig-ink-teal" font-size="11.2" font-weight="600">→ Blocks corrupted batches before GPU hours burn or indexes rebuild</text>
+  <line x1="282" y1="242" x2="749" y2="242" class="zfig-rule-mid" />
+</svg>

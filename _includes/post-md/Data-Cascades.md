@@ -5,6 +5,10 @@ Google Research coined the term **data cascades** in their landmark CHI 2021 stu
 
 Years later, across large-scale ranking systems, recommendation engines, and modern LLM and agentic AI workflows, data cascades have not disappeared. If anything, faster foundation-model iteration and automated retrieval pipelines make upstream data defects propagate even faster.
 
+> **Data cascades rarely crash your training job; they silently poison evaluation, serving, and retraining tables.** Preventing them requires treating input data with the same contract engineering as model code: per-slice null ceilings, schema and unit assertions, distribution drift checks, and explicit upstream producer ownership.
+
+> **What holds:** Sambasivan et al.'s finding that 92% of AI teams hit silent upstream data debt still describes day-to-day ranking and ML ops accurately. **What shifted:** By late 2026, a fifth cascade mode took center stage: **recursive synthetic data and stale RAG indexes** (what I call the *Pretraining Ouroboros* in [Merge Conflict: Open Source in the Era of AI](https://jigyasa-grover.github.io/OpenSourceInTheEraOfAI/)), where unverified LLM outputs cycle straight back into retrieval stores and training corpora.
+
 ---
 
 ## Why Data Cascades Are Harder to Catch Than Model Bugs
@@ -14,7 +18,7 @@ When a model training script has a tensor shape mismatch or NaN loss, your pipel
 1. **Silent execution:** An upstream logging change replaces missing integers with `0` or shifts a timestamp from UTC to local time. The model still compiles, trains, and serves predictions with zero exceptions.
 2. **Metric illusion:** Offline validation metrics (AUC, F1, perplexity) can look completely healthy if both training and validation splits inherit the same upstream corruption, target leakage, or outdated annotation rubric.
 3. **Delayed blast radius:** By the time product teams notice degraded conversion, unfair slice behavior, or hallucinating retrieval outputs in production, weeks of corrupted logs have already cycled back into retraining tables.
-4. **Misaligned team incentives:** Organizations routinely celebrate novel model architectures and leaderboard gains while under-investing in dataset stewardship, schema ownership, and ongoing data hygiene.
+4. **Misaligned team incentives:** Organizations routinely celebrate new model architectures and leaderboard gains while under-investing in dataset stewardship, schema ownership, and ongoing data hygiene.
 
 As we wrote in [*Sculpting Data for ML: The First Act of Machine Learning*](https://jigyasa-grover.github.io/BOOK-LAUNCH-Sculpting-Data-for-ML/), data curation is not an intern warmup before the "real" modeling starts. It is the primary determinant of robustness, fairness, and long-term maintenance cost.
 
@@ -31,6 +35,10 @@ Across both classical production ML (ranking, ads, fraud, healthcare) and modern
 | **3. Train-Serve Skew & Feature Leakage** | Offline SQL backfills compute point-in-time aggregates differently from online low-latency feature stores, or leak post-outcome signals. | Impressive offline AUC gains fail to replicate in online A/B tests, wasting months of iteration cycles. | Shared feature definitions, point-in-time joins, and logging online serving features directly as training snapshots. |
 | **4. Distribution & Feedback-Loop Shift** | Seasonality, new market launches, UI redesigns, or selection bias where the model only observes labels on items it chose to rank high. | Gradual calibration decay, cold-start starvation, and runaway popularity bias that reinforces historical blind spots. | Slice-level population stability monitoring (PSI/KS tests), controlled exploration traffic, and freshness SLAs. |
 | **5. LLM, RAG & Agentic Data Cascades** | Stale vector-store documents, broken PDF chunking, poisoned MCP tool outputs, or recursive training on unverified synthetic LLM generations. | Confident hallucinations grounded in outdated chunks, cascading multi-agent retries, and progressive quality collapse over iterations. | Document provenance metadata, retrieval freshness TTLs, deterministic tool-schema validators, and ground-truth eval harnesses. |
+
+![Architecture diagram showing five upstream ML and RAG data triggers leading either to silent execution with green offline metrics and compounding retraining debt, or intercepted early by a four-dimension pre-training data-health contract gate](https://jigyasa-grover.github.io/assets/images/opt/data-cascades-propagation.svg)
+
+*Unlike code crashes, upstream unit flips, label drift, and stale RAG chunks execute silently while offline AUC stays green. A pre-training data-health contract gate blocks corrupted batches before GPU compute burns or vector indexes rebuild.*
 
 ---
 
