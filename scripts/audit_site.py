@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Automated build, route, link, SEO, JSON-LD & GEO audit for jigyasa-grover.github.io."""
 
+import argparse
 import hashlib
 import json
 import os
@@ -208,6 +209,9 @@ class PageInspector(HTMLParser):
         self.h1_count = 0
         self.imgs_missing_alt = []
         self.imgs_empty_alt = []
+        self._svg_depth = 0
+        self.svgs_missing_label = []
+        self.svgs_with_title = 0
         self.is_redirect = False
         self.toolnames = []
         self._skip_text_depth = 0
@@ -228,8 +232,17 @@ class PageInspector(HTMLParser):
             self._skip_text_depth += 1
         if "toolname" in ad and ad["toolname"].strip():
             self.toolnames.append(ad["toolname"].strip())
-        if tag == "title":
-            self.in_title = True
+        if tag == "svg":
+            self._svg_depth += 1
+            if ad.get("aria-hidden") != "true":
+                has_label = bool((ad.get("aria-label") or "").strip() or (ad.get("aria-labelledby") or "").strip())
+                if not has_label:
+                    self.svgs_missing_label.append(ad.get("class") or ad.get("id") or "svg")
+        elif tag == "title":
+            if self._svg_depth > 0:
+                self.svgs_with_title += 1
+            else:
+                self.in_title = True
         elif tag == "h1":
             self.h1_count += 1
         elif tag == "meta":
@@ -256,10 +269,16 @@ class PageInspector(HTMLParser):
             elif not (ad.get("alt") or "").strip():
                 self.imgs_empty_alt.append(ad.get("src", "unknown"))
 
+    def handle_startendtag(self, tag, attrs) -> None:
+        self.handle_starttag(tag, attrs)
+        self.handle_endtag(tag)
+
     def handle_endtag(self, tag) -> None:
         if tag in ("script", "style", "pre", "code", "textarea", "noscript") and self._skip_text_depth > 0:
             self._skip_text_depth -= 1
-        if tag == "title":
+        if tag == "svg" and self._svg_depth > 0:
+            self._svg_depth -= 1
+        elif tag == "title" and self._svg_depth == 0:
             self.in_title = False
         elif tag == "script" and self.in_jsonld:
             self.in_jsonld = False
@@ -289,10 +308,47 @@ def route_exists(route: str) -> bool:
     return any(c.is_file() for c in candidates)
 
 
-def main() -> None:
+def parse_args(argv=None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description="Automated build, route, link, SEO, JSON-LD, SVG accessibility & GEO audit."
+    )
+    parser.add_argument(
+        "--json",
+        action="store_true",
+        dest="json_output",
+        help="Emit structured JSON summary to stdout instead of human-readable text.",
+    )
+    parser.add_argument(
+        "--site-dir",
+        type=Path,
+        default=SITE_DIR,
+        help="Path to built static site directory (defaults to _site/).",
+    )
+    return parser.parse_args(argv)
+
+
+def run_audit(site_dir: Path = SITE_DIR) -> dict:
+    global SITE_DIR
+    prev_site_dir = SITE_DIR
+    SITE_DIR = site_dir.resolve()
+    try:
+        return _run_audit_impl()
+    finally:
+        SITE_DIR = prev_site_dir
+
+
+def _run_audit_impl() -> dict:
     if not SITE_DIR.is_dir():
-        print(f"ERR: Build directory not found at {SITE_DIR}. Run `make build` first.")
-        sys.exit(1)
+        return {
+            "passed": False,
+            "site_dir": str(SITE_DIR),
+            "pages_audited": 0,
+            "jsonld_graphs": 0,
+            "error_count": 1,
+            "warning_count": 0,
+            "errors": [f"Build directory not found at {SITE_DIR}. Run `make build` first."],
+            "warnings": [],
+        }
 
     errors = []
     warnings = []
@@ -592,6 +648,14 @@ def main() -> None:
             errors.append(f"IMAGES MISSING ALT in {rel_path}: {parser.imgs_missing_alt}")
         if is_post and is_indexed and parser.imgs_empty_alt:
             errors.append(f"INDEXED POST IMAGES WITH EMPTY ALT in {rel_path}: {parser.imgs_empty_alt}")
+        if (not is_post or is_indexed) and parser.svgs_missing_label:
+            errors.append(
+                f"INLINE SVG MISSING ACCESSIBLE LABEL (aria-label/aria-labelledby or aria-hidden='true') in {rel_path}: {parser.svgs_missing_label}"
+            )
+        if (not is_post or is_indexed) and parser.svgs_with_title:
+            errors.append(
+                f"INLINE SVG CONTAINS <title> ({parser.svgs_with_title} found; use role='img' aria-label instead) in {rel_path}"
+            )
 
         if is_indexed and rel_path != "/404.html":
             if len(title) > 68:
@@ -947,14 +1011,40 @@ def main() -> None:
                     rel_src = fpath.relative_to(REPO_ROOT)
                     errors.append(f"UNSPACED PROSE EM DASH in {rel_src}:{lineno}")
 
-    print(f"Audited {len(html_files)} generated HTML files and {jsonld_count} JSON-LD graphs.")
-    if warnings:
-        print(f"Warnings ({len(warnings)}):")
-        for w in warnings:
+    return {
+        "passed": len(errors) == 0,
+        "site_dir": str(SITE_DIR),
+        "pages_audited": len(html_files),
+        "jsonld_graphs": jsonld_count,
+        "error_count": len(errors),
+        "warning_count": len(warnings),
+        "errors": errors,
+        "warnings": warnings,
+    }
+
+
+def main(argv=None) -> None:
+    args = parse_args(argv)
+    report = run_audit(args.site_dir)
+
+    if args.json_output:
+        print(json.dumps(report, indent=2))
+        if not report["passed"]:
+            sys.exit(1)
+        return
+
+    if report["pages_audited"] == 0 and report["errors"]:
+        print(f"ERR: {report['errors'][0]}")
+        sys.exit(1)
+
+    print(f"Audited {report['pages_audited']} generated HTML files and {report['jsonld_graphs']} JSON-LD graphs.")
+    if report["warnings"]:
+        print(f"Warnings ({report['warning_count']}):")
+        for w in report["warnings"]:
             print("  WARN:", w)
-    if errors:
-        print(f"ERRORS ({len(errors)}):")
-        for err in errors:
+    if report["errors"]:
+        print(f"ERRORS ({report['error_count']}):")
+        for err in report["errors"]:
             print("  ERR:", err)
         sys.exit(1)
 
