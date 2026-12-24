@@ -325,7 +325,7 @@ Notice how Section 3 and Section 4 collide. Why did frontier coding agents hallu
 
 *The Pretraining Ouroboros: when synthetic diffs outrun human debugging traces and maintainers close their gates, future models end up training on progressively fainter copies of their own output.*
 
-The **Pretraining Ouroboros** is an ecosystem-scale [data cascade](https://jigyasa-grover.github.io/Data-Cascades/): when high-craft Stadium maintainers lock external contributions while >40% of remaining public diffs turn synthetic, **future pretraining corpora are starved and poisoned of novel human systems engineering**. For frontier AI labs, funding upstream verification is simple self-preservation against model collapse.
+The **Pretraining Ouroboros** is an ecosystem-scale [data cascade](https://jigyasa-grover.github.io/Data-Cascades/): when high-craft Stadium maintainers lock external contributions while >40% of remaining public diffs turn synthetic, **future pretraining corpora are starved and poisoned of original human systems engineering**. For frontier AI labs, funding upstream verification is simple self-preservation against model collapse.
 
 ---
 
@@ -350,7 +350,7 @@ There is a sharper counter-thesis hiding inside Steve Ruiz's question (*"If writ
 
 Keeping upstream review fast requires replacing broken proxies for contributor trust. Green contribution graphs and raw PR counts are finished as measures of depth; building [Proof of Work](https://jigyasa-grover.github.io/ProofOfWork/) to grade coding practicums from debugging process confirmed that shipping working code has never been easier and never meant less: two submissions can both pass 10/10 unit tests and hit the same validation score while one traces invariants methodically and the other rides blind prompt loops until a lucky run turns green.
 
-Trust now follows **verification artifacts**: minimal reproductions, hardware traces, differential tests, and [**Pass^k**](https://jigyasa-grover.github.io/TechnicalAdvisoryBoardsDevToolsGTM/) reliability checks (the probability all *k* consecutive runs succeed — for example, requiring a bug-repro test to fail 5/5 times pre-patch and pass 5/5 times post-patch so flaky agent fixes cannot sneak past CI) written *before* opening a PR.
+Trust now follows **verification artifacts**: minimal reproductions, hardware traces, differential tests, and [**Pass^k**](https://jigyasa-grover.github.io/TechnicalAdvisoryBoardsDevToolsGTM/) reliability checks (the probability all *k* consecutive runs succeed, e.g., requiring a bug-repro test to fail 5/5 times pre-patch and pass 5/5 times post-patch so flaky agent fixes cannot sneak past CI) written *before* opening a PR.
 
 The bright side is huge. Throughput asymmetry only bites when a *human* is the verifier. Wherever a machine checks the work (strict types, fuzzers, differential tests, proof assistants like [Lean](https://lean-lang.org/)), generating ten patches is cheap and rejecting nine is cheaper still.
 
@@ -382,7 +382,7 @@ Tightening gates carelessly exposes three structural blind spots that most polic
 
 *Why effective open-source governance pairs inclusive technical evidence with hardened supply chains and deliberate mentorship ramps.*
 
-To address all three without burning out core maintainers, projects need a concrete **3-Tier Repro-First Contribution Funnel** that replaces `good first issue` trivia with verification-first starter labels (`needs-repro`, `needs-trace`, `needs-bisect`, `needs-doc-test` — building on [contributing beyond raw code](https://jigyasa-grover.github.io/dive-into-open-source-go-beyond-coding/)):
+To address all three without burning out core maintainers, projects need a concrete **3-Tier Repro-First Contribution Funnel** that replaces `good first issue` trivia with verification-first starter labels (`needs-repro`, `needs-trace`, `needs-bisect`, `needs-doc-test`, building on [contributing beyond raw code](https://jigyasa-grover.github.io/dive-into-open-source-go-beyond-coding/)):
 
 **The 3-Tier Repro-First Contribution Funnel** *(Stealable Maintainer Operating Model)*
 
@@ -458,7 +458,7 @@ Put team capacity, threat model, and onboarding goals together, and no single AI
 | Team & Goal | Archetype & Gate | Examples | Risk & Playbook |
 | --- | --- | --- | --- |
 | Lean Team · High Defense | **Stadiums (1–3 Maintainers)** (Vouch / Issue-First) | curl, Hono, Ghostty | **Risk:** Burnout from drive-by diffs. **Playbook:** Require approved issue before PRs; adopt `VOUCHED.td`; auto-close unlinked diffs. |
-| Funded Org · High Defense | **Security-Critical & Commercial OSS** (Maintainer-Only + Fuzz) | Ladybird, tldraw, crypto, kernels | **Risk:** Subtle backdoors, XZ-scale personas, or roadmap drag. **Playbook:** Restrict external PRs; pair human review with OSS-Fuzz/Big Sleep & signed provenance. |
+| Funded Org · High Defense | **High-Assurance & Commercial OSS** (Maintainer-Only + Fuzz) | Ladybird, tldraw, crypto, kernels | **Risk:** Subtle backdoors, XZ-scale personas, or roadmap drag. **Playbook:** Restrict external PRs; pair human review with OSS-Fuzz/Big Sleep & signed provenance. |
 | Lean Team · Onboarding Focus | **Learning Communities** (Review-as-Onboarding) | Mentorship orgs, MDAnalysis, Processing, Outreachy | **Risk:** Agents burning `good first issue` ramps & one-shotting detailed project specs. **Playbook:** Turn `AGENTS.md` into a mentor; use 2–3 sentence prompts with higher project ambition; cap newcomers at 1 open PR; grade live comprehension & community engagement. |
 | Funded Org · Scale & Velocity | **Corporate Federations** (Machine-Verifier CI) | PyTorch, Hugging Face, Kubernetes | **Risk:** Plausible diffs hiding perf/HW cliffs. **Playbook:** Enforce benchmark CI, agent-policy PR templates, and `SKILL.md` contracts. |
 

@@ -545,18 +545,29 @@
     }
   }
 
+  // Publication booktabs tables (Kaiming He / MAE style: zero vertical lines, crisp horizontal rules)
   table {
     width: 100%;
     border-collapse: collapse;
-    margin: 1.85rem 0;
+    margin: 2rem 0;
     font-size: 0.9rem;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
     display: block;
     overflow-x: auto;
+    border-top: 1.5px solid var(--ink-primary);
+    border-bottom: 1.5px solid var(--ink-primary);
 
     th, td {
-      padding: 0.62rem 0.8rem;
-      border: 1px solid var(--rule-light);
+      padding: 0.72rem 0.9rem;
+      border: 0;
+      border-bottom: 1px solid var(--rule-light);
       text-align: left;
+      vertical-align: top;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: 0;
     }
 
     td:first-child {
@@ -564,7 +575,8 @@
     }
 
     th {
-      background-color: var(--bg-subtle);
+      background-color: transparent;
+      border-bottom: 1.25px solid var(--ink-primary);
       font-weight: 600;
       color: var(--ink-primary);
     }

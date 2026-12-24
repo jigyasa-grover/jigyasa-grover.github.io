@@ -3,7 +3,7 @@ layout: post
 type: blog
 title: "TorchTPU Doctor: Agent Skill & Performance Profiler for PyTorch on Cloud TPUs"
 date: 2026-11-02 08:00:00 -0800
-last_modified_at: 2026-11-22
+last_modified_at: 2026-12-23
 comments: true
 mathjax: true
 og_image: "/assets/images/opt/torchtpu-doctor-cover.jpg"
@@ -12,19 +12,21 @@ redirect_from:
   - /torchtpu-doctor/
 ---
 
-> **Your PyTorch script runs on a Cloud TPU without throwing a single exception—while quietly losing 2,537× in step throughput.**
+> **Your PyTorch script runs on a Cloud TPU without throwing a single exception, while quietly losing 2,537× in step throughput.**
 
-Porting CUDA-oriented PyTorch and Hugging Face scripts to Google Cloud TPUs used to fail loudly behind `PyTorch/XLA` boilerplate. With the new open-source **[TorchTPU](https://github.com/google-pytorch/torch_tpu)** (`torch_tpu`) backend, standard PyTorch code runs directly on `device="tpu"`—which creates a subtler engineering problem: **silent performance cliffs**. Unpatched device helpers fall back to `'cpu'`, hidden scalar readbacks stall HBM-to-host transfers inside library internals, and ragged batch shapes trigger 45–77 second XLA recompilations on every step.
+Porting CUDA-oriented PyTorch and Hugging Face scripts to Google Cloud TPUs used to fail loudly behind `PyTorch/XLA` boilerplate. With the open-source **[TorchTPU](https://github.com/google-pytorch/torch_tpu)** (`torch_tpu`) backend, standard PyTorch code runs directly on `device="tpu"`. That convenience introduces a subtler problem: **silent performance cliffs**. Unpatched device helpers fall back to `'cpu'`. Hidden scalar readbacks stall HBM-to-host transfers inside library internals. Ragged batch shapes trigger 45–77 second XLA recompilations on every step.
 
-**[TorchTPU Doctor](https://github.com/jigyasa-grover/TorchTPU-Doctor)** (`torchtpu-doctor`) is an open-source Agent Skill, zero-dependency AST linter, `TorchDispatchMode` warmup profiler, and runtime patch kit built to diagnose and eliminate those bottlenecks automatically—cutting compiled `Qwen2.5-0.5B-Instruct` LoRA fine-tuning step time on a Cloud TPU `v6e-1` (Trillium) VM from **47.3 seconds/step down to 18.6 ms/step (2,537× faster)** (`70.7s` → `1.33s` across 6 eager steps, **53.2× faster**), landing a **merged upstream fix** in Hugging Face `peft` ([`huggingface/peft#4101`](https://github.com/huggingface/peft/issues/4101) / [`PR #4099`](https://github.com/huggingface/peft/pull/4099)), and documenting eager-mode profiling findings across [`google-pytorch/torch_tpu#6127`](https://github.com/google-pytorch/torch_tpu/issues/6127) and [`huggingface/transformers#50267`](https://github.com/huggingface/transformers/pull/50267).
+**[TorchTPU Doctor](https://github.com/jigyasa-grover/TorchTPU-Doctor)** (`torchtpu-doctor`) is an open-source Agent Skill, zero-dependency AST linter, `TorchDispatchMode` warmup profiler, and runtime patch kit built to diagnose and eliminate those bottlenecks. On a Cloud TPU `v6e-1` (Trillium) VM, it cuts compiled `Qwen2.5-0.5B-Instruct` LoRA fine-tuning step time from **47.3 seconds/step down to 18.6 ms/step (2,537× faster)**, and trims 6-step eager audit wall time from `70.7 s` to `1.33 s` (**53.2× faster**). The profiling work also landed a **merged upstream fix** in Hugging Face `peft` ([`huggingface/peft#4101`](https://github.com/huggingface/peft/issues/4101) / [`PR #4099`](https://github.com/huggingface/peft/pull/4099)) and documented eager-mode findings across [`google-pytorch/torch_tpu#6127`](https://github.com/google-pytorch/torch_tpu/issues/6127) and [`huggingface/transformers#50267`](https://github.com/huggingface/transformers/pull/50267).
 
 ![TorchTPU Doctor: Agent Skill & Performance Profiler for PyTorch on Cloud TPUs](/assets/images/opt/torchtpu-doctor-cover.jpg)
+
+*TorchTPU Doctor: static AST linting, live `TorchDispatchMode` profiling, and runtime patches for native PyTorch (`torch_tpu`) on Google Cloud TPUs.*
 
 ---
 
 ## 1. From `PyTorch/XLA` Ceremony to Native `torch_tpu`
 
-At PyTorch Conference 2026, Google and Meta's PyTorch team open-sourced **[TorchTPU](https://github.com/google-pytorch/torch_tpu)** (`torch_tpu`)—a native, principled PyTorch backend for Google Cloud TPUs ([Google Cloud announcement](https://cloud.google.com/blog/topics/ai-infrastructure/torchtpu-is-now-open-source-run-native-pytorch-on-tpus) · [PyTorch technical blog](https://pytorch.org/blog/introducing-torchtpu/) · [Cloud TPU docs](https://docs.cloud.google.com/tpu/docs/pytorch-on-tpu)).
+At PyTorch Conference 2026, Google and Meta's PyTorch team open-sourced **[TorchTPU](https://github.com/google-pytorch/torch_tpu)** (`torch_tpu`), a native PyTorch backend for Google Cloud TPUs ([Google Cloud announcement](https://cloud.google.com/blog/topics/ai-infrastructure/torchtpu-is-now-open-source-run-native-pytorch-on-tpus) · [PyTorch technical blog](https://pytorch.org/blog/introducing-torchtpu/) · [Cloud TPU docs](https://docs.cloud.google.com/tpu/docs/pytorch-on-tpu)).
 
 Anyone who trained models on `PyTorch/XLA` a couple of years ago remembers the Lazy Tensor ceremony: `xm.xla_device()`, manual `xm.mark_step()` barriers at the end of every training step, and custom `ParallelLoader` wrappers. With `torch_tpu`, TPUs sit right alongside GPUs and CPUs behind first-class PyTorch APIs:
 
@@ -59,14 +61,16 @@ Naturally, the first thing I wanted to test was moving a standard Hugging Face `
 └─────────────────────────────────────┘         └─────────────────────────────────────┘
 ```
 
-To make these invisible hardware mismatches obvious—both to human engineers and to AI coding agents—I built **TorchTPU Doctor** (`torchtpu-doctor`):
+To make these invisible hardware mismatches obvious to both human engineers and AI coding agents, I built **TorchTPU Doctor** (`torchtpu-doctor`):
 
 - **GitHub Repository:** [github.com/jigyasa-grover/TorchTPU-Doctor](https://github.com/jigyasa-grover/TorchTPU-Doctor)
 - **Executed Cloud TPU `v6e-1` Notebook:** [`notebooks/torchtpu_doctor_demo.ipynb`](https://github.com/jigyasa-grover/TorchTPU-Doctor/blob/main/notebooks/torchtpu_doctor_demo.ipynb) ([Open in Google Colab](https://colab.research.google.com/github/jigyasa-grover/TorchTPU-Doctor/blob/main/notebooks/torchtpu_doctor_demo.ipynb))
 - **Drop-In Agent Skill (`SKILL.md`):** [`.agents/skills/torchtpu-doctor/SKILL.md`](https://github.com/jigyasa-grover/TorchTPU-Doctor/blob/main/.agents/skills/torchtpu-doctor/SKILL.md)
 - **Upstream Contributions & Profiling:** [`huggingface/peft#4101`](https://github.com/huggingface/peft/issues/4101) ([`PR #4099`](https://github.com/huggingface/peft/pull/4099), merged) · [`google-pytorch/torch_tpu#6127`](https://github.com/google-pytorch/torch_tpu/issues/6127) · [`huggingface/transformers#50267`](https://github.com/huggingface/transformers/pull/50267)
 
-![Before vs After on Cloud TPU v6e-1](/assets/images/opt/torchtpu-doctor-benchmark.png)
+![Before vs. after Qwen2.5-0.5B LoRA benchmarks on Cloud TPU v6e-1: host sync stalls drop from 18 to 0, 128-tile aligned matmuls rise from 0.0% to 63.8%, and compiled step latency drops from 47.3 s to 18.6 ms (2,537x faster)](/assets/images/opt/torchtpu-doctor-benchmark.svg){: .ed-light-art}
+
+*Cloud TPU `v6e-1` (`torch_tpu 0.2.0`, `Qwen2.5-0.5B-Instruct` LoRA, 6-step benchmark): applying `torchtpu-doctor` eliminates all 18 host sync stalls, lifts 128-tile aligned matmuls from 0.0% to 63.8% (99.9% FLOP-weighted MXU lane fill), and cuts compiled step latency from 47.3 s to 18.6 ms (2,537× faster).*
 
 ---
 
@@ -125,7 +129,7 @@ Nothing crashed, the gradients flowed, and yet the Trillium chip spent nearly fi
 
 Core `transformers` already queries PyTorch's device-agnostic `torch.accelerator` API, so `Trainer` recognizes `"tpu"`. Several neighboring libraries in the Hugging Face ecosystem, however, still walk hardcoded `if/elif` vendor allowlists:
 
-- **PEFT** (`src/peft/utils/other.py`): `infer_device()` checks `cuda`, `mps`, `mlu`, `xpu`, `npu`, and silently falls through to `"cpu"` on a TPU VM across internal `load_adapter`, `save_and_load`, `hotswap`, `loftq_utils`, `lorafa`, LoRA `variants`, and user scripts — **reported upstream at [`huggingface/peft#4101`](https://github.com/huggingface/peft/issues/4101) and merged via [`PR #4099`](https://github.com/huggingface/peft/pull/4099)** to check `torch.accelerator.is_available()` before falling back to `"cpu"`.
+- **PEFT** (`src/peft/utils/other.py`): `infer_device()` checks `cuda`, `mps`, `mlu`, `xpu`, `npu`, and silently falls through to `"cpu"` on a TPU VM across internal `load_adapter`, `save_and_load`, `hotswap`, `loftq_utils`, `lorafa`, LoRA `variants`, and user scripts. I reported this upstream at [`huggingface/peft#4101`](https://github.com/huggingface/peft/issues/4101) and merged [`PR #4099`](https://github.com/huggingface/peft/pull/4099) so `infer_device()` checks `torch.accelerator.is_available()` before falling back to `"cpu"`.
 - **SentenceTransformers** (`sentence_transformers/util/environment.py`): `get_device_name()` checks `cuda`, `mps`, `npu`, `xpu`, `hpu`, and returns `"cpu"`.
 - **lm-evaluation-harness** (`lm_eval/models/huggingface.py`): `device_list` omits `"tpu"`, defaulting to `torch.device("cpu")`.
 
@@ -183,17 +187,17 @@ for step, batch in enumerate(loader):
         loss_sum.zero_()
 ```
 
-Eliminating those 12 hidden `transformers` syncs immediately cut bucketed eager step latency in half (`456.5 ms/step` down to `221.5 ms/step` — **2.06× faster**) and dropped host syncs from `18` to `0`. I opened **[`huggingface/transformers#50267`](https://github.com/huggingface/transformers/pull/50267)** and filed the full `v6e-1` ecosystem benchmark report in **[`google-pytorch/torch_tpu#6127`](https://github.com/google-pytorch/torch_tpu/issues/6127)**; after maintainers confirmed that eager Python control-flow syncs are expected behavior and `torch.compile(backend="tpu")` is the intended zero-sync execution path, I closed `#50267` upstream while keeping the short-circuit inside `torchtpu_doctor.patch_hf_tpu()` for faster eager debugging and warmup profiling.
+Eliminating those 12 hidden `transformers` syncs cut bucketed eager step latency in half (`456.5 ms/step` to `221.5 ms/step`, **2.06× faster**) and dropped host syncs from `18` to `0`. I opened **[`huggingface/transformers#50267`](https://github.com/huggingface/transformers/pull/50267)** and filed the full `v6e-1` ecosystem benchmark report in **[`google-pytorch/torch_tpu#6127`](https://github.com/google-pytorch/torch_tpu/issues/6127)**. Once maintainers confirmed that eager Python control-flow syncs are expected behavior and `torch.compile(backend="tpu")` is the intended zero-sync execution path, I closed `#50267` upstream. The short-circuit stays inside `torchtpu_doctor.patch_hf_tpu()` for faster eager debugging and warmup profiling.
 
 ---
 
 ### 3.3 Dynamic Batch Padding (`padding=True`), `8×128` MXU Tiles & Dummy-Row `NaN`s (`TPU003`)
 
-`Qwen2.5-0.5B-Instruct` already has TPU-friendly projection dimensions (`hidden_size=896`, `intermediate_size=4864`, `vocab_size=151936`—all exact multiples of `128`). Yet `tokenizer(texts, padding=True)` pads each mini-batch only to *that batch's* longest sequence, yielding 6 distinct `(batch, seq)` shapes in 6 steps:
+`Qwen2.5-0.5B-Instruct` already has TPU-friendly projection dimensions (`hidden_size=896`, `intermediate_size=4864`, `vocab_size=151936`, all exact multiples of `128`). Yet `tokenizer(texts, padding=True)` pads each mini-batch only to *that batch's* longest sequence, yielding 6 distinct `(batch, seq)` shapes in 6 steps:
 
 $$[(3, 27),\ (3, 39),\ (3, 54),\ (3, 70),\ (3, 86),\ (3, 141)]$$
 
-Under `torch.compile(model, backend="tpu", dynamic=False)`, every unseen shape misses TorchTPU's graph cache and triggers a fresh full-graph StableHLO compilation (`44.4s`–`77.4s`), while ragged dimensions under-utilize the TPU Matrix Multiply Unit's native $$(8 \times 128)$$ systolic tiles:
+Under `torch.compile(model, backend="tpu", dynamic=False)`, every unseen shape misses TorchTPU's graph cache and triggers a fresh full-graph StableHLO compilation (`44.4–77.4 s`). Ragged dimensions also under-utilize the TPU Matrix Multiply Unit's native $$(8 \times 128)$$ systolic tiles:
 
 $$\text{Tile Fill}(M, N) = \frac{M}{\lceil M / 8 \rceil \cdot 8} \times \frac{N}{\lceil N / 128 \rceil \cdot 128}$$
 
@@ -265,9 +269,9 @@ Rather than leaving these lessons as a static checklist, I packaged them into a 
 
 ### 4.1 Zero-Dependency Static AST Scanner (`torchtpu-doctor scan`)
 
-[`scan.py`](https://github.com/jigyasa-grover/TorchTPU-Doctor/blob/main/src/torchtpu_doctor/scan.py) walks Python ASTs using only the Python standard library—so you can lint training scripts locally or in CI (`--strict`, `--json`, `# noqa: TPU002`) in milliseconds without installing PyTorch or spinning up a TPU VM:
+[`scan.py`](https://github.com/jigyasa-grover/TorchTPU-Doctor/blob/main/src/torchtpu_doctor/scan.py) walks Python ASTs using only the Python standard library. You can lint training scripts locally or in CI (`--strict`, `--json`, `# noqa: TPU002`) in milliseconds without installing PyTorch or spinning up a TPU VM:
 
-| Rule | Detects | Recommended Fix |
+| Rule | Detects | Recommended fix |
 | :--- | :--- | :--- |
 | `TPU001` | `.cuda()`, `'cuda'`/`'nccl'` literals, internal `torch.tpu.is_available()`, unpatched `peft` / `sentence-transformers` helpers | Use `get_device()` / `torch.accelerator.*` and call `patch_hf_tpu()` |
 | `TPU002` | `.item()`, `.cpu()`, `.numpy()`, `.tolist()`, or `synchronize()` inside loops / `forward()` | Accumulate detached scalars on device; read `.item()` on log intervals |
@@ -291,7 +295,7 @@ Found 4 potential TorchTPU issue(s).
 
 ### 4.2 Live `TorchDispatchMode` Warmup Profiler (`with ttd.tpu_doctor():`)
 
-Static linting catches anti-patterns in your own files, whereas [`guard.py`](https://github.com/jigyasa-grover/TorchTPU-Doctor/blob/main/src/torchtpu_doctor/guard.py) subclasses PyTorch's `TorchDispatchMode` to inspect every ATen op dispatched across 2 to 6 warmup steps—including ops triggered deep inside third-party packages:
+Static linting catches anti-patterns in your own files. [`guard.py`](https://github.com/jigyasa-grover/TorchTPU-Doctor/blob/main/src/torchtpu_doctor/guard.py) goes further by subclassing PyTorch's `TorchDispatchMode` to inspect every ATen op dispatched across 2 to 6 warmup steps, including ops triggered deep inside third-party packages:
 
 ```python
 from torch.utils._python_dispatch import TorchDispatchMode
@@ -407,25 +411,25 @@ Full executed cell outputs are preserved in [`notebooks/torchtpu_doctor_demo.ipy
 
 Breaking the timings down rung by rung shows exactly where every speedup comes from:
 
-| Configuration on Cloud TPU `v6e-1` | Mean Latency | What Happens Under the Hood |
+| Configuration on Cloud TPU `v6e-1` | Mean latency | What happens under the hood |
 | :--- | :--- | :--- |
 | **1. Naive eager** (`padding=True`, `loss.item()`) | `11,778.1 ms/step` | Every new `(3, seq)` shape triggers fresh op compilations + 3 host syncs/step. |
 | **2. Bucketed eager** (`TileAlignedCollator`, deferred loss) | `456.5 ms/step` | Static `(4, 128)` / `(4, 256)` buckets eliminate shape drift, still stalling twice/step inside `transformers`. |
 | **3. Clean eager** (`+ patch_hf_tpu()`) | `221.5 ms/step` | Short-circuiting `_ignore_causal_mask_sdpa` boolean readbacks cuts eager step time in half (`0` host syncs). |
-| **4. Naive `torch.compile(backend="tpu", dynamic=False)`** | `47,318.7 ms/step` | Step 0 runs in `41.0 ms` (warmed), then steps 1–5 each pay `44.4s`–`77.4s` full-graph StableHLO recompiles. |
+| **4. Naive `torch.compile(backend="tpu", dynamic=False)`** | `47.3 s/step` (`47,318.7 ms`) | Step 0 runs in `41.0 ms` (warmed), then steps 1–5 each pay `44.4–77.4 s` full-graph StableHLO recompiles. |
 | **5. Clean `torch.compile(backend="tpu", dynamic=False)`** | **`18.6 ms/step`** | Whole-step compiled graph (**11.9× faster** than clean eager), persisted across restarts via `TORCH_TPU_TIER3_COMPILATION_CACHE_ROOT`. |
 
 ---
 
 ## 7. Upstream Ecosystem Contributions (`peft`, `transformers`, `torch_tpu`)
 
-Building `torchtpu-doctor` and running live `TorchDispatchMode` audits on a Cloud TPU `v6e-1` VM surfaced genuine ecosystem gaps in first-party libraries—not just user-script mistakes. While `torchtpu_doctor.patch_hf_tpu()` patches these in memory immediately so existing `pip` installs run cleanly today, I also contributed fixes and hardware reproductions directly upstream:
+Building `torchtpu-doctor` and running live `TorchDispatchMode` audits on a Cloud TPU `v6e-1` VM surfaced genuine ecosystem gaps in first-party libraries, not just user-script mistakes. While `torchtpu_doctor.patch_hf_tpu()` patches these in memory immediately so existing `pip` installs run cleanly today, I also contributed fixes and hardware reproductions directly upstream:
 
-| Upstream Repository | Contribution & Status | Root Cause Caught by `torchtpu-doctor` | Measured Impact on Cloud TPU `v6e-1` |
+| Upstream repository | Contribution & status | Root cause caught by `torchtpu-doctor` | Measured impact on Cloud TPU `v6e-1` |
 | :--- | :--- | :--- | :--- |
-| **[`huggingface/peft#4101`](https://github.com/huggingface/peft/issues/4101)** · **[`PR #4099`](https://github.com/huggingface/peft/pull/4099)** | **Issue + PR (Merged):** *Support `torch.accelerator` backends (e.g. `torch_tpu`) in `infer_device()`* | `peft.utils.other.infer_device()` walked `cuda`, `mps`, `mlu`, `xpu`, `npu` and silently fell through to `"cpu"` across `load_adapter`, `save_and_load`, `hotswap`, LoRA helpers, and user scripts on `PrivateUse1` (`device="tpu"`). Added `torch.accelerator.is_available()` fallback + CI unit tests. | Merged upstream; routes auto-detected setups and adapter loads to `'tpu'` instead of silent host `'cpu'` fallback on Cloud TPU VMs. |
+| **[`huggingface/peft#4101`](https://github.com/huggingface/peft/issues/4101)** · **[`PR #4099`](https://github.com/huggingface/peft/pull/4099)** | **Issue + PR (Merged):** *Support `torch.accelerator` backends (e.g., `torch_tpu`) in `infer_device()`* | `peft.utils.other.infer_device()` walked `cuda`, `mps`, `mlu`, `xpu`, `npu` and silently fell through to `"cpu"` across `load_adapter`, `save_and_load`, `hotswap`, LoRA helpers, and user scripts on `PrivateUse1` (`device="tpu"`). Added `torch.accelerator.is_available()` fallback + CI unit tests. | Merged upstream; routes auto-detected setups and adapter loads to `'tpu'` instead of silent host `'cpu'` fallback on Cloud TPU VMs. |
 | **[`google-pytorch/torch_tpu#6127`](https://github.com/google-pytorch/torch_tpu/issues/6127)** | **Issue:** *[Ecosystem / Hugging Face] Silent host syncs in `transformers.masking_utils` & CPU fallback in `peft` on `torch_tpu 0.2.0`* | Documents both Hugging Face `PrivateUse1` ecosystem bottlenecks, `TorchDispatchMode` stack traces, and reproducible `Qwen2.5-0.5B-Instruct` LoRA timings on `v6e-1` (`torch_tpu 0.2.0`, `libtpu 0.0.51`). | Coordinated across maintainers; confirmed `torch.compile(backend="tpu")` is the recommended zero-sync execution path. |
-| **[`huggingface/transformers#50267`](https://github.com/huggingface/transformers/pull/50267)** | **PR (Closed — Retained in `patch_hf_tpu()`):** *[Masking] Avoid device-to-host sync in `_ignore_causal_mask_sdpa` on TPU* | `_ignore_causal_mask_sdpa` calls `fast_all(padding_mask)` twice per eager forward pass, firing 2 blocking `aten::_local_scalar_dense` (`torch.bool`) TPU-to-CPU transfers per step. Closed upstream after maintainers confirmed eager control-flow syncs are expected and `torch.compile(backend="tpu")` avoids them. | Cuts bucketed eager LoRA debugging latency **2.06×** (`456.5 ms/step` → **`221.5 ms/step`**; `12 → 0` host syncs) via `torchtpu_doctor.patch_hf_tpu()`. |
+| **[`huggingface/transformers#50267`](https://github.com/huggingface/transformers/pull/50267)** | **PR (Closed; retained in `patch_hf_tpu()`):** *[Masking] Avoid device-to-host sync in `_ignore_causal_mask_sdpa` on TPU* | `_ignore_causal_mask_sdpa` calls `fast_all(padding_mask)` twice per eager forward pass, firing 2 blocking `aten::_local_scalar_dense` (`torch.bool`) TPU-to-CPU transfers per step. Closed upstream after maintainers confirmed eager control-flow syncs are expected and `torch.compile(backend="tpu")` avoids them. | Cuts bucketed eager LoRA debugging latency **2.06×** (`456.5 ms/step` → **`221.5 ms/step`**; `12 → 0` host syncs) via `torchtpu_doctor.patch_hf_tpu()`. |
 
 ---
 
@@ -433,7 +437,7 @@ Building `torchtpu-doctor` and running live `TorchDispatchMode` audits on a Clou
 
 Two engineering boundaries to keep in mind when adopting `torchtpu-doctor`:
 
-1. **Wrap warmup steps only—not full training epochs:** Because `TorchDispatchMode` intercepts every ATen call in Python, wrap 2 to 6 eager warmup steps inside `with ttd.tpu_doctor():`, verify `status: clean`, and exit the context manager before invoking `torch.compile(model, backend="tpu", dynamic=False)`.
+1. **Wrap warmup steps only, not full training epochs:** Because `TorchDispatchMode` intercepts every ATen call in Python, wrap 2 to 6 eager warmup steps inside `with ttd.tpu_doctor():`, verify `status: clean`, and exit the context manager before invoking `torch.compile(model, backend="tpu", dynamic=False)`.
 2. **Single-chip readiness before multi-chip scale-out:** `torchtpu-doctor` targets single-chip XLA compilation stability, host-device sync elimination, and MXU tile occupancy. Once single-chip execution is clean and you scale across multi-chip ICI pods with `DTensor` or `FSDP`, pair it with `torch.profiler` and `XProf` to inspect collective communication overlap.
 
 ---
@@ -452,9 +456,9 @@ torchtpu-doctor demo
 - **Colab / Cloud TPU `v6e-1` Notebook:** [`notebooks/torchtpu_doctor_demo.ipynb`](https://colab.research.google.com/github/jigyasa-grover/TorchTPU-Doctor/blob/main/notebooks/torchtpu_doctor_demo.ipynb)
 - **Before & After Sample Scripts:** [`examples/naive_lora_sft.py`](https://github.com/jigyasa-grover/TorchTPU-Doctor/blob/main/examples/naive_lora_sft.py) and [`examples/tpu_lora_sft.py`](https://github.com/jigyasa-grover/TorchTPU-Doctor/blob/main/examples/tpu_lora_sft.py)
 - **Upstream PRs & Ecosystem Reports:**
-  - [`huggingface/peft#4101` — `infer_device()` returns `"cpu"` on `torch.accelerator` backends (`torch_tpu`)](https://github.com/huggingface/peft/issues/4101) · [`PR #4099` (Merged)](https://github.com/huggingface/peft/pull/4099)
-  - [`google-pytorch/torch_tpu#6127` — Silent host syncs in `transformers.masking_utils` & CPU fallback in `peft` on `torch_tpu 0.2.0`](https://github.com/google-pytorch/torch_tpu/issues/6127)
-  - [`huggingface/transformers#50267` — Avoid device-to-host sync in `_ignore_causal_mask_sdpa` on TPU (Closed; `torch.compile(backend="tpu")` recommended)](https://github.com/huggingface/transformers/pull/50267)
+  - [`huggingface/peft#4101`: `infer_device()` returns `"cpu"` on `torch.accelerator` backends (`torch_tpu`)](https://github.com/huggingface/peft/issues/4101) · [`PR #4099` (Merged)](https://github.com/huggingface/peft/pull/4099)
+  - [`google-pytorch/torch_tpu#6127`: Silent host syncs in `transformers.masking_utils` & CPU fallback in `peft` on `torch_tpu 0.2.0`](https://github.com/google-pytorch/torch_tpu/issues/6127)
+  - [`huggingface/transformers#50267`: Avoid device-to-host sync in `_ignore_causal_mask_sdpa` on TPU (Closed; `torch.compile(backend="tpu")` recommended)](https://github.com/huggingface/transformers/pull/50267)
 - **Further Reading:**
   - [TorchTPU is now open source: Run native PyTorch on TPUs (Google Cloud Blog, PyTorch Conference 2026)](https://cloud.google.com/blog/topics/ai-infrastructure/torchtpu-is-now-open-source-run-native-pytorch-on-tpus)
   - [Introducing TorchTPU (PyTorch Blog)](https://pytorch.org/blog/introducing-torchtpu/)

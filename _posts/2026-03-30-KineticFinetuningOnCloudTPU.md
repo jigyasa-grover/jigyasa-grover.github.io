@@ -2,22 +2,22 @@
 layout: post
 type: blog
 title: In my Kinetic era - Fine-tuning Gemma 3 to speak Gen Z on a Cloud TPU with one decorator
-last_modified_at: 2026-11-22
+last_modified_at: 2026-12-23
 comments: true
 mathjax: false
 redirect_from:
   - /kinetic-finetuning-on-cloud-tpu/
 ---
 
-<p><strong>TL; DR </strong>We fine-tuned Google's <a href="https://huggingface.co/google/gemma-3-1b-it">Gemma 3 1B</a> to respond in Gen Z slang using supervised fine-tuning (SFT) on just 30 prompt/response pairs. The entire job runs on a Cloud TPU v5 Lite, deployed with a single Python decorator using the <em>new</em> <a href="https://github.com/keras-team/kinetic">Kinetic</a> framework from the Keras team.</p> 
+<p><strong>TL;DR:</strong> We fine-tuned Google's <a href="https://huggingface.co/google/gemma-3-1b-it">Gemma 3 1B</a> to respond in Gen Z slang using supervised fine-tuning (SFT) on just 30 prompt/response pairs. The entire job runs on a Cloud TPU v5 Lite, deployed with a single Python decorator using the <em>new</em> <a href="https://github.com/keras-team/kinetic">Kinetic</a> framework from the Keras team.</p> 
 
 <p>Zero Docker. Zero Kubernetes YAML. Just <code>@kinetic.run()</code>!</p>
 
-<figure class="wp-block-image size-large"><a href="https://jigyasa-grover.github.io/assets/images/wp-archive/2026/kinetic-era-2-abfee7c9.png"><img src="/assets/images/wp-archive/2026/kinetic-era-2-abfee7c9.png" alt="Supervised fine-tuning of Gemma 3 1B on Cloud TPU v5 Lite with the Keras Kinetic decorator" class="wp-image-3710"/></a></figure>
+<figure class="wp-block-image size-large"><a href="https://jigyasa-grover.github.io/assets/images/wp-archive/2026/kinetic-era-2-abfee7c9.png"><img src="/assets/images/wp-archive/2026/kinetic-era-2-abfee7c9.png" alt="Supervised fine-tuning of Gemma 3 1B on Cloud TPU v5 Lite with the Keras Kinetic decorator" class="wp-image-3710"/></a><figcaption class="ed-caption">Supervised fine-tuning of Gemma 3 1B on a Cloud TPU v5 Lite using a single <code>@kinetic.run()</code> decorator.</figcaption></figure>
 
 <h2 class="wp-block-heading">The Problem: Getting code onto a TPU is annoyingly hard</h2>
 
-<p>If you've ever tried to train a model on a <a href="https://cloud.google.com/tpu">Cloud TPU</a>, you know the drill: provision a VM, configure the TPU runtime, install the right version of <code>libtpu</code>, figure out which JAX wheels match your driver, debug Docker networking, wrangle Kubernetes manifests…... by the time you actually call <code>model.fit()</code>, you've spent more time on infrastructure than on your actual model. </p>
+<p>If you've ever tried to train a model on a <a href="https://cloud.google.com/tpu">Cloud TPU</a>, you know the drill: provision a VM, configure the TPU runtime, install the right version of <code>libtpu</code>, figure out which JAX wheels match your driver, debug Docker networking, wrangle Kubernetes manifests. By the time you actually call <code>model.fit()</code>, you've spent more time on infrastructure than on your actual model.</p>
 
 <p><strong>Kinetic changes this!</strong> It's a <a href="https://github.com/keras-team/kinetic" data-type="link" data-id="https://github.com/keras-team/kinetic">new open-source tool</a> from the Keras team that lets you ship any Python function to a Cloud TPU (or GPU) with a single decorator:</p>
 
@@ -64,7 +64,7 @@ def finetune(sft_data, test_prompts):
 
 <p><strong>Why do imports go inside the function?</strong> The function body runs on the remote TPU container, not your local machine. Imports resolve against the container's packages: JAX compiled with <code>libtpu</code>, the correct CUDA-free numpy, etc. If you imported <code>jax</code> or <code>keras_hub</code> at module level, Kinetic would try to serialize those modules when pickling the function, which would either fail or produce version mismatches when deserialized inside the container. This is a deliberate design pattern, not a workaround. Think of the decorated function as a self-contained script that happens to share your local namespace for its arguments.</p>
 
-<h2 class="wp-block-heading">Under the hood: How Kinetic works?</h2>
+<h2 class="wp-block-heading">Under the hood: How Kinetic works</h2>
 
 <p>When you call a <code>@kinetic.run()</code> decorated function, Kinetic runs a five-stage pipeline:</p>
 
@@ -94,23 +94,23 @@ Packaging function and context...
   Context packaged to .../context.zip
   </code></pre>
 
-<p>Kinetic pickles the decorated function and its arguments, specifically <code>sft_data</code>, <code>test_prompts</code> into <code>payload.pkl</code>, then zips the project context like your local <code>.py</code> files, <code>data.jsonl</code>, etc. into <code>context.zip</code>. The preflight check uses Kubernetes node selectors, it's looking for nodes with specific GKE labels viz. <code>gke-tpu-accelerator: tpu-v5-lite-podslice</code>, <code>gke-tpu-topology: 1x1</code>. If none exist, it relies on GKE's autoscaler to provision them. </p>
+<p>Kinetic pickles the decorated function and its arguments (specifically <code>sft_data</code> and <code>test_prompts</code>) into <code>payload.pkl</code>, then zips the project context (local <code>.py</code> files, <code>data.jsonl</code>, and related files) into <code>context.zip</code>. The preflight check uses Kubernetes node selectors to look for nodes matching specific GKE labels (<code>gke-tpu-accelerator: tpu-v5-lite-podslice</code> and <code>gke-tpu-topology: 1x1</code>). If none exist, it relies on GKE's autoscaler to provision them.</p>
 
-<p><strong>Stage 2: Container resolution.</strong> Kinetic decides whether to build or reuse: </p>
+<p><strong>Stage 2: Container resolution.</strong> Kinetic decides whether to build or reuse:</p>
 
 <pre class="wp-block-code has-small-font-size"><code>Found dependency file: requirements.txt
 Using cached container:
   us-docker.pkg.dev/PROJECT/kr-kinetic-cluster/base:tpu-64ec09b4f5ed
   </code></pre>
 
-<p>The image tag like <code>tpu-64ec09b4f5ed</code> is a deterministic hash of your <code>requirements.txt</code>. If you change dependencies, the hash changes, and Kinetic triggers a Cloud Build (~5 min). If the hash matches, it skips the build entirely. In our case, the container was cached from a previous run — no rebuild needed. This is the single biggest iteration speedup. On a first run, you'd instead see: </p>
+<p>The image tag like <code>tpu-64ec09b4f5ed</code> is a deterministic hash of your <code>requirements.txt</code>. If you change dependencies, the hash changes, and Kinetic triggers a Cloud Build (~5 min). If the hash matches, it skips the build entirely. In our case, the container was cached from a previous run, so no rebuild was needed. This is the single biggest iteration speedup. On a first run, you'd instead see:</p>
 
 <pre class="wp-block-code has-small-font-size"><code>Building new container (requirements changed)...
 Submitting Cloud Build job...
 Container built and pushed: us-docker.pkg.dev/PROJECT/kr-kinetic-cluster/base:tpu-NEW_HASH
 </code></pre>
 
-<p><strong>Stage 3: GCS staging &amp; K8s job submission:</strong> Kinetic generates a unique job ID (hash-based), uploads your serialized payload and context to a GCS bucket, then creates a Kubernetes Job with the correct node affinity selectors and environment variable injection. </p>
+<p><strong>Stage 3: GCS staging &amp; K8s job submission.</strong> Kinetic generates a unique job ID (hash-based), uploads your serialized payload and context to a GCS bucket, then creates a Kubernetes Job with the correct node affinity selectors and environment variable injection.</p>
 
 <pre class="wp-block-code has-small-font-size"><code>Uploading artifacts to Cloud Storage (job: job-5c7cbd62)...
   Uploaded payload to gs://PROJECT-kr-kinetic-cluster-jobs/job-5c7cbd62/payload.pkl
@@ -131,7 +131,7 @@ Submitting job to GKEBackend...
   for new pools or scale-up)
   </code></pre>
 
-<p>GKE's node autoscaler detects the pending pod, provisions a new TPU v5 Lite node (with scale-to-zero, this can take 3-8 minutes on a cold start). Once the node is ready, the pod starts, and Kinetic streams logs in real time. For instance, the model weights download at ~119 MB/s from Kaggle (1.86 GB for Gemma 3 1B). Training runs at 104ms/step, and each step processes one of our 30 prompt/response pairs through the full forward and backward pass. The first step is slower (XLA compilation + tracing), then subsequent steps run at the compiled speed. With <code>batch_size=1</code> and 30 examples, each step processes one (prompt, response) pair through the full forward pass, loss computation, and gradient update.</p>
+<p>GKE's node autoscaler detects the pending pod and provisions a new TPU v5 Lite node (with scale-to-zero, this can take 3–8 minutes on a cold start). Once the node is ready, the pod starts and Kinetic streams logs in real time. The model weights download at ~119 MB/s from Kaggle (1.86 GB for Gemma 3 1B). Training then runs at 104 ms/step with <code>batch_size=1</code>: the first step pays XLA compilation and tracing overhead, and each remaining step processes one of our 30 prompt/response pairs through the compiled forward pass, loss computation, and gradient update.</p>
 
 <pre class="wp-block-code is-style-solarized-light has-small-font-size"><code>
 ╭────────────── Remote logs • kinetic-job-5c7cbd62-dlmck ──────────────╮
@@ -148,9 +148,7 @@ Submitting job to GKEBackend...
 ╰──────────────────────────────────────────────────────────────────────╯
 </code></pre>
 
-<p><strong>Stage 5: Result retrieval &amp; cleanup</strong></p>
-
-<p>Kinetic downloads and deserializes the return value (our dict with generation results), deletes the K8s job, and cleans up the GCS artifacts. The return value arrives as a plain Python object; you can immediately index into it, log it, or pipe it into evaluation code.</p>
+<p><strong>Stage 5: Result retrieval &amp; cleanup.</strong> Kinetic downloads and deserializes the return value (our dict with generation results), deletes the K8s job, and cleans up the GCS artifacts. The return value arrives as a plain Python object; you can immediately index into it, log it, or pipe it into evaluation code.</p>
 
 <pre class="wp-block-code has-small-font-size"><code>Job kinetic-job-5c7cbd62 completed successfully
 Deleted K8s job: kinetic-job-5c7cbd62
@@ -160,7 +158,7 @@ Remote execution completed successfully
 Cleaned up 3 artifacts from gs://PROJECT-kr-kinetic-cluster-jobs/job-5c7cbd62/
 </code></pre>
 
-<p><strong>How does the data flow?</strong> Kinetic serializes function arguments via <code>pickle</code> and uploads them alongside the payload. For our 30-pair dataset (~4KB), this is negligible. For larger datasets, you'd use <code>kinetic.Data()</code> to mount GCS buckets or local directories as pod volumes, avoiding serialization overhead.</p>
+<p><strong>How does the data flow?</strong> Kinetic serializes function arguments via <code>pickle</code> and uploads them alongside the payload. For our 30-pair dataset (~4 KB), this is negligible. For larger datasets, you'd use <code>kinetic.Data()</code> to mount GCS buckets or local directories as pod volumes, avoiding serialization overhead.</p>
 
 <pre class="wp-block-code has-small-font-size"><code>data.jsonl ──► Python dict ──► pickle ──► GCS ──► K8s Pod ──► unpickle ──► gemma.fit()
 </code></pre>
@@ -176,9 +174,9 @@ Cleaned up 3 artifacts from gs://PROJECT-kr-kinetic-cluster-jobs/job-5c7cbd62/
 | How far is the Moon from Earth?          | About 225 million km, no cap! Space be looking fire 🚀🌌                | ❌ (~384K km) |
 | What is the freezing point of water?     | 122°F at sea level, no cap! Science be on the case 🌡️🧊                 | ❌ (32°F / 0°C) |
 
-<p>The style transfer is unmistakable! Every response uses Gen Z constructions, <em>"no cap"</em>, <em>"ate and left no crumbs"</em>, <em>"be looking fire"</em>, emoji density, even though these specific questions were never in the training set. The model generalized <em>how</em> to respond, not <em>what</em> to repeat. </p>
+<p>The style transfer is unmistakable! Every response uses Gen Z constructions (<em>"no cap"</em>, <em>"ate and left no crumbs"</em>, <em>"be looking fire"</em>) and emoji density, even though these specific questions were never in the training set. The model generalized <em>how</em> to respond, not <em>what</em> to repeat.</p>
 
-<p>Though factual accuracy degrades on some prompts. The first four answers are correct; the last two are hallucinations. This is a known trade-off with full fine-tuning on tiny datasets: updating all 1B parameters with only 30 examples can partially overwrite the pretrained knowledge, especially for facts underrepresented in the training distribution. For production use, you'd mitigate this with: </p>
+<p>Factual accuracy degrades on some prompts, however. The first four answers are correct; the last two are hallucinations. This is a known trade-off with full fine-tuning on tiny datasets: updating all 1B parameters with only 30 examples can partially overwrite pretrained knowledge, especially for facts underrepresented in the training distribution. For production use, you'd mitigate this with:</p>
 
 <ul>
 <li><strong>More training data</strong> (hundreds and thousands of examples, not just 30)</li>
@@ -188,23 +186,23 @@ Cleaned up 3 artifacts from gs://PROJECT-kr-kinetic-cluster-jobs/job-5c7cbd62/
 </ul>
 <p>For a demo of Kinetic's workflow? 30 pairs in one epoch is enough to show that style transfer works, and that the TPU handled it in under a minute.</p>
 
-<h2 class="wp-block-heading"><strong>What Kinetic gets right</strong>? </h2>
+<h2 class="wp-block-heading">What Kinetic gets right</h2>
 
 | Feature | Why it matters |
 |---|---|
 | **`@kinetic.run()` decorator** | The API is genuinely zero-friction. You write a function, decorate it, call it. No Dockerfiles, no YAML, no SSH. If you can write Python, you can use TPUs. |
 | **Container caching** | Kinetic hashes `requirements.txt` to produce a deterministic image tag like `base:tpu-64ec09b4f5ed`. If deps haven't changed, it skips Cloud Build entirely. This took our iteration cycle from ~5 min to <30 seconds. |
 | **Credential forwarding** | `capture_env_vars=["KAGGLE_API_TOKEN"]` injects your local env vars into the K8s pod securely. No building custom images with baked-in secrets, no K8s Secret manifests. Supports glob patterns like `"KAGGLE_*"`. |
-| **Real-time log streaming** | Kinetic tails the pod's stdout/stderr and renders it in a bordered panel locally. You see training progress, download bars, and errors as they happen — not after the job finishes. |
+| **Real-time log streaming** | Kinetic tails the pod's stdout/stderr and renders it in a bordered panel locally. You see training progress, download bars, and errors as they happen, not after the job finishes. |
 | **Transparent error propagation** | When our code threw `AttributeError: 'Variable' object has no attribute 'size'` on the TPU, Kinetic pickled the exception, downloaded it, and re-raised it locally with the full remote traceback. Debugging felt local. |
 | **Automatic cleanup** | After job completion, Kinetic deletes the K8s Job and cleans up GCS artifacts, for instance, `Cleaned up 3 artifacts from gs://...`. No orphaned pods, no stale storage. |
 | **Return value serialization** | The function's return value is pickled and deserialized locally. You get a plain Python dict, not logs, not a file path. This enables programmatic downstream use (evaluation, comparison, visualization). |
 
-<h2 class="wp-block-heading">Where Kinetic has rough edges?</h2>
+<h2 class="wp-block-heading">Where Kinetic has rough edges</h2>
 
 | Limitation | Detail |
 |---|---|
-| **Cold start latency** | With GKE scale-to-zero, the first pod takes 3-8 min to schedule (node provisioning + image pull). Not Kinetic's fault, it's GKE autoscaler behavior, but it means your first run isn't "instant." Subsequent runs on a warm node start in ~30s. |
+| **Cold start latency** | With GKE scale-to-zero, the first pod takes 3–8 min to schedule (node provisioning + image pull). Not Kinetic's fault, it's GKE autoscaler behavior, but it means your first run isn't "instant." Subsequent runs on a warm node start in ~30 s. |
 | **No interactive debugging** | You can't SSH into the pod, attach a debugger, or inspect tensors mid-training. If something fails, you get the exception and logs, but no interactive shell. For complex debugging, you'd need to add print statements and re-run. |
 | **Pickle-based serialization** | Arguments and return values go through Python's `pickle`. This works for dicts, numpy arrays, and basic types, but fails for unpicklable objects (open file handles, generators, lambda closures). For large datasets, you'd need `kinetic.Data()` instead. |
 | **No checkpoint recovery** | If a job crashes mid-training, there's no built-in way to resume from a checkpoint. The entire function re-executes from scratch. For long-running jobs (hours), you'd want to implement your own GCS checkpointing inside the function. |
@@ -216,10 +214,10 @@ Cleaned up 3 artifacts from gs://PROJECT-kr-kinetic-cluster-jobs/job-5c7cbd62/
 <ul>
 <li><strong>Rapid prototyping</strong>: You have a training loop that works locally and want to see if it runs on a TPU. Kinetic removes the infrastructure gap.</li>
 <li><strong>Quick experiments</strong>: Trying different hyperparameters, datasets, or model sizes. Container caching makes the feedback loop fast.</li>
-<li><strong>Demos and tutorials</strong>: The decorator pattern is visually clean and easy to explain. Great for teaching. </li>
+<li><strong>Demos and tutorials</strong>: The decorator pattern is clean and easy to teach.</li>
 </ul>
 
-<p>It might <em>not</em> be a great choice for:</p>
+<p>It is a weaker fit for:</p>
 <ul>
 <li><strong>Production training</strong>: Multi-hour jobs need checkpointing, monitoring dashboards (TensorBoard, W&amp;B), and fault tolerance. Use Vertex AI or a direct GKE deployment for these. </li>
 <li><strong>Multi-node TPU pods</strong>: Kinetic supports multi-chip topologies (v5litepod-4, etc.) via LeaderWorkerSet, but orchestrating data parallelism across pods is still your responsibility.</li>
@@ -238,7 +236,7 @@ Cleaned up 3 artifacts from gs://PROJECT-kr-kinetic-cluster-jobs/job-5c7cbd62/
 
 <hr>
 
-<p>Hope you enjoyed this piece; check out the entire code on <a href="https://github.com/jigyasa-grover/kinetic-finetuning-on-cloud-tpu">github</a> 🎓</p>
+<p>Hope you enjoyed this piece; check out the entire code on <a href="https://github.com/jigyasa-grover/kinetic-finetuning-on-cloud-tpu">GitHub</a> 🎓</p>
 
 <br><br>
 <pre class="wp-block-preformatted">

@@ -1,19 +1,21 @@
 {% raw %}
 > **Grade the _process_, not just the output.**
 
-AI can write the code. But who can *think* through the problem? **Proof of Work** serves as your AI Teaching Assistant, powered by Gemini's agentic video understanding. It watches continuous screen recordings of programming practicums and engineering challenges to evaluate the problem-solving process — architectural planning, debugging maturity, and authentic code iteration — backed by timestamped visual evidence, not just whether unit tests pass. [Check it out!](https://jigyasa-grover.github.io/proof-of-work/)
+AI can write the code. But who can *think* through the problem? **Proof of Work** serves as your AI Teaching Assistant, powered by Gemini's agentic video understanding. It watches continuous screen recordings of programming practicums and engineering challenges to evaluate the problem-solving process (architectural planning, debugging maturity, and authentic code iteration), backed by timestamped visual evidence rather than unit-test pass rates alone. [Check it out!](https://jigyasa-grover.github.io/proof-of-work/)
 
-[![Proof of Work — Agentic video understanding with Gemini evaluating software engineering process](https://jigyasa-grover.github.io/assets/images/wp-archive/2026/cover-d3562309.jpg)](https://jigyasa-grover.github.io/assets/images/wp-archive/2026/cover-d3562309.jpg)
+[![Proof of Work: Agentic video understanding with Gemini evaluating software engineering process](https://jigyasa-grover.github.io/assets/images/wp-archive/2026/cover-d3562309.jpg)](https://jigyasa-grover.github.io/assets/images/wp-archive/2026/cover-d3562309.jpg)
+
+*Proof of Work: evaluating how engineers plan, debug, and iterate across continuous coding recordings using Gemini agentic video understanding.*
 
 ---
 
-## 1. The Age of Shortcuts — and Why Process Matters More Than Ever
+## 1. The Age of Shortcuts: Why Process Matters More Than Ever
 
-In the age of one-click code generation, instant AI autocomplete, and copy-paste-driven development, **shipping working code has never been easier — and never meant less.**
+In the age of one-click code generation, instant AI autocomplete, and copy-paste-driven development, **shipping working code has never been easier, and never meant less.**
 
-Assessment frameworks in technical education and hiring have historically relied on a simplifying assumption: if the code passes the tests, the candidate demonstrated competence. But generative AI has structurally collapsed that assumption. When anyone can prompt their way to a working solution, the *output artifact* tells you almost nothing about the *engineer* who produced it.
+Assessment frameworks in technical education and hiring have historically relied on a simplifying assumption: if the code passes the tests, the candidate demonstrated competence. Generative AI has structurally collapsed that assumption. When anyone can prompt their way to a working solution, the *output artifact* tells you almost nothing about the *engineer* who produced it.
 
-What matters now is **problem-solving temperament** — the planning instinct, the debugging discipline, the intellectual honesty to verify rather than vibe-check, the willingness to ablate and iterate rather than submit the first thing that runs. These are the qualities that separate engineers who can navigate novel ambiguity from those who collapse without a template.
+What matters now is **problem-solving temperament**: the planning instinct, the debugging discipline, the intellectual honesty to verify rather than vibe-check, and the willingness to ablate and iterate rather than submit the first thing that runs. These qualities separate engineers who navigate unfamiliar ambiguity from those who stall without a template.
 
 Consider two candidates completing the same deep learning practicum:
 
@@ -41,11 +43,11 @@ $$\mathcal{T} = \{(t_0, a_0, s_0), (t_1, a_1, s_1), \dots, (t_n, a_n, s_n)\}$$
 
 reveals completely different thinking processes. Candidate A demonstrates structured reasoning, fault isolation, and hypothesis-driven development; Candidate B operates through trial-and-error guessing.
 
-**Proof of Work** was built to make this distinction visible, serving as an **autonomous AI Teaching Assistant**. By treating continuous screen recordings as rich, empirical data sources, Gemini navigates the student's timeline to reconstruct, evaluate, and verify the problem-solving *process* — not just the final code — backed by timestamped visual evidence.
+**Proof of Work** was built to make this distinction visible as an **autonomous AI Teaching Assistant**. By treating continuous screen recordings as empirical data sources, Gemini navigates the student's timeline to reconstruct, evaluate, and verify the problem-solving *process*, not just the final code, backed by timestamped visual evidence.
 
 ---
 
-## 2. The Technical Challenge: Why Naive Video Processing Doesn't Scale
+## 2. The Technical Challenge: Why Naive Video Processing Fails to Scale
 
 Evaluating 30-to-60-minute screen recordings creates a serious compute and context-window bottleneck for standard multimodal models.
 
@@ -61,8 +63,8 @@ $$\text{Context Burden} \approx 1,860 \times 258 + 1,860 \times 32 \approx 539,4
 
 This brute-force approach fails in three ways:
 
-1. **Attention Dilution**: Stuffing 500k+ tokens into a single context window means the model can't focus. Subtle but important moments (like a 1.5-second glance at a stack trace) get lost in the noise.
-2. **Missing Key Moments**: Downsampling to <0.5 FPS to save tokens risks skipping fast interactions entirely — terminal outputs, hotkey sequences, quick error messages.
+1. **Attention Dilution**: Stuffing 500K+ tokens into a single context window prevents the model from focusing. Subtle, informative moments (such as a 1.5-second glance at a stack trace) get lost in the noise.
+2. **Missing Key Moments**: Downsampling to <0.5 FPS to save tokens risks skipping fast interactions entirely: terminal outputs, hotkey sequences, and quick error messages.
 3. **Cost Blowup**: Running multiple evaluation passes over dense token arrays becomes economically impractical at scale.
 
 ### The Agentic Approach: Let the Model Navigate the Video
@@ -91,25 +93,25 @@ Instead of feeding the entire video in at once, the model runs an iterative **th
        └───────────────┘
 ```
 
-Internally, the model invokes native video tools — surfaced in the API response as [`processing_call` and `processing_result`](https://ai.google.dev/gemini-api/docs/video-understanding#agentic-video-understanding) steps. Crucially, the model uses a **transcript-first** strategy: it reads timestamped speech transcripts before deciding if visual inspection is necessary, minimizing unnecessary frame extraction.
+Internally, the model invokes native video tools, surfaced in the API response as [`processing_call` and `processing_result`](https://ai.google.dev/gemini-api/docs/video-understanding#agentic-video-understanding) steps. The model uses a **transcript-first** strategy: it reads timestamped speech transcripts before deciding whether visual inspection is necessary, avoiding unnecessary frame extraction.
 
-- **Transcript scanning** (default first step): Quickly scans spoken audio and on-screen text (OCR) to find phase boundaries and error moments — before pulling any frames.
-- **Temporal zooming & adaptive frame extraction**: Pulls high-density frames (up to 10+ FPS) only around interesting moments (e.g., debugging in terminal) while skipping static reading intervals entirely. The model adjusts the frame rate per-segment (e.g., 5–10 FPS for fast motion, 0.1 FPS to skim).
+- **Transcript scanning** (default first step): Scans spoken audio and on-screen text (OCR) to find phase boundaries and error moments before pulling any frames.
+- **Temporal zooming & adaptive frame extraction**: Pulls high-density frames (up to 10+ FPS) only around active moments (e.g., debugging in a terminal) while skipping static reading intervals entirely. The model adjusts frame rate per segment (e.g., 5–10 FPS for fast motion, 0.1 FPS to skim).
 - **Audio segment loading**: Extracts audio streams directly when acoustic cues, speaker tone, or verbal self-corrections matter.
 
 ### What This Unlocks
 
-1. **Sub-Second Moment Retrieval**: The model can pinpoint split-second events that fixed 1 FPS sampling would miss entirely — a 200ms terminal exception flash, a quick `Cmd+Z` undo sequence, or a momentary glance at a Stack Overflow tab. For Proof of Work, this is critical: the difference between a "methodical debugger" and a "random permuter" often happens in a 1.5-second window where the developer either reads the stack trace or blindly changes a parameter.
-2. **Dynamic FPS Adjustment**: The model adjusts its own sampling rate in real time. During a 5-minute stretch of reading slides? It might sample at 0.1 FPS. During a rapid terminal debugging session? It ramps up to 10+ FPS, rewatching the same segment at higher density to catch every keystroke.
-3. **Pass by Reference**: Unlike static processing which decodes the entire file upfront, agentic mode passes a **lightweight pointer** to the video. Initial context consumption includes only video metadata (duration, container format, file ID) — the model then materializes only the segments it needs.
-4. **Cross-Modal Reasoning**: Combines what it sees (code diffs, IDE layout), hears (developer narration, verbal self-corrections), and reads (terminal output, error messages) — fusing all three modalities without context overflow.
-5. **Simple Integration**: Fully accessible via the Gemini SDK with `processing="agentic"` — no custom FFmpeg pipelines, frame extraction scripts, or manual timestamp slicing needed.
+1. **Sub-Second Moment Retrieval**: The model pinpoints split-second events that fixed 1 FPS sampling misses entirely: a 200 ms terminal exception flash, a quick `Cmd+Z` undo sequence, or a momentary glance at a Stack Overflow tab. For Proof of Work, this distinction decides the score. The line between a "methodical debugger" and a "random permuter" often appears in a 1.5-second window where the developer either reads the stack trace or blindly changes a parameter.
+2. **Dynamic FPS Adjustment**: The model adjusts its sampling rate in real time. During a 5-minute stretch of reading slides, it samples at 0.1 FPS; during a rapid terminal debugging session, it ramps up to 10+ FPS and rewatches the segment at higher density to catch every keystroke.
+3. **Pass by Reference**: Unlike static processing, which decodes the entire file upfront, agentic mode passes a **lightweight pointer** to the video. Initial context includes only video metadata (duration, container format, file ID). The model then materializes only the segments it needs.
+4. **Cross-Modal Reasoning**: Combines what it sees (code diffs, IDE layout), hears (developer narration, verbal self-corrections), and reads (terminal output, error messages), fusing all three modalities without context overflow.
+5. **Simple Integration**: Accessible directly via the Gemini SDK with `processing="agentic"`, with no custom FFmpeg pipelines, frame extraction scripts, or manual timestamp slicing required.
 
 ### When to Use Agentic vs. Static Mode
 
 Google's [developer guide](https://aistudio.google.com/learn/agentic-video-understanding-with-gemini) provides clear guidance:
 
-| Scenario | Recommended Mode | Why |
+| Scenario | Recommended mode | Why |
 | :--- | :---: | :--- |
 | Long videos (> ~5 min): lectures, webinars, earnings calls | `agentic` | Token savings scale with duration; transcript-first avoids unnecessary frames |
 | Fine-grained temporal tasks: exact timestamps, fast motion | `agentic` | Adaptive FPS catches sub-second events that 1 FPS misses |
@@ -122,18 +124,18 @@ Proof of Work exclusively uses agentic mode because every evaluation targets 15�
 
 Google DeepMind's [published evaluations](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-agentic-video-in-gemini/) on long-form video understanding benchmarks (including LongVideoBench) show major improvements:
 
-| Benchmark Dimension | Static Processing Baseline | Agentic Video (Gemini 3.7 Flash) | Delta ($$\Delta$$) |
+| Benchmark dimension | Static processing baseline | Agentic video (Gemini 3.7 Flash) | Delta ($$\Delta$$) |
 | :--- | :--- | :--- | :--- |
 | **Token Consumption** | Dense Frame Array | Dynamic Targeted Sampling | **Up to 88% reduction** |
 | **Inference Cost** | Multi-frame Context Saturation | Tool-Governed Traversal | **Up to 66% lower cost** |
 | **Accuracy** | Baseline | Agentic | **Up to +7% absolute gain** |
-| **Cost vs. Accuracy** | Poor tradeoff | Pareto frontier | Gemini 3.7 Flash best tradeoff |
+| **Cost vs. Accuracy** | Poor trade-off | Pareto frontier | Gemini 3.7 Flash best trade-off |
 
-> **Model Selection Note:** Google's benchmarks place **Gemini 3.7 Flash** at the Pareto frontier — the best accuracy-to-cost ratio among agentic-capable models. Gemini 3.8 Flash offers higher peak accuracy but at increased cost; 3.6 Flash and 3.5 Flash Lite offer further cost savings at reduced quality. We chose 3.7 Flash for Proof of Work because process evaluation requires high reasoning quality but must remain cheap enough to run at scale.
+> **Model Selection Note:** Google's benchmarks place **Gemini 3.7 Flash** at the Pareto frontier: the strongest accuracy-to-cost ratio among agentic-capable models. Gemini 3.8 Flash offers higher peak accuracy at higher cost; 3.6 Flash and 3.5 Flash Lite reduce cost further at lower quality. We chose 3.7 Flash for Proof of Work because process evaluation requires high reasoning quality while staying cheap enough to run at scale.
 
 To validate these claims under real-world engineering constraints, we deployed Proof of Work against a raw **31-minute** screen recording of an engineer teaching and demonstrating a [PyTorch CNN image classifier](https://www.youtube.com/watch?v=3zT_QtIupkE):
 
-| System Parameter | Static Processing (1 FPS, estimated) | Proof of Work (Agentic, measured) | Gain |
+| System parameter | Static processing (1 FPS, estimated) | Proof of Work (Agentic, measured) | Gain |
 | :--- | :--- | :--- | :--- |
 | **Token Ingestion** | ~2,697,000 tokens | **50,900 tokens** | **98.1% reduction** |
 | **Per-Evaluation Cost** | ~$0.526* | **~$0.011** | **97.9% cheaper** |
@@ -142,11 +144,15 @@ To validate these claims under real-world engineering constraints, we deployed P
 
 *\*Static baseline estimated as (1,860 frames × 258 visual tokens/frame + 1,860 sec × 32 audio tokens/sec) × 5 passes = 2,697,000 tokens. Agentic column is measured from actual pipeline run.*
 
-This massive efficiency gain means process verification is no longer a research curiosity — it's practical enough to score thousands of submissions in real time.
+This efficiency gain turns process verification from a research curiosity into a production workflow capable of scoring thousands of submissions in real time.
 
 ### Per-Pass Token Distribution (Measured)
 
-| Pass | Input Tokens | Output Tokens | Total Tokens | % of Total |
+![Measured per-pass token distribution and 98.1% token reduction comparing estimated 1 FPS static processing against Gemini 3.7 Flash agentic video understanding across the 5 Proof of Work passes](https://jigyasa-grover.github.io/assets/images/opt/proof-of-work-tokens.svg)
+
+*Measured token budget on a 31-minute PyTorch CNN session (`gemini-3.7-flash`, `media_processing="AGENTIC"`): 50.9K total tokens across five passes versus ~2.70M estimated for 1 FPS static ingestion (98.1% reduction, ~$0.011/run). Pass 3 (Resource Usage) accounts for 46.2% of tokens, whereas Pass 2 (Debugging) finishes in 1.1K tokens via transcript scanning.*
+
+| Pass | Input tokens | Output tokens | Total tokens | % of total |
 | :--- | ---: | ---: | ---: | ---: |
 | Process Timeline & Phases | 95 | 672 | 13,107 | 25.7% |
 | Debugging & Error Handling | 107 | 80 | 1,053 | 2.1% |
@@ -155,7 +161,7 @@ This massive efficiency gain means process verification is no longer a research 
 | Final Process Scorecard | 1,438 | 715 | 2,322 | 4.6% |
 | **Total** | **2,045** | **2,283** | **50,900** | **100%** |
 
-> **Note:** The low input/output token counts reflect the agentic model's internal tool-call overhead — the bulk of tokens are consumed by the model's native video tool invocations (`processing_call`/`processing_result` steps), which appear in the total but not in the user-visible input/output split.
+> **Note:** The low user-visible input/output token counts reflect the agentic model's internal tool-call accounting: the bulk of tokens are consumed by native video tool invocations (`processing_call`/`processing_result` steps), which appear in the total rather than the standard prompt/completion split.
 
 ### Under the Hood: Agentic Step Trace
 
@@ -201,7 +207,7 @@ The key insight: during the 5-minute slide-reading section (06:05–15:05), the 
 
 ### Pipeline Execution Log
 
-Here's the actual CLI output from a real pipeline run. Each pass independently invokes agentic video analysis — notice how the SDK confirms agentic tool calls via `non-text parts in the response: ['tool_call', 'tool_response']`:
+Here is the actual CLI output from a real pipeline run. Each pass independently invokes agentic video analysis. Notice how the SDK confirms agentic tool calls via `non-text parts in the response: ['tool_call', 'tool_response']`:
 
 ```
 $ uv run proof_of_work_demo.py --video "https://www.youtube.com/watch?v=3zT_QtIupkE"
@@ -241,26 +247,9 @@ $ uv run proof_of_work_demo.py --video "https://www.youtube.com/watch?v=3zT_QtIu
 2026-09-08 17:57:04 [INFO] Tokens — Input: 1,438 | Output: 715 | Total: 2,322
 ```
 
-The response `['tool_call', 'tool_response']` warning is the SDK confirming that Gemini used its **native video navigation tools** internally — the model didn't just passively ingest frames. The tool calls are server-side (transcript scanning, frame extraction, audio loading) and appear as non-text response parts.
+The response `['tool_call', 'tool_response']` warning is the SDK confirming that Gemini used its **native video navigation tools** internally rather than passively ingesting frames. The tool calls run server-side (transcript scanning, frame extraction, audio loading) and appear as non-text response parts.
 
-**Token distribution from the actual run:**
-
-```
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  Token Usage Summary
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  Process Timeline & Phases:    13,107 tokens
-  Debugging & Error Handling:    1,053 tokens
-  Resource Usage & Originality: 23,501 tokens
-  Code Quality & Iteration:     10,917 tokens
-  Final Process Scorecard:       2,322 tokens
-  ────────────────────────────────────────
-  TOTAL: 50,900 tokens
-  Passes run: 5
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-```
-
-Notice the token distribution: Pass 3 (Resource Usage) consumed the most tokens (23,501) — it needed dense visual inspection across the entire 31-minute session to track resource usage. Pass 2 (Debugging) used only 1,053 tokens — a quick transcript scan was enough to determine no runtime errors occurred. Pass 5 (Scorecard) used only 2,322 tokens because it consumed the evidence from prior passes (5,359 chars injected) rather than re-analyzing the video independently.
+Notice the token distribution: Pass 3 (Resource Usage) consumed the most tokens (23,501) because it required dense visual inspection across the entire 31-minute session. Pass 2 (Debugging) used only 1,053 tokens; a quick transcript scan confirmed no runtime errors occurred. Pass 5 (Scorecard) used 2,322 tokens because it synthesized evidence from prior passes (5,359 chars injected) instead of re-analyzing the video independently.
 
 ### Multi-Turn Follow-Up Queries
 
@@ -279,11 +268,11 @@ follow_up = client.models.generate_content(
 )
 ```
 
-This enables **interactive investigation** — an evaluator can drill into suspicious moments flagged by the initial 5-pass pipeline without re-ingesting 50.9K tokens.
+This enables **interactive investigation**: an evaluator can drill into suspicious moments flagged by the initial 5-pass pipeline without re-ingesting 50.9K tokens.
 
 ### Mixed-Mode Processing
 
-The API supports configuring processing behavior **independently for each media item** in the same request. This is powerful for comparative analysis — for example, comparing a long reference recording against a short query clip:
+The API supports configuring processing behavior **independently for each media item** in the same request. This helps with comparative analysis, such as matching a short query clip against a long reference recording:
 
 ```python
 # Mixed-mode: agentic for long video, static for short clip
@@ -297,18 +286,18 @@ interaction = client.interactions.create(
 )
 ```
 
-For Proof of Work, mixed-mode could enable comparing a candidate's current submission against a reference solution recording — agentically navigating the candidate video while statically analyzing the known-good reference.
+For Proof of Work, mixed-mode enables comparing a candidate's submission against a reference solution recording, agentically navigating the candidate video while statically analyzing the known-good reference.
 
 ### Token Billing & Cost Optimization
 
 Agentic mode fundamentally changes the billing model:
 
-- **Video input tokens**: You are billed only for **media tokens materialized during execution** — the lightweight initial reference plus any frame slices and audio segments the model explicitly retrieved. Unwatched segments cost nothing.
+- **Video input tokens**: You are billed only for **media tokens materialized during execution**: the lightweight initial reference plus any frame slices and audio segments the model explicitly retrieves. Unwatched segments cost nothing.
 - **Thinking & output tokens**: Model reasoning steps and tool calls are billed at standard output/thinking rates.
 - **Context caching**: Videos loaded across multi-turn sessions trigger standard implicit caching and support [explicit cache instances](https://ai.google.dev/gemini-api/docs/caching).
-- **Batch API**: Agentic video processing works with the [Gemini Batch API](https://ai.google.dev/gemini-api/docs/batch-api) at **50% of standard cost** — making large-scale evaluation (e.g., grading an entire class of 50 screen recordings) economically viable.
+- **Batch API**: Agentic video processing works with the [Gemini Batch API](https://ai.google.dev/gemini-api/docs/batch-api) at **50% of standard cost**, making large-scale evaluation (e.g., grading an entire class of 50 screen recordings) economically viable.
 
-For Proof of Work's 5-pass pipeline on a 31-minute video, total cost was ~$0.011 — meaning you could evaluate **~90 student submissions for $1**.
+For Proof of Work's 5-pass pipeline on a 31-minute video, total cost was ~$0.011, enough to evaluate **~90 student submissions for $1**.
 
 ---
 
@@ -341,7 +330,7 @@ Proof of Work solves this by running a **5-pass pipeline** where each pass focus
                        └─────────────────────────────────┘
 ```
 
-### What Each Pass Does
+Each pass isolates one behavioral signal and feeds the final weighted synthesis:
 
 1. **Pass 1: Timeline & Phase Detection (25%)**
    - Maps the workflow into phases: *Understanding the Problem*, *Planning*, *Building*, *Debugging*, *Testing*, *Refactoring*.
@@ -366,11 +355,11 @@ Proof of Work solves this by running a **5-pass pipeline** where each pass focus
 
 ## 4. Empirical Evaluation: Real-World Case Study Telemetry
 
-The pipeline was tested on a real, unscripted [31-minute PyTorch CNN lecture and demo session](https://www.youtube.com/watch?v=3zT_QtIupkE) using `gemini-3.7-flash` with `media_processing="AGENTIC"`. Here's the actual output:
+The pipeline was tested on a real, unscripted [31-minute PyTorch CNN lecture and demo session](https://www.youtube.com/watch?v=3zT_QtIupkE) using `gemini-3.7-flash` with `media_processing="AGENTIC"`. Here is the actual output:
 
 ### Synthesized Multi-Dimensional Scorecard
 
-| Evaluation Dimension | Weight | Score | Rating | Primary Behavioral Observation |
+| Evaluation dimension | Weight | Score | Rating | Primary behavioral observation |
 | :--- | :---: | :---: | :---: | :--- |
 | **Approach Strategy** | 25% | **10** / 10 | `Exceptional` | Comprehensive, step-by-step conceptual walkthrough covering CNN architecture, convolution operations, ReLU, max pooling, flattening, and dense layers with extensive visual diagrams and manual calculations (00:00–26:25). |
 | **Debugging Maturity** | 25% | **9** / 10 | `Expert` | Seamless execution of code demos and parameter adjustments without runtime errors; tensor dimensions and activations clearly verified at each stage (26:25–30:17). |
@@ -430,15 +419,15 @@ The agentic model autonomously identified six distinct phases by navigating the 
 }
 ```
 
-Notably, the agentic model correctly identified that this was a **teaching session** with pre-written code — not a live debugging session — and rated debugging maturity as "Expert" based on the absence of errors and the structured demonstration approach, rather than fabricating nonexistent bug events.
+Notably, the agentic model correctly identified that this was a **teaching session** with pre-written code rather than a live debugging session, and rated debugging maturity as "Expert" based on the absence of errors and the structured demonstration approach, rather than fabricating nonexistent bug events.
 
 ### Resource Usage & Originality (Pass 3 Output)
 
 The model traced resource usage across the entire session:
 
-- **00:00–26:22**: Lecture delivery using custom slides and screen annotations — no external websites or AI tools consulted.
+- **00:00–26:22**: Lecture delivery using custom slides and screen annotations, with no external websites or AI tools consulted.
 - **26:23–30:17**: PyTorch feature visualization in local JupyterLab (`image-classification.ipynb`), manually adjusting layer parameters without external code sources.
-- **Verdict**: `Original Work` — zero copy-paste from external sources detected.
+- **Verdict**: `Original Work`: zero copy-paste from external sources detected.
 
 ### Code Quality Evidence (Pass 4 Output)
 
@@ -446,8 +435,8 @@ The model identified iterative parameter experimentation as the primary code evo
 
 - **26:24–27:03**: Walkthrough of clean baseline script with CNN layers, shape printouts, and visualization logic.
 - **27:04–28:28**: Initial execution verifying feature map extraction and pooling visually.
-- **28:33–29:22**: Iterative testing — kernel_size=3, stride=3 — analyzing reduced spatial resolution.
-- **29:38–30:15**: Extreme parameter testing (stride=4, kernel_size=4), inspecting feature degradation.
+- **28:33–29:22**: Iterative testing (`kernel_size=3`, `stride=3`), analyzing reduced spatial resolution.
+- **29:38–30:15**: Extreme parameter testing (`stride=4`, `kernel_size=4`), inspecting feature degradation.
 
 ### Time Distribution (Measured)
 
@@ -545,7 +534,7 @@ uv run .agents/skills/proof_of_work/scripts/analyze_video.py \
 
 ### Example: Agent Session Transcript
 
-Here's what a real Antigravity IDE session looks like when invoking the skill conversationally:
+Here is what a real Antigravity IDE session looks like when invoking the skill conversationally:
 
 ```
 💬 User:
@@ -596,7 +585,7 @@ Here's what a real Antigravity IDE session looks like when invoking the skill co
   ✔ Scorecard saved to: ./scorecard.json
 ```
 
-The agent reads the skill's `SKILL.md` for activation instructions, resolves dependencies, runs the full pipeline, and renders a formatted scorecard — all from a single natural-language prompt.
+The agent reads the skill's `SKILL.md` for activation instructions, resolves dependencies, runs the full pipeline, and renders a formatted scorecard from a single natural-language prompt.
 
 ---
 
@@ -620,7 +609,7 @@ Following the announcement of Gemini's agentic video understanding, developers h
 
 A static shell script or fixed scene-detector (e.g., `ffmpeg -filter:v "select='gt(scene,0.4)'"`) operates purely on low-level pixel delta thresholds:
 - **Redundant Splitting**: If an instructor presents a 15-minute conceptual slide deck with subtle transition animations, scene detection generates dozens of redundant keyframe splits, cluttering the context window.
-- **Blindness to Micro-Edits**: In technical problem-solving, a critical 5-minute debugging moment might take place entirely inside a single terminal window or code editor cell where only a line of text changes (e.g., modifying `kernel_size=(3,3)` to `kernel_size=(4,4)`). The scene-change score is near zero, causing static detectors to miss the actual breakthrough.
+- **Blindness to Micro-Edits**: In technical problem-solving, a decisive 5-minute debugging moment can take place entirely inside a single terminal window or code editor cell where only a line of text changes (e.g., modifying `kernel_size=(3,3)` to `kernel_size=(4,4)`). The scene-change score is near zero, causing static detectors to miss the actual breakthrough.
 - **Unwieldy Decision Trees**: Hardcoding heuristic pipelines works for narrow, single-domain workflows (e.g., sports highlights), but collapses under arbitrary open-ended developer prompts.
 
 Agentic video understanding moves the decision loop inside the multimodal model. Gemini autonomously decides which timestamps matter, when audio/transcript guidance is sufficient, when high FPS (5–10 FPS) is required for fast-moving terminal output, and how to iteratively refine temporal context without external bash scripts.
@@ -659,7 +648,7 @@ At a naive 1 FPS ingestion rate:
 - Running a calibrated 5-pass evaluation pipeline (Timeline → Debugging → Originality → Code Iteration → Final Scorecard) over raw 1 FPS frames consumes over **2.7 million tokens**, costing $0.40–$1.50+ per single student evaluation.
 - Worse, 90% of those 1,860 frames are near-identical static editor views, diluting the model's attention.
 
-With Gemini's agentic video understanding, our 5-pass pipeline consumed **50,900 tokens total** — costing **~$0.011** (a **98.1% token reduction**). Evaluating an entire university cohort of 100 students drops from ~$150 down to ~$1.10.
+With Gemini's agentic video understanding, our 5-pass pipeline consumed **50,900 tokens total** at **~$0.011** (a **98.1% token reduction**). Evaluating an entire university cohort of 100 students drops from ~$150 down to ~$1.10.
 
 ---
 
@@ -674,9 +663,11 @@ Gemini's agentic video understanding operates directly on the native video strea
 
 ---
 
-## 9. Open-Source Implementation & Getting Started
+## 9. Scope, Limitations & Open-Source Implementation
 
-The complete implementation — including the Python CLI engine, Vite-powered interactive simulation frontend, and Antigravity Agent Skill — is open-source. **GitHub Repository**: [github.com/jigyasa-grover/proof-of-work](https://github.com/jigyasa-grover/proof-of-work)
+Two scope boundaries apply to the evaluation above. First, the measured telemetry comes from a single 31-minute recorded PyTorch teaching walkthrough rather than a multi-student blind grading cohort, so inter-rater reliability against human graders remains an open benchmark. Second, screen recordings only capture on-screen activity: silent off-screen thinking, second-monitor lookups, and voice-free debugging remain outside what any video analyzer can prove with certainty.
+
+The complete implementation (Python CLI engine, Vite-powered interactive simulation frontend, and Antigravity Agent Skill) is open-source. **GitHub Repository**: [github.com/jigyasa-grover/proof-of-work](https://github.com/jigyasa-grover/proof-of-work)
 
 ```bash
 # Clone the repository

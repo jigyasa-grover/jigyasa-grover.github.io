@@ -1,17 +1,19 @@
 {% raw %}
-_IMAGINE:_ You write a prompt for an autonomous developer agent to fix a minor CSS alignment bug on your startup landing page. You walk away to grab a cup of coffee. Ten minutes later, you return to a $250 API bill. 
+*Imagine:* You write a prompt for an autonomous developer agent to fix a minor CSS alignment bug on your startup landing page. You walk away to grab a cup of coffee. Ten minutes later, you return to a $250 API bill.
 
-What happened? The agent got trapped in a **self-correction loop**—trying to modify a file in a write-protected directory, failing, reading the error, attempting a slightly different syntax, and appending its reasoning trace history to the conversation context with every turn. Because LLM APIs charge for prompt tokens on every request, this accumulating history inflated the turn footprint quadratically, draining your entire budget before shipping a single line of value.
+What happened? The agent got trapped in a **self-correction loop**: trying to modify a file in a write-protected directory, failing, reading the error, attempting a slightly different syntax, and appending its reasoning trace history to the conversation context with every turn. Because LLM APIs charge for prompt tokens on every request, this accumulating history inflated the turn footprint quadratically, draining your entire budget before shipping a single line of value.
 
-In the era of autonomous systems, architects face this brand-new class of runtime failure: **rogue agent execution loops**. Traditional software loops eat CPU and memory; autonomous loops eat your bank account. 
+In the era of autonomous systems, architects face a new class of runtime failure: **rogue agent execution loops**. Traditional software loops eat CPU and memory; autonomous loops eat your bank account.
 
-To prevent this token degradation, modern AI platforms require **cost-engineering guardrails**. In this tutorial, we will build a **Zero-Overhead Token Budget and Cost Accumulation Monitor** using the [Google Antigravity SDK](https://antigravity.google/docs/sdk/overview). This monitor tracks token consumption across two distinct scopes—**per-turn** and **cumulative**—and triggers an escalating behavior loop (prioritize, panic, and ship) before executing a hard programmatic kill-switch when budgets are crossed.
+To prevent this token degradation, modern AI platforms require **cost-engineering guardrails**. In this tutorial, we will build a **Zero-Overhead Token Budget and Cost Accumulation Monitor** using the [Google Antigravity SDK](https://antigravity.google/docs/sdk/overview). This monitor tracks token consumption across two distinct scopes (**per-turn** and **cumulative**) and triggers an escalating behavior loop (prioritize, panic, and ship) before executing a hard programmatic kill-switch when budgets are crossed.
 
-We will also stream these telemetry updates in real-time using FastAPI Server-Sent Events (SSE) to a premium glassmorphic dashboard featuring a live rendered preview of the agent's landing page MVP. The complete source code for this walkthrough is available in the [Startup on a Shoestring GitHub Repository](https://github.com/jigyasa-grover/startup-on-a-shoestring).
+We will also stream these telemetry updates in real-time using FastAPI Server-Sent Events (SSE) to a live telemetry dashboard featuring a rendered preview of the agent's landing page MVP. The complete source code for this walkthrough is available in the [Startup on a Shoestring GitHub Repository](https://github.com/jigyasa-grover/startup-on-a-shoestring).
 
 ![Startup on a Shoestring Blog Cover](https://raw.githubusercontent.com/jigyasa-grover/startup-on-a-shoestring/main/cover.png)
 
-## The Core Challenge: Why Agentic SRE is Critical
+*Building a 50¢-capped autonomous coding agent with real-time token escrow monitoring and hard SDK kill-switches.*
+
+## The Core Challenge: Why Agentic SRE Matters
 
 When an agent executes an autonomous goal, it operates in a closed loop:
 1. **Decide**: The model evaluates the task context and chooses a tool to call.
@@ -40,7 +42,7 @@ Instead of checking our API bill retroactively at the end of the month, we want 
 
 1. **Prompt (Input) Tokens**: The cost of reading the system prompt, old conversation turns, and tool outputs. As the agent keeps working, this footprint expands fast.
 2. **Candidates (Output) Tokens**: The model's concrete responses and tool parameters. This is the most expensive token class.
-3. **Thinking (Reasoning) Tokens**: The internal chain-of-thought planning steps. Because these tokens are invisible in the final chat responses, standard app logging usually misses them entirely — even though they can make up over 70% of the total token count in complex reasoning tasks!
+3. **Thinking (Reasoning) Tokens**: The internal chain-of-thought planning steps. Because these tokens are invisible in the final chat responses, standard app logging usually misses them entirely, even though they can make up over 70% of the total token count in complex reasoning tasks.
 4. **Dynamic Cost Accumulator**: A helper that translates these token counts into real USD in real-time, matching the active pricing model.
 
 ---
@@ -49,11 +51,11 @@ Instead of checking our API bill retroactively at the end of the month, we want 
 
 To capture these metrics with zero extra latency, we'll leverage the Google Antigravity SDK's event hooks. Because these run locally in the reader thread, they won't slow down your agent runs. 
 
-Here is the exact lifecycle sequence that fires on every single turn:
+Here is the exact lifecycle sequence that fires on every single turn, paired with our escalating budget guardrails:
 
-```
-[on_session_start] ──► [pre_turn] ──► [pre_tool_call_decide] ──► [post_tool_call] ──► [post_turn] ──► [on_session_end]
-```
+![Google Antigravity SDK turn lifecycle hooks and escalating token budget policy thresholds at 50%, 80%, and 100% escrow consumption](https://jigyasa-grover.github.io/assets/images/opt/shoestring-lifecycle-guardrails.svg)
+
+*Synchronous Antigravity SDK lifecycle hooks (`pre_turn` through `post_turn`) paired with escalating policy interventions: context pruning at 50%, deterministic steering (`temperature=0.0`, `thinking_budget=0`) at 80%, and a hard kill-switch at 100%.*
 
 By subscribing to these boundaries, we can inspect and mutate the agent's state before and after every action.
 
@@ -61,9 +63,9 @@ By subscribing to these boundaries, we can inspect and mutate the agent's state 
 
 ## Why Google Antigravity? SDK Power Features in Action
 
-When engineering system guardrails, traditional platforms force you to build wrappers *around* your agent loops. This introduces latency, breaks when the agent calls tools asynchronously, and makes runtime changes (like altering temperature mid-run) nearly impossible. 
+When engineering system guardrails, traditional platforms force you to build wrappers *around* your agent loops. This introduces latency, breaks when the agent calls tools asynchronously, and makes runtime changes (like altering temperature mid-run) nearly impossible.
 
-The **Google Antigravity SDK** solves this by providing native, low-level hooks directly into the execution engine. Here is a breakdown of the specific Antigravity features we utilized and why they were crucial:
+The **Google Antigravity SDK** solves this by providing native, low-level hooks directly into the execution engine. Here is a breakdown of the specific Antigravity features we used and why they matter:
 
 1. **Synchronous Lifecycle Hooks (`pre_turn`, `post_turn`)**:
    - Instead of checking token logs after a request completes (when it's already too late), we subscribe directly to SDK transition events. This lets us run our policy validation synchronously, blocking execution and terminating a run before a model can request another expensive turn.
@@ -220,7 +222,7 @@ Instead of hardcoding a giant mess of `if/else` statements inside our hooks, we'
 
 ### Policy A: The Context Pruning Policy (`ContextPruningPolicy`)
 * **When it fires**: At 50% budget consumption.
-* **How it helps**: As the reasoning loop keeps going, our prompt token size inflates quadratically because the entire conversation history gets sent on every turn. This policy directly trims `agent.conversation.turns`—keeping only the system instruction (index 0) and the last three turns. This sheds historical noise and dramatically cuts prompt processing costs.
+* **How it helps**: As the reasoning loop keeps going, our prompt token size inflates quadratically because the entire conversation history gets sent on every turn. This policy directly trims `agent.conversation.turns`, keeping only the system instruction (index 0) and the last three turns. This sheds historical noise and cuts prompt processing costs.
 
 ### Policy B: Deterministic Config Steering (`TemperaturePolicy` & `ThinkingConfigPolicy`)
 * **When it fires**: At 80% budget consumption.
@@ -236,15 +238,17 @@ Instead of hardcoding a giant mess of `if/else` statements inside our hooks, we'
 
 ## 3. Real-Time Telemetry: Latency, TPS, and Runways
 
-Cost metrics are great, but we also want to see performance. By capturing timestamps at the start and end of every turn, we can calculate throughput and lag metrics in real-time:
+Cost metrics tell half the story; we also need latency and throughput telemetry. By capturing timestamps at the start and end of every turn, we can calculate throughput and lag metrics in real-time:
 
 * **Latency**: The duration of the turn ($$t_{\text{post}} - t_{\text{pre}}$$).
 * **Throughput (TPS)**: $$\frac{\text{Generated Tokens}}{\text{Latency}}$$.
 * **Runway**: The remaining token buffer before shutdown.
 
-We'll stream these metrics out from our monitor as JSON payloads and send them down a FastAPI Server-Sent Events (SSE) channel. This feeds our dashboard so we can monitor our agent's metrics turn-by-turn. Here is the operational interface in action:
+We will stream these metrics out from our monitor as JSON payloads and send them down a FastAPI Server-Sent Events (SSE) channel. This feeds our dashboard so we can monitor our agent's metrics turn-by-turn. Here is the operational interface in action:
 
 ![SRE Dashboard Telemetry Interface](https://raw.githubusercontent.com/jigyasa-grover/startup-on-a-shoestring/main/dashboard.png)
+
+*Live FastAPI Server-Sent Events (SSE) telemetry dashboard tracking per-turn cost, cumulative escrow burn, and MVP status overlays.*
 
 Here's how our frontend listens to the stream:
 
@@ -305,7 +309,7 @@ python3 demo.py --mock --limit-tokens 1000
 
 To see how the agent adapts under pressure, compare these two simulation readouts (note: `--mock` mode uses an accelerated synthetic per-turn dollar multiplier so the 50¢ escrow thresholds trigger visibly within 2,500 tokens). Notice how the cost-engineered run dynamically flags interventions and shifts down parameters:
 
-#### Baseline Run without Safety Overrides:
+**Baseline run without safety overrides:**
 ```
 ┌────────────────────────────────────────────────────────────────────────────────────┐
 │  Status:            HEALTHY                                                        │
@@ -338,7 +342,7 @@ To see how the agent adapts under pressure, compare these two simulation readout
 └────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-#### Cost-Engineered Run with Active Policy Steering:
+**Cost-engineered run with active policy steering:**
 ```
 jigyasagrover@Mac startup-on-a-shoestring % .venv/bin/python demo.py --mock --limit-tokens 2500
 
@@ -428,15 +432,15 @@ While we built this monitor for a 50¢ mock startup demo, the core SRE architect
 
 * **Multi-Tenant Escrows**: In SaaS applications, you can assign a strict dollar limit to each customer API key. The monitor cuts off connections the instant their balance is depleted, protecting your primary account keys.
 * **Model Degradation Routing**: When a budget warning is triggered, you can programmatically downgrade the connection from a premium reasoning model (like Gemini 3.5 Pro) to a fast utility model (like Gemini 3.5 Flash) to wrap up the execution cheaply.
-* **Context Compaction**: Rather than bluntly discarding history turns, you can call a smaller background model to summarize the historic conversation logs on the fly, shrinking your prompt size while preserving the agent's core memory.
+* **Context Compaction & KV Prefix Cache Caveat**: Rather than bluntly discarding history turns, you can call a smaller background model to summarize earlier conversation logs into periodic checkpoints. On production APIs that discount unchanged prompt prefixes by 75–90% via **KV prefix caching**, mutating early turns in-place invalidates the prefix cache and can raise both cost and TTFT latency; prefer append-only compaction checkpoints paired with hard per-session budget caps (see [Technical Advisory Boards as a GTM Channel](https://jigyasa-grover.github.io/TechnicalAdvisoryBoardsDevToolsGTM/) for the production FinOps trade-off).
 
 ---
 
 ## Final Takeaways for AI Architects
 
-If you're deploying autonomous agents today, cost engineering isn't an afterthought — it's a core design constraint:
+If you are deploying autonomous agents today, cost engineering is not an afterthought; it is a core design constraint:
 
-1. **Bind to Turn Boundaries**: Don't rely on retrospective logging. Bind monitoring logic to SDK turn boundaries so you can stop runs before they charge your card.
+1. **Bind to Turn Boundaries**: Do not rely on retrospective logging. Bind monitoring logic to SDK turn boundaries so you can stop runs before they charge your card.
 2. **Control Context Inflation**: Keep a tight grip on history size to stop prompt costs from scaling quadratically.
 3. **Always Build an Escrow**: Treat token budgets as a finite runtime resource. Never deploy an agent without a hard session budget monitor.
 
@@ -446,7 +450,7 @@ Hope you enjoyed this piece; check out the entire code on [GitHub](https://githu
 
 <pre class="wp-block-preformatted">
 Huge thanks to the Google ML Developer team for organizing #AgenticArchitectSprint. 
-Google Cloud credits are provided for this project✨ 
+Google Cloud credits are provided for this project ✨ 
 #BuildWithAI #BuildWithGemini #BuildWithGoogleAntigravity #BuildWithAntigravity #AISprint #GeminiSprint #AgenticArchitect #GoogleAntigravity
 </pre>
 {% endraw %}
