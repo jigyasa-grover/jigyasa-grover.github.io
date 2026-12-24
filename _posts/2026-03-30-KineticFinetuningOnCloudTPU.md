@@ -2,16 +2,14 @@
 layout: post
 type: blog
 title: In my Kinetic era - Fine-tuning Gemma 3 to speak Gen Z on a Cloud TPU with one decorator
-last_modified_at: 2026-12-23
+last_modified_at: 2026-12-24
 comments: true
 mathjax: false
 redirect_from:
   - /kinetic-finetuning-on-cloud-tpu/
 ---
 
-<p><strong>TL;DR:</strong> We fine-tuned Google's <a href="https://huggingface.co/google/gemma-3-1b-it">Gemma 3 1B</a> to respond in Gen Z slang using supervised fine-tuning (SFT) on just 30 prompt/response pairs. The entire job runs on a Cloud TPU v5 Lite, deployed with a single Python decorator using the <em>new</em> <a href="https://github.com/keras-team/kinetic">Kinetic</a> framework from the Keras team.</p> 
-
-<p>Zero Docker. Zero Kubernetes YAML. Just <code>@kinetic.run()</code>!</p>
+<blockquote class="ed-lead-thesis"><p><strong>Zero Docker. Zero Kubernetes YAML. Just <code>@kinetic.run()</code>.</strong> Wrapping a standard Python training function with Keras Kinetic fine-tunes Google's <a href="https://huggingface.co/google/gemma-3-1b-it">Gemma 3 1B</a> on a Cloud TPU v5 Lite across 30 prompt/response pairs in 47.9 seconds (104 ms/step) with cached containers (&lt;30 s) and automatic cloud cleanup.</p></blockquote>
 
 <figure class="wp-block-image size-large"><a href="https://jigyasa-grover.github.io/assets/images/wp-archive/2026/kinetic-era-2-abfee7c9.png"><img src="/assets/images/wp-archive/2026/kinetic-era-2-abfee7c9.png" alt="Supervised fine-tuning of Gemma 3 1B on Cloud TPU v5 Lite with the Keras Kinetic decorator" class="wp-image-3710"/></a><figcaption class="ed-caption">Supervised fine-tuning of Gemma 3 1B on a Cloud TPU v5 Lite using a single <code>@kinetic.run()</code> decorator.</figcaption></figure>
 

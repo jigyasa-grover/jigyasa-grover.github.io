@@ -1,5 +1,5 @@
 {% raw %}
-> **Your PyTorch script runs on a Cloud TPU without throwing a single exception, while quietly losing 2,537× in step throughput.**
+> **Your PyTorch script runs on a Cloud TPU without throwing a single exception, while quietly losing 2,537× in step throughput.** `torchtpu-doctor` combines a zero-dependency AST linter, `TorchDispatchMode` warmup profiler, runtime patches, and static 128-tile bucketing to cut `Qwen2.5-0.5B-Instruct` LoRA latency on Cloud TPU `v6e-1` from `47.3 s` to `18.6 ms/step`.
 
 Porting CUDA-oriented PyTorch and Hugging Face scripts to Google Cloud TPUs used to fail loudly behind `PyTorch/XLA` boilerplate. With the open-source **[TorchTPU](https://github.com/google-pytorch/torch_tpu)** (`torch_tpu`) backend, standard PyTorch code runs directly on `device="tpu"`. That convenience introduces a subtler problem: **silent performance cliffs**. Unpatched device helpers fall back to `'cpu'`. Hidden scalar readbacks stall HBM-to-host transfers inside library internals. Ragged batch shapes trigger 45–77 second XLA recompilations on every step.
 

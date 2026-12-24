@@ -5,6 +5,8 @@ What happened? The agent got trapped in a **self-correction loop**: trying to mo
 
 In the era of autonomous systems, architects face a new class of runtime failure: **rogue agent execution loops**. Traditional software loops eat CPU and memory; autonomous loops eat your bank account.
 
+> **A stopping condition written inside a prompt is not an architecture.** Enforcing agent budgets reliably requires synchronous SDK lifecycle hooks (`pre_turn` through `post_turn`) that track per-turn deltas and cumulative escrow, escalate from context pruning (50%) to deterministic steering (80%), and trigger a hard programmatic kill-switch at 100%.
+
 To prevent this token degradation, modern AI platforms require **cost-engineering guardrails**. In this tutorial, we will build a **Zero-Overhead Token Budget and Cost Accumulation Monitor** using the [Google Antigravity SDK](https://antigravity.google/docs/sdk/overview). This monitor tracks token consumption across two distinct scopes (**per-turn** and **cumulative**) and triggers an escalating behavior loop (prioritize, panic, and ship) before executing a hard programmatic kill-switch when budgets are crossed.
 
 We will also stream these telemetry updates in real-time using FastAPI Server-Sent Events (SSE) to a live telemetry dashboard featuring a rendered preview of the agent's landing page MVP. The complete source code for this walkthrough is available in the [Startup on a Shoestring GitHub Repository](https://github.com/jigyasa-grover/startup-on-a-shoestring).

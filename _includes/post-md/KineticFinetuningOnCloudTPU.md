@@ -1,7 +1,6 @@
 {% raw %}
-**TL;DR:** We fine-tuned Google's [Gemma 3 1B](https://huggingface.co/google/gemma-3-1b-it) to respond in Gen Z slang using supervised fine-tuning (SFT) on just 30 prompt/response pairs. The entire job runs on a Cloud TPU v5 Lite, deployed with a single Python decorator using the *new* [Kinetic](https://github.com/keras-team/kinetic) framework from the Keras team.
-
-Zero Docker. Zero Kubernetes YAML. Just `@kinetic.run()`!
+>
+> **Zero Docker. Zero Kubernetes YAML. Just `@kinetic.run()`.** Wrapping a standard Python training function with Keras Kinetic fine-tunes Google's [Gemma 3 1B](https://huggingface.co/google/gemma-3-1b-it) on a Cloud TPU v5 Lite across 30 prompt/response pairs in 47.9 seconds (104 ms/step) with cached containers (<30 s) and automatic cloud cleanup.
 
 [![Supervised fine-tuning of Gemma 3 1B on Cloud TPU v5 Lite with the Keras Kinetic decorator](https://jigyasa-grover.github.io/assets/images/wp-archive/2026/kinetic-era-2-abfee7c9.png)](https://jigyasa-grover.github.io/assets/images/wp-archive/2026/kinetic-era-2-abfee7c9.png)
 

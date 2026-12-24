@@ -2,7 +2,7 @@
 layout: post
 type: blog
 title: Startup on a Shoestring - Building with a 50¢ Budget using Google Antigravity Cost & Token Monitors
-last_modified_at: 2026-12-23
+last_modified_at: 2026-12-24
 comments: true
 mathjax: true
 redirect_from:
@@ -14,6 +14,9 @@ redirect_from:
 What happened? The agent got trapped in a **self-correction loop**: trying to modify a file in a write-protected directory, failing, reading the error, attempting a slightly different syntax, and appending its reasoning trace history to the conversation context with every turn. Because LLM APIs charge for prompt tokens on every request, this accumulating history inflated the turn footprint quadratically, draining your entire budget before shipping a single line of value.
 
 In the era of autonomous systems, architects face a new class of runtime failure: **rogue agent execution loops**. Traditional software loops eat CPU and memory; autonomous loops eat your bank account.
+
+> **A stopping condition written inside a prompt is not an architecture.** Enforcing agent budgets reliably requires synchronous SDK lifecycle hooks (`pre_turn` through `post_turn`) that track per-turn deltas and cumulative escrow, escalate from context pruning (50%) to deterministic steering (80%), and trigger a hard programmatic kill-switch at 100%.
+{: .ed-lead-thesis}
 
 To prevent this token degradation, modern AI platforms require **cost-engineering guardrails**. In this tutorial, we will build a **Zero-Overhead Token Budget and Cost Accumulation Monitor** using the [Google Antigravity SDK](https://antigravity.google/docs/sdk/overview). This monitor tracks token consumption across two distinct scopes (**per-turn** and **cumulative**) and triggers an escalating behavior loop (prioritize, panic, and ship) before executing a hard programmatic kill-switch when budgets are crossed.
 

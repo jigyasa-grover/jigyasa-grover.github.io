@@ -2,12 +2,13 @@
 layout: post
 type: blog
 title: Proof of Work - Agentic Video Understanding with Gemini as Your AI Teaching Assistant
-last_modified_at: 2026-12-23
+last_modified_at: 2026-12-24
 comments: true
 mathjax: true
 ---
 
-> **Grade the _process_, not just the output.**
+> **Grade the *process*, not just the output.** Proof of Work runs a decomposed five-pass Gemini 3.7 Flash agentic video pipeline over coding screen recordings to score planning, debugging discipline, originality, and iteration with timestamped evidence in 50.9K tokens (~$0.011, 98.1% fewer than 1 FPS static ingestion).
+{: .ed-lead-thesis}
 
 AI can write the code. But who can *think* through the problem? **Proof of Work** serves as your AI Teaching Assistant, powered by Gemini's agentic video understanding. It watches continuous screen recordings of programming practicums and engineering challenges to evaluate the problem-solving process (architectural planning, debugging maturity, and authentic code iteration), backed by timestamped visual evidence rather than unit-test pass rates alone. [Check it out!](https://jigyasa-grover.github.io/proof-of-work/)
 
