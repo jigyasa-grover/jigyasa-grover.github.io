@@ -1,7 +1,7 @@
 ---
 layout: post
 type: blog
-title: "Data Cascades in Machine Learning: Causes, Detection & Prevention"
+title: "Data Cascades in Machine Learning: Causes, Detection & Prevention ⛲️"
 comments: true
 mathjax: false
 last_modified_at: 2026-12-24

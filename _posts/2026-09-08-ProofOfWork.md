@@ -1,7 +1,7 @@
 ---
 layout: post
 type: blog
-title: Proof of Work - Agentic Video Understanding with Gemini as Your AI Teaching Assistant
+title: Proof of Work - Agentic Video Understanding with Gemini as Your AI Teaching Assistant 📝
 last_modified_at: 2026-12-24
 comments: true
 mathjax: true
