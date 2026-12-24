@@ -53,7 +53,7 @@ The authors evaluate every variant with two complementary metrics: **Area Under 
 
 ## Original 2019 Reading-Group Slide Deck
 
-Below are the 15 original slides from my December 2019 team reading-group walkthrough of Ling et al. (WWW 2017):
+Step through the 15 original slides from my December 2019 reading-group walkthrough of Ling et al. (WWW 2017), click any slide to zoom full-screen, or toggle the 16:9 contact sheet:
 
 ![Slide 1: Model Ensemble for Click Prediction in Bing Search Ads title slide](https://jigyasa-grover.github.io/assets/images/wp-archive/2019/screen-shot-2019-12-24-at-1-49-01-pm-e1577176734426-3e41577c.png)
 

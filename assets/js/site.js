@@ -54,33 +54,261 @@
   var tocList = document.getElementById("post-toc-list");
 
   if (prose) {
-    // Ensure prose images have non-empty alt attributes; keep hero cover eager for fast LCP
-    // and enable lightweight click-to-zoom lightbox on technical screenshots & diagrams
-    var proseImgs = prose.querySelectorAll("img");
     var lightboxDialog = null;
     var lightboxImg = null;
     var lightboxCap = null;
+    var lightboxHint = null;
+    var lightboxPrev = null;
+    var lightboxNext = null;
+    var lightboxDeckState = null;
+
+    var syncLightboxDeck = function () {
+      if (!lightboxDeckState) {
+        if (lightboxPrev) lightboxPrev.hidden = true;
+        if (lightboxNext) lightboxNext.hidden = true;
+        if (lightboxHint) lightboxHint.textContent = "Click outside or press Esc to close";
+        return;
+      }
+      var st = lightboxDeckState;
+      var item = st.items[st.index];
+      lightboxImg.src = item.src;
+      lightboxImg.alt = item.alt;
+      lightboxCap.textContent = item.alt;
+      lightboxHint.textContent = "Slide " + (st.index + 1) + " / " + st.items.length + " · Use ←/→ keys or Esc";
+      lightboxPrev.hidden = false;
+      lightboxNext.hidden = false;
+      lightboxPrev.disabled = st.index <= 0;
+      lightboxNext.disabled = st.index >= st.items.length - 1;
+      if (typeof st.onStep === "function") {
+        st.onStep(st.index);
+      }
+    };
+
     var ensureLightbox = function () {
       if (lightboxDialog) return lightboxDialog;
       lightboxDialog = document.createElement("dialog");
       lightboxDialog.className = "img-lightbox";
       lightboxDialog.setAttribute("aria-label", "Expanded image view");
       lightboxDialog.innerHTML =
-        '<div class="img-lightbox__bar"><span>Click outside or press Esc to close</span><button type="button" class="img-lightbox__close">Close ×</button></div>' +
+        '<div class="img-lightbox__bar">' +
+        '<span class="img-lightbox__hint">Click outside or press Esc to close</span>' +
+        '<div class="img-lightbox__actions">' +
+        '<button type="button" class="img-lightbox__nav" data-lb-prev hidden>← Prev</button>' +
+        '<button type="button" class="img-lightbox__nav" data-lb-next hidden>Next →</button>' +
+        '<button type="button" class="img-lightbox__close">Close ×</button>' +
+        '</div></div>' +
         '<div class="img-lightbox__stage"><img alt="" /><p class="img-lightbox__cap"></p></div>';
       document.body.appendChild(lightboxDialog);
-      lightboxImg = lightboxDialog.querySelector("img");
+      lightboxImg = lightboxDialog.querySelector(".img-lightbox__stage img");
       lightboxCap = lightboxDialog.querySelector(".img-lightbox__cap");
+      lightboxHint = lightboxDialog.querySelector(".img-lightbox__hint");
+      lightboxPrev = lightboxDialog.querySelector("[data-lb-prev]");
+      lightboxNext = lightboxDialog.querySelector("[data-lb-next]");
       lightboxDialog.querySelector(".img-lightbox__close").addEventListener("click", function () {
         lightboxDialog.close();
+      });
+      lightboxPrev.addEventListener("click", function () {
+        if (lightboxDeckState && lightboxDeckState.index > 0) {
+          lightboxDeckState.index -= 1;
+          syncLightboxDeck();
+        }
+      });
+      lightboxNext.addEventListener("click", function () {
+        if (lightboxDeckState && lightboxDeckState.index < lightboxDeckState.items.length - 1) {
+          lightboxDeckState.index += 1;
+          syncLightboxDeck();
+        }
+      });
+      lightboxDialog.addEventListener("keydown", function (ev) {
+        if (!lightboxDeckState) return;
+        if (ev.key === "ArrowLeft" && lightboxDeckState.index > 0) {
+          ev.preventDefault();
+          lightboxDeckState.index -= 1;
+          syncLightboxDeck();
+        } else if (ev.key === "ArrowRight" && lightboxDeckState.index < lightboxDeckState.items.length - 1) {
+          ev.preventDefault();
+          lightboxDeckState.index += 1;
+          syncLightboxDeck();
+        }
       });
       lightboxDialog.addEventListener("click", function (ev) {
         if (ev.target === lightboxDialog) lightboxDialog.close();
       });
+      lightboxDialog.addEventListener("close", function () {
+        lightboxDeckState = null;
+      });
       return lightboxDialog;
     };
 
+    // 3a. Progressive-enhancement B1 Interactive Slide Deck Viewer (.ed-deck)
+    var decks = prose.querySelectorAll(".ed-deck");
+    decks.forEach(function (deck) {
+      var rawImgs = Array.prototype.slice.call(deck.querySelectorAll("img"));
+      if (rawImgs.length < 2) return;
+      var items = rawImgs.map(function (im, i) {
+        return {
+          src: im.getAttribute("src") || "",
+          alt: (im.getAttribute("alt") || ("Slide " + (i + 1))).trim()
+        };
+      });
+      var deckTitle = deck.getAttribute("data-deck-title") || "Slide Deck";
+      var currentIdx = 0;
+
+      deck.innerHTML = "";
+      deck.setAttribute("tabindex", "0");
+      deck.setAttribute("aria-label", deckTitle + " interactive slide viewer. Use Left and Right arrow keys to navigate slides.");
+
+      var head = document.createElement("div");
+      head.className = "ed-deck__head";
+      var titleEl = document.createElement("div");
+      titleEl.className = "ed-deck__title";
+      titleEl.textContent = deckTitle;
+      var metaEl = document.createElement("div");
+      metaEl.className = "ed-deck__meta";
+      var counterEl = document.createElement("span");
+      counterEl.className = "ed-deck__counter";
+      var gridBtn = document.createElement("button");
+      gridBtn.type = "button";
+      gridBtn.className = "ed-deck__btn";
+      gridBtn.setAttribute("aria-expanded", "false");
+      gridBtn.textContent = "All slides (" + items.length + ")";
+      metaEl.appendChild(counterEl);
+      metaEl.appendChild(gridBtn);
+      head.appendChild(titleEl);
+      head.appendChild(metaEl);
+
+      var stage = document.createElement("div");
+      stage.className = "ed-deck__stage";
+      var stageImg = document.createElement("img");
+      stageImg.setAttribute("data-deck-managed", "true");
+      stageImg.setAttribute("role", "button");
+      stageImg.setAttribute("aria-haspopup", "dialog");
+      stageImg.setAttribute("tabindex", "0");
+      stage.appendChild(stageImg);
+
+      var bar = document.createElement("div");
+      bar.className = "ed-deck__bar";
+      var prevBtn = document.createElement("button");
+      prevBtn.type = "button";
+      prevBtn.className = "ed-deck__btn";
+      prevBtn.textContent = "← Prev";
+      var capEl = document.createElement("p");
+      capEl.className = "ed-deck__cap";
+      var nextBtn = document.createElement("button");
+      nextBtn.type = "button";
+      nextBtn.className = "ed-deck__btn";
+      nextBtn.textContent = "Next →";
+      bar.appendChild(prevBtn);
+      bar.appendChild(capEl);
+      bar.appendChild(nextBtn);
+
+      var grid = document.createElement("div");
+      grid.className = "ed-deck__grid";
+      grid.hidden = true;
+      var thumbBtns = [];
+      items.forEach(function (it, idx) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "ed-deck__thumb";
+        btn.setAttribute("aria-label", "Jump to " + it.alt);
+        var thImg = document.createElement("img");
+        thImg.src = it.src;
+        thImg.alt = it.alt;
+        thImg.loading = "lazy";
+        thImg.setAttribute("data-deck-managed", "true");
+        var thMeta = document.createElement("span");
+        thMeta.className = "ed-deck__thumb-meta";
+        var numSpan = document.createElement("span");
+        numSpan.className = "ed-deck__thumb-num";
+        numSpan.textContent = (idx < 9 ? "0" : "") + (idx + 1);
+        var lblSpan = document.createElement("span");
+        lblSpan.textContent = it.alt.replace(/^Slide\s+\d+\s*:\s*/i, "");
+        thMeta.appendChild(numSpan);
+        thMeta.appendChild(lblSpan);
+        btn.appendChild(thImg);
+        btn.appendChild(thMeta);
+        btn.addEventListener("click", function () {
+          renderSlide(idx);
+          deck.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+        grid.appendChild(btn);
+        thumbBtns.push(btn);
+      });
+
+      var renderSlide = function (idx) {
+        currentIdx = Math.max(0, Math.min(items.length - 1, idx));
+        var it = items[currentIdx];
+        stageImg.src = it.src;
+        stageImg.alt = it.alt;
+        stageImg.setAttribute("aria-label", it.alt + " (click to open full-screen slide viewer)");
+        counterEl.textContent = "Slide " + (currentIdx + 1) + " / " + items.length;
+        capEl.textContent = it.alt;
+        prevBtn.disabled = currentIdx === 0;
+        nextBtn.disabled = currentIdx === items.length - 1;
+        thumbBtns.forEach(function (b, bIdx) {
+          b.classList.toggle("is-current", bIdx === currentIdx);
+          if (bIdx === currentIdx) {
+            b.setAttribute("aria-current", "true");
+          } else {
+            b.removeAttribute("aria-current");
+          }
+        });
+      };
+
+      var openDeckLightbox = function () {
+        if (typeof HTMLDialogElement === "undefined") return;
+        var dlg = ensureLightbox();
+        lightboxDeckState = {
+          items: items,
+          index: currentIdx,
+          onStep: function (newIdx) {
+            renderSlide(newIdx);
+          }
+        };
+        syncLightboxDeck();
+        if (typeof dlg.showModal === "function") {
+          dlg.showModal();
+        }
+      };
+
+      prevBtn.addEventListener("click", function () { renderSlide(currentIdx - 1); });
+      nextBtn.addEventListener("click", function () { renderSlide(currentIdx + 1); });
+      gridBtn.addEventListener("click", function () {
+        var opening = grid.hidden;
+        grid.hidden = !opening;
+        gridBtn.classList.toggle("is-active", opening);
+        gridBtn.setAttribute("aria-expanded", opening ? "true" : "false");
+        gridBtn.textContent = opening ? "Hide all slides" : "All slides (" + items.length + ")";
+      });
+      stageImg.addEventListener("click", openDeckLightbox);
+      stageImg.addEventListener("keydown", function (ev) {
+        if (ev.key === "Enter" || ev.key === " ") {
+          ev.preventDefault();
+          openDeckLightbox();
+        }
+      });
+      deck.addEventListener("keydown", function (ev) {
+        if (ev.key === "ArrowLeft") {
+          ev.preventDefault();
+          renderSlide(currentIdx - 1);
+        } else if (ev.key === "ArrowRight") {
+          ev.preventDefault();
+          renderSlide(currentIdx + 1);
+        }
+      });
+
+      deck.appendChild(head);
+      deck.appendChild(stage);
+      deck.appendChild(bar);
+      deck.appendChild(grid);
+      renderSlide(0);
+    });
+
+    // Ensure prose images have non-empty alt attributes; keep hero cover eager for fast LCP
+    // and enable lightweight click-to-zoom lightbox on technical screenshots & diagrams
+    var proseImgs = prose.querySelectorAll("img");
     proseImgs.forEach(function (img, idx) {
+      if (img.getAttribute("data-deck-managed") === "true") return;
       if (idx === 0) {
         if (!img.getAttribute("fetchpriority")) {
           img.setAttribute("fetchpriority", "high");
@@ -99,6 +327,8 @@
         img.setAttribute("aria-label", (img.getAttribute("alt") || "Image") + " (click or press Enter to enlarge)");
         var openZoom = function () {
           var dlg = ensureLightbox();
+          lightboxDeckState = null;
+          syncLightboxDeck();
           lightboxImg.src = img.currentSrc || img.src;
           lightboxImg.alt = img.alt || "";
           lightboxCap.textContent = img.alt || "";

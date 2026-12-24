@@ -44,7 +44,7 @@ Across both the public Amazon Electronics benchmark and Alibaba's industrial dis
 
 ## Original 2019 Reading-Group Slide Deck
 
-Below are the 31 original slides from my December 2019 team reading-group walkthrough of Zhou et al. (AAAI 2019):
+Step through the 31 original slides from my December 2019 reading-group walkthrough of Zhou et al. (AAAI 2019), click any slide to zoom full-screen, or toggle the 16:9 contact sheet:
 
 ![Slide 1: Deep Interest Evolution Network (DIEN) for CTR Prediction title slide](https://jigyasa-grover.github.io/assets/images/wp-archive/2019/screen-shot-2019-12-24-at-5-26-26-pm-c1bc640f.png)
 

@@ -40,7 +40,7 @@ Evaluated across roughly 1 billion Yahoo! sponsored search query-ad impressions 
 
 ## Original 2019 Reading-Group Slide Deck
 
-Below are the 15 original slides from my December 2019 reading-group presentation of Gligorijevic et al. (2018):
+Step through the 15 original slides from my December 2019 reading-group walkthrough of Gligorijevic et al. (2018), click any slide to zoom full-screen, or toggle the 16:9 contact sheet:
 
 ![Slide 1: Deeply Supervised Semantic Model for CTR Prediction in Sponsored Search title slide](https://jigyasa-grover.github.io/assets/images/wp-archive/2019/screen-shot-2019-12-24-at-4-50-59-pm-5ff2dd16.png)
 
