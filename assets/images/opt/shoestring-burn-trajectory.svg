@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 342" width="960" height="342" role="img" aria-labelledby="title desc">
+  <title id="title">Cumulative escrow cost and token burn across seven turns under active policy steering</title>
+  <desc id="desc">Line plot showing cumulative cost burn (blue) and token burn (purple) across turns 1 to 7 of the 50-cent mock run, crossing the 50% ContextPruningPolicy threshold at turn 4, the 80% deterministic steering threshold at turn 5, and shipping safely at 98.0% ($0.49 of $0.50) below the 100% kill-switch.</desc>
+  <style>
+    text { font-family: Arial, Helvetica, sans-serif; fill: #000000; }
+    .title { font-size: 13.5px; font-weight: 400; text-anchor: middle; }
+    .axis-label { font-size: 12px; font-weight: 400; text-anchor: middle; }
+    .tick { font-size: 11.5px; font-weight: 400; }
+    .anno { font-size: 11.5px; font-weight: 400; }
+    .anno-bold { font-size: 11.5px; font-weight: 700; }
+    .c-blue { fill: #1b76d2; }
+    .c-coral { fill: #c65d38; }
+    .c-purple { fill: #483e8c; }
+    .grid { stroke: #b0b0b0; stroke-width: 0.8; stroke-dasharray: 3 3; }
+    .axis { stroke: #000000; stroke-width: 1.1; fill: none; }
+    .thresh-50 { stroke: #1b76d2; stroke-width: 1.1; stroke-dasharray: 5 4; }
+    .thresh-80 { stroke: #dc8969; stroke-width: 1.2; stroke-dasharray: 5 4; }
+    .thresh-100 { stroke: #000000; stroke-width: 1.3; stroke-dasharray: 4 3; }
+  </style>
+
+  <rect width="960" height="342" fill="#ffffff" />
+
+  <text x="480" y="23" class="title">Cumulative escrow burn across 7 turns under active policy steering ($0.50 / 2,500-token cap)</text>
+  <text x="20" y="168" class="axis-label" transform="rotate(-90 20 168)">Cumulative budget consumed (%)</text>
+  <text x="410" y="314" class="axis-label">Agent execution turn</text>
+
+  <!-- Plot area: x=74..746 (672px), y=58 (100%) to y=274 (0%) (216px => 2.16px/%) -->
+  <line x1="74" y1="230.8" x2="746" y2="230.8" class="grid" />
+  <line x1="74" y1="187.6" x2="746" y2="187.6" class="grid" />
+  <line x1="74" y1="144.4" x2="746" y2="144.4" class="grid" />
+  <line x1="74" y1="101.2" x2="746" y2="101.2" class="grid" />
+
+  <!-- Policy Threshold Lines -->
+  <!-- 50% -> y=166.0 -->
+  <line x1="74" y1="166.0" x2="746" y2="166.0" class="thresh-50" />
+  <text x="756" y="170" class="anno-bold c-blue">50%: Prune context</text>
+
+  <!-- 80% -> y=101.2 -->
+  <line x1="74" y1="101.2" x2="746" y2="101.2" class="thresh-80" />
+  <text x="756" y="105" class="anno-bold c-coral">80%: temp=0, think=0</text>
+
+  <!-- 100% -> y=58.0 -->
+  <line x1="74" y1="58.0" x2="746" y2="58.0" class="thresh-100" />
+  <text x="756" y="62" class="anno-bold">100%: Hard kill-switch</text>
+
+  <!-- Y ticks -->
+  <text x="66" y="278" class="tick" text-anchor="end">0%</text>
+  <text x="66" y="235" class="tick" text-anchor="end">20%</text>
+  <text x="66" y="192" class="tick" text-anchor="end">40%</text>
+  <text x="66" y="148" class="tick" text-anchor="end">60%</text>
+  <text x="66" y="105" class="tick" text-anchor="end">80%</text>
+  <text x="66" y="62" class="tick" text-anchor="end">100%</text>
+
+  <!-- X positions for Turns 1..7: 114, 212.7, 311.3, 410, 508.7, 607.3, 706 -->
+  <text x="114.0" y="292" class="tick" text-anchor="middle">Turn 1</text>
+  <text x="212.7" y="292" class="tick" text-anchor="middle">Turn 2</text>
+  <text x="311.3" y="292" class="tick" text-anchor="middle">Turn 3</text>
+  <text x="410.0" y="292" class="tick" text-anchor="middle">Turn 4</text>
+  <text x="508.7" y="292" class="tick" text-anchor="middle">Turn 5</text>
+  <text x="607.3" y="292" class="tick" text-anchor="middle">Turn 6</text>
+  <text x="706.0" y="292" class="tick" text-anchor="middle">Turn 7</text>
+
+  <!-- Cost burn (%): 16.0, 24.0, 40.0, 72.0, 86.0, 96.0, 98.0 -->
+  <!-- y = 274 - pct*2.16 => 239.4, 222.2, 187.6, 118.5, 88.2, 66.6, 62.3 -->
+  <polyline points="114.0,239.4 212.7,222.2 311.3,187.6 410.0,118.5 508.7,88.2 607.3,66.6 706.0,62.3" fill="none" stroke="#1b76d2" stroke-width="2.6" />
+  <circle cx="114.0" cy="239.4" r="3.8" fill="#1b76d2" />
+  <circle cx="212.7" cy="222.2" r="3.8" fill="#1b76d2" />
+  <circle cx="311.3" cy="187.6" r="3.8" fill="#1b76d2" />
+  <circle cx="410.0" cy="118.5" r="4.2" fill="#1b76d2" stroke="#000000" stroke-width="0.9" />
+  <circle cx="508.7" cy="88.2" r="4.2" fill="#dc8969" stroke="#000000" stroke-width="0.9" />
+  <circle cx="607.3" cy="66.6" r="3.8" fill="#1b76d2" />
+  <circle cx="706.0" cy="62.3" r="4.5" fill="#1b76d2" stroke="#000000" stroke-width="1.1" />
+
+  <!-- Token burn (%): 15.6, 20.0, 24.8, 44.8, 66.8, 86.8, 90.0 -->
+  <!-- y => 240.3, 230.8, 220.4, 177.2, 129.7, 86.5, 79.6 -->
+  <polyline points="114.0,240.3 212.7,230.8 311.3,220.4 410.0,177.2 508.7,129.7 607.3,86.5 706.0,79.6" fill="none" stroke="#483e8c" stroke-width="2.2" stroke-dasharray="6 3" />
+  <circle cx="114.0" cy="240.3" r="3.3" fill="#483e8c" />
+  <circle cx="212.7" cy="230.8" r="3.3" fill="#483e8c" />
+  <circle cx="311.3" cy="220.4" r="3.3" fill="#483e8c" />
+  <circle cx="410.0" cy="177.2" r="3.3" fill="#483e8c" />
+  <circle cx="508.7" cy="129.7" r="3.3" fill="#483e8c" />
+  <circle cx="607.3" cy="86.5" r="3.3" fill="#483e8c" />
+  <circle cx="706.0" cy="79.6" r="3.5" fill="#483e8c" />
+
+  <!-- Clean non-overlapping annotations -->
+  <text x="398" y="114" class="anno c-blue" text-anchor="end">72.0% · Prioritizing</text>
+  <text x="498" y="81" class="anno-bold c-coral" text-anchor="end">86.0% · Steering fires</text>
+  <text x="738" y="50" class="anno-bold c-blue" text-anchor="end">SHIPPED at 98.0% ($0.49)</text>
+  <text x="738" y="118" class="anno c-purple" text-anchor="end">90.0% (2,250 tok)</text>
+
+  <!-- Axes Frame -->
+  <rect x="74" y="58" width="672" height="216" class="axis" />
+
+  <!-- Compact Legend inside top-left -->
+  <rect x="88" y="70" width="206" height="48" fill="#ffffff" stroke="#000000" stroke-width="0.9" />
+  <line x1="98" y1="86" x2="124" y2="86" stroke="#1b76d2" stroke-width="2.6" />
+  <text x="132" y="90" class="anno">Cost burn (% of $0.50)</text>
+  <line x1="98" y1="106" x2="124" y2="106" stroke="#483e8c" stroke-width="2.2" stroke-dasharray="6 3" />
+  <text x="132" y="110" class="anno">Token burn (% of 2,500)</text>
+</svg>

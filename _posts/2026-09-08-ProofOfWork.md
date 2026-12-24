@@ -25,31 +25,15 @@ What matters now is **problem-solving temperament**: the planning instinct, the 
 
 Consider two candidates completing the same deep learning practicum:
 
-```
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│                                 OBSERVED ARTIFACT                                      │
-│   • PyTorch CNN Classifier   • 87.2% CIFAR-10 Test Acc   • Unit Tests: 10/10 Passed    │
-└────────────────────────────────────────┬───────────────────────────────────────────────┘
-                                         │
-                 ┌───────────────────────┴───────────────────────┐
-                 ▼                                               ▼
-┌───────────────────────────────────┐           ┌───────────────────────────────────┐
-│     Candidate A (Methodical)      │           │      Candidate B (Stochastic)     │
-├───────────────────────────────────┤           ├───────────────────────────────────┤
-│ • Pre-computation tensor sizing   │           │ • Arbitrary copy-paste from blogs │
-│ • Systematic dimension tracing    │           │ • Random permutation upon CUDA err│
-│ • Critical AI diff verification   │           │ • Blind automated prompt loops    │
-│ • V1 → V2 → V3 loss ablation      │           │ • Single-pass lucky seed run      │
-└───────────────────────────────────┘           └───────────────────────────────────┘
-```
+![Side-by-side comparison of Candidate A (methodical hypothesis-driven process) vs. Candidate B (stochastic trial-and-error prompting) producing an identical PyTorch CNN artifact with 87.2% CIFAR-10 accuracy and 10/10 passing tests](/assets/images/opt/proof-of-work-candidate-contrast.svg){: .ed-light-art}
 
-**Identical output. Orthogonal thinking process.** The latent process trajectory:
+*Two candidates can submit the exact same passing PyTorch CNN classifier (`87.2%` CIFAR-10 accuracy, `10/10` unit tests) through completely different engineering processes. Output grading cannot separate methodical debugging from lucky prompting.*
+
+Their latent process trajectory,
 
 $$\mathcal{T} = \{(t_0, a_0, s_0), (t_1, a_1, s_1), \dots, (t_n, a_n, s_n)\}$$
 
-reveals completely different thinking processes. Candidate A demonstrates structured reasoning, fault isolation, and hypothesis-driven development; Candidate B operates through trial-and-error guessing.
-
-**Proof of Work** was built to make this distinction visible as an **autonomous AI Teaching Assistant**. By treating continuous screen recordings as empirical data sources, Gemini navigates the student's timeline to reconstruct, evaluate, and verify the problem-solving *process*, not just the final code, backed by timestamped visual evidence.
+tells the real story. Candidate A runs structured reasoning, fault isolation, and hypothesis-driven iteration; Candidate B guesses until a seed passes. **Proof of Work** makes that distinction observable as an **autonomous AI Teaching Assistant**: Gemini navigates continuous screen recordings to reconstruct and verify the problem-solving *process*, backed by timestamped visual evidence.
 
 ---
 
@@ -75,35 +59,17 @@ This brute-force approach fails in three ways:
 
 ### The Agentic Approach: Let the Model Navigate the Video
 
-Google's release of [agentic video understanding in Gemini](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-agentic-video-in-gemini/) transforms the model from a *passive frame consumer* into an *active investigative agent*.
+Google's release of [agentic video understanding in Gemini](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-agentic-video-in-gemini/) turns the model from a *passive frame consumer* into an *active investigative agent*. Instead of ingesting the entire video upfront, the model runs an iterative **think → tool → observe** loop through native server-side video tools (`processing_call` and `processing_result` in the [API docs](https://ai.google.dev/gemini-api/docs/video-understanding#agentic-video-understanding)):
 
-Instead of feeding the entire video in at once, the model runs an iterative **think → tool → observe** loop using built-in APIs:
+![Gemini 3.7 Flash agentic video loop using pass-by-reference metadata pointer and three native server-side video tools: transcript-first scanning, adaptive FPS zooming (0.1 to 10+ FPS), and targeted audio loading](/assets/images/opt/proof-of-work-agentic-loop.svg){: .ed-light-art}
 
-```
-┌─────────────────────────────────────┐
-│        REASONING ENGINE             │
-│       (Gemini 3.7 Flash)            │
-└──────────────┬──────────────────────┘
-               │  Tool Call Emit
-               ▼
-┌─────────────────────────────────────┐
-│     NATIVE VIDEO TOOLS              │
-│  • Transcript scanning              │
-│  • Adaptive frame extraction        │
-│  • Audio segment loading            │
-└──────────────┬──────────────────────┘
-               │  Tool Observation
-               ▼
-       ┌───────────────┐
-       │  Back to RE   │──→ (next think → tool → observe cycle)
-       └───────────────┘
-```
+*Agentic video navigation (`media_processing="AGENTIC"`): Gemini reads timestamped speech transcripts first, then requests high-FPS visual slices only where code edits, stack traces, or visual cues require inspection.*
 
-Internally, the model invokes native video tools, surfaced in the API response as [`processing_call` and `processing_result`](https://ai.google.dev/gemini-api/docs/video-understanding#agentic-video-understanding) steps. The model uses a **transcript-first** strategy: it reads timestamped speech transcripts before deciding whether visual inspection is necessary, avoiding unnecessary frame extraction.
+Three built-in primitives drive that traversal:
 
-- **Transcript scanning** (default first step): Scans spoken audio and on-screen text (OCR) to find phase boundaries and error moments before pulling any frames.
-- **Temporal zooming & adaptive frame extraction**: Pulls high-density frames (up to 10+ FPS) only around active moments (e.g., debugging in a terminal) while skipping static reading intervals entirely. The model adjusts frame rate per segment (e.g., 5–10 FPS for fast motion, 0.1 FPS to skim).
-- **Audio segment loading**: Extracts audio streams directly when acoustic cues, speaker tone, or verbal self-corrections matter.
+- **Transcript scanning (default first step):** Scans spoken audio and on-screen text (OCR) to locate phase boundaries and error moments before pulling any pixels.
+- **Temporal zooming & adaptive frame extraction:** Pulls dense frames (5–10+ FPS) around fast terminal debugging while skimming static slides at 0.1 FPS.
+- **Audio segment loading:** Materializes raw audio segments only when tone or verbal self-corrections carry signal.
 
 ### What This Unlocks
 
@@ -309,32 +275,11 @@ For Proof of Work's 5-pass pipeline on a 31-minute video, total cost was ~$0.011
 
 ## 3. System Architecture: Decomposed Multi-Pass Pipeline
 
-A key design challenge in evaluating open-ended workflows is avoiding **attention overload**. Asking a single prompt to simultaneously judge architecture decisions, syntax errors, copy-paste habits, code quality, and time management inevitably produces shallow, unreliable output.
+Evaluating an open-ended engineering session in a single monolithic prompt causes **attention overload**: asking one pass to judge architecture, stack-trace debugging, originality, code iteration, and time management simultaneously produces shallow, noisy grades. Proof of Work decomposes evaluation into **five focused passes** that chain structured evidence into a final weighted scorecard:
 
-Proof of Work solves this by running a **5-pass pipeline** where each pass focuses on one dimension:
+![Proof of Work five-pass evaluation pipeline showing Passes 1 through 4 analyzing timeline, debugging, resources, and code iteration before chaining 5,359 characters of evidence into Pass 5 to emit a 9.3/10 Verified Original Process scorecard](/assets/images/opt/proof-of-work-pipeline.svg){: .ed-light-art}
 
-```
-                       ┌─────────────────────────────────┐
-                       │     Screen Recording Stream     │
-                       │  (Local / YouTube Stream URI)   │
-                       └────────────────┬────────────────┘
-                                        │
-      ┌──────────────────┬──────────────┼──────────────┬──────────────────┐
-      ▼                  ▼              ▼              ▼                  ▼
-┌───────────┐      ┌───────────┐  ┌───────────┐  ┌───────────┐      ┌───────────┐
-│  Pass 1   │      │  Pass 2   │  │  Pass 3   │  │  Pass 4   │      │  Pass 5   │
-│ Timeline  │      │ Debugging │  │ Resource  │  │ Code Qual │      │ Synthesis │
-│  Topology │      │ Dynamics  │  │  Veracity │  │ Iteration │      │ Scorecard │
-└─────┬─────┘      └─────┬─────┘  └─────┬─────┘  └─────┬─────┘      └─────┬─────┘
-      │                  │              │              │                  │
-      └──────────────────┴──────────────┼──────────────┴──────────────────┘
-                                        │
-                                        ▼
-                       ┌─────────────────────────────────┐
-                       │   Calibrated Process Scorecard  │
-                       │  (JSON / Multi-Dim Telemetry)   │
-                       └─────────────────────────────────┘
-```
+*Decomposed five-pass pipeline on a 31-minute session: Passes 1–4 isolate distinct behavioral signals (`48.6K` tokens combined), then inject `5,359` characters of timestamped evidence into Pass 5 (`2.3K` tokens) to synthesize the calibrated scorecard (`9.3/10`, `~$0.011` total).*
 
 Each pass isolates one behavioral signal and feeds the final weighted synthesis:
 
@@ -446,22 +391,9 @@ The model identified iterative parameter experimentation as the primary code evo
 
 ### Time Distribution (Measured)
 
-```
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│  [00:00 - 06:05] Introduction & ANN vs. CNN Comparison (20%)                           │
-│  ██████████                                                                            │
-│  [06:05 - 15:05] Convolutional Layer & Feature Extraction (29%)                        │
-│  ██████████████                                                                        │
-│  [15:05 - 18:00] Activation Function — ReLU (9%)                                       │
-│  █████                                                                                 │
-│  [18:00 - 22:20] Pooling Layer — Max Pooling (14%)                                     │
-│  ███████                                                                               │
-│  [22:20 - 26:20] Fully Connected & Output Layers (13%)                                 │
-│  ██████                                                                                │
-│  [26:20 - 30:55] Code Demo & Parameter Experimentation (15%)                           │
-│  ████████                                                                              │
-└────────────────────────────────────────────────────────────────────────────────────────┘
-```
+![Horizontal bar chart of the six autonomously detected session phases across 00:00 to 30:55 showing 85% conceptual walkthrough across five phases and 15% live JupyterLab code demo and parameter sweep](/assets/images/opt/proof-of-work-timeline.svg){: .ed-light-art}
+
+*Measured time distribution across the 31-minute PyTorch CNN session (`00:00–30:55`): Gemini 3.7 Flash segmented five conceptual phases (`85%` total, peaking at `29%` on convolution math) and isolated the live JupyterLab parameter sweep (`26:20–30:55`, `15%`).*
 
 ---
 
@@ -597,11 +529,11 @@ The agent reads the skill's `SKILL.md` for activation instructions, resolves dep
 
 ## 7. Beyond Assessment: Implications for Technical Evaluation
 
-While initially designed for education, the ability to analyze how someone solves problems has broader applications:
+Built first for coursework practicums, process-level verification generalizes directly into engineering organizations:
 
-1. **Take-Home Challenge Verification**: Replace timed algorithm puzzles with screen-recorded take-homes. Evaluate how candidates navigate ambiguity, not just whether they get the right answer.
-2. **AI-Assisted Engineering Audits**: Measure whether developers are effectively steering AI tools or blindly accepting suggestions without review.
-3. **Continuous Skill Development**: Track junior engineers over 90-day intervals to quantify improvements in debugging speed and architectural thinking.
+1. **Take-Home Challenge Verification:** Replace synthetic timed algorithm puzzles with recorded realistic take-homes. Evaluate how candidates isolate ambiguity rather than whether they memorized a trick.
+2. **AI-Assisted Engineering Audits:** Distinguish engineers who steer coding agents with tight invariants from those who accept unverified diffs blindly.
+3. **Longitudinal Skill Growth:** Track junior engineers across 90-day intervals to measure concrete progress in debugging speed, root-cause isolation, and system design.
 
 ---
 

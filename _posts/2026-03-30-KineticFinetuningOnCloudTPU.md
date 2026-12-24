@@ -62,21 +62,18 @@ def finetune(sft_data, test_prompts):
     return {&#34;generations&#34;: generations, &#34;train_time_s&#34;: round(train_time, 1)}
   </code></pre>
 
-<p><strong>Why do imports go inside the function?</strong> The function body runs on the remote TPU container, not your local machine. Imports resolve against the container's packages: JAX compiled with <code>libtpu</code>, the correct CUDA-free numpy, etc. If you imported <code>jax</code> or <code>keras_hub</code> at module level, Kinetic would try to serialize those modules when pickling the function, which would either fail or produce version mismatches when deserialized inside the container. This is a deliberate design pattern, not a workaround. Think of the decorated function as a self-contained script that happens to share your local namespace for its arguments.</p>
+<p><strong>Why do imports go inside the function?</strong> The function body runs on the remote TPU container, not your local machine. Imports resolve against the container's packages: JAX compiled with <code>libtpu</code> and CUDA-free NumPy. Importing <code>jax</code> or <code>keras_hub</code> at module level forces Kinetic to serialize those local modules during pickling, causing serialization failures or container version mismatches. Think of a decorated function as a self-contained remote script that borrows only its arguments from your local namespace.</p>
 
 <h2 class="wp-block-heading">Under the hood: How Kinetic works</h2>
 
-<p>When you call a <code>@kinetic.run()</code> decorated function, Kinetic runs a five-stage pipeline:</p>
+<p>When you call a <code>@kinetic.run()</code> decorated function, Kinetic orchestrates a five-stage local-to-cloud execution loop:</p>
 
-<pre class="wp-block-code has-small-font-size"><code>Local machine                              Cloud (GKE + TPU)
-─────────────                              ──────────────────
-1. Serialize function + closure     ──►    Container image (Cloud Build)
-2. Upload payload to GCS            ──►    K8s Job on TPU node pool
-3. Stream logs back in real time    ◄──    stdout/stderr
-4. Download &#38; deserialize result    ◄──    Return value via GCS
-</code></pre>
+<figure class="ed-figure">
+  <img src="/assets/images/opt/kinetic-pipeline-architecture.svg" class="ed-light-art" alt="Two-lane Keras Kinetic execution pipeline connecting a local machine to Google Cloud (GCS, Cloud Build, and GKE TPU v5 Lite) across five stages: preflight packaging, cached container resolution, Kubernetes job autoscaling, 47.9-second Gemma 3 1B SFT on TPU, and pickled result cleanup" />
+  <figcaption class="ed-caption">Five-stage Keras Kinetic lifecycle on Cloud TPU v5 Lite: hash-cached container builds drop iteration overhead from ~5 min to &lt;30 s, while Gemma 3 1B trains 30 steps in 47.9 s (104 ms/step) and returns a pickled Python dict.</figcaption>
+</figure>
 
-<p>Here's the real output from our run, annotated with what each stage does:</p>
+<p>Here is the annotated output from our actual run across all five stages:</p>
 <pre class="wp-block-code has-small-font-size"><code>Loaded 30 SFT pairs from data.jsonl
 8 unseen test prompts
 Shipping to TPU via Kinetic...
@@ -158,10 +155,7 @@ Remote execution completed successfully
 Cleaned up 3 artifacts from gs://PROJECT-kr-kinetic-cluster-jobs/job-5c7cbd62/
 </code></pre>
 
-<p><strong>How does the data flow?</strong> Kinetic serializes function arguments via <code>pickle</code> and uploads them alongside the payload. For our 30-pair dataset (~4 KB), this is negligible. For larger datasets, you'd use <code>kinetic.Data()</code> to mount GCS buckets or local directories as pod volumes, avoiding serialization overhead.</p>
-
-<pre class="wp-block-code has-small-font-size"><code>data.jsonl ──► Python dict ──► pickle ──► GCS ──► K8s Pod ──► unpickle ──► gemma.fit()
-</code></pre>
+<p><strong>How does data scale?</strong> Kinetic serializes function arguments via <code>pickle</code> and uploads them with the payload. For our 30-pair dataset (~4 KB), that overhead is negligible. For larger training corpora, use <code>kinetic.Data()</code> to mount GCS buckets or local directories directly as pod volumes instead of pickling gigabytes through memory.</p>
 
 <h2 class="wp-block-heading">Does it <em>actually</em> work? Analyzing generations on unseen prompts</h2>
 
@@ -228,8 +222,9 @@ Cleaned up 3 artifacts from gs://PROJECT-kr-kinetic-cluster-jobs/job-5c7cbd62/
 <h2 class="wp-block-heading">Final Thoughts</h2>
 
 <ul>
-<li><strong>Kinetic makes TPUs feel local.</strong> The <em>"write function → decorate → call"</em> workflow genuinely eliminates infrastructure friction. No YAML, no Dockerfiles, no SSH. The mental model is <em>"I have a function; I want it to run on a TPU"</em>, and Kinetic makes that literal. </li>
-<li><strong>Container caching is the killer feature.</strong> The first run pays a ~5 min build tax. Every subsequent run skips straight to execution. We ran 5 iterations during development (fixing bugs, tweaking data, adjusting prompts), and only the first one waited for a build. This is what makes Kinetic feel like local development.</li>
+<li><strong>Kinetic collapses the prototype-to-TPU gap.</strong> The <em>"write function → decorate → call"</em> loop strips away Dockerfiles, Kubernetes YAML, and SSH ceremony so single-chip TPU experiments feel local.</li>
+<li><strong>Deterministic container caching changes iteration habits.</strong> Paying the ~5 min Cloud Build tax once and hitting cache on every subsequent tweak turns TPU debugging from an afternoon chore into a 30-second feedback loop.</li>
+<li><strong>Know the graduation line.</strong> Use Kinetic to validate data, hyperparameters, and model behavior quickly on real TPU silicon; graduate to managed training pipelines with checkpointing and observability once jobs run for hours or span multi-host pods.</li>
 </ul>
 
 <br><br>

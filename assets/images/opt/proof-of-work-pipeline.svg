@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 288" width="960" height="288" role="img" aria-labelledby="title desc">
+  <title id="title">Proof of Work decomposed five-pass evaluation pipeline</title>
+  <desc id="desc">Architecture diagram showing a screen recording processed by four specialized agentic video passes—Timeline (25%), Debugging (25%), Resource Usage (20%), and Code Iteration (15%)—whose structured outputs (5,359 characters) feed Pass 5 Final Scorecard synthesis (15%) to produce a calibrated 9.3/10 Verified Original Process scorecard.</desc>
+  <style>
+    text { font-family: Arial, Helvetica, sans-serif; fill: #000000; }
+    .title { font-size: 12.5px; font-weight: 700; text-anchor: middle; }
+    .sub { font-size: 11.5px; font-weight: 400; text-anchor: middle; }
+    .wt { font-size: 11.5px; font-weight: 700; text-anchor: middle; fill: #1b76d2; }
+    .wtitle { font-size: 12.5px; font-weight: 700; text-anchor: middle; fill: #ffffff; }
+    .wsub { font-size: 11.5px; font-weight: 400; text-anchor: middle; fill: #ffffff; }
+    .note { font-size: 11.5px; font-weight: 400; text-anchor: middle; }
+    .arrow { stroke: #000000; stroke-width: 1.2; fill: none; }
+    .ah { fill: #000000; }
+  </style>
+
+  <rect width="960" height="288" fill="#ffffff" />
+
+  <!-- Top Input -->
+  <rect x="292" y="14" width="376" height="44" fill="#f4f5f7" stroke="#000000" stroke-width="1.2" />
+  <text x="480" y="34" class="title">Screen recording stream (local file or YouTube URI)</text>
+  <text x="480" y="51" class="sub">Passed by reference with media_processing="AGENTIC"</text>
+
+  <!-- Fan-out to Passes 1-4 -->
+  <line x1="480" y1="58" x2="480" y2="74" class="arrow" />
+  <line x1="128" y1="74" x2="832" y2="74" class="arrow" />
+
+  <line x1="128" y1="74" x2="128" y2="88" class="arrow" />
+  <polygon points="128,95 124.5,87 131.5,87" class="ah" />
+  <line x1="362" y1="74" x2="362" y2="88" class="arrow" />
+  <polygon points="362,95 358.5,87 365.5,87" class="ah" />
+  <line x1="598" y1="74" x2="598" y2="88" class="arrow" />
+  <polygon points="598,95 594.5,87 601.5,87" class="ah" />
+  <line x1="832" y1="74" x2="832" y2="88" class="arrow" />
+  <polygon points="832,95 828.5,87 835.5,87" class="ah" />
+
+  <!-- Pass 1 -->
+  <rect x="24" y="95" width="208" height="82" fill="#eef5fc" stroke="#000000" stroke-width="1.1" />
+  <text x="128" y="117" class="title">Pass 1: Timeline</text>
+  <text x="128" y="135" class="wt">Weight: 25% · 13.1K tok</text>
+  <text x="128" y="155" class="sub">Phase boundaries &amp; planning</text>
+  <text x="128" y="170" class="sub">Score: 10 / 10</text>
+
+  <!-- Pass 2 -->
+  <rect x="258" y="95" width="208" height="82" fill="#f2f0f8" stroke="#000000" stroke-width="1.1" />
+  <text x="362" y="117" class="title">Pass 2: Debugging</text>
+  <text x="362" y="135" class="wt">Weight: 25% · 1.1K tok</text>
+  <text x="362" y="155" class="sub">Fault isolation vs. guessing</text>
+  <text x="362" y="170" class="sub">Score: 9 / 10</text>
+
+  <!-- Pass 3 -->
+  <rect x="494" y="95" width="208" height="82" fill="#eef5fc" stroke="#000000" stroke-width="1.1" />
+  <text x="598" y="117" class="title">Pass 3: Resources</text>
+  <text x="598" y="135" class="wt">Weight: 20% · 23.5K tok</text>
+  <text x="598" y="155" class="sub">Lookups &amp; originality check</text>
+  <text x="598" y="170" class="sub">Score: 10 / 10</text>
+
+  <!-- Pass 4 -->
+  <rect x="728" y="95" width="208" height="82" fill="#fcf2ed" stroke="#000000" stroke-width="1.1" />
+  <text x="832" y="117" class="title">Pass 4: Code iteration</text>
+  <text x="832" y="135" class="wt">Weight: 15% · 10.9K tok</text>
+  <text x="832" y="155" class="sub">Refinements &amp; ablation tests</text>
+  <text x="832" y="170" class="sub">Score: 8 / 10</text>
+
+  <!-- Fan-in from Passes 1-4 to Pass 5 -->
+  <line x1="128" y1="177" x2="128" y2="195" class="arrow" />
+  <line x1="362" y1="177" x2="362" y2="195" class="arrow" />
+  <line x1="598" y1="177" x2="598" y2="195" class="arrow" />
+  <line x1="832" y1="177" x2="832" y2="195" class="arrow" />
+  <line x1="128" y1="195" x2="832" y2="195" class="arrow" />
+  <line x1="480" y1="195" x2="480" y2="213" class="arrow" />
+  <polygon points="480,220 476.5,212 483.5,212" class="ah" />
+  <text x="646" y="211" class="note">5,359 chars of evidence chained into Pass 5</text>
+
+  <!-- Bottom Output: Pass 5 Scorecard (ZLab Fig. 6 dark output box) -->
+  <rect x="190" y="220" width="580" height="54" fill="#141413" stroke="#000000" stroke-width="1.2" />
+  <text x="480" y="242" class="wtitle">Pass 5: Time management (15%) &amp; Final Calibrated Scorecard (2.3K tok)</text>
+  <text x="480" y="262" class="wsub">Aggregate: 9.3 / 10  ·  VERIFIED ORIGINAL PROCESS  ·  Total: 50.9K tokens (~$0.011)</text>
+</svg>

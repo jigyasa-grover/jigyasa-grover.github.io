@@ -46,45 +46,37 @@ To prevent this, we must treat token consumption as a **finite runtime resource*
 
 ## The Anatomy of Token & Cost Monitors
 
-Before we dive into the demo, let's look at what a cost guardrail actually needs to track. 
+Instead of auditing API bills retroactively at the end of the month, a reliable guardrail runs **synchronously and locally** inside Python. It intercepts every exchange between the agent and the LLM across four concrete dimensions:
 
-Instead of checking our API bill retroactively at the end of the month, we want a monitor that runs **synchronously and locally** right inside our Python code. It intercepts every exchange between the agent and the LLM, keeping tabs on four key dimensions:
-
-1. **Prompt (Input) Tokens**: The cost of reading the system prompt, old conversation turns, and tool outputs. As the agent keeps working, this footprint expands fast.
-2. **Candidates (Output) Tokens**: The model's concrete responses and tool parameters. This is the most expensive token class.
-3. **Thinking (Reasoning) Tokens**: The internal chain-of-thought planning steps. Because these tokens are invisible in the final chat responses, standard app logging usually misses them entirely, even though they can make up over 70% of the total token count in complex reasoning tasks.
-4. **Dynamic Cost Accumulator**: A helper that translates these token counts into real USD in real-time, matching the active pricing model.
+1. **Prompt (Input) Tokens**: The cost of reading the system prompt, prior conversation turns, and tool outputs. This footprint expands quickly as an agent loops.
+2. **Candidates (Output) Tokens**: The model's concrete responses and tool parameters, typically the highest per-token rate.
+3. **Thinking (Reasoning) Tokens**: Internal chain-of-thought planning steps. Because these tokens stay invisible in final chat responses, standard app logs miss them even when they exceed 70% of total token count on hard reasoning tasks.
+4. **Dynamic Cost Accumulator**: Translates token counts into USD in real-time against active model pricing.
 
 ---
 
 ## Hooking into the SDK Lifecycle
 
-To capture these metrics with zero extra latency, we'll leverage the Google Antigravity SDK's event hooks. Because these run locally in the reader thread, they won't slow down your agent runs. 
-
-Here is the exact lifecycle sequence that fires on every single turn, paired with our escalating budget guardrails:
+To capture these metrics with zero extra network latency, we attach directly to the Google Antigravity SDK's event hooks. Because callbacks execute locally in the reader thread, they add negligible overhead while letting us inspect and mutate agent state before and after every action:
 
 ![Google Antigravity SDK turn lifecycle hooks and escalating token budget policy thresholds at 50%, 80%, and 100% escrow consumption](/assets/images/opt/shoestring-lifecycle-guardrails.svg){: .ed-light-art}
 
 *Synchronous Antigravity SDK lifecycle hooks (`pre_turn` through `post_turn`) paired with escalating policy interventions: context pruning at 50%, deterministic steering (`temperature=0.0`, `thinking_budget=0`) at 80%, and a hard kill-switch at 100%.*
 
-By subscribing to these boundaries, we can inspect and mutate the agent's state before and after every action.
-
 ---
 
 ## Why Google Antigravity? SDK Power Features in Action
 
-When engineering system guardrails, traditional platforms force you to build wrappers *around* your agent loops. This introduces latency, breaks when the agent calls tools asynchronously, and makes runtime changes (like altering temperature mid-run) nearly impossible.
-
-The **Google Antigravity SDK** solves this by providing native, low-level hooks directly into the execution engine. Here is a breakdown of the specific Antigravity features we used and why they matter:
+Traditional agent frameworks force you to wrap loops from the outside. External wrappers add latency, break on asynchronous tool calls, and block mid-run configuration overrides such as dropping temperature once budget runs low. The **Google Antigravity SDK** exposes four low-level engine hooks directly:
 
 1. **Synchronous Lifecycle Hooks (`pre_turn`, `post_turn`)**:
-   - Instead of checking token logs after a request completes (when it's already too late), we subscribe directly to SDK transition events. This lets us run our policy validation synchronously, blocking execution and terminating a run before a model can request another expensive turn.
+   - Checking logs after a request finishes is already too late. Subscribing directly to SDK transition events lets policy validation run synchronously, halting execution before the model fires another billable turn.
 2. **Mutable In-Memory Conversation History (`agent.conversation.turns`)**:
-   - Antigravity exposes the raw conversation tree directly in Python. Under our `ContextPruningPolicy`, we don't have to rebuild prompts from scratch or use secondary LLM summary loops; we simply rewrite the `turns` list in-place to shed prompt overhead.
+   - Antigravity exposes the raw conversation tree in Python. `ContextPruningPolicy` rewrites the `turns` list in-place without secondary summary LLM calls.
 3. **Hot-Swappable Runtime Configuration (`agent.config`)**:
-   - The SDK allows developers to modify the configuration of an active model connection. Hitting our panic threshold triggers a direct override of `agent.config.temperature` and `agent.config.thinking_config.thinking_budget` on the fly, immediately steering the model's behavior for all future turns.
+   - Hitting the 80% panic threshold overrides `agent.config.temperature` and `agent.config.thinking_config.thinking_budget` on the fly, steering every remaining turn immediately.
 4. **Unified Tool Trace Metadata**:
-   - The SDK automatically tracks execution parameters for all registered tools. We tap into this metadata to build the step dashboard, visualizing latency, cost, and tool outputs as they happen.
+   - The SDK records execution parameters for every registered tool, feeding per-step latency, cost, and outputs straight to the live dashboard.
 
 ---
 
@@ -228,21 +220,19 @@ By hooking into `post_turn`, we checkpoint our usage using `checkpoint_turn()` s
 
 ## 2. Setting Up an Adaptive Policy Engine
 
-Instead of hardcoding a giant mess of `if/else` statements inside our hooks, we'll build a clean, extensible **optimization policy engine**. We'll define an abstract base class `BaseOptimizationPolicy` and register three distinct strategies to handle our budget as it burns down:
+Instead of scattering ad-hoc `if/else` checks across hooks, we define an abstract `BaseOptimizationPolicy` and register three escalating strategies:
 
 ### Policy A: The Context Pruning Policy (`ContextPruningPolicy`)
 * **When it fires**: At 50% budget consumption.
-* **How it helps**: As the reasoning loop keeps going, our prompt token size inflates quadratically because the entire conversation history gets sent on every turn. This policy directly trims `agent.conversation.turns`, keeping only the system instruction (index 0) and the last three turns. This sheds historical noise and cuts prompt processing costs.
+* **How it helps**: Multi-turn loops inflate prompt size quadratically because full history resends every turn. This policy trims `agent.conversation.turns` to keep only the system instruction (index 0) and the last three turns, cutting prompt overhead immediately.
 
 ### Policy B: Deterministic Config Steering (`TemperaturePolicy` & `ThinkingConfigPolicy`)
 * **When it fires**: At 80% budget consumption.
-* **How it helps**: When we're running low on funds, we need the model to stop exploring creative paths and get straight to the point. This policy:
-  - Forces `agent.config.temperature` to `0.0` to eliminate creative reasoning drift.
-  - Limits `thinking_budget` to `0`, disabling long planning traces and forcing direct code output.
+* **How it helps**: Under low remaining escrow, the model must stop exploring and ship. This policy forces `agent.config.temperature = 0.0` to curb drift and caps `thinking_budget = 0` so remaining tokens go directly into code output.
 
 ### Policy C: The Emergency Stop Guardrail (`TokenBudgetExceededError`)
 * **When it fires**: At 100% budget consumption.
-* **How it helps**: The absolute safety valve. It intercepts the pre-turn hook and raises a hard exception, halting execution instantly before another single cent is charged.
+* **How it helps**: The hard safety valve. It intercepts `pre_turn` and raises an exception before another billable cent leaves the account.
 
 ---
 
@@ -288,25 +278,25 @@ eventSource.onmessage = (event) => {
 
 ## 4. Building the Web Control Room
 
-To make this sandbox truly interactive, we want to launch and control simulations directly from the browser instead of swapping back and forth to our terminal. We'll set up two simple FastAPI routes:
+To keep simulations interactive without bouncing between terminal windows, two FastAPI endpoints drive the browser sandbox:
 
-* **Triggering Simulations**: Hitting `/api/trigger-mock/{tokens}` spawns our Python simulator as a non-blocking background process using `subprocess.Popen`.
-* **Telemetry Resets**: Hitting `/api/reset` clears all telemetry back to a healthy baseline and broadcasts the wipe to the SSE channel so our dashboard resets instantly.
+* **Triggering Simulations**: `/api/trigger-mock/{tokens}` launches the Python simulator as a non-blocking background process via `subprocess.Popen`.
+* **Telemetry Resets**: `/api/reset` wipes cumulative escrow state back to zero and broadcasts the reset over SSE.
 
 ---
 
-## Time to Play: Running the Sandbox
+## Running the Interactive Sandbox
 
-Let's boot up our dashboard and execute a simulation run to see our safety policy in action.
+Boot the dashboard server and run both normal and constrained simulations to watch policy interventions trigger live.
 
-### 1. Start the telemetry dashboard server:
+### 1. Start the telemetry dashboard server
 ```bash
 python3 web_dashboard.py
 ```
-*Open `http://localhost:8000` in your web browser.*
+*Open `http://localhost:8000` in your browser.*
 
-### 2. Launch the agent simulation:
-Open a separate terminal window and run:
+### 2. Launch the agent simulation
+Open a separate terminal and run:
 ```bash
 # Standard mock run (Successfully ships within 2500 tokens)
 python3 demo.py --mock --limit-tokens 2500
@@ -317,7 +307,13 @@ python3 demo.py --mock --limit-tokens 1000
 
 ### Watching the Policy Steer in Real-Time
 
-To see how the agent adapts under pressure, compare these two simulation readouts (note: `--mock` mode uses an accelerated synthetic per-turn dollar multiplier so the 50¢ escrow thresholds trigger visibly within 2,500 tokens). Notice how the cost-engineered run dynamically flags interventions and shifts down parameters:
+The `--mock` simulator uses an accelerated synthetic per-turn dollar multiplier so the 50¢ escrow thresholds trigger visibly inside 2,500 tokens. Plotting cumulative cost and token burn across the 7 turns shows exactly where each policy fires:
+
+![Cumulative cost burn and token burn across 7 turns under active policy steering, crossing the 50% pruning threshold at turn 4, the 80% deterministic steering threshold at turn 5, and shipping at 98.0% ($0.49) below the 100% kill-switch](/assets/images/opt/shoestring-burn-trajectory.svg){: .ed-light-art}
+
+*Seven-turn mock trajectory (`$0.50` / `2,500`-token cap): `ContextPruningPolicy` activates after Turn 4 (`72.0%` cost burn), deterministic steering (`temperature=0.0`, `thinking_budget=0`) fires at Turn 5 (`86.0%`), and the agent ships the MVP at Turn 7 (`98.0%`, `$0.49` / `2,250` tokens) without tripping the 100% kill-switch.*
+
+Compare the unguarded baseline against the steered run in the terminal traces below:
 
 **Baseline run without safety overrides:**
 ```
@@ -449,11 +445,11 @@ While we built this monitor for a 50¢ mock startup demo, the core SRE architect
 
 ## Final Takeaways for AI Architects
 
-If you are deploying autonomous agents today, cost engineering is not an afterthought; it is a core design constraint:
+Cost engineering is not a post-launch billing dashboard. It is a runtime architectural constraint that belongs directly inside the execution loop:
 
-1. **Bind to Turn Boundaries**: Do not rely on retrospective logging. Bind monitoring logic to SDK turn boundaries so you can stop runs before they charge your card.
-2. **Control Context Inflation**: Keep a tight grip on history size to stop prompt costs from scaling quadratically.
-3. **Always Build an Escrow**: Treat token budgets as a finite runtime resource. Never deploy an agent without a hard session budget monitor.
+1. **Bind to Turn Boundaries**: Retrospective logging only tells you how much you already lost. Enforce caps synchronously inside `pre_turn` and `post_turn` hooks.
+2. **Control Context Inflation Without Breaking Caching**: Watch `O(T^2)` history growth closely, and pair append-only compaction checkpoints with hard session ceilings on prefix-cached APIs.
+3. **Never Ship Without a Hard Escrow**: Treat token budgets like memory limits and CPU quotas. Every autonomous agent needs a deterministic kill-switch before it touches production keys.
 
 ---
 

@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 282" width="960" height="282" role="img" aria-labelledby="title desc">
+  <title id="title">Keras Kinetic five-stage local-to-TPU execution pipeline</title>
+  <desc id="desc">Two-lane architecture diagram showing how a single @kinetic.run decorator ships a Python fine-tuning function from a local machine to a Google Cloud GKE TPU v5 Lite pod via pickle serialization, cached Cloud Build container resolution, GCS staging, live log streaming, and automatic cleanup.</desc>
+  <style>
+    text { font-family: Arial, Helvetica, sans-serif; fill: #000000; }
+    .lane { font-size: 12.5px; font-weight: 700; }
+    .title { font-size: 12px; font-weight: 700; text-anchor: middle; }
+    .sub { font-size: 11px; font-weight: 400; text-anchor: middle; }
+    .code { font-family: "SFMono-Regular", Menlo, Consolas, monospace; font-size: 10.5px; text-anchor: middle; }
+    .wtitle { font-size: 12px; font-weight: 700; text-anchor: middle; fill: #ffffff; }
+    .wsub { font-size: 11px; font-weight: 400; text-anchor: middle; fill: #ffffff; }
+    .lbl { font-size: 11px; font-weight: 400; text-anchor: middle; }
+    .arrow { stroke: #000000; stroke-width: 1.2; fill: none; }
+    .ah { fill: #000000; }
+  </style>
+
+  <rect width="960" height="282" fill="#ffffff" />
+
+  <!-- Lane backgrounds (ZLab Fig. 7 tinted bands separated by clean white gap) -->
+  <rect x="20" y="18" width="920" height="106" fill="#f4f5f7" />
+  <text x="34" y="38" class="lane">Local machine</text>
+
+  <rect x="20" y="156" width="920" height="110" fill="#eef5fc" />
+  <text x="154" y="176" class="lane">Google Cloud (GCS + Cloud Build + GKE TPU v5 Lite)</text>
+
+  <!-- Stage 1 (Local) -->
+  <rect x="34" y="48" width="212" height="62" fill="#ffffff" stroke="#000000" stroke-width="1.1" />
+  <text x="140" y="68" class="title">1. Preflight &amp; package</text>
+  <text x="140" y="85" class="code">payload.pkl + context.zip</text>
+  <text x="140" y="101" class="sub">Serializes fn + 30-pair dataset (~4 KB)</text>
+
+  <!-- Arrow S1 down to S2 -->
+  <line x1="140" y1="110" x2="140" y2="178" class="arrow" />
+  <polygon points="140,185 136.5,177 143.5,177" class="ah" />
+  <text x="206" y="146" class="lbl">Upload via GCS</text>
+
+  <!-- Stage 2 (Cloud) -->
+  <rect x="34" y="185" width="212" height="66" fill="#ffffff" stroke="#000000" stroke-width="1.1" />
+  <text x="140" y="205" class="title">2. Cached container</text>
+  <text x="140" y="222" class="code">base:tpu-64ec09b4f5ed</text>
+  <text x="140" y="239" class="sub">Hash match skips ~5 min build (&lt;30 s)</text>
+
+  <!-- Arrow S2 -> S3 -->
+  <line x1="246" y1="218" x2="274" y2="218" class="arrow" />
+  <polygon points="281,218 273,214.5 273,221.5" class="ah" />
+
+  <!-- Stage 3 (Cloud) -->
+  <rect x="281" y="185" width="206" height="66" fill="#ffffff" stroke="#000000" stroke-width="1.1" />
+  <text x="384" y="205" class="title">3. K8s Job &amp; autoscale</text>
+  <text x="384" y="222" class="code">v5litepod-1 (1x1)</text>
+  <text x="384" y="239" class="sub">Injects env vars; provisions TPU</text>
+
+  <!-- Arrow S3 -> S4 -->
+  <line x1="487" y1="218" x2="515" y2="218" class="arrow" />
+  <polygon points="522,218 514,214.5 514,221.5" class="ah" />
+
+  <!-- Stage 4 (Cloud: Dark highlight box for actual TPU compute) -->
+  <rect x="522" y="185" width="246" height="66" fill="#141413" stroke="#000000" stroke-width="1.2" />
+  <text x="645" y="205" class="wtitle">4. Gemma 3 1B SFT on TPU</text>
+  <text x="645" y="222" class="wsub">1.86 GB weights at 119 MB/s</text>
+  <text x="645" y="239" class="wsub">30 steps · 104 ms/step · 47.9 s total</text>
+
+  <!-- Streaming arrow up from S4 to Local Live Logs -->
+  <line x1="600" y1="185" x2="600" y2="117" class="arrow" />
+  <polygon points="600,110 596.5,118 603.5,118" class="ah" />
+  <text x="530" y="146" class="lbl">Live stdout / stderr</text>
+
+  <!-- Local Live Logs box -->
+  <rect x="444" y="48" width="222" height="62" fill="#ffffff" stroke="#000000" stroke-width="1.1" />
+  <text x="555" y="68" class="title">Real-time log stream</text>
+  <text x="555" y="85" class="sub">Tails progress bars &amp; remote</text>
+  <text x="555" y="101" class="sub">tracebacks directly in terminal</text>
+
+  <!-- Result arrow up from S4 to Stage 5 -->
+  <line x1="768" y1="218" x2="824" y2="218" class="arrow" />
+  <line x1="824" y1="218" x2="824" y2="117" class="arrow" />
+  <polygon points="824,110 820.5,118 827.5,118" class="ah" />
+  <text x="875" y="146" class="lbl">result.pkl</text>
+
+  <!-- Stage 5 (Local) -->
+  <rect x="706" y="48" width="220" height="62" fill="#ffffff" stroke="#000000" stroke-width="1.1" />
+  <text x="816" y="68" class="title">5. Return dict &amp; cleanup</text>
+  <text x="816" y="85" class="sub">Unpickles Python return object;</text>
+  <text x="816" y="101" class="sub">deletes K8s Job &amp; 3 GCS artifacts</text>
+</svg>

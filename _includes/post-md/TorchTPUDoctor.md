@@ -28,25 +28,11 @@ compiled = torch.compile(model, backend="tpu", dynamic=False)
 Naturally, the first thing I wanted to test was moving a standard Hugging Face `transformers` + `peft` LoRA supervised fine-tuning script (`Qwen/Qwen2.5-0.5B-Instruct`) onto a single Cloud TPU `v6e-1` (Trillium) VM to see how far *"runs out of the box"* goes in practice.
 
 - **The good news:** The script ran end-to-end without throwing a single exception, and training loss decreased cleanly.
-- **The catch:** `peft`'s device helper quietly tried to place my adapters on `'cpu'`. Once I pointed the run at `tpu:0`, step 0 finished in `41 ms` while steps 1 through 5 stalled for **44 to 77 seconds per step**. Worse, even after I bucketed my batch shapes and deleted `loss.item()` from my training loop, every forward pass was *still* stalling twice on hidden device-to-host boolean syncs buried inside `transformers` itself.
+- **The catch:** `peft`'s device helper quietly tried to place my adapters on `'cpu'`. Once I pointed the run at `tpu:0`, step 0 finished in `41 ms`, while steps 1 through 5 stalled for **44 to 77 seconds each**. Worse, even after I bucketed batch shapes and removed `loss.item()` from my loop, every forward pass still stalled twice on hidden device-to-host boolean syncs inside `transformers`.
 
-```
-┌──────────────────────────────────────────────────────────────────────────────────────┐
-│                   STANDARD CUDA / HUGGING FACE LORA TRAINING LOOP                    │
-│   • infer_device()   • tokenizer(padding=True)   • loss.item()   • slice writes      │
-└──────────────────────────────────────────┬───────────────────────────────────────────┘
-                                           │
-                   ┌───────────────────────┴───────────────────────┐
-                   ▼                                               ▼
-┌─────────────────────────────────────┐         ┌─────────────────────────────────────┐
-│      On NVIDIA GPU (CUDA Eager)     │         │     On Cloud TPU v6e (torch_tpu)    │
-├─────────────────────────────────────┤         ├─────────────────────────────────────┤
-│ • Kernel-by-kernel eager dispatch   │         │ • Whole-graph StableHLO XLA compile │
-│ • Ragged seq lengths launch fine    │         │ • Every new shape = 44s–77s compile │
-│ • Scalar .item() costs microseconds │         │ • .item() flushes HBM fusion queue  │
-│ • 'cuda' hardcoded in HF helpers    │         │ • infer_device() falls back to 'cpu'│
-└─────────────────────────────────────┘         └─────────────────────────────────────┘
-```
+![Side-by-side comparison of idiomatic PyTorch LoRA execution on NVIDIA GPU (CUDA eager) vs. Cloud TPU v6e (native torch_tpu) across execution model, dynamic padding, scalar .item() syncs, and Hugging Face device helpers](https://jigyasa-grover.github.io/assets/images/opt/torchtpu-gpu-vs-tpu-contract.svg)
+
+*Why idiomatic CUDA PyTorch scripts hit silent performance cliffs on Cloud TPU `v6e`: whole-graph XLA compilation, PCIe sync flushes, and hardcoded vendor allowlists turn routine GPU patterns into multi-minute stalls.*
 
 To make these invisible hardware mismatches obvious to both human engineers and AI coding agents, I built **TorchTPU Doctor** (`torchtpu-doctor`):
 
@@ -140,9 +126,9 @@ device = (
 
 ### 3.2 Per-Step Host Syncs in `loss.item()` *and* Inside `transformers.masking_utils` (`TPU002`)
 
-On CUDA, calling `loss.item()` every step for a tqdm bar barely registers. On TorchTPU, eager ops execute asynchronously on the TPU (`Strict` eager dispatches op-by-op asynchronously, while `DeferAndFuse` via `TORCH_TPU_DEFER_AND_FUSE=1` queues and fuses whole regions of ops before touching HBM). Either way, asking Python for a scalar via `.item()`, `.cpu()`, or `torch.nonzero()` forces a device-to-host materialization barrier, blocking Python until the TPU drains its queue and copies bytes over PCIe.
+On CUDA, calling `loss.item()` every step for a tqdm bar barely registers. On TorchTPU, eager ops execute asynchronously (`Strict` eager dispatches op-by-op asynchronously; `DeferAndFuse` via `TORCH_TPU_DEFER_AND_FUSE=1` queues and fuses regions of ops before touching HBM). Asking Python for a scalar via `.item()`, `.cpu()`, or `torch.nonzero()` forces a device-to-host barrier. Python blocks until the TPU drains its queue and copies bytes over PCIe.
 
-Here is where instrumenting PyTorch's dispatcher on real TPU hardware paid off. Even after I deleted `loss.item()` from my own 6-step `Qwen2.5-0.5B` loop on `v6e-1`, my `TorchDispatchMode` counter still flagged **12 `aten::_local_scalar_dense` host syncs** (2 per step!). Printing the Python traceback inside `__torch_dispatch__` pointed straight into `transformers/masking_utils.py`:
+Instrumenting PyTorch's dispatcher on real TPU hardware revealed a deeper culprit. Even after deleting `loss.item()` from my 6-step `Qwen2.5-0.5B` loop on `v6e-1`, `TorchDispatchMode` still caught **12 `aten::_local_scalar_dense` host syncs** (2 per step). Printing the Python traceback inside `__torch_dispatch__` pointed straight into `transformers/masking_utils.py`:
 
 ```text
 SYNC_OP: aten::_local_scalar_dense [('tpu:0', (), 'torch.bool')]
@@ -152,9 +138,9 @@ SYNC_OP: aten::_local_scalar_dense [('tpu:0', (), 'torch.bool')]
     if (q_length == 1 or kv_length == q_length) and (padding_mask is None or fast_all(padding_mask)):
 ```
 
-`_ignore_causal_mask_sdpa` calls `fast_all(padding_mask)` (implemented as `tensor.sum() == tensor.numel()`) twice per forward pass to check whether it can skip constructing an explicit 4D causal mask on CUDA FlashAttention. Because `is_tracing(padding_mask)` evaluates to `False` on eager `tpu:0` tensors, **every forward pass stalled twice waiting on a `torch.bool` readback from TPU HBM to CPU Python.**
+`_ignore_causal_mask_sdpa` calls `fast_all(padding_mask)` (`tensor.sum() == tensor.numel()`) twice per forward pass to check whether CUDA FlashAttention can skip an explicit 4D causal mask. Because `is_tracing(padding_mask)` evaluates to `False` on eager `tpu:0` tensors, **every forward pass stalled twice waiting on a `torch.bool` readback from TPU HBM to CPU Python.**
 
-**The Fix:** `torchtpu_doctor.patch_hf_tpu()` patches `peft` and `sentence-transformers` device detection *and* short-circuits `_ignore_causal_mask_sdpa` to `False` when `padding_mask.device.type == "tpu"` (the exact branch `transformers` already takes during tracing), while training loops accumulate detached scalar loss on device:
+**The Fix:** `torchtpu_doctor.patch_hf_tpu()` patches `peft` and `sentence-transformers` device detection in memory. It also short-circuits `_ignore_causal_mask_sdpa` to `False` when `padding_mask.device.type == "tpu"` (the exact branch `transformers` already takes during tracing), while training loops accumulate detached scalar loss on device:
 
 ```python
 import torchtpu_doctor as ttd
@@ -188,7 +174,7 @@ Under `torch.compile(model, backend="tpu", dynamic=False)`, every unseen shape m
 
 $$\text{Tile Fill}(M, N) = \frac{M}{\lceil M / 8 \rceil \cdot 8} \times \frac{N}{\lceil N / 128 \rceil \cdot 128}$$
 
-**The Fix:** Bucket sequence lengths to fixed multiples of `128` and pad ragged batch sizes to multiples of `4` or `8` with `labels = -100`. One subtle numerical trap I hit on `v6e-1`: if a dummy padded batch row has an all-zero `attention_mask`, SDPA softmax backward computes $$0 \times \text{NaN} = \text{NaN}$$ gradients! Keeping token `0` unmasked (`attention_mask[:, 0] = 1`) on dummy rows while keeping all `labels = -100` keeps attention backward finite without contributing to loss or parameter updates:
+**The Fix:** Bucket sequence lengths to fixed multiples of `128`, and pad ragged batch sizes to multiples of `4` or `8` with `labels = -100`. One subtle numerical trap shows up immediately on `v6e-1`: if a dummy padded row carries an all-zero `attention_mask`, SDPA softmax backward produces $$0 \times \text{NaN} = \text{NaN}$$ gradients. Keep token `0` unmasked (`attention_mask[:, 0] = 1`) while leaving all `labels = -100`. Attention backward stays finite with zero impact on loss or parameter updates:
 
 ```python
 collator = ttd.TileAlignedCollator(
@@ -239,20 +225,9 @@ Similarly, operating on non-contiguous 3D+ views whose innermost dimension is no
 
 Rather than leaving these lessons as a static checklist, I packaged them into a lightweight ~885-line Python toolkit ([`src/torchtpu_doctor/`](https://github.com/jigyasa-grover/TorchTPU-Doctor/tree/main/src/torchtpu_doctor)) spanning four layers of the developer workflow:
 
-```
-┌────────────────────────┐    ┌────────────────────────┐    ┌────────────────────────┐
-│   1. AGENT SKILL       │    │   2. STATIC SCANNER    │    │   3. LIVE GUARD        │
-│   SKILL.md             ├───►│   torchtpu-doctor scan ├───►│   with tpu_doctor():   │
-│   (Antigravity/Claude) │    │   (Zero-dep AST rules) │    │   (TorchDispatchMode)  │
-└────────────────────────┘    └────────────────────────┘    └───────────┬────────────┘
-                                                                        │
-                                                                        ▼
-                                                            ┌────────────────────────┐
-                                                            │   4. RUNTIME PATCHES   │
-                                                            │   patch_hf_tpu() +     │
-                                                            │   TileAlignedCollator  │
-                                                            └────────────────────────┘
-```
+![Four-layer TorchTPU Doctor architecture: Agent Skill SKILL.md, zero-dependency AST scanner, live TorchDispatchMode warmup guard, and runtime patch kit feeding an 18.6 ms/step compiled TPU loop](https://jigyasa-grover.github.io/assets/images/opt/torchtpu-doctor-architecture.svg)
+
+*The four-layer `torchtpu-doctor` workflow: shift TPU idioms left with `SKILL.md` and zero-dependency AST linting, verify real third-party dispatch during 2–6 warmup steps, and lock in static 128-tile buckets before `torch.compile(backend="tpu")`.*
 
 ### 4.1 Zero-Dependency Static AST Scanner (`torchtpu-doctor scan`)
 
@@ -293,7 +268,7 @@ class _Mode(TorchDispatchMode):
         return func(*args, **kwargs)
 ```
 
-Across `doc.step()` boundaries, `_record` audits `aten::_local_scalar_dense` / `.to("cpu")` host syncs, partial-slice storage writes, broken minor strides, FLOP-weighted `8×128` MXU tile fill, and step-level shape profiles (comparing each step's `frozenset` of `(op, input_shapes)` so Transformers with heterogeneous `q_proj`, `k_proj`, `gate_proj`, and `lora_A`/`B` shapes report `0` dynamic ops once bucketed).
+Across `doc.step()` boundaries, `_record` audits `aten::_local_scalar_dense` / `.to("cpu")` host syncs, partial-slice storage writes, broken minor strides, and FLOP-weighted `8×128` MXU tile fill. It also compares each step's `frozenset` of `(op, input_shapes)`. Once batches are bucketed, Transformers with heterogeneous `q_proj`, `k_proj`, `gate_proj`, and `lora_A`/`B` shapes cleanly report `0` dynamic ops.
 
 Here is the real `v6e-1` dispatch audit before and after applying `torchtpu-doctor`:
 
@@ -394,7 +369,7 @@ Full executed cell outputs are preserved in [`notebooks/torchtpu_doctor_demo.ipy
 | Eager 6-step audit wall time | `70,668 ms` | `1,329 ms` (**53.2× faster**) |
 | `torch.compile(backend="tpu")` step time | `47,318.7 ms/step` | **`18.6 ms/step` (2,537× faster)** |
 
-*(Why `1014 / 1590` aligned matmuls instead of `1590 / 1590`? Every base `Qwen2.5-0.5B` projection and `lm_head` matmul is 100% 128-tile aligned once `batch * seq` is `512` or `1024`; the remaining 576 matmuls across 6 steps are the intentionally low-rank `r=8` LoRA adapter projections, which account for ~0.1% of total FLOPs.)*
+*(Why `1014 / 1590` aligned matmuls instead of `1590 / 1590`? Every base `Qwen2.5-0.5B` projection and `lm_head` matmul is 100% 128-tile aligned once `batch * seq` reaches `512` or `1024`. The remaining 576 matmuls across 6 steps are the intentionally low-rank `r=8` LoRA adapter projections, which account for ~0.1% of total FLOPs.)*
 
 Breaking the timings down rung by rung shows exactly where every speedup comes from:
 
@@ -410,7 +385,7 @@ Breaking the timings down rung by rung shows exactly where every speedup comes f
 
 ## 7. Upstream Ecosystem Contributions (`peft`, `transformers`, `torch_tpu`)
 
-Building `torchtpu-doctor` and running live `TorchDispatchMode` audits on a Cloud TPU `v6e-1` VM surfaced genuine ecosystem gaps in first-party libraries, not just user-script mistakes. While `torchtpu_doctor.patch_hf_tpu()` patches these in memory immediately so existing `pip` installs run cleanly today, I also contributed fixes and hardware reproductions directly upstream:
+Building `torchtpu-doctor` and running live `TorchDispatchMode` audits on a Cloud TPU `v6e-1` VM surfaced genuine ecosystem gaps in first-party libraries, not just user-script mistakes. `torchtpu_doctor.patch_hf_tpu()` patches these in memory so existing `pip` installs run cleanly today. I also contributed fixes and hardware reproductions upstream:
 
 | Upstream repository | Contribution & status | Root cause caught by `torchtpu-doctor` | Measured impact on Cloud TPU `v6e-1` |
 | :--- | :--- | :--- | :--- |
@@ -424,8 +399,8 @@ Building `torchtpu-doctor` and running live `TorchDispatchMode` audits on a Clou
 
 Two engineering boundaries to keep in mind when adopting `torchtpu-doctor`:
 
-1. **Wrap warmup steps only, not full training epochs:** Because `TorchDispatchMode` intercepts every ATen call in Python, wrap 2 to 6 eager warmup steps inside `with ttd.tpu_doctor():`, verify `status: clean`, and exit the context manager before invoking `torch.compile(model, backend="tpu", dynamic=False)`.
-2. **Single-chip readiness before multi-chip scale-out:** `torchtpu-doctor` targets single-chip XLA compilation stability, host-device sync elimination, and MXU tile occupancy. Once single-chip execution is clean and you scale across multi-chip ICI pods with `DTensor` or `FSDP`, pair it with `torch.profiler` and `XProf` to inspect collective communication overlap.
+1. **Wrap warmup steps only, not full training epochs:** `TorchDispatchMode` intercepts every ATen call in Python. Wrap 2 to 6 eager warmup steps inside `with ttd.tpu_doctor():`, verify `status: clean`, and exit the context manager before calling `torch.compile(model, backend="tpu", dynamic=False)`.
+2. **Verify single-chip hygiene before multi-chip scale-out:** `torchtpu-doctor` targets single-chip XLA compilation stability, host-device sync elimination, and MXU tile occupancy. When scaling across multi-chip ICI pods with `DTensor` or `FSDP`, pair it with `torch.profiler` and `XProf` to inspect collective communication overlap.
 
 ---
 
