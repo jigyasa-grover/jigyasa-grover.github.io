@@ -1,52 +1,91 @@
-<svg class="zfig-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 278" width="960" height="278" role="img" aria-label="Standard PyTorch LoRA loop: NVIDIA GPU (CUDA eager) vs. Cloud TPU v6e (native torch_tpu). Side-by-side comparison showing why idiomatic CUDA PyTorch code hits silent performance cliffs on Cloud TPU v6e across dispatch model, dynamic shapes, scalar .item() readbacks, and hardcoded device helpers.">
+<svg class="zfig-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 228" width="750" height="228" role="img" aria-label="Comparison of PyTorch LoRA execution on NVIDIA GPU (CUDA eager) vs. Cloud TPU v6e (native torch_tpu) across execution model, dynamic padding (44 to 77 s recompiles), loss.item() sync flushes, and Hugging Face device helper CPU fallback.">
   <style>
-    .zfig-svg .zfig-bg { fill: #FAF8F5; }
-    .zfig-svg .zfig-sans { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #141413; }
-    .zfig-svg .zfig-sans-sec { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #373530; }
-    .zfig-svg .zfig-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #141413; }
-    .zfig-svg .zfig-ink-inv { fill: #FAF8F5; }
-    .zfig-svg .zfig-ink-carmine { fill: #9A1B38; }
-    .zfig-svg .zfig-hd-slate { fill: #4B4842; stroke: #141413; stroke-width: 1.05; }
-    .zfig-svg .zfig-hd-teal { fill: #1B4D44; stroke: #141413; stroke-width: 1.05; }
-    .zfig-svg .zfig-cell-subtle { fill: #F2EFE9; }
-    .zfig-svg .zfig-cell-teal { fill: #EAF2F0; }
-    .zfig-svg .zfig-cell-carmine { fill: #F7ECEF; }
+    :where(.zfig-svg) .zfig-bg { fill: #FAF8F5; }
+    :where(.zfig-svg) .zfig-mask { fill: #FAF8F5; }
+    :where(.zfig-svg) .zfig-serif { font-family: "Newsreader", Georgia, serif; fill: #141413; }
+    :where(.zfig-svg) .zfig-sans { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #141413; }
+    :where(.zfig-svg) .zfig-sans-sec { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #373530; }
+    :where(.zfig-svg) .zfig-sans-muted { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #5F5B53; }
+    :where(.zfig-svg) .zfig-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #141413; }
+    :where(.zfig-svg) .zfig-mono-sec { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #373530; }
+    :where(.zfig-svg) .zfig-mono-muted { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #5F5B53; }
+    :where(.zfig-svg) .zfig-ink-teal { fill: #1B4D44; }
+    :where(.zfig-svg) .zfig-ink-cobalt { fill: #1E4E8C; }
+    :where(.zfig-svg) .zfig-ink-brass { fill: #8F5706; }
+    :where(.zfig-svg) .zfig-ink-carmine { fill: #9A1B38; }
+    :where(.zfig-svg) .zfig-ink-slate { fill: #5F5B53; }
+    :where(.zfig-svg) .zfig-axis { stroke: #141413; stroke-width: 1.15; fill: none; }
+    :where(.zfig-svg) .zfig-grid { stroke: #E4DFD5; stroke-width: 1; stroke-dasharray: 2.5 3; }
+    :where(.zfig-svg) .zfig-grid-top { stroke: #CCC5B8; stroke-width: 0.9; stroke-dasharray: 2.5 3; }
+    :where(.zfig-svg) .zfig-rule { stroke: #E4DFD5; stroke-width: 1; }
+    :where(.zfig-svg) .zfig-rule-mid { stroke: #CCC5B8; stroke-width: 1; }
+    :where(.zfig-svg) .zfig-rule-strong { stroke: #141413; stroke-width: 1.25; }
+    :where(.zfig-svg) .zfig-rule-teal { stroke: #1B4D44; stroke-width: 2; }
+    :where(.zfig-svg) .zfig-rule-brass { stroke: #D99B26; stroke-width: 2; }
+    :where(.zfig-svg) .zfig-rule-carmine { stroke: #9A1B38; stroke-width: 2; }
+    :where(.zfig-svg) .zfig-rule-ink { stroke: #141413; stroke-width: 2; }
+    :where(.zfig-svg) .zfig-arrow { stroke: #141413; stroke-width: 1.3; fill: none; stroke-linecap: square; }
+    :where(.zfig-svg) .zfig-head { fill: #141413; }
+    :where(.zfig-svg) .zfig-arrow-muted { stroke: #5F5B53; stroke-width: 1.15; fill: none; }
+    :where(.zfig-svg) .zfig-head-muted { fill: #5F5B53; }
+    :where(.zfig-svg) .zfig-gap-arrow { stroke: #9A1B38; stroke-width: 1.35; fill: none; }
+    :where(.zfig-svg) .zfig-gap-head { fill: #9A1B38; }
+    :where(.zfig-svg) .zfig-teal-arrow { stroke: #1B4D44; stroke-width: 1.35; fill: none; }
+    :where(.zfig-svg) .zfig-teal-head { fill: #1B4D44; }
+    :where(.zfig-svg) .zfig-node-paper { fill: #FAF8F5; stroke: #141413; stroke-width: 1.15; }
+    :where(.zfig-svg) .zfig-node-subtle { fill: #F2EFE9; stroke: #CCC5B8; stroke-width: 1; }
+    :where(.zfig-svg) .zfig-wash-subtle { fill: #F2EFE9; }
+    :where(.zfig-svg) .zfig-wash-teal { fill: #EAF2F0; }
+    :where(.zfig-svg) .zfig-wash-carmine { fill: #F7ECEF; }
+    :where(.zfig-svg) .zfig-wash-brass { fill: #FBF4E4; }
+    :where(.zfig-svg) .zfig-bar-before { fill: #757067; }
+    :where(.zfig-svg) .zfig-bar-teal { fill: #1B4D44; }
+    :where(.zfig-svg) .zfig-bar-cobalt { fill: #1E4E8C; }
+    :where(.zfig-svg) .zfig-bar-brass { fill: #B07314; }
+    :where(.zfig-svg) .zfig-bar-carmine { fill: #9A1B38; }
+    :where(.zfig-svg) .zfig-dark-box { fill: #171715; stroke: #171715; stroke-width: 1; }
+    :where(.zfig-svg) .zfig-dark-txt { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #FAF8F5; }
+    :where(.zfig-svg) .zfig-dark-sub { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: rgba(250, 248, 245, 0.78); }
+    :where(.zfig-svg) .zfig-dark-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #FAF8F5; }
+    :where(.zfig-svg) .zfig-dark-mono-sub { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: rgba(250, 248, 245, 0.78); }
+    :where(.zfig-svg) .zfig-stroke-teal { stroke: #1B4D44; fill: none; }
+    :where(.zfig-svg) .zfig-stroke-cobalt { stroke: #1E4E8C; fill: none; }
+    :where(.zfig-svg) .zfig-stroke-brass { stroke: #B07314; fill: none; }
+    :where(.zfig-svg) .zfig-stroke-carmine { stroke: #9A1B38; fill: none; }
+    :where(.zfig-svg) .zfig-stroke-slate { stroke: #757067; fill: none; }
+    :where(.zfig-svg) .zfig-stroke-ink { stroke: #141413; fill: none; }
+    :where(.zfig-svg) .zfig-dot-teal { fill: #1B4D44; }
+    :where(.zfig-svg) .zfig-dot-cobalt { fill: #1E4E8C; }
+    :where(.zfig-svg) .zfig-dot-brass { fill: #B07314; }
+    :where(.zfig-svg) .zfig-dot-carmine { fill: #9A1B38; }
+    :where(.zfig-svg) .zfig-dot-slate { fill: #757067; }
   </style>
 
-  <rect class="zfig-bg" width="960" height="278" />
-
-  <!-- Column headers -->
-  <rect x="174" y="16" width="376" height="38" class="zfig-hd-slate" />
-  <text x="362" y="40" class="zfig-sans zfig-ink-inv" font-size="13" font-weight="600" text-anchor="middle">NVIDIA GPU (CUDA eager)</text>
-
-  <rect x="562" y="16" width="376" height="38" class="zfig-hd-teal" />
-  <text x="750" y="40" class="zfig-sans zfig-ink-inv" font-size="13" font-weight="600" text-anchor="middle">Cloud TPU v6e (native torch_tpu)</text>
-
-  <!-- Row 1: Execution model -->
-  <text x="158" y="90" class="zfig-sans" font-size="12" font-weight="600" text-anchor="end">Execution model</text>
-  <rect x="174" y="64" width="376" height="42" class="zfig-cell-subtle" />
-  <text x="190" y="90" class="zfig-sans-sec" font-size="12">Kernel-by-kernel eager dispatch</text>
-  <rect x="562" y="64" width="376" height="42" class="zfig-cell-teal" />
-  <text x="578" y="90" class="zfig-sans" font-size="12">Whole-graph StableHLO XLA compilation</text>
-
-  <!-- Row 2: Dynamic shapes -->
-  <text x="158" y="140" class="zfig-mono" font-size="11.5" font-weight="600" text-anchor="end">padding=True</text>
-  <rect x="174" y="114" width="376" height="42" class="zfig-cell-subtle" />
-  <text x="190" y="140" class="zfig-sans-sec" font-size="12">Ragged sequence lengths launch cleanly</text>
-  <rect x="562" y="114" width="376" height="42" class="zfig-cell-carmine" />
-  <text x="578" y="140" class="zfig-sans" font-size="12">Each unseen shape triggers <tspan class="zfig-ink-carmine" font-weight="700">44–77 s</tspan> recompile</text>
-
-  <!-- Row 3: Scalar .item() -->
-  <text x="158" y="190" class="zfig-mono" font-size="11.5" font-weight="600" text-anchor="end">loss.item()</text>
-  <rect x="174" y="164" width="376" height="42" class="zfig-cell-subtle" />
-  <text x="190" y="190" class="zfig-sans-sec" font-size="12">Costs microseconds per logging step</text>
-  <rect x="562" y="164" width="376" height="42" class="zfig-cell-carmine" />
-  <text x="578" y="190" class="zfig-sans" font-size="12">Flushes HBM fusion queue &amp; stalls PCIe readback</text>
-
-  <!-- Row 4: HF device helpers -->
-  <text x="158" y="240" class="zfig-sans" font-size="12" font-weight="600" text-anchor="end">Device helpers</text>
-  <rect x="174" y="214" width="376" height="42" class="zfig-cell-subtle" />
-  <text x="190" y="240" class="zfig-sans-sec" font-size="12">'cuda' hardcoded across HF utilities</text>
-  <rect x="562" y="214" width="376" height="42" class="zfig-cell-carmine" />
-  <text x="578" y="240" class="zfig-sans" font-size="12">peft.infer_device() silently falls back to <tspan class="zfig-ink-carmine" font-weight="700">'cpu'</tspan></text>
+  <rect class="zfig-bg" width="750" height="228" />
+  <!-- Subtle carmine tint strictly under the 3 cliff rows on Cloud TPU -->
+  <rect x="400" y="88" width="350" height="138" class="zfig-wash-carmine" opacity="0.55" />
+  <line x1="0" y1="2" x2="750" y2="2" class="zfig-rule-strong" />
+  <text x="136" y="26" class="zfig-sans-muted" font-size="12.5" font-weight="700">NVIDIA GPU (CUDA eager)</text>
+  <text x="420" y="26" class="zfig-sans zfig-ink-teal" font-size="12.5" font-weight="700">Cloud TPU v6e (native <tspan class="zfig-mono zfig-ink-teal" font-size="11.5">torch_tpu</tspan>)</text>
+  <line x1="0" y1="40" x2="750" y2="40" class="zfig-rule-strong" />
+  <text x="2" y="67" class="zfig-sans-muted" font-size="11.5" font-weight="600">Execution model</text>
+  <text x="136" y="67" class="zfig-sans-sec" font-size="11.8">Kernel-by-kernel eager dispatch</text>
+  <circle cx="412" cy="63" r="3" class="zfig-dot-teal" />
+  <text x="422" y="67" class="zfig-sans" font-size="11.8">Whole-graph StableHLO XLA compilation</text>
+  <line x1="0" y1="88" x2="750" y2="88" class="zfig-rule" />
+  <text x="2" y="113" class="zfig-sans-muted" font-size="11.5" font-weight="600"><tspan class="zfig-mono" font-size="10.8">padding=True</tspan></text>
+  <text x="136" y="113" class="zfig-sans-sec" font-size="11.8">Ragged sequence lengths launch cleanly</text>
+  <circle cx="412" cy="109" r="3" class="zfig-dot-carmine" />
+  <text x="422" y="113" class="zfig-sans" font-size="11.8">Each unseen shape triggers <tspan font-weight="700" class="zfig-ink-carmine">44–77 s</tspan> compile</text>
+  <line x1="0" y1="134" x2="750" y2="134" class="zfig-rule" />
+  <text x="2" y="159" class="zfig-sans-muted" font-size="11.5" font-weight="600"><tspan class="zfig-mono" font-size="10.8">loss.item()</tspan></text>
+  <text x="136" y="159" class="zfig-sans-sec" font-size="11.8">Costs microseconds per logging step</text>
+  <circle cx="412" cy="155" r="3" class="zfig-dot-carmine" />
+  <text x="422" y="159" class="zfig-sans" font-size="11.8">Flushes HBM fusion queue &amp; stalls PCIe readback</text>
+  <line x1="0" y1="180" x2="750" y2="180" class="zfig-rule" />
+  <text x="2" y="205" class="zfig-sans-muted" font-size="11.5" font-weight="600">Device helpers</text>
+  <text x="136" y="205" class="zfig-sans-sec" font-size="11.8"><tspan class="zfig-mono" font-size="10.6">'cuda'</tspan> hardcoded across HF utilities</text>
+  <circle cx="412" cy="201" r="3" class="zfig-dot-carmine" />
+  <text x="422" y="205" class="zfig-sans" font-size="11.8"><tspan class="zfig-mono" font-size="10.6">peft.infer_device()</tspan> silently falls back to <tspan class="zfig-mono zfig-ink-carmine" font-size="10.6" font-weight="700">'cpu'</tspan></text>
+  <line x1="0" y1="226" x2="750" y2="226" class="zfig-rule-strong" />
 </svg>

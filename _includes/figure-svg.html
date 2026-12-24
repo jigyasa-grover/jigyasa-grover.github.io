@@ -1,9 +1,9 @@
-<figure class="ed-figure">
-  <div class="ed-card ed-svg-card">
+<figure class="ed-figure ed-figure--plate">
+  <div class="ed-plate">
     {% if include.title %}
-    <div class="ed-header ed-svg-card__head">
-      <div class="ed-title">{{ include.title }}</div>
-      {% if include.sub %}<p class="ed-sub">{{ include.sub }}</p>{% endif %}
+    <div class="ed-plate__head">
+      <div class="ed-plate__title">{{ include.title }}</div>
+      {% if include.sub %}<p class="ed-plate__sub">{{ include.sub }}</p>{% endif %}
     </div>
     {% endif %}
     <div class="ed-svg-stage">

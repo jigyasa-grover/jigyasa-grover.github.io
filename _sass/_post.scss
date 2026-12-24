@@ -944,48 +944,74 @@
   margin: 0;
 }
 
-// Blog-Native ZLab Vector SVG Figures (inherits Newsreader, Plus Jakarta Sans & Light/Dark tokens)
-.post-prose .ed-svg-card {
-  --zfig-head-teal: #1B4D44;
-  --zfig-head-cobalt: #1E4E8C;
-  --zfig-head-carmine: #9A1B38;
-  --zfig-head-slate: #4B4842;
-  --zfig-head-text: #FAF8F5;
-  --zfig-bar-before: #706B62;
+// Blog-Native B1 Editorial Rule Plates (Borderless on warm paper, 1:1 750px CSS scale, Light/Dark tokens)
+.post-prose .ed-plate {
+  --zfig-bar-before: #757067;
   --zfig-bar-teal: #1B4D44;
   --zfig-bar-cobalt: #1E4E8C;
-  --zfig-bar-brass: #B87918;
+  --zfig-bar-brass: #B07314;
   --zfig-bar-carmine: #9A1B38;
   --zfig-dark-box: #171715;
-  --zfig-dark-border: #2A2926;
+  --zfig-dark-border: #171715;
   --zfig-dark-text: #FAF8F5;
+  --zfig-dark-sub: rgba(250, 248, 245, 0.78);
 
-  padding: 1.3rem 1.4rem;
+  background: transparent;
+  border-top: 2px solid var(--ink-primary);
+  border-bottom: 1px solid var(--rule-strong);
+  padding: 0.95rem 0 1.2rem;
+}
 
-  @include mobile {
-    padding: 0.95rem 0.85rem;
+[data-theme="dark"] .post-prose .ed-plate {
+  --zfig-bar-before: #928C82;
+  --zfig-bar-teal: #6BC2B2;
+  --zfig-bar-cobalt: #7AB0F5;
+  --zfig-bar-brass: #E5B44B;
+  --zfig-bar-carmine: #E26D89;
+  --zfig-dark-box: #24221F;
+  --zfig-dark-border: #524E46;
+  --zfig-dark-text: #EFECE6;
+  --zfig-dark-sub: rgba(239, 236, 230, 0.76);
+}
+
+.post-prose .ed-plate__head {
+  margin-bottom: 1.15rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--rule-light);
+}
+
+.post-prose .ed-plate__title {
+  font-family: var(--font-serif);
+  font-size: 1.32rem;
+  font-weight: 500;
+  line-height: 1.24;
+  color: var(--ink-primary);
+  margin: 0;
+
+  sup {
+    font-size: 0.66em;
+    vertical-align: super;
+    line-height: 0;
+  }
+
+  code:not(pre code) {
+    font-size: 0.84em;
   }
 }
 
-[data-theme="dark"] .post-prose .ed-svg-card {
-  --zfig-head-teal: #1A4A42;
-  --zfig-head-cobalt: #1C447A;
-  --zfig-head-carmine: #831B35;
-  --zfig-head-slate: #383530;
-  --zfig-head-text: #FAF8F5;
-  --zfig-bar-before: #8A8479;
-  --zfig-bar-teal: #5CB3A3;
-  --zfig-bar-cobalt: #72A8EC;
-  --zfig-bar-brass: #E5B44B;
-  --zfig-bar-carmine: #E26D89;
-  --zfig-dark-box: #11110F;
-  --zfig-dark-border: #46423A;
-  --zfig-dark-text: #EFECE6;
+.post-prose .ed-plate__sub {
+  font-size: 0.84rem;
+  line-height: 1.48;
+  color: var(--ink-muted);
+  margin: 0.28rem 0 0;
 }
 
-.post-prose .ed-svg-card__head {
-  margin-bottom: 0.9rem;
-  padding-bottom: 0.7rem;
+.post-prose .ed-figure--plate figcaption.ed-caption {
+  sup {
+    font-size: 0.72em;
+    vertical-align: super;
+    line-height: 0;
+  }
 }
 
 .post-prose .ed-svg-stage {
@@ -999,6 +1025,10 @@
 
     .zfig-bg {
       fill: transparent;
+    }
+
+    .zfig-mask {
+      fill: var(--bg-canvas);
     }
 
     .zfig-serif {
@@ -1026,6 +1056,11 @@
       fill: var(--ink-primary);
     }
 
+    .zfig-mono-sec {
+      font-family: var(--font-mono);
+      fill: var(--ink-secondary);
+    }
+
     .zfig-mono-muted {
       font-family: var(--font-mono);
       fill: var(--ink-muted);
@@ -1036,87 +1071,113 @@
     .zfig-ink-brass { fill: var(--brass); }
     .zfig-ink-carmine { fill: var(--accent); }
     .zfig-ink-slate { fill: var(--ink-muted); }
-    .zfig-ink-inv { fill: var(--zfig-head-text); }
 
     .zfig-axis {
       stroke: var(--ink-primary);
-      stroke-width: 1.1;
+      stroke-width: 1.15;
       fill: none;
     }
 
     .zfig-grid {
-      stroke: var(--rule-strong);
-      stroke-width: 0.85;
-      stroke-dasharray: 3 3;
+      stroke: var(--rule-light);
+      stroke-width: 1;
+      stroke-dasharray: 2.5 3;
     }
+
+    .zfig-grid-top {
+      stroke: var(--rule-strong);
+      stroke-width: 0.9;
+      stroke-dasharray: 2.5 3;
+    }
+
+    .zfig-rule {
+      stroke: var(--rule-light);
+      stroke-width: 1;
+    }
+
+    .zfig-rule-mid {
+      stroke: var(--rule-strong);
+      stroke-width: 1;
+    }
+
+    .zfig-rule-strong {
+      stroke: var(--ink-primary);
+      stroke-width: 1.25;
+    }
+
+    .zfig-rule-teal { stroke: var(--verified); stroke-width: 2; }
+    .zfig-rule-brass { stroke: var(--brass-bright); stroke-width: 2; }
+    .zfig-rule-carmine { stroke: var(--accent); stroke-width: 2; }
+    .zfig-rule-ink { stroke: var(--ink-primary); stroke-width: 2; }
 
     .zfig-arrow {
       stroke: var(--ink-primary);
-      stroke-width: 1.2;
+      stroke-width: 1.3;
       fill: none;
+      stroke-linecap: square;
     }
 
     .zfig-head {
       fill: var(--ink-primary);
     }
 
-    .zfig-node {
-      fill: var(--bg-surface);
+    .zfig-arrow-muted {
+      stroke: var(--ink-muted);
+      stroke-width: 1.15;
+      fill: none;
+    }
+
+    .zfig-head-muted {
+      fill: var(--ink-muted);
+    }
+
+    .zfig-gap-arrow {
+      stroke: var(--accent);
+      stroke-width: 1.35;
+      fill: none;
+    }
+
+    .zfig-gap-head {
+      fill: var(--accent);
+    }
+
+    .zfig-teal-arrow {
+      stroke: var(--verified);
+      stroke-width: 1.35;
+      fill: none;
+    }
+
+    .zfig-teal-head {
+      fill: var(--verified);
+    }
+
+    .zfig-node-paper {
+      fill: var(--bg-canvas);
       stroke: var(--ink-primary);
       stroke-width: 1.15;
     }
 
-    .zfig-box-subtle {
+    .zfig-node-subtle {
       fill: var(--bg-subtle);
       stroke: var(--rule-strong);
-      stroke-width: 1.05;
+      stroke-width: 1;
     }
 
-    .zfig-box-teal {
-      fill: var(--verified-wash);
-      stroke: var(--verified-border);
-      stroke-width: 1.1;
-    }
+    .zfig-wash-subtle { fill: var(--bg-subtle); }
+    .zfig-wash-teal { fill: var(--verified-wash); }
+    .zfig-wash-carmine { fill: var(--accent-wash); }
+    .zfig-wash-brass { fill: var(--brass-wash); }
 
-    .zfig-box-cobalt {
-      fill: var(--cobalt-wash);
-      stroke: var(--cobalt-border);
-      stroke-width: 1.1;
-    }
-
-    .zfig-box-brass {
-      fill: var(--brass-wash);
-      stroke: var(--brass-border);
-      stroke-width: 1.1;
-    }
-
-    .zfig-box-carmine {
-      fill: var(--accent-wash);
-      stroke: var(--accent-border);
-      stroke-width: 1.1;
-    }
-
-    .zfig-cell-subtle { fill: var(--bg-subtle); }
-    .zfig-cell-teal { fill: var(--verified-wash); }
-    .zfig-cell-cobalt { fill: var(--cobalt-wash); }
-    .zfig-cell-brass { fill: var(--brass-wash); }
-    .zfig-cell-carmine { fill: var(--accent-wash); }
-
-    .zfig-hd-teal { fill: var(--zfig-head-teal); stroke: var(--ink-primary); stroke-width: 1.05; }
-    .zfig-hd-cobalt { fill: var(--zfig-head-cobalt); stroke: var(--ink-primary); stroke-width: 1.05; }
-    .zfig-hd-carmine { fill: var(--zfig-head-carmine); stroke: var(--ink-primary); stroke-width: 1.05; }
-    .zfig-hd-slate { fill: var(--zfig-head-slate); stroke: var(--ink-primary); stroke-width: 1.05; }
-
-    .zfig-bar-before { fill: var(--zfig-bar-before); stroke: var(--ink-primary); stroke-width: 0.85; }
-    .zfig-bar-teal { fill: var(--zfig-bar-teal); stroke: var(--ink-primary); stroke-width: 0.85; }
-    .zfig-bar-cobalt { fill: var(--zfig-bar-cobalt); stroke: var(--ink-primary); stroke-width: 0.85; }
-    .zfig-bar-brass { fill: var(--zfig-bar-brass); stroke: var(--ink-primary); stroke-width: 0.85; }
-    .zfig-bar-carmine { fill: var(--zfig-bar-carmine); stroke: var(--ink-primary); stroke-width: 0.85; }
+    .zfig-bar-before { fill: var(--zfig-bar-before); }
+    .zfig-bar-teal { fill: var(--zfig-bar-teal); }
+    .zfig-bar-cobalt { fill: var(--zfig-bar-cobalt); }
+    .zfig-bar-brass { fill: var(--zfig-bar-brass); }
+    .zfig-bar-carmine { fill: var(--zfig-bar-carmine); }
 
     .zfig-dark-box {
       fill: var(--zfig-dark-box);
       stroke: var(--zfig-dark-border);
-      stroke-width: 1.15;
+      stroke-width: 1;
     }
 
     .zfig-dark-txt {
@@ -1124,15 +1185,19 @@
       fill: var(--zfig-dark-text);
     }
 
+    .zfig-dark-sub {
+      font-family: var(--font-sans);
+      fill: var(--zfig-dark-sub);
+    }
+
     .zfig-dark-mono {
       font-family: var(--font-mono);
       fill: var(--zfig-dark-text);
     }
 
-    .zfig-pill-bg {
-      fill: var(--bg-surface);
-      stroke: var(--ink-primary);
-      stroke-width: 0.9;
+    .zfig-dark-mono-sub {
+      font-family: var(--font-mono);
+      fill: var(--zfig-dark-sub);
     }
 
     .zfig-stroke-teal { stroke: var(--zfig-bar-teal); fill: none; }

@@ -1,80 +1,122 @@
-<svg class="zfig-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 282" width="960" height="282" role="img" aria-label="Keras Kinetic five-stage local-to-TPU execution pipeline. Two-lane architecture diagram showing how a single @kinetic.run decorator ships a Python fine-tuning function from a local machine to a Google Cloud GKE TPU v5 Lite pod via pickle serialization, cached Cloud Build container resolution, GCS staging, live log streaming, and automatic cleanup.">
+<svg class="zfig-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 265" width="750" height="265" role="img" aria-label="Two-lane Keras Kinetic execution pipeline connecting a local machine to Google Cloud (GCS, Cloud Build, and GKE TPU v5 Lite) across five stages: preflight packaging, cached container resolution (<30 s), Kubernetes job autoscaling, 47.9-second Gemma 3 1B SFT on TPU, and pickled result cleanup.">
   <style>
-    .zfig-svg .zfig-bg { fill: #FAF8F5; }
-    .zfig-svg .zfig-sans { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #141413; }
-    .zfig-svg .zfig-sans-sec { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #373530; }
-    .zfig-svg .zfig-sans-muted { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #5F5B53; }
-    .zfig-svg .zfig-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #141413; }
-    .zfig-svg .zfig-cell-subtle { fill: #F2EFE9; }
-    .zfig-svg .zfig-cell-teal { fill: #EAF2F0; }
-    .zfig-svg .zfig-node { fill: #FFFFFF; stroke: #141413; stroke-width: 1.1; }
-    .zfig-svg .zfig-dark-box { fill: #171715; stroke: #2A2926; stroke-width: 1.15; }
-    .zfig-svg .zfig-dark-txt { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #FAF8F5; }
-    .zfig-svg .zfig-arrow { stroke: #141413; stroke-width: 1.2; fill: none; }
-    .zfig-svg .zfig-head { fill: #141413; }
+    :where(.zfig-svg) .zfig-bg { fill: #FAF8F5; }
+    :where(.zfig-svg) .zfig-mask { fill: #FAF8F5; }
+    :where(.zfig-svg) .zfig-serif { font-family: "Newsreader", Georgia, serif; fill: #141413; }
+    :where(.zfig-svg) .zfig-sans { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #141413; }
+    :where(.zfig-svg) .zfig-sans-sec { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #373530; }
+    :where(.zfig-svg) .zfig-sans-muted { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #5F5B53; }
+    :where(.zfig-svg) .zfig-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #141413; }
+    :where(.zfig-svg) .zfig-mono-sec { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #373530; }
+    :where(.zfig-svg) .zfig-mono-muted { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #5F5B53; }
+    :where(.zfig-svg) .zfig-ink-teal { fill: #1B4D44; }
+    :where(.zfig-svg) .zfig-ink-cobalt { fill: #1E4E8C; }
+    :where(.zfig-svg) .zfig-ink-brass { fill: #8F5706; }
+    :where(.zfig-svg) .zfig-ink-carmine { fill: #9A1B38; }
+    :where(.zfig-svg) .zfig-ink-slate { fill: #5F5B53; }
+    :where(.zfig-svg) .zfig-axis { stroke: #141413; stroke-width: 1.15; fill: none; }
+    :where(.zfig-svg) .zfig-grid { stroke: #E4DFD5; stroke-width: 1; stroke-dasharray: 2.5 3; }
+    :where(.zfig-svg) .zfig-grid-top { stroke: #CCC5B8; stroke-width: 0.9; stroke-dasharray: 2.5 3; }
+    :where(.zfig-svg) .zfig-rule { stroke: #E4DFD5; stroke-width: 1; }
+    :where(.zfig-svg) .zfig-rule-mid { stroke: #CCC5B8; stroke-width: 1; }
+    :where(.zfig-svg) .zfig-rule-strong { stroke: #141413; stroke-width: 1.25; }
+    :where(.zfig-svg) .zfig-rule-teal { stroke: #1B4D44; stroke-width: 2; }
+    :where(.zfig-svg) .zfig-rule-brass { stroke: #D99B26; stroke-width: 2; }
+    :where(.zfig-svg) .zfig-rule-carmine { stroke: #9A1B38; stroke-width: 2; }
+    :where(.zfig-svg) .zfig-rule-ink { stroke: #141413; stroke-width: 2; }
+    :where(.zfig-svg) .zfig-arrow { stroke: #141413; stroke-width: 1.3; fill: none; stroke-linecap: square; }
+    :where(.zfig-svg) .zfig-head { fill: #141413; }
+    :where(.zfig-svg) .zfig-arrow-muted { stroke: #5F5B53; stroke-width: 1.15; fill: none; }
+    :where(.zfig-svg) .zfig-head-muted { fill: #5F5B53; }
+    :where(.zfig-svg) .zfig-gap-arrow { stroke: #9A1B38; stroke-width: 1.35; fill: none; }
+    :where(.zfig-svg) .zfig-gap-head { fill: #9A1B38; }
+    :where(.zfig-svg) .zfig-teal-arrow { stroke: #1B4D44; stroke-width: 1.35; fill: none; }
+    :where(.zfig-svg) .zfig-teal-head { fill: #1B4D44; }
+    :where(.zfig-svg) .zfig-node-paper { fill: #FAF8F5; stroke: #141413; stroke-width: 1.15; }
+    :where(.zfig-svg) .zfig-node-subtle { fill: #F2EFE9; stroke: #CCC5B8; stroke-width: 1; }
+    :where(.zfig-svg) .zfig-wash-subtle { fill: #F2EFE9; }
+    :where(.zfig-svg) .zfig-wash-teal { fill: #EAF2F0; }
+    :where(.zfig-svg) .zfig-wash-carmine { fill: #F7ECEF; }
+    :where(.zfig-svg) .zfig-wash-brass { fill: #FBF4E4; }
+    :where(.zfig-svg) .zfig-bar-before { fill: #757067; }
+    :where(.zfig-svg) .zfig-bar-teal { fill: #1B4D44; }
+    :where(.zfig-svg) .zfig-bar-cobalt { fill: #1E4E8C; }
+    :where(.zfig-svg) .zfig-bar-brass { fill: #B07314; }
+    :where(.zfig-svg) .zfig-bar-carmine { fill: #9A1B38; }
+    :where(.zfig-svg) .zfig-dark-box { fill: #171715; stroke: #171715; stroke-width: 1; }
+    :where(.zfig-svg) .zfig-dark-txt { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #FAF8F5; }
+    :where(.zfig-svg) .zfig-dark-sub { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: rgba(250, 248, 245, 0.78); }
+    :where(.zfig-svg) .zfig-dark-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #FAF8F5; }
+    :where(.zfig-svg) .zfig-dark-mono-sub { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: rgba(250, 248, 245, 0.78); }
+    :where(.zfig-svg) .zfig-stroke-teal { stroke: #1B4D44; fill: none; }
+    :where(.zfig-svg) .zfig-stroke-cobalt { stroke: #1E4E8C; fill: none; }
+    :where(.zfig-svg) .zfig-stroke-brass { stroke: #B07314; fill: none; }
+    :where(.zfig-svg) .zfig-stroke-carmine { stroke: #9A1B38; fill: none; }
+    :where(.zfig-svg) .zfig-stroke-slate { stroke: #757067; fill: none; }
+    :where(.zfig-svg) .zfig-stroke-ink { stroke: #141413; fill: none; }
+    :where(.zfig-svg) .zfig-dot-teal { fill: #1B4D44; }
+    :where(.zfig-svg) .zfig-dot-cobalt { fill: #1E4E8C; }
+    :where(.zfig-svg) .zfig-dot-brass { fill: #B07314; }
+    :where(.zfig-svg) .zfig-dot-carmine { fill: #9A1B38; }
+    :where(.zfig-svg) .zfig-dot-slate { fill: #757067; }
   </style>
 
-  <rect class="zfig-bg" width="960" height="282" />
+  <rect class="zfig-bg" width="750" height="265" />
+  <!-- Top lane: Local machine -->
+  <text x="1" y="14" class="zfig-sans-muted" font-size="11.5" font-weight="600">Local machine</text>
 
-  <!-- Lane backgrounds -->
-  <rect x="20" y="18" width="920" height="106" class="zfig-cell-subtle" />
-  <text x="34" y="38" class="zfig-sans" font-size="12" font-weight="700">Local machine</text>
+  <rect x="1" y="24" width="218" height="82" rx="2" class="zfig-node-paper" />
+  <text x="13" y="45" class="zfig-sans" font-size="12" font-weight="700">1. Preflight &amp; package</text>
+  <text x="13" y="64" class="zfig-mono zfig-ink-teal" font-size="10.2" font-weight="600">payload.pkl + context.zip</text>
+  <text x="13" y="83" class="zfig-sans-sec" font-size="11.2">Serializes fn + 30-pair data (~4 KB)</text>
 
-  <rect x="20" y="156" width="920" height="110" class="zfig-cell-teal" />
-  <text x="154" y="176" class="zfig-sans" font-size="12" font-weight="700">Google Cloud (GCS + Cloud Build + GKE TPU v5 Lite)</text>
+  <rect x="266" y="24" width="218" height="82" rx="2" class="zfig-node-subtle" />
+  <text x="278" y="45" class="zfig-sans" font-size="12" font-weight="700">Live stdout / stderr</text>
+  <text x="278" y="64" class="zfig-sans-muted" font-size="11">Real-time log stream</text>
+  <text x="278" y="83" class="zfig-sans-sec" font-size="11.2">Tails progress &amp; remote tracebacks</text>
 
-  <!-- Stage 1 (Local) -->
-  <rect x="34" y="48" width="212" height="62" class="zfig-node" />
-  <text x="140" y="68" class="zfig-sans" font-size="12" font-weight="700" text-anchor="middle">1. Preflight &amp; package</text>
-  <text x="140" y="85" class="zfig-mono" font-size="10.5" text-anchor="middle">payload.pkl + context.zip</text>
-  <text x="140" y="101" class="zfig-sans-sec" font-size="10.8" text-anchor="middle">Serializes fn + 30-pair dataset (~4 KB)</text>
+  <rect x="530" y="24" width="219" height="82" rx="2" class="zfig-node-paper" />
+  <text x="542" y="45" class="zfig-sans" font-size="12" font-weight="700">5. Return dict &amp; cleanup</text>
+  <text x="542" y="64" class="zfig-mono zfig-ink-teal" font-size="10.2" font-weight="600">result.pkl</text>
+  <text x="542" y="83" class="zfig-sans-sec" font-size="11.2">Unpickles output; deletes Job + GCS</text>
 
-  <line x1="140" y1="110" x2="140" y2="178" class="zfig-arrow" />
-  <polygon points="140,185 136.5,177 143.5,177" class="zfig-head" />
-  <text x="206" y="146" class="zfig-sans-muted" font-size="11" text-anchor="middle">Upload via GCS</text>
+  <!-- Clean horizontal Cloud Boundary Rule (zero line-on-text collision!) -->
+  <line x1="0" y1="136" x2="750" y2="136" class="zfig-grid-top" />
+  <text x="1" y="159" class="zfig-sans-muted" font-size="11.5" font-weight="600">Google Cloud</text>
+  <text x="122" y="159" class="zfig-sans-muted" font-size="10.8">GCS · Cloud Build · GKE TPU v5 Lite</text>
 
-  <!-- Stage 2 (Cloud) -->
-  <rect x="34" y="185" width="212" height="66" class="zfig-node" />
-  <text x="140" y="205" class="zfig-sans" font-size="12" font-weight="700" text-anchor="middle">2. Cached container</text>
-  <text x="140" y="222" class="zfig-mono" font-size="10.5" text-anchor="middle">base:tpu-64ec09b4f5ed</text>
-  <text x="140" y="239" class="zfig-sans-sec" font-size="10.8" text-anchor="middle">Hash match skips ~5 min build (&lt;30 s)</text>
+  <!-- Vertical bridges across local <-> cloud boundary -->
+  <line x1="110" y1="106" x2="110" y2="167" class="zfig-arrow" />
+  <polygon points="110,174 106.5,166 113.5,166" class="zfig-head" />
+  <text x="118" y="126" class="zfig-sans-muted" font-size="10.5">Upload via GCS</text>
 
-  <line x1="246" y1="218" x2="274" y2="218" class="zfig-arrow" />
-  <polygon points="281,218 273,214.5 273,221.5" class="zfig-head" />
+  <path d="M 600,175 L 600,152 L 375,152 L 375,113" class="zfig-arrow-muted" stroke-dasharray="4 3" />
+  <polygon points="375,106 371.5,114 378.5,114" class="zfig-head-muted" />
+  <text x="383" y="126" class="zfig-sans-muted" font-size="10.5">Live log stream</text>
 
-  <!-- Stage 3 (Cloud) -->
-  <rect x="281" y="185" width="206" height="66" class="zfig-node" />
-  <text x="384" y="205" class="zfig-sans" font-size="12" font-weight="700" text-anchor="middle">3. K8s Job &amp; autoscale</text>
-  <text x="384" y="222" class="zfig-mono" font-size="10.5" text-anchor="middle">v5litepod-1 (1x1)</text>
-  <text x="384" y="239" class="zfig-sans-sec" font-size="10.8" text-anchor="middle">Injects env vars; provisions TPU</text>
+  <line x1="668" y1="175" x2="668" y2="113" class="zfig-arrow" />
+  <polygon points="668,106 664.5,114 671.5,114" class="zfig-head" />
+  <text x="676" y="126" class="zfig-mono-muted" font-size="10.2">result.pkl</text>
 
-  <line x1="487" y1="218" x2="515" y2="218" class="zfig-arrow" />
-  <polygon points="522,218 514,214.5 514,221.5" class="zfig-head" />
+  <!-- Bottom lane: Google Cloud -->
+  <rect x="1" y="175" width="218" height="86" rx="2" class="zfig-node-subtle" />
+  <text x="13" y="196" class="zfig-sans" font-size="12" font-weight="700">2. Cached container</text>
+  <text x="13" y="215" class="zfig-mono" font-size="10.1">base:tpu-64ec09b4f5ed</text>
+  <text x="13" y="235" class="zfig-sans-sec" font-size="11.2">Hash match skips ~5 min (&lt;30 s)</text>
 
-  <!-- Stage 4 (Cloud: Obsidian compute highlight) -->
-  <rect x="522" y="185" width="246" height="66" class="zfig-dark-box" />
-  <text x="645" y="205" class="zfig-dark-txt" font-size="12" font-weight="700" text-anchor="middle">4. Gemma 3 1B SFT on TPU</text>
-  <text x="645" y="222" class="zfig-dark-txt" font-size="11" text-anchor="middle">1.86 GB weights at 119 MB/s</text>
-  <text x="645" y="239" class="zfig-dark-txt" font-size="11" text-anchor="middle">30 steps · 104 ms/step · 47.9 s total</text>
+  <line x1="219" y1="218" x2="258" y2="218" class="zfig-arrow" />
+  <polygon points="266,218 257,214.2 257,221.8" class="zfig-head" />
 
-  <line x1="600" y1="185" x2="600" y2="117" class="zfig-arrow" />
-  <polygon points="600,110 596.5,118 603.5,118" class="zfig-head" />
-  <text x="530" y="146" class="zfig-sans-muted" font-size="11" text-anchor="middle">Live stdout / stderr</text>
+  <rect x="266" y="175" width="218" height="86" rx="2" class="zfig-node-subtle" />
+  <text x="278" y="196" class="zfig-sans" font-size="12" font-weight="700">3. K8s Job &amp; autoscale</text>
+  <text x="278" y="215" class="zfig-mono" font-size="10.2">v5litepod-1 (1×1)</text>
+  <text x="278" y="235" class="zfig-sans-sec" font-size="11.2">Injects env vars; provisions TPU</text>
 
-  <!-- Local Live Logs -->
-  <rect x="444" y="48" width="222" height="62" class="zfig-node" />
-  <text x="555" y="68" class="zfig-sans" font-size="12" font-weight="700" text-anchor="middle">Real-time log stream</text>
-  <text x="555" y="85" class="zfig-sans-sec" font-size="10.8" text-anchor="middle">Tails progress bars &amp; remote</text>
-  <text x="555" y="101" class="zfig-sans-sec" font-size="10.8" text-anchor="middle">tracebacks directly in terminal</text>
+  <line x1="484" y1="218" x2="522" y2="218" class="zfig-arrow" />
+  <polygon points="530,218 521,214.2 521,221.8" class="zfig-head" />
 
-  <line x1="768" y1="218" x2="824" y2="218" class="zfig-arrow" />
-  <line x1="824" y1="218" x2="824" y2="117" class="zfig-arrow" />
-  <polygon points="824,110 820.5,118 827.5,118" class="zfig-head" />
-  <text x="875" y="146" class="zfig-mono" font-size="10.5" text-anchor="middle">result.pkl</text>
-
-  <!-- Stage 5 (Local) -->
-  <rect x="706" y="48" width="220" height="62" class="zfig-node" />
-  <text x="816" y="68" class="zfig-sans" font-size="12" font-weight="700" text-anchor="middle">5. Return dict &amp; cleanup</text>
-  <text x="816" y="85" class="zfig-sans-sec" font-size="10.8" text-anchor="middle">Unpickles Python return object;</text>
-  <text x="816" y="101" class="zfig-sans-sec" font-size="10.8" text-anchor="middle">deletes K8s Job &amp; 3 GCS artifacts</text>
+  <rect x="530" y="175" width="219" height="86" rx="2" class="zfig-dark-box" />
+  <text x="542" y="196" class="zfig-dark-txt" font-size="12" font-weight="700">4. Gemma 3 1B SFT on TPU</text>
+  <text x="542" y="215" class="zfig-dark-mono-sub" font-size="10.2">1.86 GB weights @ 119 MB/s</text>
+  <text x="542" y="236" class="zfig-dark-mono" font-size="10.1" font-weight="700">30 steps · 104 ms/step · 47.9 s</text>
 </svg>

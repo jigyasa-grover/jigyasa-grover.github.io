@@ -68,7 +68,7 @@ def finetune(sft_data, test_prompts):
 
 <p>When you call a <code>@kinetic.run()</code> decorated function, Kinetic orchestrates a five-stage local-to-cloud execution loop:</p>
 
-{% include figure-svg.html file="kinetic-pipeline-architecture.svg" alt="Two-lane Keras Kinetic execution pipeline connecting a local machine to Google Cloud (GCS, Cloud Build, and GKE TPU v5 Lite) across five stages: preflight packaging, cached container resolution, Kubernetes job autoscaling, 47.9-second Gemma 3 1B SFT on TPU, and pickled result cleanup" caption="Five-stage Keras Kinetic lifecycle on Cloud TPU v5 Lite: hash-cached container builds drop iteration overhead from ~5 min to &lt;30 s, while Gemma 3 1B trains 30 steps in 47.9 s (104 ms/step) and returns a pickled Python dict." %}
+{% include figure-svg.html file="kinetic-pipeline-architecture.svg" title="Five-Stage Keras Kinetic Lifecycle on Cloud TPU v5 Lite" alt="Two-lane Keras Kinetic execution pipeline connecting a local machine to Google Cloud (GCS, Cloud Build, and GKE TPU v5 Lite) across five stages: preflight packaging, cached container resolution, Kubernetes job autoscaling, 47.9-second Gemma 3 1B SFT on TPU, and pickled result cleanup" caption="Five-stage Keras Kinetic lifecycle on Cloud TPU v5 Lite: hash-cached container builds drop iteration overhead from ~5 min to &lt;30 s, while Gemma 3 1B trains 30 steps in 47.9 s (104 ms/step) and returns a pickled Python dict." %}
 
 <p>Here is the annotated output from our actual run across all five stages:</p>
 <pre class="wp-block-code has-small-font-size"><code>Loaded 30 SFT pairs from data.jsonl

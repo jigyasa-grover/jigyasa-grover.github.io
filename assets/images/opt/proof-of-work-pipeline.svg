@@ -1,82 +1,123 @@
-<svg class="zfig-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 288" width="960" height="288" role="img" aria-label="Proof of Work decomposed five-pass evaluation pipeline. Architecture diagram showing a screen recording processed by four specialized agentic video passes: Timeline (25%), Debugging (25%), Resource Usage (20%), and Code Iteration (15%)—whose structured outputs (5,359 characters) feed Pass 5 Final Scorecard synthesis (15%) to produce a calibrated 9.3/10 Verified Original Process scorecard.">
+<svg class="zfig-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 294" width="750" height="294" role="img" aria-label="Decomposed five-pass Proof of Work evaluation pipeline: Passes 1 to 4 analyze timeline (10/10), debugging (9/10), resources (10/10), and code iteration (8/10), chaining 5,359 characters of evidence into Pass 5 to output a 9.3/10 Verified original process scorecard in 50.9K total tokens.">
   <style>
-    .zfig-svg .zfig-bg { fill: #FAF8F5; }
-    .zfig-svg .zfig-sans { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #141413; }
-    .zfig-svg .zfig-sans-sec { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #373530; }
-    .zfig-svg .zfig-sans-muted { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #5F5B53; }
-    .zfig-svg .zfig-ink-teal { fill: #1B4D44; }
-    .zfig-svg .zfig-ink-cobalt { fill: #1E4E8C; }
-    .zfig-svg .zfig-ink-brass { fill: #8F5706; }
-    .zfig-svg .zfig-box-subtle { fill: #F2EFE9; stroke: #141413; stroke-width: 1.15; }
-    .zfig-svg .zfig-box-teal { fill: #EAF2F0; stroke: #B2D5CE; stroke-width: 1.1; }
-    .zfig-svg .zfig-box-cobalt { fill: #EEF4FC; stroke: #BDD2EE; stroke-width: 1.1; }
-    .zfig-svg .zfig-box-brass { fill: #FBF4E4; stroke: #E5CD96; stroke-width: 1.1; }
-    .zfig-svg .zfig-dark-box { fill: #171715; stroke: #2A2926; stroke-width: 1.15; }
-    .zfig-svg .zfig-dark-txt { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #FAF8F5; }
-    .zfig-svg .zfig-arrow { stroke: #141413; stroke-width: 1.2; fill: none; }
-    .zfig-svg .zfig-head { fill: #141413; }
+    :where(.zfig-svg) .zfig-bg { fill: #FAF8F5; }
+    :where(.zfig-svg) .zfig-mask { fill: #FAF8F5; }
+    :where(.zfig-svg) .zfig-serif { font-family: "Newsreader", Georgia, serif; fill: #141413; }
+    :where(.zfig-svg) .zfig-sans { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #141413; }
+    :where(.zfig-svg) .zfig-sans-sec { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #373530; }
+    :where(.zfig-svg) .zfig-sans-muted { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #5F5B53; }
+    :where(.zfig-svg) .zfig-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #141413; }
+    :where(.zfig-svg) .zfig-mono-sec { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #373530; }
+    :where(.zfig-svg) .zfig-mono-muted { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #5F5B53; }
+    :where(.zfig-svg) .zfig-ink-teal { fill: #1B4D44; }
+    :where(.zfig-svg) .zfig-ink-cobalt { fill: #1E4E8C; }
+    :where(.zfig-svg) .zfig-ink-brass { fill: #8F5706; }
+    :where(.zfig-svg) .zfig-ink-carmine { fill: #9A1B38; }
+    :where(.zfig-svg) .zfig-ink-slate { fill: #5F5B53; }
+    :where(.zfig-svg) .zfig-axis { stroke: #141413; stroke-width: 1.15; fill: none; }
+    :where(.zfig-svg) .zfig-grid { stroke: #E4DFD5; stroke-width: 1; stroke-dasharray: 2.5 3; }
+    :where(.zfig-svg) .zfig-grid-top { stroke: #CCC5B8; stroke-width: 0.9; stroke-dasharray: 2.5 3; }
+    :where(.zfig-svg) .zfig-rule { stroke: #E4DFD5; stroke-width: 1; }
+    :where(.zfig-svg) .zfig-rule-mid { stroke: #CCC5B8; stroke-width: 1; }
+    :where(.zfig-svg) .zfig-rule-strong { stroke: #141413; stroke-width: 1.25; }
+    :where(.zfig-svg) .zfig-rule-teal { stroke: #1B4D44; stroke-width: 2; }
+    :where(.zfig-svg) .zfig-rule-brass { stroke: #D99B26; stroke-width: 2; }
+    :where(.zfig-svg) .zfig-rule-carmine { stroke: #9A1B38; stroke-width: 2; }
+    :where(.zfig-svg) .zfig-rule-ink { stroke: #141413; stroke-width: 2; }
+    :where(.zfig-svg) .zfig-arrow { stroke: #141413; stroke-width: 1.3; fill: none; stroke-linecap: square; }
+    :where(.zfig-svg) .zfig-head { fill: #141413; }
+    :where(.zfig-svg) .zfig-arrow-muted { stroke: #5F5B53; stroke-width: 1.15; fill: none; }
+    :where(.zfig-svg) .zfig-head-muted { fill: #5F5B53; }
+    :where(.zfig-svg) .zfig-gap-arrow { stroke: #9A1B38; stroke-width: 1.35; fill: none; }
+    :where(.zfig-svg) .zfig-gap-head { fill: #9A1B38; }
+    :where(.zfig-svg) .zfig-teal-arrow { stroke: #1B4D44; stroke-width: 1.35; fill: none; }
+    :where(.zfig-svg) .zfig-teal-head { fill: #1B4D44; }
+    :where(.zfig-svg) .zfig-node-paper { fill: #FAF8F5; stroke: #141413; stroke-width: 1.15; }
+    :where(.zfig-svg) .zfig-node-subtle { fill: #F2EFE9; stroke: #CCC5B8; stroke-width: 1; }
+    :where(.zfig-svg) .zfig-wash-subtle { fill: #F2EFE9; }
+    :where(.zfig-svg) .zfig-wash-teal { fill: #EAF2F0; }
+    :where(.zfig-svg) .zfig-wash-carmine { fill: #F7ECEF; }
+    :where(.zfig-svg) .zfig-wash-brass { fill: #FBF4E4; }
+    :where(.zfig-svg) .zfig-bar-before { fill: #757067; }
+    :where(.zfig-svg) .zfig-bar-teal { fill: #1B4D44; }
+    :where(.zfig-svg) .zfig-bar-cobalt { fill: #1E4E8C; }
+    :where(.zfig-svg) .zfig-bar-brass { fill: #B07314; }
+    :where(.zfig-svg) .zfig-bar-carmine { fill: #9A1B38; }
+    :where(.zfig-svg) .zfig-dark-box { fill: #171715; stroke: #171715; stroke-width: 1; }
+    :where(.zfig-svg) .zfig-dark-txt { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #FAF8F5; }
+    :where(.zfig-svg) .zfig-dark-sub { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: rgba(250, 248, 245, 0.78); }
+    :where(.zfig-svg) .zfig-dark-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #FAF8F5; }
+    :where(.zfig-svg) .zfig-dark-mono-sub { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: rgba(250, 248, 245, 0.78); }
+    :where(.zfig-svg) .zfig-stroke-teal { stroke: #1B4D44; fill: none; }
+    :where(.zfig-svg) .zfig-stroke-cobalt { stroke: #1E4E8C; fill: none; }
+    :where(.zfig-svg) .zfig-stroke-brass { stroke: #B07314; fill: none; }
+    :where(.zfig-svg) .zfig-stroke-carmine { stroke: #9A1B38; fill: none; }
+    :where(.zfig-svg) .zfig-stroke-slate { stroke: #757067; fill: none; }
+    :where(.zfig-svg) .zfig-stroke-ink { stroke: #141413; fill: none; }
+    :where(.zfig-svg) .zfig-dot-teal { fill: #1B4D44; }
+    :where(.zfig-svg) .zfig-dot-cobalt { fill: #1E4E8C; }
+    :where(.zfig-svg) .zfig-dot-brass { fill: #B07314; }
+    :where(.zfig-svg) .zfig-dot-carmine { fill: #9A1B38; }
+    :where(.zfig-svg) .zfig-dot-slate { fill: #757067; }
   </style>
 
-  <rect class="zfig-bg" width="960" height="288" />
-
-  <!-- Top Input -->
-  <rect x="282" y="14" width="396" height="44" class="zfig-box-subtle" />
-  <text x="480" y="34" class="zfig-sans" font-size="12.5" font-weight="700" text-anchor="middle">Screen recording stream (local file or YouTube URI)</text>
-  <text x="480" y="51" class="zfig-sans-sec" font-size="11" text-anchor="middle">Passed by reference with media_processing="AGENTIC"</text>
-
-  <!-- Fan-out -->
-  <line x1="480" y1="58" x2="480" y2="74" class="zfig-arrow" />
-  <line x1="128" y1="74" x2="832" y2="74" class="zfig-arrow" />
-
-  <line x1="128" y1="74" x2="128" y2="88" class="zfig-arrow" />
-  <polygon points="128,95 124.5,87 131.5,87" class="zfig-head" />
-  <line x1="362" y1="74" x2="362" y2="88" class="zfig-arrow" />
-  <polygon points="362,95 358.5,87 365.5,87" class="zfig-head" />
-  <line x1="598" y1="74" x2="598" y2="88" class="zfig-arrow" />
-  <polygon points="598,95 594.5,87 601.5,87" class="zfig-head" />
-  <line x1="832" y1="74" x2="832" y2="88" class="zfig-arrow" />
-  <polygon points="832,95 828.5,87 835.5,87" class="zfig-head" />
-
-  <!-- Pass 1 -->
-  <rect x="24" y="95" width="208" height="82" class="zfig-box-teal" />
-  <text x="128" y="117" class="zfig-sans" font-size="12.5" font-weight="700" text-anchor="middle">Pass 1: Timeline</text>
-  <text x="128" y="135" class="zfig-sans zfig-ink-teal" font-size="11.5" font-weight="700" text-anchor="middle">Weight: 25% · 13.1K tok</text>
-  <text x="128" y="155" class="zfig-sans-sec" font-size="11.5" text-anchor="middle">Phase boundaries &amp; planning</text>
-  <text x="128" y="170" class="zfig-sans" font-size="11.5" font-weight="600" text-anchor="middle">Score: 10 / 10</text>
-
-  <!-- Pass 2 -->
-  <rect x="258" y="95" width="208" height="82" class="zfig-box-cobalt" />
-  <text x="362" y="117" class="zfig-sans" font-size="12.5" font-weight="700" text-anchor="middle">Pass 2: Debugging</text>
-  <text x="362" y="135" class="zfig-sans zfig-ink-cobalt" font-size="11.5" font-weight="700" text-anchor="middle">Weight: 25% · 1.1K tok</text>
-  <text x="362" y="155" class="zfig-sans-sec" font-size="11.5" text-anchor="middle">Fault isolation vs. guessing</text>
-  <text x="362" y="170" class="zfig-sans" font-size="11.5" font-weight="600" text-anchor="middle">Score: 9 / 10</text>
-
-  <!-- Pass 3 -->
-  <rect x="494" y="95" width="208" height="82" class="zfig-box-teal" />
-  <text x="598" y="117" class="zfig-sans" font-size="12.5" font-weight="700" text-anchor="middle">Pass 3: Resources</text>
-  <text x="598" y="135" class="zfig-sans zfig-ink-teal" font-size="11.5" font-weight="700" text-anchor="middle">Weight: 20% · 23.5K tok</text>
-  <text x="598" y="155" class="zfig-sans-sec" font-size="11.5" text-anchor="middle">Lookups &amp; originality check</text>
-  <text x="598" y="170" class="zfig-sans" font-size="11.5" font-weight="600" text-anchor="middle">Score: 10 / 10</text>
-
-  <!-- Pass 4 -->
-  <rect x="728" y="95" width="208" height="82" class="zfig-box-brass" />
-  <text x="832" y="117" class="zfig-sans" font-size="12.5" font-weight="700" text-anchor="middle">Pass 4: Code iteration</text>
-  <text x="832" y="135" class="zfig-sans zfig-ink-brass" font-size="11.5" font-weight="700" text-anchor="middle">Weight: 15% · 10.9K tok</text>
-  <text x="832" y="155" class="zfig-sans-sec" font-size="11.5" text-anchor="middle">Refinements &amp; ablation tests</text>
-  <text x="832" y="170" class="zfig-sans" font-size="11.5" font-weight="600" text-anchor="middle">Score: 8 / 10</text>
-
-  <!-- Fan-in -->
-  <line x1="128" y1="177" x2="128" y2="195" class="zfig-arrow" />
-  <line x1="362" y1="177" x2="362" y2="195" class="zfig-arrow" />
-  <line x1="598" y1="177" x2="598" y2="195" class="zfig-arrow" />
-  <line x1="832" y1="177" x2="832" y2="195" class="zfig-arrow" />
-  <line x1="128" y1="195" x2="832" y2="195" class="zfig-arrow" />
-  <line x1="480" y1="195" x2="480" y2="213" class="zfig-arrow" />
-  <polygon points="480,220 476.5,212 483.5,212" class="zfig-head" />
-  <text x="646" y="211" class="zfig-sans-muted" font-size="11" text-anchor="middle">5,359 chars of evidence chained into Pass 5</text>
-
-  <!-- Bottom Output: Pass 5 Scorecard -->
-  <rect x="180" y="220" width="600" height="54" class="zfig-dark-box" />
-  <text x="480" y="242" class="zfig-dark-txt" font-size="12.5" font-weight="700" text-anchor="middle">Pass 5: Time management (15%) &amp; Final Calibrated Scorecard (2.3K tok)</text>
-  <text x="480" y="262" class="zfig-dark-txt" font-size="11.5" text-anchor="middle">Aggregate: 9.3 / 10  ·  VERIFIED ORIGINAL PROCESS  ·  Total: 50.9K tokens (~$0.011)</text>
+  <rect class="zfig-bg" width="750" height="294" />
+  <!-- Input stream strip -->
+  <rect x="160" y="2" width="430" height="44" rx="2" class="zfig-node-paper" />
+  <text x="375" y="21" class="zfig-sans" font-size="12" font-weight="700" text-anchor="middle">Screen recording stream (local file or YouTube URI)</text>
+  <text x="375" y="37" class="zfig-mono-muted" font-size="10.2" text-anchor="middle">Passed by reference · media_processing="AGENTIC"</text>
+  <line x1="375" y1="46" x2="375" y2="60" class="zfig-arrow" />
+  <line x1="87" y1="60" x2="663" y2="60" class="zfig-arrow" />
+  <line x1="87" y1="60" x2="87" y2="71" class="zfig-arrow" />
+  <polygon points="87,77 84,70 90,70" class="zfig-head" />
+  <line x1="0" y1="80" x2="174" y2="80" class="zfig-rule-teal" />
+  <text x="0" y="100" class="zfig-sans" font-size="12" font-weight="700">Pass 1 · Timeline</text>
+  <text x="0" y="116" class="zfig-mono-muted" font-size="10.2">25% · 13.1K tok</text>
+  <line x1="0" y1="125" x2="174" y2="125" class="zfig-rule" />
+  <text x="0" y="143" class="zfig-sans-sec" font-size="11.2">Phase boundaries</text>
+  <text x="0" y="159" class="zfig-sans-sec" font-size="11.2">&amp; planning</text>
+  <text x="0" y="180" class="zfig-mono zfig-ink-teal" font-size="11.5" font-weight="700">Score: 10 / 10</text>
+  <line x1="0" y1="190" x2="174" y2="190" class="zfig-rule-mid" />
+  <line x1="87" y1="190" x2="87" y2="212" class="zfig-arrow" />
+  <line x1="279" y1="60" x2="279" y2="71" class="zfig-arrow" />
+  <polygon points="279,77 276,70 282,70" class="zfig-head" />
+  <line x1="192" y1="80" x2="366" y2="80" class="zfig-rule-teal" />
+  <text x="192" y="100" class="zfig-sans" font-size="12" font-weight="700">Pass 2 · Debugging</text>
+  <text x="192" y="116" class="zfig-mono-muted" font-size="10.2">25% · 1.1K tok</text>
+  <line x1="192" y1="125" x2="366" y2="125" class="zfig-rule" />
+  <text x="192" y="143" class="zfig-sans-sec" font-size="11.2">Fault isolation</text>
+  <text x="192" y="159" class="zfig-sans-sec" font-size="11.2">vs. guessing</text>
+  <text x="192" y="180" class="zfig-mono zfig-ink-teal" font-size="11.5" font-weight="700">Score: 9 / 10</text>
+  <line x1="192" y1="190" x2="366" y2="190" class="zfig-rule-mid" />
+  <line x1="279" y1="190" x2="279" y2="212" class="zfig-arrow" />
+  <line x1="471" y1="60" x2="471" y2="71" class="zfig-arrow" />
+  <polygon points="471,77 468,70 474,70" class="zfig-head" />
+  <line x1="384" y1="80" x2="558" y2="80" class="zfig-rule-teal" />
+  <text x="384" y="100" class="zfig-sans" font-size="12" font-weight="700">Pass 3 · Resources</text>
+  <text x="384" y="116" class="zfig-mono-muted" font-size="10.2">20% · 23.5K tok</text>
+  <line x1="384" y1="125" x2="558" y2="125" class="zfig-rule" />
+  <text x="384" y="143" class="zfig-sans-sec" font-size="11.2">Lookups &amp;</text>
+  <text x="384" y="159" class="zfig-sans-sec" font-size="11.2">originality check</text>
+  <text x="384" y="180" class="zfig-mono zfig-ink-teal" font-size="11.5" font-weight="700">Score: 10 / 10</text>
+  <line x1="384" y1="190" x2="558" y2="190" class="zfig-rule-mid" />
+  <line x1="471" y1="190" x2="471" y2="212" class="zfig-arrow" />
+  <line x1="663" y1="60" x2="663" y2="71" class="zfig-arrow" />
+  <polygon points="663,77 660,70 666,70" class="zfig-head" />
+  <line x1="576" y1="80" x2="750" y2="80" class="zfig-rule-teal" />
+  <text x="576" y="100" class="zfig-sans" font-size="12" font-weight="700">Pass 4 · Iteration</text>
+  <text x="576" y="116" class="zfig-mono-muted" font-size="10.2">15% · 10.9K tok</text>
+  <line x1="576" y1="125" x2="750" y2="125" class="zfig-rule" />
+  <text x="576" y="143" class="zfig-sans-sec" font-size="11.2">Refinements &amp;</text>
+  <text x="576" y="159" class="zfig-sans-sec" font-size="11.2">ablation tests</text>
+  <text x="576" y="180" class="zfig-mono zfig-ink-teal" font-size="11.5" font-weight="700">Score: 8 / 10</text>
+  <line x1="576" y1="190" x2="750" y2="190" class="zfig-rule-mid" />
+  <line x1="663" y1="190" x2="663" y2="212" class="zfig-arrow" />
+  <line x1="87" y1="212" x2="663" y2="212" class="zfig-arrow" />
+  <line x1="375" y1="212" x2="375" y2="232" class="zfig-arrow" />
+  <polygon points="375,239 371.5,231 378.5,231" class="zfig-head" />
+  <rect x="234" y="203" width="282" height="17" class="zfig-mask" />
+  <text x="375" y="215.5" class="zfig-sans-muted" font-size="10.8" text-anchor="middle">5,359 chars of timestamped evidence chained</text>
+  <rect x="0" y="241" width="750" height="50" rx="2" class="zfig-dark-box" />
+  <text x="16" y="262" class="zfig-dark-txt" font-size="12" font-weight="700">Pass 5 · Time management (15%) &amp; Calibrated Scorecard (2.3K tok)</text>
+  <text x="16" y="281" class="zfig-dark-sub" font-size="11.2">Aggregate: <tspan class="zfig-dark-mono" font-weight="700">9.3 / 10</tspan>  ·  Verified original process  ·  Total: <tspan class="zfig-dark-mono">50.9K tokens (~$0.011)</tspan></text>
 </svg>

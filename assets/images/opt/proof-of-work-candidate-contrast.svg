@@ -1,52 +1,108 @@
-<svg class="zfig-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 290" width="960" height="290" role="img" aria-label="Identical code output vs. orthogonal problem-solving processes. Comparison diagram showing two candidates who submit an identical PyTorch CNN classifier (87.2% CIFAR-10 accuracy, 10/10 unit tests passed) via completely different engineering processes: methodical hypothesis-driven iteration versus stochastic trial-and-error prompting.">
+<svg class="zfig-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 274" width="750" height="274" role="img" aria-label="Comparison of Candidate A (methodical hypothesis-driven debugging) vs. Candidate B (stochastic trial-and-error prompting), both producing the same PyTorch CNN artifact with 87.2% CIFAR-10 accuracy and 10/10 passing unit tests.">
   <style>
-    .zfig-svg .zfig-bg { fill: #FAF8F5; }
-    .zfig-svg .zfig-serif { font-family: "Newsreader", Georgia, serif; fill: #141413; }
-    .zfig-svg .zfig-sans { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #141413; }
-    .zfig-svg .zfig-sans-sec { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #373530; }
-    .zfig-svg .zfig-ink-inv { fill: #FAF8F5; }
-    .zfig-svg .zfig-box-subtle { fill: #F2EFE9; stroke: #141413; stroke-width: 1.15; }
-    .zfig-svg .zfig-hd-teal { fill: #1B4D44; stroke: #141413; stroke-width: 1.05; }
-    .zfig-svg .zfig-hd-carmine { fill: #9A1B38; stroke: #141413; stroke-width: 1.05; }
-    .zfig-svg .zfig-box-teal { fill: #EAF2F0; stroke: #B2D5CE; stroke-width: 1.05; }
-    .zfig-svg .zfig-box-carmine { fill: #F7ECEF; stroke: #DFBCC5; stroke-width: 1.05; }
-    .zfig-svg .zfig-arrow { stroke: #141413; stroke-width: 1.2; fill: none; }
-    .zfig-svg .zfig-head { fill: #141413; }
+    :where(.zfig-svg) .zfig-bg { fill: #FAF8F5; }
+    :where(.zfig-svg) .zfig-mask { fill: #FAF8F5; }
+    :where(.zfig-svg) .zfig-serif { font-family: "Newsreader", Georgia, serif; fill: #141413; }
+    :where(.zfig-svg) .zfig-sans { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #141413; }
+    :where(.zfig-svg) .zfig-sans-sec { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #373530; }
+    :where(.zfig-svg) .zfig-sans-muted { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #5F5B53; }
+    :where(.zfig-svg) .zfig-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #141413; }
+    :where(.zfig-svg) .zfig-mono-sec { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #373530; }
+    :where(.zfig-svg) .zfig-mono-muted { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #5F5B53; }
+    :where(.zfig-svg) .zfig-ink-teal { fill: #1B4D44; }
+    :where(.zfig-svg) .zfig-ink-cobalt { fill: #1E4E8C; }
+    :where(.zfig-svg) .zfig-ink-brass { fill: #8F5706; }
+    :where(.zfig-svg) .zfig-ink-carmine { fill: #9A1B38; }
+    :where(.zfig-svg) .zfig-ink-slate { fill: #5F5B53; }
+    :where(.zfig-svg) .zfig-axis { stroke: #141413; stroke-width: 1.15; fill: none; }
+    :where(.zfig-svg) .zfig-grid { stroke: #E4DFD5; stroke-width: 1; stroke-dasharray: 2.5 3; }
+    :where(.zfig-svg) .zfig-grid-top { stroke: #CCC5B8; stroke-width: 0.9; stroke-dasharray: 2.5 3; }
+    :where(.zfig-svg) .zfig-rule { stroke: #E4DFD5; stroke-width: 1; }
+    :where(.zfig-svg) .zfig-rule-mid { stroke: #CCC5B8; stroke-width: 1; }
+    :where(.zfig-svg) .zfig-rule-strong { stroke: #141413; stroke-width: 1.25; }
+    :where(.zfig-svg) .zfig-rule-teal { stroke: #1B4D44; stroke-width: 2; }
+    :where(.zfig-svg) .zfig-rule-brass { stroke: #D99B26; stroke-width: 2; }
+    :where(.zfig-svg) .zfig-rule-carmine { stroke: #9A1B38; stroke-width: 2; }
+    :where(.zfig-svg) .zfig-rule-ink { stroke: #141413; stroke-width: 2; }
+    :where(.zfig-svg) .zfig-arrow { stroke: #141413; stroke-width: 1.3; fill: none; stroke-linecap: square; }
+    :where(.zfig-svg) .zfig-head { fill: #141413; }
+    :where(.zfig-svg) .zfig-arrow-muted { stroke: #5F5B53; stroke-width: 1.15; fill: none; }
+    :where(.zfig-svg) .zfig-head-muted { fill: #5F5B53; }
+    :where(.zfig-svg) .zfig-gap-arrow { stroke: #9A1B38; stroke-width: 1.35; fill: none; }
+    :where(.zfig-svg) .zfig-gap-head { fill: #9A1B38; }
+    :where(.zfig-svg) .zfig-teal-arrow { stroke: #1B4D44; stroke-width: 1.35; fill: none; }
+    :where(.zfig-svg) .zfig-teal-head { fill: #1B4D44; }
+    :where(.zfig-svg) .zfig-node-paper { fill: #FAF8F5; stroke: #141413; stroke-width: 1.15; }
+    :where(.zfig-svg) .zfig-node-subtle { fill: #F2EFE9; stroke: #CCC5B8; stroke-width: 1; }
+    :where(.zfig-svg) .zfig-wash-subtle { fill: #F2EFE9; }
+    :where(.zfig-svg) .zfig-wash-teal { fill: #EAF2F0; }
+    :where(.zfig-svg) .zfig-wash-carmine { fill: #F7ECEF; }
+    :where(.zfig-svg) .zfig-wash-brass { fill: #FBF4E4; }
+    :where(.zfig-svg) .zfig-bar-before { fill: #757067; }
+    :where(.zfig-svg) .zfig-bar-teal { fill: #1B4D44; }
+    :where(.zfig-svg) .zfig-bar-cobalt { fill: #1E4E8C; }
+    :where(.zfig-svg) .zfig-bar-brass { fill: #B07314; }
+    :where(.zfig-svg) .zfig-bar-carmine { fill: #9A1B38; }
+    :where(.zfig-svg) .zfig-dark-box { fill: #171715; stroke: #171715; stroke-width: 1; }
+    :where(.zfig-svg) .zfig-dark-txt { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #FAF8F5; }
+    :where(.zfig-svg) .zfig-dark-sub { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: rgba(250, 248, 245, 0.78); }
+    :where(.zfig-svg) .zfig-dark-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #FAF8F5; }
+    :where(.zfig-svg) .zfig-dark-mono-sub { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: rgba(250, 248, 245, 0.78); }
+    :where(.zfig-svg) .zfig-stroke-teal { stroke: #1B4D44; fill: none; }
+    :where(.zfig-svg) .zfig-stroke-cobalt { stroke: #1E4E8C; fill: none; }
+    :where(.zfig-svg) .zfig-stroke-brass { stroke: #B07314; fill: none; }
+    :where(.zfig-svg) .zfig-stroke-carmine { stroke: #9A1B38; fill: none; }
+    :where(.zfig-svg) .zfig-stroke-slate { stroke: #757067; fill: none; }
+    :where(.zfig-svg) .zfig-stroke-ink { stroke: #141413; fill: none; }
+    :where(.zfig-svg) .zfig-dot-teal { fill: #1B4D44; }
+    :where(.zfig-svg) .zfig-dot-cobalt { fill: #1E4E8C; }
+    :where(.zfig-svg) .zfig-dot-brass { fill: #B07314; }
+    :where(.zfig-svg) .zfig-dot-carmine { fill: #9A1B38; }
+    :where(.zfig-svg) .zfig-dot-slate { fill: #757067; }
   </style>
 
-  <rect class="zfig-bg" width="960" height="290" />
-
-  <!-- Shared Observed Artifact Box -->
-  <rect x="110" y="16" width="740" height="54" class="zfig-box-subtle" />
-  <text x="480" y="38" class="zfig-sans" font-size="12.5" font-weight="700" text-anchor="middle">Observed artifact (identical across both submissions)</text>
-  <text x="480" y="58" class="zfig-sans-sec" font-size="12" text-anchor="middle">PyTorch CNN Classifier   ·   87.2% CIFAR-10 test accuracy   ·   10/10 unit tests passed</text>
-
-  <!-- Branching Arrows -->
-  <line x1="480" y1="70" x2="480" y2="86" class="zfig-arrow" />
-  <line x1="246" y1="86" x2="714" y2="86" class="zfig-arrow" />
-  <line x1="246" y1="86" x2="246" y2="102" class="zfig-arrow" />
-  <polygon points="246,109 242.5,101 249.5,101" class="zfig-head" />
-  <line x1="714" y1="86" x2="714" y2="102" class="zfig-arrow" />
-  <polygon points="714,109 710.5,101 717.5,101" class="zfig-head" />
-
-  <!-- Candidate A: Methodical -->
-  <rect x="34" y="109" width="424" height="34" class="zfig-hd-teal" />
-  <text x="246" y="131" class="zfig-sans zfig-ink-inv" font-size="13" font-weight="600" text-anchor="middle">Candidate A: Methodical process</text>
-  <rect x="34" y="143" width="424" height="106" class="zfig-box-teal" />
-  <text x="52" y="168" class="zfig-sans-sec" font-size="12">• Pre-computation tensor shape &amp; sizing checks</text>
-  <text x="52" y="191" class="zfig-sans-sec" font-size="12">• Systematic stack-trace &amp; dimension isolation</text>
-  <text x="52" y="214" class="zfig-sans-sec" font-size="12">• Verifies AI-suggested diffs before accepting</text>
-  <text x="52" y="237" class="zfig-sans-sec" font-size="12">• Hypothesis-driven V1 → V2 → V3 loss ablation</text>
-
-  <!-- Candidate B: Stochastic -->
-  <rect x="502" y="109" width="424" height="34" class="zfig-hd-carmine" />
-  <text x="714" y="131" class="zfig-sans zfig-ink-inv" font-size="13" font-weight="600" text-anchor="middle">Candidate B: Stochastic process</text>
-  <rect x="502" y="143" width="424" height="106" class="zfig-box-carmine" />
-  <text x="520" y="168" class="zfig-sans-sec" font-size="12">• Unverified copy-paste from external blog posts</text>
-  <text x="520" y="191" class="zfig-sans-sec" font-size="12">• Random parameter permutations on CUDA errors</text>
-  <text x="520" y="214" class="zfig-sans-sec" font-size="12">• Blind automated prompt loops without stack inspection</text>
-  <text x="520" y="237" class="zfig-sans-sec" font-size="12">• Single-pass lucky seed run submitted without checks</text>
-
-  <!-- Bottom takeaway -->
-  <text x="480" y="276" class="zfig-serif" font-size="14.5" font-weight="500" text-anchor="middle">Identical final artifact. Orthogonal engineering process.</text>
+  <rect class="zfig-bg" width="750" height="274" />
+  <!-- Shared observed artifact strip (subtle warm band, zero shadow) -->
+  <rect x="0" y="2" width="750" height="44" class="zfig-wash-subtle" />
+  <line x1="0" y1="2" x2="750" y2="2" class="zfig-rule-strong" />
+  <text x="14" y="20" class="zfig-sans-muted" font-size="10.8" font-weight="600">Observed final artifact (identical across both submissions)</text>
+  <text x="14" y="37" class="zfig-sans" font-size="12" font-weight="700">PyTorch CNN Classifier  ·  <tspan class="zfig-mono" font-size="11.2">87.2%</tspan> CIFAR-10 accuracy  ·  <tspan class="zfig-mono" font-size="11.2">10/10</tspan> unit tests passed</text>
+  <line x1="0" y1="46" x2="750" y2="46" class="zfig-rule-mid" />
+  <line x1="375" y1="46" x2="375" y2="62" class="zfig-arrow" />
+  <line x1="176" y1="62" x2="574" y2="62" class="zfig-arrow" />
+  <line x1="176" y1="62" x2="176" y2="74" class="zfig-arrow" />
+  <polygon points="176,81 172.5,73 179.5,73" class="zfig-head" />
+  <line x1="574" y1="62" x2="574" y2="74" class="zfig-arrow" />
+  <polygon points="574,81 570.5,73 577.5,73" class="zfig-head" />
+  <line x1="0" y1="86" x2="356" y2="86" class="zfig-rule-teal" />
+  <text x="0" y="108" class="zfig-sans zfig-ink-teal" font-size="12.5" font-weight="700">Candidate A · Methodical process</text>
+  <line x1="0" y1="118" x2="356" y2="118" class="zfig-rule" />
+  <line x1="394" y1="86" x2="750" y2="86" class="zfig-rule-carmine" />
+  <text x="394" y="108" class="zfig-sans zfig-ink-carmine" font-size="12.5" font-weight="700">Candidate B · Stochastic process</text>
+  <line x1="394" y1="118" x2="750" y2="118" class="zfig-rule" />
+  <circle cx="5" cy="136" r="2.8" class="zfig-dot-teal" />
+  <text x="16" y="140" class="zfig-sans" font-size="11.6">Pre-computation tensor shape &amp; sizing checks</text>
+  <circle cx="399" cy="136" r="2.8" class="zfig-dot-carmine" />
+  <text x="410" y="140" class="zfig-sans-sec" font-size="11.6">Unverified copy-paste from external blog posts</text>
+  <line x1="0" y1="151" x2="356" y2="151" class="zfig-rule" />
+  <line x1="394" y1="151" x2="750" y2="151" class="zfig-rule" />
+  <circle cx="5" cy="166" r="2.8" class="zfig-dot-teal" />
+  <text x="16" y="170" class="zfig-sans" font-size="11.6">Systematic stack-trace &amp; dimension isolation</text>
+  <circle cx="399" cy="166" r="2.8" class="zfig-dot-carmine" />
+  <text x="410" y="170" class="zfig-sans-sec" font-size="11.6">Random parameter tweaks on CUDA errors</text>
+  <line x1="0" y1="181" x2="356" y2="181" class="zfig-rule" />
+  <line x1="394" y1="181" x2="750" y2="181" class="zfig-rule" />
+  <circle cx="5" cy="196" r="2.8" class="zfig-dot-teal" />
+  <text x="16" y="200" class="zfig-sans" font-size="11.6">Verifies AI-suggested diffs before accepting</text>
+  <circle cx="399" cy="196" r="2.8" class="zfig-dot-carmine" />
+  <text x="410" y="200" class="zfig-sans-sec" font-size="11.6">Blind automated prompt loops without trace review</text>
+  <line x1="0" y1="211" x2="356" y2="211" class="zfig-rule" />
+  <line x1="394" y1="211" x2="750" y2="211" class="zfig-rule" />
+  <circle cx="5" cy="226" r="2.8" class="zfig-dot-teal" />
+  <text x="16" y="230" class="zfig-sans" font-size="11.6">Hypothesis-driven V1 → V2 → V3 loss ablation</text>
+  <circle cx="399" cy="226" r="2.8" class="zfig-dot-carmine" />
+  <text x="410" y="230" class="zfig-sans-sec" font-size="11.6">Single-pass lucky seed run without ablation checks</text>
+  <line x1="0" y1="244" x2="356" y2="244" class="zfig-rule-mid" />
+  <line x1="394" y1="244" x2="750" y2="244" class="zfig-rule-mid" />
+  <text x="375" y="266" class="zfig-serif" font-size="13.5" font-weight="500" text-anchor="middle">Identical final artifact. Orthogonal engineering process.</text>
 </svg>

@@ -1,56 +1,91 @@
-<svg class="zfig-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 318" width="960" height="318" role="img" aria-label="Builder TAB vs. Buyer CAB comparison for AI and developer-tool startups. Side-by-side comparison of a Builder Technical Advisory Board (Seed to Series A) and a Buyer Customer Advisory Board (Series A+) across stage, members, core feedback loop, concrete outputs, and success metrics.">
+<svg class="zfig-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 258" width="750" height="258" role="img" aria-label="Comparison of a Builder Technical Advisory Board (Seed to Series A, practicing Staff+ engineers testing SDKs and docs pre-GA) against a Buyer Customer Advisory Board (Series A+, VPs of Engineering and CISOs clearing procurement and InfoSec gates).">
   <style>
-    .zfig-svg .zfig-bg { fill: #FAF8F5; }
-    .zfig-svg .zfig-sans { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #141413; }
-    .zfig-svg .zfig-sans-sec { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #373530; }
-    .zfig-svg .zfig-ink-inv { fill: #FAF8F5; }
-    .zfig-svg .zfig-hd-teal { fill: #1B4D44; stroke: #141413; stroke-width: 1.05; }
-    .zfig-svg .zfig-hd-cobalt { fill: #1E4E8C; stroke: #141413; stroke-width: 1.05; }
-    .zfig-svg .zfig-cell-teal { fill: #EAF2F0; }
-    .zfig-svg .zfig-cell-cobalt { fill: #EEF4FC; }
+    :where(.zfig-svg) .zfig-bg { fill: #FAF8F5; }
+    :where(.zfig-svg) .zfig-mask { fill: #FAF8F5; }
+    :where(.zfig-svg) .zfig-serif { font-family: "Newsreader", Georgia, serif; fill: #141413; }
+    :where(.zfig-svg) .zfig-sans { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #141413; }
+    :where(.zfig-svg) .zfig-sans-sec { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #373530; }
+    :where(.zfig-svg) .zfig-sans-muted { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #5F5B53; }
+    :where(.zfig-svg) .zfig-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #141413; }
+    :where(.zfig-svg) .zfig-mono-sec { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #373530; }
+    :where(.zfig-svg) .zfig-mono-muted { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #5F5B53; }
+    :where(.zfig-svg) .zfig-ink-teal { fill: #1B4D44; }
+    :where(.zfig-svg) .zfig-ink-cobalt { fill: #1E4E8C; }
+    :where(.zfig-svg) .zfig-ink-brass { fill: #8F5706; }
+    :where(.zfig-svg) .zfig-ink-carmine { fill: #9A1B38; }
+    :where(.zfig-svg) .zfig-ink-slate { fill: #5F5B53; }
+    :where(.zfig-svg) .zfig-axis { stroke: #141413; stroke-width: 1.15; fill: none; }
+    :where(.zfig-svg) .zfig-grid { stroke: #E4DFD5; stroke-width: 1; stroke-dasharray: 2.5 3; }
+    :where(.zfig-svg) .zfig-grid-top { stroke: #CCC5B8; stroke-width: 0.9; stroke-dasharray: 2.5 3; }
+    :where(.zfig-svg) .zfig-rule { stroke: #E4DFD5; stroke-width: 1; }
+    :where(.zfig-svg) .zfig-rule-mid { stroke: #CCC5B8; stroke-width: 1; }
+    :where(.zfig-svg) .zfig-rule-strong { stroke: #141413; stroke-width: 1.25; }
+    :where(.zfig-svg) .zfig-rule-teal { stroke: #1B4D44; stroke-width: 2; }
+    :where(.zfig-svg) .zfig-rule-brass { stroke: #D99B26; stroke-width: 2; }
+    :where(.zfig-svg) .zfig-rule-carmine { stroke: #9A1B38; stroke-width: 2; }
+    :where(.zfig-svg) .zfig-rule-ink { stroke: #141413; stroke-width: 2; }
+    :where(.zfig-svg) .zfig-arrow { stroke: #141413; stroke-width: 1.3; fill: none; stroke-linecap: square; }
+    :where(.zfig-svg) .zfig-head { fill: #141413; }
+    :where(.zfig-svg) .zfig-arrow-muted { stroke: #5F5B53; stroke-width: 1.15; fill: none; }
+    :where(.zfig-svg) .zfig-head-muted { fill: #5F5B53; }
+    :where(.zfig-svg) .zfig-gap-arrow { stroke: #9A1B38; stroke-width: 1.35; fill: none; }
+    :where(.zfig-svg) .zfig-gap-head { fill: #9A1B38; }
+    :where(.zfig-svg) .zfig-teal-arrow { stroke: #1B4D44; stroke-width: 1.35; fill: none; }
+    :where(.zfig-svg) .zfig-teal-head { fill: #1B4D44; }
+    :where(.zfig-svg) .zfig-node-paper { fill: #FAF8F5; stroke: #141413; stroke-width: 1.15; }
+    :where(.zfig-svg) .zfig-node-subtle { fill: #F2EFE9; stroke: #CCC5B8; stroke-width: 1; }
+    :where(.zfig-svg) .zfig-wash-subtle { fill: #F2EFE9; }
+    :where(.zfig-svg) .zfig-wash-teal { fill: #EAF2F0; }
+    :where(.zfig-svg) .zfig-wash-carmine { fill: #F7ECEF; }
+    :where(.zfig-svg) .zfig-wash-brass { fill: #FBF4E4; }
+    :where(.zfig-svg) .zfig-bar-before { fill: #757067; }
+    :where(.zfig-svg) .zfig-bar-teal { fill: #1B4D44; }
+    :where(.zfig-svg) .zfig-bar-cobalt { fill: #1E4E8C; }
+    :where(.zfig-svg) .zfig-bar-brass { fill: #B07314; }
+    :where(.zfig-svg) .zfig-bar-carmine { fill: #9A1B38; }
+    :where(.zfig-svg) .zfig-dark-box { fill: #171715; stroke: #171715; stroke-width: 1; }
+    :where(.zfig-svg) .zfig-dark-txt { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #FAF8F5; }
+    :where(.zfig-svg) .zfig-dark-sub { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: rgba(250, 248, 245, 0.78); }
+    :where(.zfig-svg) .zfig-dark-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #FAF8F5; }
+    :where(.zfig-svg) .zfig-dark-mono-sub { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: rgba(250, 248, 245, 0.78); }
+    :where(.zfig-svg) .zfig-stroke-teal { stroke: #1B4D44; fill: none; }
+    :where(.zfig-svg) .zfig-stroke-cobalt { stroke: #1E4E8C; fill: none; }
+    :where(.zfig-svg) .zfig-stroke-brass { stroke: #B07314; fill: none; }
+    :where(.zfig-svg) .zfig-stroke-carmine { stroke: #9A1B38; fill: none; }
+    :where(.zfig-svg) .zfig-stroke-slate { stroke: #757067; fill: none; }
+    :where(.zfig-svg) .zfig-stroke-ink { stroke: #141413; fill: none; }
+    :where(.zfig-svg) .zfig-dot-teal { fill: #1B4D44; }
+    :where(.zfig-svg) .zfig-dot-cobalt { fill: #1E4E8C; }
+    :where(.zfig-svg) .zfig-dot-brass { fill: #B07314; }
+    :where(.zfig-svg) .zfig-dot-carmine { fill: #9A1B38; }
+    :where(.zfig-svg) .zfig-dot-slate { fill: #757067; }
   </style>
 
-  <rect class="zfig-bg" width="960" height="318" />
-
-  <!-- Column headers -->
-  <rect x="166" y="16" width="382" height="38" class="zfig-hd-teal" />
-  <text x="357" y="40" class="zfig-sans zfig-ink-inv" font-size="13" font-weight="600" text-anchor="middle">Builder TAB (Technical Advisory Board)</text>
-
-  <rect x="560" y="16" width="382" height="38" class="zfig-hd-cobalt" />
-  <text x="751" y="40" class="zfig-sans zfig-ink-inv" font-size="13" font-weight="600" text-anchor="middle">Buyer CAB (Customer Advisory Board)</text>
-
-  <!-- Row 1: Stage -->
-  <text x="150" y="90" class="zfig-sans" font-size="12" font-weight="600" text-anchor="end">Stage</text>
-  <rect x="166" y="64" width="382" height="42" class="zfig-cell-teal" />
-  <text x="180" y="90" class="zfig-sans-sec" font-size="12">Seed to Series A (start here before GA)</text>
-  <rect x="560" y="64" width="382" height="42" class="zfig-cell-cobalt" />
-  <text x="574" y="90" class="zfig-sans-sec" font-size="12">Series A+ (design partners entering security review)</text>
-
-  <!-- Row 2: Members -->
-  <text x="150" y="140" class="zfig-sans" font-size="12" font-weight="600" text-anchor="end">Members</text>
-  <rect x="166" y="114" width="382" height="42" class="zfig-cell-teal" />
-  <text x="180" y="140" class="zfig-sans-sec" font-size="12">3–5 practicing Staff+ ICs, ML infra leads, OSS maintainers</text>
-  <rect x="560" y="114" width="382" height="42" class="zfig-cell-cobalt" />
-  <text x="574" y="140" class="zfig-sans-sec" font-size="12">4–8 VPs of Engineering, CISOs, platform heads</text>
-
-  <!-- Row 3: Core loop -->
-  <text x="150" y="190" class="zfig-sans" font-size="12" font-weight="600" text-anchor="end">Core loop</text>
-  <rect x="166" y="164" width="382" height="42" class="zfig-cell-teal" />
-  <text x="180" y="190" class="zfig-sans-sec" font-size="12">Hands-on sandbox ports of real workloads before launch</text>
-  <rect x="560" y="164" width="382" height="42" class="zfig-cell-cobalt" />
-  <text x="574" y="190" class="zfig-sans-sec" font-size="12">Procurement, InfoSec, pricing &amp; compliance stress-tests</text>
-
-  <!-- Row 4: Concrete output -->
-  <text x="150" y="240" class="zfig-sans" font-size="12" font-weight="600" text-anchor="end">Concrete output</text>
-  <rect x="166" y="214" width="382" height="42" class="zfig-cell-teal" />
-  <text x="180" y="240" class="zfig-sans-sec" font-size="12">SDK bug PRs, profiler traces, Pass<tspan baseline-shift="super" font-size="9">k</tspan> evals, docs &amp; SKILL.md</text>
-  <rect x="560" y="214" width="382" height="42" class="zfig-cell-cobalt" />
-  <text x="574" y="240" class="zfig-sans-sec" font-size="12">Deployment blockers resolved, packaging input, buyer intros</text>
-
-  <!-- Row 5: Success signal -->
-  <text x="150" y="290" class="zfig-sans" font-size="12" font-weight="600" text-anchor="end">Success signal</text>
-  <rect x="166" y="264" width="382" height="42" class="zfig-cell-teal" />
-  <text x="180" y="290" class="zfig-sans-sec" font-size="12">Faster time-to-first-API-call &amp; fewer P0 DX bugs at GA</text>
-  <rect x="560" y="264" width="382" height="42" class="zfig-cell-cobalt" />
-  <text x="574" y="290" class="zfig-sans-sec" font-size="12">Shorter enterprise security cycles &amp; partner conversion</text>
+  <rect class="zfig-bg" width="750" height="258" />
+  <!-- Subtle column tint strictly under Builder TAB (no box borders) -->
+  <rect x="112" y="2" width="314" height="254" class="zfig-wash-teal" opacity="0.55" />
+  <line x1="0" y1="2" x2="750" y2="2" class="zfig-rule-strong" />
+  <text x="126" y="26" class="zfig-sans zfig-ink-teal" font-size="12.5" font-weight="700">Builder TAB · Technical Advisory Board</text>
+  <text x="444" y="26" class="zfig-sans" font-size="12.5" font-weight="700">Buyer CAB · Customer Advisory Board</text>
+  <line x1="0" y1="40" x2="750" y2="40" class="zfig-rule-strong" />
+  <text x="2" y="67" class="zfig-sans-muted" font-size="11.5" font-weight="600">Stage</text>
+  <text x="126" y="67" class="zfig-sans" font-size="11.8">Seed to Series A (start before GA)</text>
+  <text x="444" y="67" class="zfig-sans-sec" font-size="11.8">Series A+ (entering security review)</text>
+  <line x1="0" y1="84" x2="750" y2="84" class="zfig-rule" />
+  <text x="2" y="109" class="zfig-sans-muted" font-size="11.5" font-weight="600">Members</text>
+  <text x="126" y="109" class="zfig-sans" font-size="11.8">3–5 Staff+ ICs, ML infra &amp; OSS leads</text>
+  <text x="444" y="109" class="zfig-sans-sec" font-size="11.8">4–8 VPs of Eng, CISOs, platform heads</text>
+  <line x1="0" y1="126" x2="750" y2="126" class="zfig-rule" />
+  <text x="2" y="151" class="zfig-sans-muted" font-size="11.5" font-weight="600">Core loop</text>
+  <text x="126" y="151" class="zfig-sans" font-size="11.8">Sandbox ports of real workloads pre-GA</text>
+  <text x="444" y="151" class="zfig-sans-sec" font-size="11.8">Procurement, InfoSec &amp; pricing reviews</text>
+  <line x1="0" y1="168" x2="750" y2="168" class="zfig-rule" />
+  <text x="2" y="193" class="zfig-sans-muted" font-size="11.5" font-weight="600">Outputs</text>
+  <text x="126" y="193" class="zfig-sans" font-size="11.8">SDK PRs, traces, Pass<tspan baseline-shift="super" font-size="8.5">k</tspan> evals, <tspan class="zfig-mono" font-size="10.6">SKILL.md</tspan></text>
+  <text x="444" y="193" class="zfig-sans-sec" font-size="11.8">Cleared blockers, packaging, peer intros</text>
+  <line x1="0" y1="210" x2="750" y2="210" class="zfig-rule" />
+  <text x="2" y="235" class="zfig-sans-muted" font-size="11.5" font-weight="600">Metric</text>
+  <text x="126" y="235" class="zfig-sans" font-size="11.8">Faster time-to-first-call; fewer P0 bugs</text>
+  <text x="444" y="235" class="zfig-sans-sec" font-size="11.8">Shorter InfoSec cycles; higher conversion</text>
+  <line x1="0" y1="256" x2="750" y2="256" class="zfig-rule-strong" />
 </svg>
