@@ -24,12 +24,14 @@ This repository powers **[jigyasa-grover.github.io](https://jigyasa-grover.githu
   - `posts_meta.yml`: Curated summaries, categories, and tags for the 36 indexed technical & open-source articles.
   - `faqs.yml`: Structured Q&A blocks rendered visually via `_includes/faq-section.html` and injected into `FAQPage` JSON-LD via `_includes/schema-graph.html`.
 - `_posts/`: Preserved Markdown technical articles & self-hosted historical WordPress archive (`permalink: /:title/`; 36 indexed essays + 57 `archival: true, noindex: true, sitemap: false` early 2015–2017 entries + `/archive/`).
+- `_includes/post-md/`: Auto-generated GFM full-article Markdown twins synced from `_posts/` via `python3 scripts/sync_markdown_twins.py` (never hand-edit directly; edit `_posts/*.md` and re-sync).
 - `_layouts/` & `_includes/`: Semantic HTML5 layouts (`default.html`, `page.html`, `post.html`), SEO/OpenGraph head tags (`head-seo.html`), connected JSON-LD entity graph (`schema-graph.html`), header/footer, booking platforms, testimonials grid, and contact form.
 - `_sass/` & `assets/css/style.scss`: Editorial design system (`_tokens.scss`, `_base.scss`, `_layout.scss`, `_components.scss`, `_post.scss`, `_syntax.scss`).
 - `assets/js/site.js`: Progressive-enhancement vanilla JS (theme toggle, mobile nav, post TOC & code copy buttons, blog search/filter, validated anti-spam inquiry form, and W3C WebMCP `document.modelContext` tool registration).
 - `assets/images/`: Web-optimized photography (`opt/`) and high-resolution downloadable press portraits (`press/`).
 - `images/`: Legacy static image directory retained strictly at `/images/...` so existing blog posts and external backlinks never 404.
 - `scripts/audit_site.py`: Zero-dependency Python 3 build & SEO/GEO verification suite.
+- `scripts/sync_markdown_twins.py`: Syncs `_posts/*.md` into clean GFM partials under `_includes/post-md/` for `index.md` agent/reader endpoints.
 
 ## 2. Hard Invariants (Never Violate)
 
@@ -45,3 +47,23 @@ This repository powers **[jigyasa-grover.github.io](https://jigyasa-grover.githu
    - Always run `make audit` (or `bundle exec jekyll build --trace && python3 scripts/audit_site.py`) and confirm **0 errors** before committing.
 5. **Commit Message Convention**:
    - Always format commit messages as `<type>(<scope>): <lowercase concise summary>` (allowed types: `feat`, `fix`, `polish`, `content`, `style`, `docs`, `chore`), e.g., `feat(seo): add IndexNow automation & sitemap lastmod` or `polish(home): streamline hero copy`.
+
+## 3. Blog Writing, Technical Figures & Diagrams (Jigyasa Voice × Zhuang Liu Lab Standard)
+
+Reuse the globally installed **`zlab-paper-craft` plugin** (`~/.gemini/config/plugins/zlab-paper-craft/`) rather than copying guide files into this repository. It fuses Jigyasa Grover's authentic voice with Zhuang Liu Lab @ Princeton's [Writing Guide](https://github.com/zlab-princeton-internal/writing-guide) and [Figure & Table Guide](https://github.com/zlab-princeton-internal/figure-guide) (CC BY 4.0; ref post: `https://x.com/liuzhuang1234/status/2133331389726736708`, Dec 16, 2026) via three skills:
+
+- **`jigyasa-writing-craft` skill (default for `_posts/`):** Calibrates prose and visuals to **Register R2 (Technical Blog & OSS Deep Dives)**, or **R1** when adapting academic/SSRN writeups.
+  - **Voice Signatures (Keep):** Conflict-first opener (`G.3`), 1-line dual-side practitioner credibility, at most one coined mental model per essay (`G.1`), radical epistemic humility with explicit limitations and closed/failed paths (`G.5`, `S.6`, `S.7`), short parallel contrast thesis lines (`G.2`), and zero AI clichés or self-praise (`L.6`, `L.2`: no `delve`, `underscore`, `tapestry`, `paramount`, `multifaceted`, `pivotal`, `realm`, `novel`, `critical`, `great`, `groundbreaking`).
+  - **Audited Drift Guardrails:** Cap prose dashes at `<= 4` per essay (`F.2`, with zero unspaced `word—word` em dashes anywhere per Hard Invariant #3); follow dense 25–35 word mechanism sentences with 6–12 word takeaways (`L.4`); keep one point per paragraph (`S.1`); avoid H4 headings and lone H3 subsections (`S.12`); keep hyphenation consistent (`F.1`), format `e.g.,` and `i.e.,` with trailing commas (`L.10`), and run a final typo check on every title and caption (`L.3`).
+- **`paper-writing` skill (`G`–`D` & `LLM.1`):** When reviewing or auditing an existing draft in `_posts/`, run the deterministic linter first and propose **minimal, rule-coded edits** (`[F.2]`, `[L.4]`, `[S.12]`, `[L.2]`, `[L.10]`) instead of silently rewriting Jigyasa's prose unless explicitly asked to edit in place.
+- **`paper-figures` skill (Charts, Architecture Diagrams & Tables):**
+  - **Standalone Scan Rule:** A reader scanning only the key figures, tables, and detailed captions must grasp the core claims without reading body prose.
+  - **Plots & Benchmarks:** Use `zlab_plot_style.py` for matplotlib charts: color-blind-safe palette (`#1b76d2` blue, `#483e8c` purple, `#dc8969` coral-orange, `#5c6670` neutral slate; **never red-green**), landscape aspect ratio, manual round ticks (never half-integers for integer counts), faint dashed grid (`#b0b0b0`), readable Arial/Helvetica labels matched to caption size, clean units (`47.3 s`, not `47318.7 ms`), and crisp vector `.svg`/`.pdf` output (reserve `.jpg`/`.png` for screenshots, photos, and editorial illustrations).
+  - **Architecture & System Diagrams:** Render **3–4 side-by-side HTML/SVG layout options** (`build_4up_html`) before polishing; enforce clean academic style (pure black `#000` ink, thin borders, short sharp borderless arrows, regular-weight Arial/Helvetica, tight text-to-box fit, no drop shadows or ALL-CAPS micro-eyebrows). Export clean `.svg` for web posts (or exact-bbox vector `.pdf` via `html_to_vector_pdf.py` for papers/slides). Reserve `.ed-card` components for editorial callouts, timelines, and photo plates rather than technical architecture diagrams.
+  - **Tables (Kaiming He / MAE Style):** Prefer zero vertical lines, crisp horizontal header/footer rules, generous row spacing, aligned numeric columns, sentence-case headers, selective best-value bolding, and detailed captions below floats.
+- **Post Authoring & Lint Workflow:**
+  1. Edit canonical post source in `_posts/*.md` (never hand-edit `_includes/post-md/*.md`).
+  2. Re-sync Markdown twins: `python3 scripts/sync_markdown_twins.py`
+  3. Lint the clean Markdown twin (avoids HTML/BEM `--` false positives in `_posts/*.md`):
+     `python3 ~/.gemini/config/plugins/zlab-paper-craft/skills/paper-writing/scripts/lint_paper.py _includes/post-md/<slug>.md --mode markdown`
+  4. Verify full site build & checks (`make audit`) before committing.
