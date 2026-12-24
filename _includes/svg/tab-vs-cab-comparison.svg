@@ -1,0 +1,56 @@
+<svg class="zfig-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 318" width="960" height="318" role="img" aria-label="Builder TAB vs. Buyer CAB comparison for AI and developer-tool startups. Side-by-side comparison of a Builder Technical Advisory Board (Seed to Series A) and a Buyer Customer Advisory Board (Series A+) across stage, members, core feedback loop, concrete outputs, and success metrics.">
+  <style>
+    .zfig-svg .zfig-bg { fill: #FAF8F5; }
+    .zfig-svg .zfig-sans { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #141413; }
+    .zfig-svg .zfig-sans-sec { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #373530; }
+    .zfig-svg .zfig-ink-inv { fill: #FAF8F5; }
+    .zfig-svg .zfig-hd-teal { fill: #1B4D44; stroke: #141413; stroke-width: 1.05; }
+    .zfig-svg .zfig-hd-cobalt { fill: #1E4E8C; stroke: #141413; stroke-width: 1.05; }
+    .zfig-svg .zfig-cell-teal { fill: #EAF2F0; }
+    .zfig-svg .zfig-cell-cobalt { fill: #EEF4FC; }
+  </style>
+
+  <rect class="zfig-bg" width="960" height="318" />
+
+  <!-- Column headers -->
+  <rect x="166" y="16" width="382" height="38" class="zfig-hd-teal" />
+  <text x="357" y="40" class="zfig-sans zfig-ink-inv" font-size="13" font-weight="600" text-anchor="middle">Builder TAB (Technical Advisory Board)</text>
+
+  <rect x="560" y="16" width="382" height="38" class="zfig-hd-cobalt" />
+  <text x="751" y="40" class="zfig-sans zfig-ink-inv" font-size="13" font-weight="600" text-anchor="middle">Buyer CAB (Customer Advisory Board)</text>
+
+  <!-- Row 1: Stage -->
+  <text x="150" y="90" class="zfig-sans" font-size="12" font-weight="600" text-anchor="end">Stage</text>
+  <rect x="166" y="64" width="382" height="42" class="zfig-cell-teal" />
+  <text x="180" y="90" class="zfig-sans-sec" font-size="12">Seed to Series A (start here before GA)</text>
+  <rect x="560" y="64" width="382" height="42" class="zfig-cell-cobalt" />
+  <text x="574" y="90" class="zfig-sans-sec" font-size="12">Series A+ (design partners entering security review)</text>
+
+  <!-- Row 2: Members -->
+  <text x="150" y="140" class="zfig-sans" font-size="12" font-weight="600" text-anchor="end">Members</text>
+  <rect x="166" y="114" width="382" height="42" class="zfig-cell-teal" />
+  <text x="180" y="140" class="zfig-sans-sec" font-size="12">3–5 practicing Staff+ ICs, ML infra leads, OSS maintainers</text>
+  <rect x="560" y="114" width="382" height="42" class="zfig-cell-cobalt" />
+  <text x="574" y="140" class="zfig-sans-sec" font-size="12">4–8 VPs of Engineering, CISOs, platform heads</text>
+
+  <!-- Row 3: Core loop -->
+  <text x="150" y="190" class="zfig-sans" font-size="12" font-weight="600" text-anchor="end">Core loop</text>
+  <rect x="166" y="164" width="382" height="42" class="zfig-cell-teal" />
+  <text x="180" y="190" class="zfig-sans-sec" font-size="12">Hands-on sandbox ports of real workloads before launch</text>
+  <rect x="560" y="164" width="382" height="42" class="zfig-cell-cobalt" />
+  <text x="574" y="190" class="zfig-sans-sec" font-size="12">Procurement, InfoSec, pricing &amp; compliance stress-tests</text>
+
+  <!-- Row 4: Concrete output -->
+  <text x="150" y="240" class="zfig-sans" font-size="12" font-weight="600" text-anchor="end">Concrete output</text>
+  <rect x="166" y="214" width="382" height="42" class="zfig-cell-teal" />
+  <text x="180" y="240" class="zfig-sans-sec" font-size="12">SDK bug PRs, profiler traces, Pass<tspan baseline-shift="super" font-size="9">k</tspan> evals, docs &amp; SKILL.md</text>
+  <rect x="560" y="214" width="382" height="42" class="zfig-cell-cobalt" />
+  <text x="574" y="240" class="zfig-sans-sec" font-size="12">Deployment blockers resolved, packaging input, buyer intros</text>
+
+  <!-- Row 5: Success signal -->
+  <text x="150" y="290" class="zfig-sans" font-size="12" font-weight="600" text-anchor="end">Success signal</text>
+  <rect x="166" y="264" width="382" height="42" class="zfig-cell-teal" />
+  <text x="180" y="290" class="zfig-sans-sec" font-size="12">Faster time-to-first-API-call &amp; fewer P0 DX bugs at GA</text>
+  <rect x="560" y="264" width="382" height="42" class="zfig-cell-cobalt" />
+  <text x="574" y="290" class="zfig-sans-sec" font-size="12">Shorter enterprise security cycles &amp; partner conversion</text>
+</svg>

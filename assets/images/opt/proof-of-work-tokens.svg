@@ -1,101 +1,87 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 310" width="960" height="310" role="img" aria-labelledby="title desc">
-  <title id="title">Proof of Work token consumption: static 1 FPS vs. Gemini agentic video understanding</title>
-  <desc id="desc">Two-panel chart showing a 98.1% token reduction from 2.70M estimated tokens with static 1 FPS ingestion to 50.9K measured tokens across five Gemini 3.7 Flash agentic passes, alongside the per-pass token breakdown.</desc>
+<svg class="zfig-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 310" width="960" height="310" role="img" aria-label="Proof of Work token consumption: static 1 FPS vs. Gemini agentic video understanding. Two-panel chart showing a 98.1% token reduction from 2.70M estimated tokens with static 1 FPS ingestion to 50.9K measured tokens across five Gemini 3.7 Flash agentic passes, alongside the per-pass token breakdown.">
   <style>
-    text { font-family: Arial, Helvetica, sans-serif; fill: #000000; }
-    .panel-title { font-size: 13.5px; font-weight: 400; text-anchor: middle; }
-    .axis-label { font-size: 12px; font-weight: 400; text-anchor: middle; }
-    .tick { font-size: 11.5px; font-weight: 400; }
-    .val { font-size: 11.5px; font-weight: 400; }
-    .val-strong { font-size: 12px; font-weight: 700; fill: #1b76d2; }
-    .grid { stroke: #b0b0b0; stroke-width: 0.8; stroke-dasharray: 3 3; }
-    .axis { stroke: #000000; stroke-width: 1.1; fill: none; }
-    .bar-slate { fill: #5c6670; stroke: #000000; stroke-width: 0.8; }
-    .bar-blue { fill: #1b76d2; stroke: #000000; stroke-width: 0.8; }
-    .bar-purple { fill: #483e8c; stroke: #000000; stroke-width: 0.8; }
-    .bar-orange { fill: #dc8969; stroke: #000000; stroke-width: 0.8; }
+    .zfig-svg .zfig-bg { fill: #FAF8F5; }
+    .zfig-svg .zfig-serif { font-family: "Newsreader", Georgia, serif; fill: #141413; }
+    .zfig-svg .zfig-sans { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #141413; }
+    .zfig-svg .zfig-sans-muted { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #5F5B53; }
+    .zfig-svg .zfig-ink-teal { fill: #1B4D44; }
+    .zfig-svg .zfig-grid { stroke: #CCC5B8; stroke-width: 0.85; stroke-dasharray: 3 3; }
+    .zfig-svg .zfig-axis { stroke: #141413; stroke-width: 1.1; fill: none; }
+    .zfig-svg .zfig-arrow { stroke: #141413; stroke-width: 1.15; fill: none; }
+    .zfig-svg .zfig-head { fill: #141413; }
+    .zfig-svg .zfig-bar-before { fill: #706B62; stroke: #141413; stroke-width: 0.85; }
+    .zfig-svg .zfig-bar-teal { fill: #1B4D44; stroke: #141413; stroke-width: 0.85; }
+    .zfig-svg .zfig-bar-cobalt { fill: #1E4E8C; stroke: #141413; stroke-width: 0.85; }
+    .zfig-svg .zfig-bar-brass { fill: #B87918; stroke: #141413; stroke-width: 0.85; }
   </style>
 
-  <rect width="960" height="310" fill="#ffffff" />
+  <rect class="zfig-bg" width="960" height="310" />
 
-  <!-- Left panel: Static 1 FPS vs Agentic 5-Pass (log10: 10K to 10M) -->
-  <g id="panel-total">
-    <text x="195" y="28" class="panel-title">Total tokens per 31-min session (log scale)</text>
-    <text x="22" y="148" class="axis-label" transform="rotate(-90 22 148)">Tokens (log scale)</text>
+  <!-- Left panel: Static 1 FPS vs Agentic 5-Pass -->
+  <g>
+    <text x="195" y="28" class="zfig-serif" font-size="14.5" font-weight="500" text-anchor="middle">Total tokens per 31-min session (log scale)</text>
+    <text x="22" y="148" class="zfig-sans-muted" font-size="11.5" text-anchor="middle" transform="rotate(-90 22 148)">Tokens (log scale)</text>
 
-    <!-- 3 decades (10K..10M) across y=248..48 (200px => 66.67px/decade) -->
-    <line x1="76" y1="181.3" x2="314" y2="181.3" class="grid" />
-    <line x1="76" y1="114.7" x2="314" y2="114.7" class="grid" />
-    <line x1="76" y1="48" x2="314" y2="48" class="grid" />
+    <line x1="76" y1="181.3" x2="314" y2="181.3" class="zfig-grid" />
+    <line x1="76" y1="114.7" x2="314" y2="114.7" class="zfig-grid" />
+    <line x1="76" y1="48" x2="314" y2="48" class="zfig-grid" />
 
-    <!-- Y ticks -->
-    <text x="69" y="252" class="tick" text-anchor="end">10K</text>
-    <text x="69" y="185" class="tick" text-anchor="end">100K</text>
-    <text x="69" y="119" class="tick" text-anchor="end">1M</text>
-    <text x="69" y="52" class="tick" text-anchor="end">10M</text>
+    <text x="68" y="252" class="zfig-sans-muted" font-size="11" text-anchor="end">10K</text>
+    <text x="68" y="185" class="zfig-sans-muted" font-size="11" text-anchor="end">100K</text>
+    <text x="68" y="119" class="zfig-sans-muted" font-size="11" text-anchor="end">1M</text>
+    <text x="68" y="52" class="zfig-sans-muted" font-size="11" text-anchor="end">10M</text>
 
-    <!-- Static: 2,697,000 -> log10 = 6.4309 -> 2.4309 decades -> h=162.1, y=85.9 -->
-    <rect x="108" y="85.9" width="66" height="162.1" class="bar-slate" />
-    <text x="141" y="77" class="val" text-anchor="middle">2.70M (~$0.53)</text>
+    <rect x="108" y="85.9" width="66" height="162.1" class="zfig-bar-before" />
+    <text x="141" y="77" class="zfig-sans" font-size="11.5" font-weight="500" text-anchor="middle">2.70M (~$0.53)</text>
 
-    <!-- Agentic: 50,900 -> log10 = 4.7067 -> 0.7067 decades -> h=47.1, y=200.9 -->
-    <rect x="216" y="200.9" width="66" height="47.1" class="bar-blue" />
-    <text x="249" y="193" class="val-strong" text-anchor="middle">50.9K (~$0.01)</text>
+    <rect x="216" y="200.9" width="66" height="47.1" class="zfig-bar-teal" />
+    <text x="249" y="192" class="zfig-sans zfig-ink-teal" font-size="11.5" font-weight="700" text-anchor="middle">50.9K (~$0.01)</text>
 
-    <!-- Clean reduction callout -->
-    <text x="249" y="128" class="val-strong" text-anchor="middle">98.1% fewer tokens</text>
-    <line x1="249" y1="136" x2="249" y2="173" stroke="#000000" stroke-width="1.1" />
-    <polygon points="249,180 245.5,171.5 252.5,171.5" fill="#000000" />
+    <text x="249" y="128" class="zfig-sans zfig-ink-teal" font-size="11.5" font-weight="700" text-anchor="middle">98.1% fewer tokens</text>
+    <line x1="249" y1="136" x2="249" y2="173" class="zfig-arrow" />
+    <polygon points="249,180 245.5,171.5 252.5,171.5" class="zfig-head" />
 
-    <rect x="76" y="48" width="238" height="200" class="axis" />
-    <text x="141" y="268" class="tick" text-anchor="middle">Static 1 FPS</text>
-    <text x="141" y="283" class="tick" text-anchor="middle">(estimated)</text>
-    <text x="249" y="268" class="tick" text-anchor="middle">Agentic 5-pass</text>
-    <text x="249" y="283" class="tick" text-anchor="middle">(measured)</text>
+    <rect x="76" y="48" width="238" height="200" class="zfig-axis" />
+    <text x="141" y="268" class="zfig-sans" font-size="11" text-anchor="middle">Static 1 FPS</text>
+    <text x="141" y="283" class="zfig-sans-muted" font-size="10.5" text-anchor="middle">(estimated)</text>
+    <text x="249" y="268" class="zfig-sans" font-size="11" text-anchor="middle">Agentic 5-pass</text>
+    <text x="249" y="283" class="zfig-sans-muted" font-size="10.5" text-anchor="middle">(measured)</text>
   </g>
 
   <!-- Right panel: Measured Per-Pass Token Distribution -->
-  <g id="panel-passes">
-    <text x="720" y="28" class="panel-title">Measured agentic token split across 5 passes (total: 50.9K)</text>
+  <g>
+    <text x="720" y="28" class="zfig-serif" font-size="14.5" font-weight="500" text-anchor="middle">Measured agentic token split across 5 passes (total: 50.9K)</text>
 
-    <!-- X axis: 0K to 30K across x=546..846 (300px => 10px per 1K tokens; leaves room for labels to x=946) -->
-    <line x1="646" y1="48" x2="646" y2="248" class="grid" />
-    <line x1="746" y1="48" x2="746" y2="248" class="grid" />
-    <line x1="846" y1="48" x2="846" y2="248" class="grid" />
+    <line x1="646" y1="48" x2="646" y2="248" class="zfig-grid" />
+    <line x1="746" y1="48" x2="746" y2="248" class="zfig-grid" />
+    <line x1="846" y1="48" x2="846" y2="248" class="zfig-grid" />
 
-    <!-- X ticks -->
-    <text x="546" y="267" class="tick" text-anchor="middle">0K</text>
-    <text x="646" y="267" class="tick" text-anchor="middle">10K</text>
-    <text x="746" y="267" class="tick" text-anchor="middle">20K</text>
-    <text x="846" y="267" class="tick" text-anchor="middle">30K</text>
-    <text x="696" y="288" class="axis-label">Materialized tokens per pass</text>
+    <text x="546" y="267" class="zfig-sans-muted" font-size="11" text-anchor="middle">0K</text>
+    <text x="646" y="267" class="zfig-sans-muted" font-size="11" text-anchor="middle">10K</text>
+    <text x="746" y="267" class="zfig-sans-muted" font-size="11" text-anchor="middle">20K</text>
+    <text x="846" y="267" class="zfig-sans-muted" font-size="11" text-anchor="middle">30K</text>
+    <text x="696" y="290" class="zfig-sans-muted" font-size="11.5" text-anchor="middle">Materialized tokens per pass</text>
 
-    <!-- Pass 1: 13,107 -> w=131.1 -->
-    <text x="538" y="75" class="tick" text-anchor="end">Pass 1: Timeline &amp; phases</text>
-    <rect x="546" y="60" width="131.1" height="22" class="bar-blue" />
-    <text x="684" y="75" class="val">13.1K (25.7%)</text>
+    <text x="536" y="75" class="zfig-sans" font-size="11.5" text-anchor="end">Pass 1: Timeline &amp; phases</text>
+    <rect x="546" y="60" width="131.1" height="22" class="zfig-bar-teal" />
+    <text x="685" y="75" class="zfig-sans" font-size="11.5">13.1K (25.7%)</text>
 
-    <!-- Pass 2: 1,053 -> w=10.5 -->
-    <text x="538" y="113" class="tick" text-anchor="end">Pass 2: Debugging</text>
-    <rect x="546" y="98" width="10.5" height="22" class="bar-purple" />
-    <text x="564" y="113" class="val">1.1K (2.1%)</text>
+    <text x="536" y="113" class="zfig-sans" font-size="11.5" text-anchor="end">Pass 2: Debugging</text>
+    <rect x="546" y="98" width="10.5" height="22" class="zfig-bar-cobalt" />
+    <text x="565" y="113" class="zfig-sans" font-size="11.5">1.1K (2.1%)</text>
 
-    <!-- Pass 3: 23,501 -> w=235.0 -->
-    <text x="538" y="151" class="tick" text-anchor="end">Pass 3: Resource usage</text>
-    <rect x="546" y="136" width="235.0" height="22" class="bar-blue" />
-    <text x="788" y="151" class="val-strong">23.5K (46.2%)</text>
+    <text x="536" y="151" class="zfig-sans" font-size="11.5" text-anchor="end">Pass 3: Resource usage</text>
+    <rect x="546" y="136" width="235.0" height="22" class="zfig-bar-teal" />
+    <text x="789" y="151" class="zfig-sans zfig-ink-teal" font-size="11.5" font-weight="700">23.5K (46.2%)</text>
 
-    <!-- Pass 4: 10,917 -> w=109.2 -->
-    <text x="538" y="189" class="tick" text-anchor="end">Pass 4: Code iteration</text>
-    <rect x="546" y="174" width="109.2" height="22" class="bar-blue" />
-    <text x="662" y="189" class="val">10.9K (21.4%)</text>
+    <text x="536" y="189" class="zfig-sans" font-size="11.5" text-anchor="end">Pass 4: Code iteration</text>
+    <rect x="546" y="174" width="109.2" height="22" class="zfig-bar-teal" />
+    <text x="663" y="189" class="zfig-sans" font-size="11.5">10.9K (21.4%)</text>
 
-    <!-- Pass 5: 2,322 -> w=23.2 -->
-    <text x="538" y="227" class="tick" text-anchor="end">Pass 5: Final scorecard</text>
-    <rect x="546" y="212" width="23.2" height="22" class="bar-orange" />
-    <text x="576" y="227" class="val">2.3K (4.6%)</text>
+    <text x="536" y="227" class="zfig-sans" font-size="11.5" text-anchor="end">Pass 5: Final scorecard</text>
+    <rect x="546" y="212" width="23.2" height="22" class="zfig-bar-brass" />
+    <text x="577" y="227" class="zfig-sans" font-size="11.5">2.3K (4.6%)</text>
 
-    <!-- Crisp axes -->
-    <polyline points="546,48 546,248 846,248" class="axis" />
+    <polyline points="546,48 546,248 846,248" class="zfig-axis" />
   </g>
 </svg>

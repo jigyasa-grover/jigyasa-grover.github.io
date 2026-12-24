@@ -1,124 +1,110 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 326" width="960" height="326" role="img" aria-labelledby="title desc">
-  <title id="title">TorchTPU Doctor before vs. after benchmark on Cloud TPU v6e-1</title>
-  <desc id="desc">Three-panel bar chart comparing naive GPU port against torchtpu-doctor on Cloud TPU v6e-1: host sync stalls drop from 18 to 0 ops, 128-tile aligned matmuls rise from 0.0% to 63.8%, and compiled step latency falls from 47.3 seconds to 18.6 milliseconds (2,537x faster).</desc>
+<svg class="zfig-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 326" width="960" height="326" role="img" aria-label="TorchTPU Doctor before vs. after benchmark on Cloud TPU v6e-1. Three-panel bar chart comparing naive GPU port against torchtpu-doctor on Cloud TPU v6e-1: host sync stalls drop from 18 to 0 ops, 128-tile aligned matmuls rise from 0.0% to 63.8%, and compiled step latency falls from 47.3 seconds to 18.6 milliseconds (2,537x faster).">
   <style>
-    text { font-family: Arial, Helvetica, sans-serif; fill: #000000; }
-    .panel-title { font-size: 13.5px; font-weight: 400; text-anchor: middle; }
-    .axis-label { font-size: 12px; font-weight: 400; text-anchor: middle; }
-    .tick { font-size: 11.5px; font-weight: 400; }
-    .val { font-size: 12px; font-weight: 400; text-anchor: middle; }
-    .val-strong { font-size: 12px; font-weight: 700; text-anchor: middle; fill: #1b76d2; }
-    .legend { font-size: 12px; font-weight: 400; }
-    .grid { stroke: #b0b0b0; stroke-width: 0.8; stroke-dasharray: 3 3; }
-    .axis { stroke: #000000; stroke-width: 1.1; fill: none; }
-    .bar-before { fill: #5c6670; stroke: #000000; stroke-width: 0.8; }
-    .bar-after { fill: #1b76d2; stroke: #000000; stroke-width: 0.8; }
+    .zfig-svg .zfig-bg { fill: #FAF8F5; }
+    .zfig-svg .zfig-serif { font-family: "Newsreader", Georgia, serif; fill: #141413; }
+    .zfig-svg .zfig-sans { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #141413; }
+    .zfig-svg .zfig-sans-muted { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #5F5B53; }
+    .zfig-svg .zfig-ink-teal { fill: #1B4D44; }
+    .zfig-svg .zfig-grid { stroke: #CCC5B8; stroke-width: 0.85; stroke-dasharray: 3 3; }
+    .zfig-svg .zfig-axis { stroke: #141413; stroke-width: 1.1; fill: none; }
+    .zfig-svg .zfig-arrow { stroke: #141413; stroke-width: 1.15; fill: none; }
+    .zfig-svg .zfig-head { fill: #141413; }
+    .zfig-svg .zfig-bar-before { fill: #706B62; stroke: #141413; stroke-width: 0.85; }
+    .zfig-svg .zfig-bar-teal { fill: #1B4D44; stroke: #141413; stroke-width: 0.85; }
+    .zfig-svg .zfig-stroke-teal { stroke: #1B4D44; fill: none; }
+    .zfig-svg .zfig-stroke-slate { stroke: #706B62; fill: none; }
   </style>
 
-  <rect width="960" height="326" fill="#ffffff" />
+  <rect class="zfig-bg" width="960" height="326" />
 
-  <!-- Panel 1: Host sync stalls -->
-  <g id="panel-syncs">
-    <text x="168" y="28" class="panel-title">Host sync stalls (lower is better)</text>
-    <text x="20" y="148" class="axis-label" transform="rotate(-90 20 148)">Ops (6 steps)</text>
+  <!-- Panel 1: Host sync stalls (y=250..66 across 0..20 => 9.2px/op; top frame y=46 gives 20px headroom) -->
+  <g>
+    <text x="168" y="28" class="zfig-serif" font-size="14.5" font-weight="500" text-anchor="middle">Host sync stalls (lower is better)</text>
+    <text x="20" y="148" class="zfig-sans-muted" font-size="11.5" text-anchor="middle" transform="rotate(-90 20 148)">Ops (6 steps)</text>
 
-    <!-- Gridlines: 0, 5, 10, 15, 20 across y=250..46 (204px => 10.2px/op) -->
-    <line x1="60" y1="199" x2="276" y2="199" class="grid" />
-    <line x1="60" y1="148" x2="276" y2="148" class="grid" />
-    <line x1="60" y1="97" x2="276" y2="97" class="grid" />
-    <line x1="60" y1="46" x2="276" y2="46" class="grid" />
+    <line x1="60" y1="204" x2="276" y2="204" class="zfig-grid" />
+    <line x1="60" y1="158" x2="276" y2="158" class="zfig-grid" />
+    <line x1="60" y1="112" x2="276" y2="112" class="zfig-grid" />
+    <line x1="60" y1="66" x2="276" y2="66" class="zfig-grid" />
 
-    <!-- Y ticks -->
-    <text x="53" y="254" class="tick" text-anchor="end">0</text>
-    <text x="53" y="203" class="tick" text-anchor="end">5</text>
-    <text x="53" y="152" class="tick" text-anchor="end">10</text>
-    <text x="53" y="101" class="tick" text-anchor="end">15</text>
-    <text x="53" y="50" class="tick" text-anchor="end">20</text>
+    <text x="52" y="254" class="zfig-sans-muted" font-size="11" text-anchor="end">0</text>
+    <text x="52" y="208" class="zfig-sans-muted" font-size="11" text-anchor="end">5</text>
+    <text x="52" y="162" class="zfig-sans-muted" font-size="11" text-anchor="end">10</text>
+    <text x="52" y="116" class="zfig-sans-muted" font-size="11" text-anchor="end">15</text>
+    <text x="52" y="70" class="zfig-sans-muted" font-size="11" text-anchor="end">20</text>
 
-    <!-- Bars -->
-    <rect x="90" y="66.4" width="60" height="183.6" class="bar-before" />
-    <text x="120" y="59" class="val">18</text>
-    <line x1="186" y1="250" x2="246" y2="250" stroke="#1b76d2" stroke-width="2" />
-    <text x="216" y="242" class="val-strong">0</text>
+    <rect x="90" y="84.4" width="60" height="165.6" class="zfig-bar-before" />
+    <text x="120" y="77" class="zfig-sans" font-size="12" font-weight="500" text-anchor="middle">18</text>
+    <line x1="186" y1="250" x2="246" y2="250" class="zfig-stroke-teal" stroke-width="2.2" />
+    <text x="216" y="241" class="zfig-sans zfig-ink-teal" font-size="12" font-weight="700" text-anchor="middle">0</text>
 
-    <!-- Axes box (left + bottom, crisp top/right spines omitted or light) -->
-    <rect x="60" y="46" width="216" height="204" class="axis" />
-    <text x="120" y="270" class="tick" text-anchor="middle">Before</text>
-    <text x="216" y="270" class="tick" text-anchor="middle">After</text>
+    <rect x="60" y="46" width="216" height="204" class="zfig-axis" />
+    <text x="120" y="270" class="zfig-sans" font-size="11.5" text-anchor="middle">Before</text>
+    <text x="216" y="270" class="zfig-sans" font-size="11.5" text-anchor="middle">After</text>
   </g>
 
-  <!-- Panel 2: 128-tile aligned matmuls -->
-  <g id="panel-tiles">
-    <text x="488" y="28" class="panel-title">128-tile aligned matmuls (higher is better)</text>
-    <text x="338" y="148" class="axis-label" transform="rotate(-90 338 148)">Aligned matmuls (%)</text>
+  <!-- Panel 2: 128-tile aligned matmuls (y=250..66 across 0..80 => 2.3px/%) -->
+  <g>
+    <text x="488" y="28" class="zfig-serif" font-size="14.5" font-weight="500" text-anchor="middle">128-tile aligned matmuls (higher is better)</text>
+    <text x="338" y="148" class="zfig-sans-muted" font-size="11.5" text-anchor="middle" transform="rotate(-90 338 148)">Aligned matmuls (%)</text>
 
-    <!-- Gridlines: 0, 20, 40, 60, 80 across y=250..46 (204px => 2.55px/%) -->
-    <line x1="380" y1="199" x2="596" y2="199" class="grid" />
-    <line x1="380" y1="148" x2="596" y2="148" class="grid" />
-    <line x1="380" y1="97" x2="596" y2="97" class="grid" />
-    <line x1="380" y1="46" x2="596" y2="46" class="grid" />
+    <line x1="380" y1="204" x2="596" y2="204" class="zfig-grid" />
+    <line x1="380" y1="158" x2="596" y2="158" class="zfig-grid" />
+    <line x1="380" y1="112" x2="596" y2="112" class="zfig-grid" />
+    <line x1="380" y1="66" x2="596" y2="66" class="zfig-grid" />
 
-    <!-- Y ticks -->
-    <text x="373" y="254" class="tick" text-anchor="end">0</text>
-    <text x="373" y="203" class="tick" text-anchor="end">20</text>
-    <text x="373" y="152" class="tick" text-anchor="end">40</text>
-    <text x="373" y="101" class="tick" text-anchor="end">60</text>
-    <text x="373" y="50" class="tick" text-anchor="end">80</text>
+    <text x="372" y="254" class="zfig-sans-muted" font-size="11" text-anchor="end">0</text>
+    <text x="372" y="208" class="zfig-sans-muted" font-size="11" text-anchor="end">20</text>
+    <text x="372" y="162" class="zfig-sans-muted" font-size="11" text-anchor="end">40</text>
+    <text x="372" y="116" class="zfig-sans-muted" font-size="11" text-anchor="end">60</text>
+    <text x="372" y="70" class="zfig-sans-muted" font-size="11" text-anchor="end">80</text>
 
-    <!-- Bars -->
-    <line x1="410" y1="250" x2="470" y2="250" stroke="#5c6670" stroke-width="2" />
-    <text x="440" y="242" class="val">0.0%</text>
-    <rect x="506" y="87.3" width="60" height="162.7" class="bar-after" />
-    <text x="536" y="80" class="val-strong">63.8%</text>
+    <line x1="410" y1="250" x2="470" y2="250" class="zfig-stroke-slate" stroke-width="2.2" />
+    <text x="440" y="241" class="zfig-sans" font-size="12" font-weight="500" text-anchor="middle">0.0%</text>
+    <rect x="506" y="103.3" width="60" height="146.7" class="zfig-bar-teal" />
+    <text x="536" y="95" class="zfig-sans zfig-ink-teal" font-size="12" font-weight="700" text-anchor="middle">63.8%</text>
 
-    <!-- Axes box -->
-    <rect x="380" y="46" width="216" height="204" class="axis" />
-    <text x="440" y="270" class="tick" text-anchor="middle">Before</text>
-    <text x="536" y="270" class="tick" text-anchor="middle">After</text>
+    <rect x="380" y="46" width="216" height="204" class="zfig-axis" />
+    <text x="440" y="270" class="zfig-sans" font-size="11.5" text-anchor="middle">Before</text>
+    <text x="536" y="270" class="zfig-sans" font-size="11.5" text-anchor="middle">After</text>
   </g>
 
-  <!-- Panel 3: Compiled step latency (log10 scale: 10 ms to 100 s) -->
-  <g id="panel-latency">
-    <text x="818" y="28" class="panel-title">Compiled step latency on TPU (log scale)</text>
-    <text x="652" y="148" class="axis-label" transform="rotate(-90 652 148)">Step time (log scale)</text>
+  <!-- Panel 3: Compiled step latency (log10 scale: 10 ms to 100 s across y=250..66 => 46px/decade) -->
+  <g>
+    <text x="818" y="28" class="zfig-serif" font-size="14.5" font-weight="500" text-anchor="middle">Compiled step latency on TPU (log scale)</text>
+    <text x="652" y="148" class="zfig-sans-muted" font-size="11.5" text-anchor="middle" transform="rotate(-90 652 148)">Step time (log scale)</text>
 
-    <!-- 4 decades (10ms..100s) across y=250..46 (51px/decade) -->
-    <line x1="710" y1="199" x2="926" y2="199" class="grid" />
-    <line x1="710" y1="148" x2="926" y2="148" class="grid" />
-    <line x1="710" y1="97" x2="926" y2="97" class="grid" />
-    <line x1="710" y1="46" x2="926" y2="46" class="grid" />
+    <line x1="710" y1="204" x2="926" y2="204" class="zfig-grid" />
+    <line x1="710" y1="158" x2="926" y2="158" class="zfig-grid" />
+    <line x1="710" y1="112" x2="926" y2="112" class="zfig-grid" />
+    <line x1="710" y1="66" x2="926" y2="66" class="zfig-grid" />
 
-    <!-- Y ticks -->
-    <text x="703" y="254" class="tick" text-anchor="end">10 ms</text>
-    <text x="703" y="203" class="tick" text-anchor="end">100 ms</text>
-    <text x="703" y="152" class="tick" text-anchor="end">1 s</text>
-    <text x="703" y="101" class="tick" text-anchor="end">10 s</text>
-    <text x="703" y="50" class="tick" text-anchor="end">100 s</text>
+    <text x="702" y="254" class="zfig-sans-muted" font-size="11" text-anchor="end">10 ms</text>
+    <text x="702" y="208" class="zfig-sans-muted" font-size="11" text-anchor="end">100 ms</text>
+    <text x="702" y="162" class="zfig-sans-muted" font-size="11" text-anchor="end">1 s</text>
+    <text x="702" y="116" class="zfig-sans-muted" font-size="11" text-anchor="end">10 s</text>
+    <text x="702" y="70" class="zfig-sans-muted" font-size="11" text-anchor="end">100 s</text>
 
-    <!-- Before: 47,318.7 ms -> log10 = 4.6750 -> 3.675 decades above 10ms -> h=187.4, y=62.6 -->
-    <rect x="740" y="62.6" width="60" height="187.4" class="bar-before" />
-    <text x="770" y="56" class="val">47.3 s</text>
+    <rect x="740" y="81.0" width="60" height="169.0" class="zfig-bar-before" />
+    <text x="770" y="74" class="zfig-sans" font-size="11.5" font-weight="500" text-anchor="middle">47.3 s</text>
 
-    <!-- After: 18.6 ms -> log10 = 1.2695 -> 0.2695 decades above 10ms -> h=13.7, y=236.3 -->
-    <rect x="836" y="236.3" width="60" height="13.7" class="bar-after" />
-    <text x="866" y="228" class="val-strong">18.6 ms</text>
+    <rect x="836" y="237.6" width="60" height="12.4" class="zfig-bar-teal" />
+    <text x="866" y="229" class="zfig-sans zfig-ink-teal" font-size="12" font-weight="700" text-anchor="middle">18.6 ms</text>
 
-    <!-- Clean sharp vertical reduction arrow + speedup callout -->
-    <line x1="866" y1="126" x2="866" y2="207" stroke="#000000" stroke-width="1.1" />
-    <polygon points="866,214 862.5,205.5 869.5,205.5" fill="#000000" />
-    <text x="866" y="118" class="val-strong">2,537× faster</text>
+    <line x1="866" y1="132" x2="866" y2="209" class="zfig-arrow" />
+    <polygon points="866,216 862.5,207.5 869.5,207.5" class="zfig-head" />
+    <text x="866" y="123" class="zfig-sans zfig-ink-teal" font-size="12" font-weight="700" text-anchor="middle">2,537× faster</text>
 
-    <!-- Axes box -->
-    <rect x="710" y="46" width="216" height="204" class="axis" />
-    <text x="770" y="270" class="tick" text-anchor="middle">Before</text>
-    <text x="866" y="270" class="tick" text-anchor="middle">After</text>
+    <rect x="710" y="46" width="216" height="204" class="zfig-axis" />
+    <text x="770" y="270" class="zfig-sans" font-size="11.5" text-anchor="middle">Before</text>
+    <text x="866" y="270" class="zfig-sans" font-size="11.5" text-anchor="middle">After</text>
   </g>
 
   <!-- Shared Legend -->
-  <g id="legend">
-    <rect x="292" y="297" width="13" height="13" class="bar-before" />
-    <text x="311" y="308" class="legend">Before (naive GPU port)</text>
-    <rect x="498" y="297" width="13" height="13" class="bar-after" />
-    <text x="517" y="308" class="legend">After (torchtpu-doctor)</text>
+  <g>
+    <rect x="284" y="297" width="13" height="13" class="zfig-bar-before" />
+    <text x="303" y="308" class="zfig-sans" font-size="11.5">Before (naive GPU port)</text>
+    <rect x="498" y="297" width="13" height="13" class="zfig-bar-teal" />
+    <text x="517" y="308" class="zfig-sans" font-size="11.5">After (torchtpu-doctor)</text>
   </g>
 </svg>

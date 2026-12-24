@@ -1,74 +1,60 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 284" width="960" height="284" role="img" aria-labelledby="title desc">
-  <title id="title">Measured 31-minute session time distribution across six detected phases</title>
-  <desc id="desc">Horizontal bar chart showing the six timestamped phases autonomously detected by Gemini 3.7 Flash across a 31-minute PyTorch CNN session: 85% conceptual walkthrough across five phases and 15% live JupyterLab code demo and parameter experimentation.</desc>
+<svg class="zfig-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 284" width="960" height="284" role="img" aria-label="Measured 31-minute session time distribution across six detected phases. Horizontal bar chart showing the six timestamped phases autonomously detected by Gemini 3.7 Flash across a 31-minute PyTorch CNN session: 85% conceptual walkthrough across five phases and 15% live JupyterLab code demo and parameter experimentation.">
   <style>
-    text { font-family: Arial, Helvetica, sans-serif; fill: #000000; }
-    .title { font-size: 13.5px; font-weight: 400; }
-    .axis-label { font-size: 12px; font-weight: 400; text-anchor: middle; }
-    .tick { font-size: 11.5px; font-weight: 400; }
-    .phase { font-size: 12px; font-weight: 400; text-anchor: end; }
-    .ts { font-family: "SFMono-Regular", Menlo, Consolas, monospace; font-size: 11px; fill: #444444; text-anchor: end; }
-    .val { font-size: 12px; font-weight: 400; }
-    .val-strong { font-size: 12px; font-weight: 700; fill: #dc8969; }
-    .grid { stroke: #b0b0b0; stroke-width: 0.8; stroke-dasharray: 3 3; }
-    .axis { stroke: #000000; stroke-width: 1.1; fill: none; }
-    .bar-theory { fill: #1b76d2; stroke: #000000; stroke-width: 0.8; }
-    .bar-demo { fill: #dc8969; stroke: #000000; stroke-width: 0.8; }
+    .zfig-svg .zfig-bg { fill: #FAF8F5; }
+    .zfig-svg .zfig-serif { font-family: "Newsreader", Georgia, serif; fill: #141413; }
+    .zfig-svg .zfig-sans { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #141413; }
+    .zfig-svg .zfig-sans-muted { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #5F5B53; }
+    .zfig-svg .zfig-mono-muted { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #5F5B53; }
+    .zfig-svg .zfig-ink-brass { fill: #8F5706; }
+    .zfig-svg .zfig-grid { stroke: #CCC5B8; stroke-width: 0.85; stroke-dasharray: 3 3; }
+    .zfig-svg .zfig-axis { stroke: #141413; stroke-width: 1.1; fill: none; }
+    .zfig-svg .zfig-bar-teal { fill: #1B4D44; stroke: #141413; stroke-width: 0.85; }
+    .zfig-svg .zfig-bar-brass { fill: #B87918; stroke: #141413; stroke-width: 0.85; }
   </style>
 
-  <rect width="960" height="284" fill="#ffffff" />
+  <rect class="zfig-bg" width="960" height="284" />
 
-  <text x="364" y="26" class="title">Autonomously detected session timeline (00:00–30:55 · 85% concept walkthrough, 15% live demo)</text>
+  <text x="364" y="26" class="zfig-serif" font-size="14.5" font-weight="500">Autonomously detected session timeline (00:00–30:55 · 85% concepts, 15% live demo)</text>
 
-  <!-- X axis: 0% to 35% across x=364..889 (525px => 15px per 1%) -->
-  <line x1="514" y1="42" x2="514" y2="232" class="grid" />
-  <line x1="664" y1="42" x2="664" y2="232" class="grid" />
-  <line x1="814" y1="42" x2="814" y2="232" class="grid" />
+  <line x1="514" y1="42" x2="514" y2="232" class="zfig-grid" />
+  <line x1="664" y1="42" x2="664" y2="232" class="zfig-grid" />
+  <line x1="814" y1="42" x2="814" y2="232" class="zfig-grid" />
 
-  <!-- X ticks: 0, 10, 20, 30% -->
-  <text x="364" y="250" class="tick" text-anchor="middle">0%</text>
-  <text x="514" y="250" class="tick" text-anchor="middle">10%</text>
-  <text x="664" y="250" class="tick" text-anchor="middle">20%</text>
-  <text x="814" y="250" class="tick" text-anchor="middle">30%</text>
-  <text x="626" y="272" class="axis-label">Share of total session time (%)</text>
+  <text x="364" y="250" class="zfig-sans-muted" font-size="11" text-anchor="middle">0%</text>
+  <text x="514" y="250" class="zfig-sans-muted" font-size="11" text-anchor="middle">10%</text>
+  <text x="664" y="250" class="zfig-sans-muted" font-size="11" text-anchor="middle">20%</text>
+  <text x="814" y="250" class="zfig-sans-muted" font-size="11" text-anchor="middle">30%</text>
+  <text x="626" y="272" class="zfig-sans-muted" font-size="11.5" text-anchor="middle">Share of total session time (%)</text>
 
-  <!-- 6 rows: pitch=31px, bar height=20px -->
-  <!-- Row 1: 00:00-06:05 Introduction & ANN vs. CNN (20% = 300px) -->
-  <text x="272" y="64" class="phase">Introduction &amp; ANN vs. CNN</text>
-  <text x="354" y="64" class="ts">00:00–06:05</text>
-  <rect x="364" y="49" width="300" height="20" class="bar-theory" />
-  <text x="672" y="64" class="val">20%</text>
+  <text x="272" y="64" class="zfig-sans" font-size="11.5" text-anchor="end">Introduction &amp; ANN vs. CNN</text>
+  <text x="354" y="64" class="zfig-mono-muted" font-size="10.5" text-anchor="end">00:00–06:05</text>
+  <rect x="364" y="49" width="300" height="20" class="zfig-bar-teal" />
+  <text x="672" y="64" class="zfig-sans" font-size="11.5">20%</text>
 
-  <!-- Row 2: 06:05-15:05 Convolutional layer (29% = 435px) -->
-  <text x="272" y="95" class="phase">Convolutional layer &amp; features</text>
-  <text x="354" y="95" class="ts">06:05–15:05</text>
-  <rect x="364" y="80" width="435" height="20" class="bar-theory" />
-  <text x="807" y="95" class="val">29%</text>
+  <text x="272" y="95" class="zfig-sans" font-size="11.5" text-anchor="end">Convolutional layer &amp; features</text>
+  <text x="354" y="95" class="zfig-mono-muted" font-size="10.5" text-anchor="end">06:05–15:05</text>
+  <rect x="364" y="80" width="435" height="20" class="zfig-bar-teal" />
+  <text x="807" y="95" class="zfig-sans" font-size="11.5">29%</text>
 
-  <!-- Row 3: 15:05-18:00 Activation ReLU (9% = 135px) -->
-  <text x="272" y="126" class="phase">Activation function (ReLU)</text>
-  <text x="354" y="126" class="ts">15:05–18:00</text>
-  <rect x="364" y="111" width="135" height="20" class="bar-theory" />
-  <text x="507" y="126" class="val">9%</text>
+  <text x="272" y="126" class="zfig-sans" font-size="11.5" text-anchor="end">Activation function (ReLU)</text>
+  <text x="354" y="126" class="zfig-mono-muted" font-size="10.5" text-anchor="end">15:05–18:00</text>
+  <rect x="364" y="111" width="135" height="20" class="zfig-bar-teal" />
+  <text x="507" y="126" class="zfig-sans" font-size="11.5">9%</text>
 
-  <!-- Row 4: 18:00-22:20 Pooling (14% = 210px) -->
-  <text x="272" y="157" class="phase">Pooling layer (max pooling)</text>
-  <text x="354" y="157" class="ts">18:00–22:20</text>
-  <rect x="364" y="142" width="210" height="20" class="bar-theory" />
-  <text x="582" y="157" class="val">14%</text>
+  <text x="272" y="157" class="zfig-sans" font-size="11.5" text-anchor="end">Pooling layer (max pooling)</text>
+  <text x="354" y="157" class="zfig-mono-muted" font-size="10.5" text-anchor="end">18:00–22:20</text>
+  <rect x="364" y="142" width="210" height="20" class="zfig-bar-teal" />
+  <text x="582" y="157" class="zfig-sans" font-size="11.5">14%</text>
 
-  <!-- Row 5: 22:20-26:20 Fully connected (13% = 195px) -->
-  <text x="272" y="188" class="phase">Fully connected &amp; output layers</text>
-  <text x="354" y="188" class="ts">22:20–26:20</text>
-  <rect x="364" y="173" width="195" height="20" class="bar-theory" />
-  <text x="567" y="188" class="val">13%</text>
+  <text x="272" y="188" class="zfig-sans" font-size="11.5" text-anchor="end">Fully connected &amp; output layers</text>
+  <text x="354" y="188" class="zfig-mono-muted" font-size="10.5" text-anchor="end">22:20–26:20</text>
+  <rect x="364" y="173" width="195" height="20" class="zfig-bar-teal" />
+  <text x="567" y="188" class="zfig-sans" font-size="11.5">13%</text>
 
-  <!-- Row 6: 26:20-30:55 Code demo (15% = 225px) -->
-  <text x="272" y="219" class="phase">Code demo &amp; parameter sweep</text>
-  <text x="354" y="219" class="ts">26:20–30:55</text>
-  <rect x="364" y="204" width="225" height="20" class="bar-demo" />
-  <text x="597" y="219" class="val-strong">15% (live code)</text>
+  <text x="272" y="219" class="zfig-sans" font-size="11.5" text-anchor="end">Code demo &amp; parameter sweep</text>
+  <text x="354" y="219" class="zfig-mono-muted" font-size="10.5" text-anchor="end">26:20–30:55</text>
+  <rect x="364" y="204" width="225" height="20" class="zfig-bar-brass" />
+  <text x="597" y="219" class="zfig-sans zfig-ink-brass" font-size="11.5" font-weight="700">15% (live code)</text>
 
-  <!-- Axes -->
-  <polyline points="364,42 364,232 889,232" class="axis" />
+  <polyline points="364,42 364,232 889,232" class="zfig-axis" />
 </svg>

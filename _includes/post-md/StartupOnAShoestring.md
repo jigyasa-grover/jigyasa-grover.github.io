@@ -301,7 +301,7 @@ The `--mock` simulator uses an accelerated synthetic per-turn dollar multiplier 
 
 ![Cumulative cost burn and token burn across 7 turns under active policy steering, crossing the 50% pruning threshold at turn 4, the 80% deterministic steering threshold at turn 5, and shipping at 98.0% ($0.49) below the 100% kill-switch](https://jigyasa-grover.github.io/assets/images/opt/shoestring-burn-trajectory.svg)
 
-*Seven-turn mock trajectory (`$0.50` / `2,500`-token cap): `ContextPruningPolicy` activates after Turn 4 (`72.0%` cost burn), deterministic steering (`temperature=0.0`, `thinking_budget=0`) fires at Turn 5 (`86.0%`), and the agent ships the MVP at Turn 7 (`98.0%`, `$0.49` / `2,250` tokens) without tripping the 100% kill-switch.*
+*Seven-turn mock trajectory ($0.50 / 2,500-token cap): `ContextPruningPolicy` activates after Turn 4 (72.0% cost burn), deterministic steering (`temperature=0.0`, `thinking_budget=0`) fires at Turn 5 (86.0%), and the agent ships the MVP at Turn 7 (98.0%, $0.49 / 2,250 tokens) without tripping the 100% kill-switch.*
 
 Compare the unguarded baseline against the steered run in the terminal traces below:
 

@@ -1,0 +1,16 @@
+<figure class="ed-figure">
+  <div class="ed-card ed-svg-card">
+    {% if include.title %}
+    <div class="ed-header ed-svg-card__head">
+      <div class="ed-title">{{ include.title }}</div>
+      {% if include.sub %}<p class="ed-sub">{{ include.sub }}</p>{% endif %}
+    </div>
+    {% endif %}
+    <div class="ed-svg-stage">
+      {% include svg/{{ include.file }} %}
+    </div>
+  </div>
+  {% if include.caption %}
+  <figcaption class="ed-caption">{{ include.caption }}</figcaption>
+  {% endif %}
+</figure>

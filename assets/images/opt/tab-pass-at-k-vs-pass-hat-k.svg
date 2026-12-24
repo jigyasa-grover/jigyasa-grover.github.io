@@ -1,126 +1,130 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 336" width="960" height="336" role="img" aria-labelledby="title desc">
-  <title id="title">Demo reliability (Pass@k) vs. production reliability (Pass^k) across consecutive trials</title>
-  <desc id="desc">Line plot comparing Pass@k (probability of at least one success in k tries) against Pass^k (probability all k consecutive tries succeed) for per-trial success rates p=0.85 and p=0.95 from k=1 to 8. At k=5 with p=0.85, Pass@5 reaches 99.99% while Pass^5 drops to 44.4%.</desc>
+<svg class="zfig-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 336" width="960" height="336" role="img" aria-label="Demo reliability (Pass@k) vs. production reliability (Pass^k) across consecutive trials. Line plot comparing Pass@k (probability of at least one success in k tries) against Pass^k (probability all k consecutive tries succeed) for per-trial success rates p=0.85 and p=0.95 from k=1 to 8. At k=5 with p=0.85, Pass@5 reaches 99.99% while Pass^5 drops to 44.4%.">
   <style>
-    text { font-family: Arial, Helvetica, sans-serif; fill: #000000; }
-    .title { font-size: 13.5px; font-weight: 400; text-anchor: middle; }
-    .axis-label { font-size: 12px; font-weight: 400; text-anchor: middle; }
-    .tick { font-size: 11.5px; font-weight: 400; }
-    .curve-lbl { font-size: 11.5px; font-weight: 700; }
-    .callout-head { font-size: 12px; font-weight: 700; }
-    .callout-num { font-size: 18px; font-weight: 700; }
-    .callout-sub { font-size: 11.5px; font-weight: 400; }
-    .c-slate { fill: #5c6670; }
-    .c-blue { fill: #1b76d2; }
-    .c-coral { fill: #c65d38; }
-    .grid { stroke: #b0b0b0; stroke-width: 0.8; stroke-dasharray: 3 3; }
-    .axis { stroke: #000000; stroke-width: 1.1; fill: none; }
+    .zfig-svg .zfig-bg { fill: #FAF8F5; }
+    .zfig-svg .zfig-serif { font-family: "Newsreader", Georgia, serif; fill: #141413; }
+    .zfig-svg .zfig-sans { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #141413; }
+    .zfig-svg .zfig-sans-sec { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #373530; }
+    .zfig-svg .zfig-sans-muted { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #5F5B53; }
+    .zfig-svg .zfig-ink-teal { fill: #1B4D44; }
+    .zfig-svg .zfig-ink-carmine { fill: #9A1B38; }
+    .zfig-svg .zfig-ink-slate { fill: #5F5B53; }
+    .zfig-svg .zfig-grid { stroke: #CCC5B8; stroke-width: 0.85; stroke-dasharray: 3 3; }
+    .zfig-svg .zfig-axis { stroke: #141413; stroke-width: 1.1; fill: none; }
+    .zfig-svg .zfig-arrow { stroke: #141413; stroke-width: 1.1; fill: none; }
+    .zfig-svg .zfig-head { fill: #141413; }
+    .zfig-svg .zfig-pill-bg { fill: #FFFFFF; stroke: #141413; stroke-width: 0.9; }
+    .zfig-svg .zfig-box-subtle { fill: #F2EFE9; stroke: #CCC5B8; stroke-width: 1.05; }
+    .zfig-svg .zfig-box-carmine { fill: #F7ECEF; stroke: #DFBCC5; stroke-width: 1.05; }
+    .zfig-svg .zfig-box-teal { fill: #EAF2F0; stroke: #B2D5CE; stroke-width: 1.05; }
+    .zfig-svg .zfig-stroke-slate { stroke: #706B62; fill: none; }
+    .zfig-svg .zfig-stroke-teal { stroke: #1B4D44; fill: none; }
+    .zfig-svg .zfig-stroke-carmine { stroke: #9A1B38; fill: none; }
+    .zfig-svg .zfig-dot-slate { fill: #706B62; }
+    .zfig-svg .zfig-dot-teal { fill: #1B4D44; }
+    .zfig-svg .zfig-dot-carmine { fill: #9A1B38; }
   </style>
 
-  <rect width="960" height="336" fill="#ffffff" />
+  <rect class="zfig-bg" width="960" height="336" />
 
-  <!-- Plot title -->
-  <text x="314" y="26" class="title">Demo metric (Pass@k) vs. production reliability (Pass<tspan baseline-shift="super" font-size="9.5">k</tspan>)</text>
-  <text x="20" y="154" class="axis-label" transform="rotate(-90 20 154)">Probability (%)</text>
-  <text x="314" y="302" class="axis-label">Consecutive trials (k)</text>
+  <text x="314" y="26" class="zfig-serif" font-size="14.5" font-weight="500" text-anchor="middle">Demo metric (Pass@k) vs. production reliability (Pass<tspan baseline-shift="super" font-size="10">k</tspan>)</text>
+  <text x="20" y="154" class="zfig-sans-muted" font-size="11.5" text-anchor="middle" transform="rotate(-90 20 154)">Probability (%)</text>
+  <text x="314" y="304" class="zfig-sans-muted" font-size="11.5" text-anchor="middle">Consecutive trials (k)</text>
 
-  <!-- Gridlines: y=262 (0%) to y=46 (100%), height=216 (2.16px/%) -->
-  <line x1="68" y1="218.8" x2="560" y2="218.8" class="grid" />
-  <line x1="68" y1="175.6" x2="560" y2="175.6" class="grid" />
-  <line x1="68" y1="132.4" x2="560" y2="132.4" class="grid" />
-  <line x1="68" y1="89.2" x2="560" y2="89.2" class="grid" />
-  <line x1="68" y1="46.0" x2="560" y2="46.0" class="grid" />
+  <!-- Gridlines -->
+  <line x1="68" y1="218.8" x2="560" y2="218.8" class="zfig-grid" />
+  <line x1="68" y1="175.6" x2="560" y2="175.6" class="zfig-grid" />
+  <line x1="68" y1="132.4" x2="560" y2="132.4" class="zfig-grid" />
+  <line x1="68" y1="89.2" x2="560" y2="89.2" class="zfig-grid" />
+  <line x1="68" y1="46.0" x2="560" y2="46.0" class="zfig-grid" />
 
-  <!-- Vertical gridlines at k=1..8 (x = 84 + (k-1)*65.71) -->
-  <line x1="149.7" y1="46" x2="149.7" y2="262" class="grid" />
-  <line x1="215.4" y1="46" x2="215.4" y2="262" class="grid" />
-  <line x1="281.1" y1="46" x2="281.1" y2="262" class="grid" />
-  <line x1="346.9" y1="46" x2="346.9" y2="262" class="grid" />
-  <line x1="412.6" y1="46" x2="412.6" y2="262" class="grid" />
-  <line x1="478.3" y1="46" x2="478.3" y2="262" class="grid" />
-  <line x1="544.0" y1="46" x2="544.0" y2="262" class="grid" />
+  <line x1="149.7" y1="46" x2="149.7" y2="262" class="zfig-grid" />
+  <line x1="215.4" y1="46" x2="215.4" y2="262" class="zfig-grid" />
+  <line x1="281.1" y1="46" x2="281.1" y2="262" class="zfig-grid" />
+  <line x1="346.9" y1="46" x2="346.9" y2="262" class="zfig-grid" />
+  <line x1="412.6" y1="46" x2="412.6" y2="262" class="zfig-grid" />
+  <line x1="478.3" y1="46" x2="478.3" y2="262" class="zfig-grid" />
+  <line x1="544.0" y1="46" x2="544.0" y2="262" class="zfig-grid" />
 
   <!-- Y ticks -->
-  <text x="61" y="266" class="tick" text-anchor="end">0</text>
-  <text x="61" y="223" class="tick" text-anchor="end">20</text>
-  <text x="61" y="180" class="tick" text-anchor="end">40</text>
-  <text x="61" y="136" class="tick" text-anchor="end">60</text>
-  <text x="61" y="93" class="tick" text-anchor="end">80</text>
-  <text x="61" y="50" class="tick" text-anchor="end">100</text>
+  <text x="60" y="266" class="zfig-sans-muted" font-size="11" text-anchor="end">0</text>
+  <text x="60" y="223" class="zfig-sans-muted" font-size="11" text-anchor="end">20</text>
+  <text x="60" y="180" class="zfig-sans-muted" font-size="11" text-anchor="end">40</text>
+  <text x="60" y="136" class="zfig-sans-muted" font-size="11" text-anchor="end">60</text>
+  <text x="60" y="93" class="zfig-sans-muted" font-size="11" text-anchor="end">80</text>
+  <text x="60" y="50" class="zfig-sans-muted" font-size="11" text-anchor="end">100</text>
 
   <!-- X ticks -->
-  <text x="84.0" y="280" class="tick" text-anchor="middle">1</text>
-  <text x="149.7" y="280" class="tick" text-anchor="middle">2</text>
-  <text x="215.4" y="280" class="tick" text-anchor="middle">3</text>
-  <text x="281.1" y="280" class="tick" text-anchor="middle">4</text>
-  <text x="346.9" y="280" class="tick" text-anchor="middle">5</text>
-  <text x="412.6" y="280" class="tick" text-anchor="middle">6</text>
-  <text x="478.3" y="280" class="tick" text-anchor="middle">7</text>
-  <text x="544.0" y="280" class="tick" text-anchor="middle">8</text>
+  <text x="84.0" y="280" class="zfig-sans-muted" font-size="11" text-anchor="middle">1</text>
+  <text x="149.7" y="280" class="zfig-sans-muted" font-size="11" text-anchor="middle">2</text>
+  <text x="215.4" y="280" class="zfig-sans-muted" font-size="11" text-anchor="middle">3</text>
+  <text x="281.1" y="280" class="zfig-sans-muted" font-size="11" text-anchor="middle">4</text>
+  <text x="346.9" y="280" class="zfig-sans-muted" font-size="11" text-anchor="middle">5</text>
+  <text x="412.6" y="280" class="zfig-sans-muted" font-size="11" text-anchor="middle">6</text>
+  <text x="478.3" y="280" class="zfig-sans-muted" font-size="11" text-anchor="middle">7</text>
+  <text x="544.0" y="280" class="zfig-sans-muted" font-size="11" text-anchor="middle">8</text>
 
-  <!-- Curve 1: Pass@k (p=0.85) -->
-  <polyline points="84.0,78.4 149.7,50.9 215.4,46.7 281.1,46.1 346.9,46.0 412.6,46.0 478.3,46.0 544.0,46.0" fill="none" stroke="#5c6670" stroke-width="2.2" stroke-dasharray="6 4" />
-  <circle cx="84.0" cy="78.4" r="3.5" fill="#5c6670" />
-  <circle cx="149.7" cy="50.9" r="3.5" fill="#5c6670" />
-  <circle cx="215.4" cy="46.7" r="3.5" fill="#5c6670" />
-  <circle cx="281.1" cy="46.1" r="3.5" fill="#5c6670" />
-  <circle cx="346.9" cy="46.0" r="3.8" fill="#5c6670" />
-  <circle cx="412.6" cy="46.0" r="3.5" fill="#5c6670" />
-  <circle cx="478.3" cy="46.0" r="3.5" fill="#5c6670" />
-  <circle cx="544.0" cy="46.0" r="3.5" fill="#5c6670" />
+  <!-- Curve 1: Pass@k (p=0.85, warm stone dashed) -->
+  <polyline points="84.0,78.4 149.7,50.9 215.4,46.7 281.1,46.1 346.9,46.0 412.6,46.0 478.3,46.0 544.0,46.0" class="zfig-stroke-slate" stroke-width="2.2" stroke-dasharray="6 4" />
+  <circle cx="84.0" cy="78.4" r="3.5" class="zfig-dot-slate" />
+  <circle cx="149.7" cy="50.9" r="3.5" class="zfig-dot-slate" />
+  <circle cx="215.4" cy="46.7" r="3.5" class="zfig-dot-slate" />
+  <circle cx="281.1" cy="46.1" r="3.5" class="zfig-dot-slate" />
+  <circle cx="346.9" cy="46.0" r="3.8" class="zfig-dot-slate" />
+  <circle cx="412.6" cy="46.0" r="3.5" class="zfig-dot-slate" />
+  <circle cx="478.3" cy="46.0" r="3.5" class="zfig-dot-slate" />
+  <circle cx="544.0" cy="46.0" r="3.5" class="zfig-dot-slate" />
 
-  <!-- Curve 2: Pass^k (p=0.95) -->
-  <polyline points="84.0,56.8 149.7,67.1 215.4,76.8 281.1,86.1 346.9,94.9 412.6,103.2 478.3,111.2 544.0,118.7" fill="none" stroke="#1b76d2" stroke-width="2.4" />
-  <circle cx="84.0" cy="56.8" r="3.5" fill="#1b76d2" />
-  <circle cx="149.7" cy="67.1" r="3.5" fill="#1b76d2" />
-  <circle cx="215.4" cy="76.8" r="3.5" fill="#1b76d2" />
-  <circle cx="281.1" cy="86.1" r="3.5" fill="#1b76d2" />
-  <circle cx="346.9" cy="94.9" r="3.8" fill="#1b76d2" />
-  <circle cx="412.6" cy="103.2" r="3.5" fill="#1b76d2" />
-  <circle cx="478.3" cy="111.2" r="3.5" fill="#1b76d2" />
-  <circle cx="544.0" cy="118.7" r="3.5" fill="#1b76d2" />
+  <!-- Curve 2: Pass^k (p=0.95, editorial pine teal) -->
+  <polyline points="84.0,56.8 149.7,67.1 215.4,76.8 281.1,86.1 346.9,94.9 412.6,103.2 478.3,111.2 544.0,118.7" class="zfig-stroke-teal" stroke-width="2.4" />
+  <circle cx="84.0" cy="56.8" r="3.5" class="zfig-dot-teal" />
+  <circle cx="149.7" cy="67.1" r="3.5" class="zfig-dot-teal" />
+  <circle cx="215.4" cy="76.8" r="3.5" class="zfig-dot-teal" />
+  <circle cx="281.1" cy="86.1" r="3.5" class="zfig-dot-teal" />
+  <circle cx="346.9" cy="94.9" r="3.8" class="zfig-dot-teal" />
+  <circle cx="412.6" cy="103.2" r="3.5" class="zfig-dot-teal" />
+  <circle cx="478.3" cy="111.2" r="3.5" class="zfig-dot-teal" />
+  <circle cx="544.0" cy="118.7" r="3.5" class="zfig-dot-teal" />
 
-  <!-- Curve 3: Pass^k (p=0.85) -->
-  <polyline points="84.0,78.4 149.7,105.9 215.4,129.4 281.1,149.2 346.9,166.2 412.6,180.5 478.3,192.7 544.0,203.1" fill="none" stroke="#dc8969" stroke-width="2.6" />
-  <circle cx="84.0" cy="78.4" r="3.5" fill="#dc8969" />
-  <circle cx="149.7" cy="105.9" r="3.5" fill="#dc8969" />
-  <circle cx="215.4" cy="129.4" r="3.5" fill="#dc8969" />
-  <circle cx="281.1" cy="149.2" r="3.5" fill="#dc8969" />
-  <circle cx="346.9" cy="166.2" r="4.0" fill="#dc8969" stroke="#000000" stroke-width="0.9" />
-  <circle cx="412.6" cy="180.5" r="3.5" fill="#dc8969" />
-  <circle cx="478.3" cy="192.7" r="3.5" fill="#dc8969" />
-  <circle cx="544.0" cy="203.1" r="3.5" fill="#dc8969" />
+  <!-- Curve 3: Pass^k (p=0.85, editorial carmine) -->
+  <polyline points="84.0,78.4 149.7,105.9 215.4,129.4 281.1,149.2 346.9,166.2 412.6,180.5 478.3,192.7 544.0,203.1" class="zfig-stroke-carmine" stroke-width="2.5" />
+  <circle cx="84.0" cy="78.4" r="3.5" class="zfig-dot-carmine" />
+  <circle cx="149.7" cy="105.9" r="3.5" class="zfig-dot-carmine" />
+  <circle cx="215.4" cy="129.4" r="3.5" class="zfig-dot-carmine" />
+  <circle cx="281.1" cy="149.2" r="3.5" class="zfig-dot-carmine" />
+  <circle cx="346.9" cy="166.2" r="4.2" class="zfig-dot-carmine" stroke="#141413" stroke-width="0.9" />
+  <circle cx="412.6" cy="180.5" r="3.5" class="zfig-dot-carmine" />
+  <circle cx="478.3" cy="192.7" r="3.5" class="zfig-dot-carmine" />
+  <circle cx="544.0" cy="203.1" r="3.5" class="zfig-dot-carmine" />
 
   <!-- Direct curve labels -->
-  <text x="418" y="64" class="curve-lbl c-slate">Pass@k (p = 0.85)</text>
-  <text x="404" y="128" class="curve-lbl c-blue">Pass<tspan baseline-shift="super" font-size="8.5" class="c-blue">k</tspan> (p = 0.95)</text>
-  <text x="394" y="216" class="curve-lbl c-coral">Pass<tspan baseline-shift="super" font-size="8.5" class="c-coral">k</tspan> (p = 0.85)</text>
+  <text x="416" y="64" class="zfig-sans zfig-ink-slate" font-size="11.5" font-weight="600">Pass@k (p = 0.85)</text>
+  <text x="404" y="128" class="zfig-sans zfig-ink-teal" font-size="11.5" font-weight="700">Pass<tspan baseline-shift="super" font-size="8.5" class="zfig-ink-teal">k</tspan> (p = 0.95)</text>
+  <text x="394" y="216" class="zfig-sans zfig-ink-carmine" font-size="11.5" font-weight="700">Pass<tspan baseline-shift="super" font-size="8.5" class="zfig-ink-carmine">k</tspan> (p = 0.85)</text>
 
-  <!-- Vertical gap marker at k=5 -->
-  <line x1="346.9" y1="53" x2="346.9" y2="158" stroke="#000000" stroke-width="1.1" />
-  <polygon points="346.9,50 343.6,57 350.2,57" fill="#000000" />
-  <polygon points="346.9,161 343.6,154 350.2,154" fill="#000000" />
-  <rect x="266" y="114" width="76" height="22" fill="#ffffff" stroke="#000000" stroke-width="0.8" />
-  <text x="304" y="129" class="tick" text-anchor="middle" font-weight="700">−55.6 pp</text>
+  <!-- Gap marker at k=5 -->
+  <line x1="346.9" y1="53" x2="346.9" y2="158" class="zfig-arrow" />
+  <polygon points="346.9,50 343.6,57 350.2,57" class="zfig-head" />
+  <polygon points="346.9,161 343.6,154 350.2,154" class="zfig-head" />
+  <rect x="262" y="114" width="80" height="22" class="zfig-pill-bg" />
+  <text x="302" y="129" class="zfig-sans" font-size="11.5" font-weight="700" text-anchor="middle">−55.6 pp</text>
 
-  <!-- Plot axes frame -->
-  <rect x="68" y="46" width="492" height="216" class="axis" />
+  <rect x="68" y="46" width="492" height="216" class="zfig-axis" />
 
   <!-- Right summary column -->
-  <text x="764" y="26" class="title">Readout at k = 5 consecutive trials</text>
+  <text x="764" y="26" class="zfig-serif" font-size="14.5" font-weight="500" text-anchor="middle">Readout at k = 5 consecutive trials</text>
 
-  <rect x="596" y="46" width="336" height="66" fill="#f4f5f7" stroke="#000000" stroke-width="1.0" />
-  <text x="610" y="68" class="callout-head">Sales demo: Pass@5 (p = 0.85)</text>
-  <text x="918" y="70" class="callout-num c-slate" text-anchor="end">100.0%</text>
-  <text x="610" y="96" class="callout-sub">At least 1 of 5 tries passes; masks flaky tool calls.</text>
+  <rect x="596" y="46" width="336" height="66" class="zfig-box-subtle" />
+  <text x="610" y="68" class="zfig-sans" font-size="12" font-weight="700">Sales demo: Pass@5 (p = 0.85)</text>
+  <text x="918" y="71" class="zfig-serif zfig-ink-slate" font-size="19" font-weight="600" text-anchor="end">100.0%</text>
+  <text x="610" y="96" class="zfig-sans-sec" font-size="11.5">At least 1 of 5 tries passes; masks flaky tool calls.</text>
 
-  <rect x="596" y="121" width="336" height="66" fill="#fcf2ed" stroke="#000000" stroke-width="1.0" />
-  <text x="610" y="143" class="callout-head">Production: Pass<tspan baseline-shift="super" font-size="9">5</tspan> (p = 0.85)</text>
-  <text x="918" y="145" class="callout-num c-coral" text-anchor="end">44.4%</text>
-  <text x="610" y="171" class="callout-sub">All 5 consecutive runs pass; fails most workflows.</text>
+  <rect x="596" y="121" width="336" height="66" class="zfig-box-carmine" />
+  <text x="610" y="143" class="zfig-sans" font-size="12" font-weight="700">Production: Pass<tspan baseline-shift="super" font-size="9">5</tspan> (p = 0.85)</text>
+  <text x="918" y="146" class="zfig-serif zfig-ink-carmine" font-size="19" font-weight="600" text-anchor="end">44.4%</text>
+  <text x="610" y="171" class="zfig-sans-sec" font-size="11.5">All 5 consecutive runs pass; fails most workflows.</text>
 
-  <rect x="596" y="196" width="336" height="66" fill="#eef5fc" stroke="#000000" stroke-width="1.0" />
-  <text x="610" y="218" class="callout-head">Hardened SDK: Pass<tspan baseline-shift="super" font-size="9">5</tspan> (p = 0.95)</text>
-  <text x="918" y="220" class="callout-num c-blue" text-anchor="end">77.4%</text>
-  <text x="610" y="246" class="callout-sub">Needs strict tool schemas &amp; eval slices before GA.</text>
+  <rect x="596" y="196" width="336" height="66" class="zfig-box-teal" />
+  <text x="610" y="218" class="zfig-sans" font-size="12" font-weight="700">Hardened SDK: Pass<tspan baseline-shift="super" font-size="9">5</tspan> (p = 0.95)</text>
+  <text x="918" y="221" class="zfig-serif zfig-ink-teal" font-size="19" font-weight="600" text-anchor="end">77.4%</text>
+  <text x="610" y="246" class="zfig-sans-sec" font-size="11.5">Needs strict tool schemas &amp; eval slices before GA.</text>
 </svg>

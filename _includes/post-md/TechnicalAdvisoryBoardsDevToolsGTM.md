@@ -36,7 +36,7 @@ Take a concrete example from my own open-source work (a community `#TorchTPUSpri
 
 ![Builder TAB pre-GA friction triage flow separating upstream SDK bugs, default configuration cliffs, and intentional runtime contracts](https://jigyasa-grover.github.io/assets/images/opt/tab-prega-triage-loop.svg)
 
-*A realistic sandbox port separates actionable failure classes before launch: fix SDK bugs upstream (`peft#4099`), harden default shapes (`44–77 s` stalls removed), and document intentional runtime contracts without bloating core code (`transformers#50267` closed cleanly).*
+*A realistic sandbox port separates actionable failure classes before launch: fix SDK bugs upstream (`peft#4099`), harden default shapes (44–77 s stalls removed), and document intentional runtime contracts without bloating core code (`transformers#50267` closed cleanly).*
 
 Measured apples-to-apples on steady-state step time (excluding cold XLA compilation), every layer had a distinct payoff. Patching eager host syncs cut debugging latency **2.06×** (`456.5 ms` down to `221.5 ms`). Moving from clean eager to static-shape `torch.compile` yielded another **11.9×** speedup (`18.6 ms/step`). Static bucketing eliminated the 44–77 s cold-compile stalls altogether.
 

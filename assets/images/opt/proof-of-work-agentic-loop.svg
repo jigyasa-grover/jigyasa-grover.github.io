@@ -1,61 +1,61 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 226" width="960" height="226" role="img" aria-labelledby="title desc">
-  <title id="title">Gemini agentic video understanding loop: think, tool call, observe</title>
-  <desc id="desc">Diagram showing Gemini 3.7 Flash navigating a 31-minute video via lightweight pointer and three native server-side video tools: transcript-first scanning, adaptive FPS frame zooming (0.1 to 10+ FPS), and targeted audio segment loading.</desc>
+<svg class="zfig-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 228" width="960" height="228" role="img" aria-label="Gemini agentic video understanding loop: think, tool call, observe. Diagram showing Gemini 3.7 Flash navigating a 31-minute video via lightweight pointer and three native server-side video tools: transcript-first scanning, adaptive FPS frame zooming (0.1 to 10+ FPS), and targeted audio segment loading.">
   <style>
-    text { font-family: Arial, Helvetica, sans-serif; fill: #000000; }
-    .sec { font-size: 13px; font-weight: 400; }
-    .title { font-size: 12.5px; font-weight: 700; text-anchor: middle; }
-    .sub { font-size: 11.5px; font-weight: 400; text-anchor: middle; }
-    .item { font-size: 11.5px; font-weight: 400; }
-    .lbl { font-size: 11.5px; font-weight: 400; text-anchor: middle; }
-    .arrow { stroke: #000000; stroke-width: 1.2; fill: none; }
-    .ah { fill: #000000; }
+    .zfig-svg .zfig-bg { fill: #FAF8F5; }
+    .zfig-svg .zfig-serif { font-family: "Newsreader", Georgia, serif; fill: #141413; }
+    .zfig-svg .zfig-sans { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #141413; }
+    .zfig-svg .zfig-sans-sec { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #373530; }
+    .zfig-svg .zfig-sans-muted { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #5F5B53; }
+    .zfig-svg .zfig-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #141413; }
+    .zfig-svg .zfig-node { fill: #FFFFFF; stroke: #141413; stroke-width: 1.15; }
+    .zfig-svg .zfig-box-subtle { fill: #F2EFE9; stroke: #CCC5B8; stroke-width: 1.1; }
+    .zfig-svg .zfig-box-teal { fill: #EAF2F0; stroke: #B2D5CE; stroke-width: 1.15; }
+    .zfig-svg .zfig-cell-subtle { fill: #F2EFE9; }
+    .zfig-svg .zfig-cell-teal { fill: #EAF2F0; }
+    .zfig-svg .zfig-cell-cobalt { fill: #EEF4FC; }
+    .zfig-svg .zfig-arrow { stroke: #141413; stroke-width: 1.2; fill: none; }
+    .zfig-svg .zfig-head { fill: #141413; }
   </style>
 
-  <rect width="960" height="226" fill="#ffffff" />
-  <text x="24" y="24" class="sec">Iterative think → tool → observe navigation (pass-by-reference pointer; unwatched frames cost 0 tokens)</text>
+  <rect class="zfig-bg" width="960" height="228" />
+  <text x="24" y="25" class="zfig-serif" font-size="14.5" font-weight="500">Iterative think → tool → observe navigation (pass-by-reference pointer; unwatched frames cost 0 tokens)</text>
 
   <!-- Left: Video pointer -->
-  <rect x="24" y="64" width="168" height="106" fill="#f4f5f7" stroke="#000000" stroke-width="1.1" />
-  <text x="108" y="92" class="title">Video reference</text>
-  <text x="108" y="114" class="sub">Metadata pointer only</text>
-  <text x="108" y="132" class="sub">(duration, format, URI)</text>
-  <text x="108" y="154" class="sub">No upfront 1 FPS decode</text>
+  <rect x="24" y="62" width="168" height="108" class="zfig-box-subtle" />
+  <text x="108" y="90" class="zfig-sans" font-size="12.5" font-weight="700" text-anchor="middle">Video reference</text>
+  <text x="108" y="112" class="zfig-sans-sec" font-size="11.5" text-anchor="middle">Metadata pointer only</text>
+  <text x="108" y="130" class="zfig-sans-sec" font-size="11.5" text-anchor="middle">(duration, format, URI)</text>
+  <text x="108" y="152" class="zfig-sans-muted" font-size="11" text-anchor="middle">No upfront 1 FPS decode</text>
 
-  <!-- Arrow pointer -> engine -->
-  <line x1="192" y1="117" x2="220" y2="117" class="arrow" />
-  <polygon points="227,117 219,113.5 219,120.5" class="ah" />
+  <line x1="192" y1="116" x2="220" y2="116" class="zfig-arrow" />
+  <polygon points="227,116 219,112.5 219,119.5" class="zfig-head" />
 
   <!-- Center: Reasoning Engine -->
-  <rect x="227" y="64" width="212" height="106" fill="#eef5fc" stroke="#000000" stroke-width="1.2" />
-  <text x="333" y="92" class="title">Reasoning engine</text>
-  <text x="333" y="112" class="sub">Gemini 3.7 Flash</text>
-  <text x="333" y="134" class="sub">Allocates frames by</text>
-  <text x="333" y="152" class="sub">information density</text>
+  <rect x="227" y="62" width="212" height="108" class="zfig-box-teal" />
+  <text x="333" y="90" class="zfig-sans" font-size="12.5" font-weight="700" text-anchor="middle">Reasoning engine</text>
+  <text x="333" y="110" class="zfig-sans" font-size="12" font-weight="600" text-anchor="middle">Gemini 3.7 Flash</text>
+  <text x="333" y="132" class="zfig-sans-sec" font-size="11.5" text-anchor="middle">Allocates frames by</text>
+  <text x="333" y="150" class="zfig-sans-sec" font-size="11.5" text-anchor="middle">information density</text>
 
-  <!-- Forward arrow: processing_call -->
-  <line x1="439" y1="95" x2="545" y2="95" class="arrow" />
-  <polygon points="552,95 544,91.5 544,98.5" class="ah" />
-  <text x="495" y="86" class="lbl">processing_call</text>
+  <line x1="439" y1="94" x2="545" y2="94" class="zfig-arrow" />
+  <polygon points="552,94 544,90.5 544,97.5" class="zfig-head" />
+  <text x="495" y="85" class="zfig-mono" font-size="10.5" text-anchor="middle">processing_call</text>
 
-  <!-- Return arrow: processing_result -->
-  <line x1="552" y1="142" x2="446" y2="142" class="arrow" />
-  <polygon points="439,142 447,138.5 447,145.5" class="ah" />
-  <text x="495" y="160" class="lbl">processing_result</text>
+  <line x1="552" y1="141" x2="446" y2="141" class="zfig-arrow" />
+  <polygon points="439,141 447,137.5 447,144.5" class="zfig-head" />
+  <text x="495" y="159" class="zfig-mono" font-size="10.5" text-anchor="middle">processing_result</text>
 
   <!-- Right: Native Video Tools -->
-  <rect x="552" y="48" width="384" height="146" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
-  <text x="744" y="72" class="title">Native server-side video tools</text>
+  <rect x="552" y="46" width="384" height="148" class="zfig-node" />
+  <text x="744" y="70" class="zfig-sans" font-size="12.5" font-weight="700" text-anchor="middle">Native server-side video tools</text>
 
-  <rect x="566" y="84" width="356" height="28" fill="#f4f5f7" />
-  <text x="576" y="102" class="item"><tspan font-weight="700">1. Transcript scan (first):</tspan> Speech &amp; OCR index before pixels</text>
+  <rect x="566" y="82" width="356" height="29" class="zfig-cell-subtle" />
+  <text x="576" y="101" class="zfig-sans-sec" font-size="11.5"><tspan class="zfig-sans" font-weight="700">1. Transcript scan (first):</tspan> Speech &amp; OCR index before pixels</text>
 
-  <rect x="566" y="118" width="356" height="28" fill="#eef5fc" />
-  <text x="576" y="136" class="item"><tspan font-weight="700">2. Adaptive FPS zoom:</tspan> 0.1 FPS slides → 10+ FPS code edits</text>
+  <rect x="566" y="117" width="356" height="29" class="zfig-cell-teal" />
+  <text x="576" y="136" class="zfig-sans-sec" font-size="11.5"><tspan class="zfig-sans" font-weight="700">2. Adaptive FPS zoom:</tspan> 0.1 FPS slides → 10+ FPS code edits</text>
 
-  <rect x="566" y="152" width="356" height="28" fill="#f2f0f8" />
-  <text x="576" y="170" class="item"><tspan font-weight="700">3. Audio segment load:</tspan> Verbal self-corrections &amp; cues</text>
+  <rect x="566" y="152" width="356" height="29" class="zfig-cell-cobalt" />
+  <text x="576" y="171" class="zfig-sans-sec" font-size="11.5"><tspan class="zfig-sans" font-weight="700">3. Audio segment load:</tspan> Verbal self-corrections &amp; cues</text>
 
-  <!-- Bottom note -->
-  <text x="480" y="214" class="lbl">Measured on 31-min session: 2 frame calls across 5 min of static slides vs. 6 dense calls across 90 s of parameter sweeps.</text>
+  <text x="480" y="216" class="zfig-sans-muted" font-size="11" text-anchor="middle">Measured on 31-min session: 2 frame calls across 5 min of static slides vs. 6 dense calls across 90 s of parameter sweeps.</text>
 </svg>

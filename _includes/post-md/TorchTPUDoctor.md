@@ -227,7 +227,7 @@ Rather than leaving these lessons as a static checklist, I packaged them into a 
 
 ![Four-layer TorchTPU Doctor architecture: Agent Skill SKILL.md, zero-dependency AST scanner, live TorchDispatchMode warmup guard, and runtime patch kit feeding an 18.6 ms/step compiled TPU loop](https://jigyasa-grover.github.io/assets/images/opt/torchtpu-doctor-architecture.svg)
 
-*The four-layer `torchtpu-doctor` workflow: shift TPU idioms left with `SKILL.md` and zero-dependency AST linting, verify real third-party dispatch during 2–6 warmup steps, and lock in static 128-tile buckets before `torch.compile(backend="tpu")`.*
+*The four-layer `torchtpu-doctor` workflow: shift TPU idioms left with `SKILL.md` and zero-dependency AST linting, verify real third-party dispatch during 2–6 warmup steps, and lock in static 128-tile buckets before `torch.compile(backend='tpu')`.*
 
 ### 4.1 Zero-Dependency Static AST Scanner (`torchtpu-doctor scan`)
 

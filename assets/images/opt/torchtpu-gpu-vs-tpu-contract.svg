@@ -1,48 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 278" width="960" height="278" role="img" aria-labelledby="title desc">
-  <title id="title">Standard PyTorch LoRA loop: NVIDIA GPU (CUDA eager) vs. Cloud TPU v6e (native torch_tpu)</title>
-  <desc id="desc">Side-by-side comparison showing why idiomatic CUDA PyTorch code hits silent performance cliffs on Cloud TPU v6e across dispatch model, dynamic shapes, scalar .item() readbacks, and hardcoded device helpers.</desc>
+<svg class="zfig-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 278" width="960" height="278" role="img" aria-label="Standard PyTorch LoRA loop: NVIDIA GPU (CUDA eager) vs. Cloud TPU v6e (native torch_tpu). Side-by-side comparison showing why idiomatic CUDA PyTorch code hits silent performance cliffs on Cloud TPU v6e across dispatch model, dynamic shapes, scalar .item() readbacks, and hardcoded device helpers.">
   <style>
-    text { font-family: Arial, Helvetica, sans-serif; fill: #000000; }
-    .col-head { font-size: 13.5px; font-weight: 700; text-anchor: middle; fill: #ffffff; }
-    .row-label { font-size: 12.5px; font-weight: 700; text-anchor: end; }
-    .cell { font-size: 12.5px; font-weight: 400; }
-    .cell-emph { font-size: 12.5px; font-weight: 700; }
+    .zfig-svg .zfig-bg { fill: #FAF8F5; }
+    .zfig-svg .zfig-sans { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #141413; }
+    .zfig-svg .zfig-sans-sec { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #373530; }
+    .zfig-svg .zfig-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #141413; }
+    .zfig-svg .zfig-ink-inv { fill: #FAF8F5; }
+    .zfig-svg .zfig-ink-carmine { fill: #9A1B38; }
+    .zfig-svg .zfig-hd-slate { fill: #4B4842; stroke: #141413; stroke-width: 1.05; }
+    .zfig-svg .zfig-hd-teal { fill: #1B4D44; stroke: #141413; stroke-width: 1.05; }
+    .zfig-svg .zfig-cell-subtle { fill: #F2EFE9; }
+    .zfig-svg .zfig-cell-teal { fill: #EAF2F0; }
+    .zfig-svg .zfig-cell-carmine { fill: #F7ECEF; }
   </style>
 
-  <rect width="960" height="278" fill="#ffffff" />
+  <rect class="zfig-bg" width="960" height="278" />
 
   <!-- Column headers -->
-  <rect x="174" y="18" width="376" height="38" fill="#5c6670" stroke="#000000" stroke-width="1.1" />
-  <text x="362" y="42" class="col-head">NVIDIA GPU (CUDA eager)</text>
+  <rect x="174" y="16" width="376" height="38" class="zfig-hd-slate" />
+  <text x="362" y="40" class="zfig-sans zfig-ink-inv" font-size="13" font-weight="600" text-anchor="middle">NVIDIA GPU (CUDA eager)</text>
 
-  <rect x="562" y="18" width="376" height="38" fill="#1b76d2" stroke="#000000" stroke-width="1.1" />
-  <text x="750" y="42" class="col-head">Cloud TPU v6e (native torch_tpu)</text>
+  <rect x="562" y="16" width="376" height="38" class="zfig-hd-teal" />
+  <text x="750" y="40" class="zfig-sans zfig-ink-inv" font-size="13" font-weight="600" text-anchor="middle">Cloud TPU v6e (native torch_tpu)</text>
 
   <!-- Row 1: Execution model -->
-  <text x="158" y="92" class="row-label">Execution model</text>
-  <rect x="174" y="66" width="376" height="42" fill="#f4f5f7" />
-  <text x="188" y="92" class="cell">Kernel-by-kernel eager dispatch</text>
-  <rect x="562" y="66" width="376" height="42" fill="#eef5fc" />
-  <text x="576" y="92" class="cell">Whole-graph StableHLO XLA compilation</text>
+  <text x="158" y="90" class="zfig-sans" font-size="12" font-weight="600" text-anchor="end">Execution model</text>
+  <rect x="174" y="64" width="376" height="42" class="zfig-cell-subtle" />
+  <text x="190" y="90" class="zfig-sans-sec" font-size="12">Kernel-by-kernel eager dispatch</text>
+  <rect x="562" y="64" width="376" height="42" class="zfig-cell-teal" />
+  <text x="578" y="90" class="zfig-sans" font-size="12">Whole-graph StableHLO XLA compilation</text>
 
   <!-- Row 2: Dynamic shapes -->
-  <text x="158" y="142" class="row-label">padding=True</text>
-  <rect x="174" y="116" width="376" height="42" fill="#f4f5f7" />
-  <text x="188" y="142" class="cell">Ragged sequence lengths launch cleanly</text>
-  <rect x="562" y="116" width="376" height="42" fill="#fcf2ed" />
-  <text x="576" y="142" class="cell">Each unseen shape triggers <tspan font-weight="700">44–77 s</tspan> recompile</text>
+  <text x="158" y="140" class="zfig-mono" font-size="11.5" font-weight="600" text-anchor="end">padding=True</text>
+  <rect x="174" y="114" width="376" height="42" class="zfig-cell-subtle" />
+  <text x="190" y="140" class="zfig-sans-sec" font-size="12">Ragged sequence lengths launch cleanly</text>
+  <rect x="562" y="114" width="376" height="42" class="zfig-cell-carmine" />
+  <text x="578" y="140" class="zfig-sans" font-size="12">Each unseen shape triggers <tspan class="zfig-ink-carmine" font-weight="700">44–77 s</tspan> recompile</text>
 
   <!-- Row 3: Scalar .item() -->
-  <text x="158" y="192" class="row-label">Scalar .item()</text>
-  <rect x="174" y="166" width="376" height="42" fill="#f4f5f7" />
-  <text x="188" y="192" class="cell">Costs microseconds per logging step</text>
-  <rect x="562" y="166" width="376" height="42" fill="#fcf2ed" />
-  <text x="576" y="192" class="cell">Flushes HBM fusion queue &amp; stalls PCIe readback</text>
+  <text x="158" y="190" class="zfig-mono" font-size="11.5" font-weight="600" text-anchor="end">loss.item()</text>
+  <rect x="174" y="164" width="376" height="42" class="zfig-cell-subtle" />
+  <text x="190" y="190" class="zfig-sans-sec" font-size="12">Costs microseconds per logging step</text>
+  <rect x="562" y="164" width="376" height="42" class="zfig-cell-carmine" />
+  <text x="578" y="190" class="zfig-sans" font-size="12">Flushes HBM fusion queue &amp; stalls PCIe readback</text>
 
   <!-- Row 4: HF device helpers -->
-  <text x="158" y="242" class="row-label">Device helpers</text>
-  <rect x="174" y="216" width="376" height="42" fill="#f4f5f7" />
-  <text x="188" y="242" class="cell">'cuda' hardcoded across HF utilities</text>
-  <rect x="562" y="216" width="376" height="42" fill="#fcf2ed" />
-  <text x="576" y="242" class="cell">peft.infer_device() silently falls back to <tspan font-weight="700">'cpu'</tspan></text>
+  <text x="158" y="240" class="zfig-sans" font-size="12" font-weight="600" text-anchor="end">Device helpers</text>
+  <rect x="174" y="214" width="376" height="42" class="zfig-cell-subtle" />
+  <text x="190" y="240" class="zfig-sans-sec" font-size="12">'cuda' hardcoded across HF utilities</text>
+  <rect x="562" y="214" width="376" height="42" class="zfig-cell-carmine" />
+  <text x="578" y="240" class="zfig-sans" font-size="12">peft.infer_device() silently falls back to <tspan class="zfig-ink-carmine" font-weight="700">'cpu'</tspan></text>
 </svg>

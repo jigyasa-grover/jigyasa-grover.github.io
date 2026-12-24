@@ -1,0 +1,78 @@
+<svg class="zfig-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 226" width="960" height="226" role="img" aria-label="TorchTPU Doctor four-layer workflow architecture. Left-to-right system diagram showing the four TorchTPU Doctor layers: Agent Skill (SKILL.md), zero-dependency static AST scanner (TPU001–TPU007), TorchDispatchMode warmup guard, and runtime patch kit: delivering an 18.6 ms/step compiled TPU loop with zero host syncs.">
+  <style>
+    .zfig-svg .zfig-bg { fill: #FAF8F5; }
+    .zfig-svg .zfig-serif { font-family: "Newsreader", Georgia, serif; fill: #141413; }
+    .zfig-svg .zfig-sans { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #141413; }
+    .zfig-svg .zfig-sans-sec { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #373530; }
+    .zfig-svg .zfig-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #141413; }
+    .zfig-svg .zfig-dark-box { fill: #171715; stroke: #2A2926; stroke-width: 1.15; }
+    .zfig-svg .zfig-dark-txt { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #FAF8F5; }
+    .zfig-svg .zfig-dark-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #FAF8F5; }
+    .zfig-svg .zfig-box-subtle { fill: #F2EFE9; stroke: #CCC5B8; stroke-width: 1.1; }
+    .zfig-svg .zfig-box-teal { fill: #EAF2F0; stroke: #B2D5CE; stroke-width: 1.1; }
+    .zfig-svg .zfig-box-cobalt { fill: #EEF4FC; stroke: #BDD2EE; stroke-width: 1.1; }
+    .zfig-svg .zfig-box-brass { fill: #FBF4E4; stroke: #E5CD96; stroke-width: 1.1; }
+    .zfig-svg .zfig-arrow { stroke: #141413; stroke-width: 1.2; fill: none; }
+    .zfig-svg .zfig-head { fill: #141413; }
+  </style>
+
+  <rect class="zfig-bg" width="960" height="226" />
+  <text x="24" y="26" class="zfig-serif" font-size="15" font-weight="500">End-to-end TorchTPU Doctor pipeline (~885 LOC Python toolkit)</text>
+
+  <!-- Box 1: Agent Skill -->
+  <rect x="24" y="46" width="166" height="156" class="zfig-box-subtle" />
+  <text x="107" y="72" class="zfig-sans" font-size="12.5" font-weight="700" text-anchor="middle">1. Agent Skill</text>
+  <text x="107" y="94" class="zfig-mono" font-size="11" text-anchor="middle">SKILL.md</text>
+  <text x="107" y="122" class="zfig-sans-sec" font-size="11.5" text-anchor="middle">Steers coding agents</text>
+  <text x="107" y="140" class="zfig-sans-sec" font-size="11.5" text-anchor="middle">away from stale</text>
+  <text x="107" y="158" class="zfig-sans-sec" font-size="11.5" text-anchor="middle">torch_xla idioms</text>
+  <text x="107" y="182" class="zfig-sans-sec" font-size="11.5" text-anchor="middle">from prompt 1.</text>
+
+  <line x1="190" y1="124" x2="206" y2="124" class="zfig-arrow" />
+  <polygon points="212,124 205,120.8 205,127.2" class="zfig-head" />
+
+  <!-- Box 2: Static AST Scanner -->
+  <rect x="212" y="46" width="166" height="156" class="zfig-box-teal" />
+  <text x="295" y="72" class="zfig-sans" font-size="12.5" font-weight="700" text-anchor="middle">2. AST Scanner</text>
+  <text x="295" y="94" class="zfig-mono" font-size="10.5" text-anchor="middle">torchtpu-doctor scan</text>
+  <text x="295" y="122" class="zfig-sans-sec" font-size="11.5" text-anchor="middle">Zero-dependency</text>
+  <text x="295" y="140" class="zfig-sans-sec" font-size="11.5" text-anchor="middle">linter (TPU001–007)</text>
+  <text x="295" y="158" class="zfig-sans-sec" font-size="11.5" text-anchor="middle">runs locally or in CI</text>
+  <text x="295" y="182" class="zfig-sans-sec" font-size="11.5" text-anchor="middle">in milliseconds.</text>
+
+  <line x1="378" y1="124" x2="394" y2="124" class="zfig-arrow" />
+  <polygon points="400,124 393,120.8 393,127.2" class="zfig-head" />
+
+  <!-- Box 3: Live Guard -->
+  <rect x="400" y="46" width="166" height="156" class="zfig-box-cobalt" />
+  <text x="483" y="72" class="zfig-sans" font-size="12.5" font-weight="700" text-anchor="middle">3. Live Guard</text>
+  <text x="483" y="94" class="zfig-mono" font-size="10.5" text-anchor="middle">with tpu_doctor():</text>
+  <text x="483" y="122" class="zfig-sans-sec" font-size="11.5" text-anchor="middle">TorchDispatchMode</text>
+  <text x="483" y="140" class="zfig-sans-sec" font-size="11.5" text-anchor="middle">audits 2–6 warmup</text>
+  <text x="483" y="158" class="zfig-sans-sec" font-size="11.5" text-anchor="middle">steps for hidden</text>
+  <text x="483" y="182" class="zfig-sans-sec" font-size="11.5" text-anchor="middle">3rd-party syncs.</text>
+
+  <line x1="566" y1="124" x2="582" y2="124" class="zfig-arrow" />
+  <polygon points="588,124 581,120.8 581,127.2" class="zfig-head" />
+
+  <!-- Box 4: Runtime Patch Kit -->
+  <rect x="588" y="46" width="166" height="156" class="zfig-box-brass" />
+  <text x="671" y="72" class="zfig-sans" font-size="12.5" font-weight="700" text-anchor="middle">4. Runtime Patches</text>
+  <text x="671" y="94" class="zfig-mono" font-size="10.5" text-anchor="middle">patch_hf_tpu()</text>
+  <text x="671" y="122" class="zfig-sans-sec" font-size="11.5" text-anchor="middle">Fixes HF device &amp;</text>
+  <text x="671" y="140" class="zfig-sans-sec" font-size="11.5" text-anchor="middle">SDPA syncs; aligns</text>
+  <text x="671" y="158" class="zfig-sans-sec" font-size="11.5" text-anchor="middle">128-tile buckets +</text>
+  <text x="671" y="182" class="zfig-sans-sec" font-size="11.5" text-anchor="middle">Tier-3 disk cache.</text>
+
+  <line x1="754" y1="124" x2="770" y2="124" class="zfig-arrow" />
+  <polygon points="776,124 769,120.8 769,127.2" class="zfig-head" />
+
+  <!-- Box 5: Compiled Steady State -->
+  <rect x="776" y="46" width="160" height="156" class="zfig-dark-box" />
+  <text x="856" y="72" class="zfig-dark-txt" font-size="12.5" font-weight="700" text-anchor="middle">Compiled TPU</text>
+  <text x="856" y="94" class="zfig-dark-mono" font-size="10.5" text-anchor="middle">backend="tpu"</text>
+  <text x="856" y="124" class="zfig-dark-txt" font-size="13.5" font-weight="700" text-anchor="middle">18.6 ms/step</text>
+  <text x="856" y="148" class="zfig-dark-txt" font-size="11.5" text-anchor="middle">0 host syncs</text>
+  <text x="856" y="166" class="zfig-dark-txt" font-size="11.5" text-anchor="middle">99.9% MXU fill</text>
+  <text x="856" y="184" class="zfig-dark-txt" font-size="11.5" text-anchor="middle">2,537× speedup</text>
+</svg>

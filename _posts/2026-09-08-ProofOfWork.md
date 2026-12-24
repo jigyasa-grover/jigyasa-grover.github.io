@@ -25,9 +25,7 @@ What matters now is **problem-solving temperament**: the planning instinct, the 
 
 Consider two candidates completing the same deep learning practicum:
 
-![Side-by-side comparison of Candidate A (methodical hypothesis-driven process) vs. Candidate B (stochastic trial-and-error prompting) producing an identical PyTorch CNN artifact with 87.2% CIFAR-10 accuracy and 10/10 passing tests](/assets/images/opt/proof-of-work-candidate-contrast.svg){: .ed-light-art}
-
-*Two candidates can submit the exact same passing PyTorch CNN classifier (`87.2%` CIFAR-10 accuracy, `10/10` unit tests) through completely different engineering processes. Output grading cannot separate methodical debugging from lucky prompting.*
+{% include figure-svg.html file="proof-of-work-candidate-contrast.svg" alt="Side-by-side comparison of Candidate A (methodical hypothesis-driven process) vs. Candidate B (stochastic trial-and-error prompting) producing an identical PyTorch CNN artifact with 87.2% CIFAR-10 accuracy and 10/10 passing tests" caption="Two candidates can submit the exact same passing PyTorch CNN classifier (87.2% CIFAR-10 accuracy, 10/10 unit tests) through completely different engineering processes. Output grading cannot separate methodical debugging from lucky prompting." %}
 
 Their latent process trajectory,
 
@@ -61,9 +59,7 @@ This brute-force approach fails in three ways:
 
 Google's release of [agentic video understanding in Gemini](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-agentic-video-in-gemini/) turns the model from a *passive frame consumer* into an *active investigative agent*. Instead of ingesting the entire video upfront, the model runs an iterative **think → tool → observe** loop through native server-side video tools (`processing_call` and `processing_result` in the [API docs](https://ai.google.dev/gemini-api/docs/video-understanding#agentic-video-understanding)):
 
-![Gemini 3.7 Flash agentic video loop using pass-by-reference metadata pointer and three native server-side video tools: transcript-first scanning, adaptive FPS zooming (0.1 to 10+ FPS), and targeted audio loading](/assets/images/opt/proof-of-work-agentic-loop.svg){: .ed-light-art}
-
-*Agentic video navigation (`media_processing="AGENTIC"`): Gemini reads timestamped speech transcripts first, then requests high-FPS visual slices only where code edits, stack traces, or visual cues require inspection.*
+{% include figure-svg.html file="proof-of-work-agentic-loop.svg" alt="Gemini 3.7 Flash agentic video loop using pass-by-reference metadata pointer and three native server-side video tools: transcript-first scanning, adaptive FPS zooming (0.1 to 10+ FPS), and targeted audio loading" caption="Agentic video navigation (<code>media_processing='AGENTIC'</code>): Gemini reads timestamped speech transcripts first, then requests high-FPS visual slices only where code edits, stack traces, or visual cues require inspection." %}
 
 Three built-in primitives drive that traversal:
 
@@ -120,9 +116,7 @@ This efficiency gain turns process verification from a research curiosity into a
 
 ### Per-Pass Token Distribution (Measured)
 
-![Measured per-pass token distribution and 98.1% token reduction comparing estimated 1 FPS static processing against Gemini 3.7 Flash agentic video understanding across the 5 Proof of Work passes](/assets/images/opt/proof-of-work-tokens.svg){: .ed-light-art}
-
-*Measured token budget on a 31-minute PyTorch CNN session (`gemini-3.7-flash`, `media_processing="AGENTIC"`): 50.9K total tokens across five passes versus ~2.70M estimated for 1 FPS static ingestion (98.1% reduction, ~$0.011/run). Pass 3 (Resource Usage) accounts for 46.2% of tokens, whereas Pass 2 (Debugging) finishes in 1.1K tokens via transcript scanning.*
+{% include figure-svg.html file="proof-of-work-tokens.svg" alt="Measured per-pass token distribution and 98.1% token reduction comparing estimated 1 FPS static processing against Gemini 3.7 Flash agentic video understanding across the 5 Proof of Work passes" caption="Measured token budget on a 31-minute PyTorch CNN session (<code>gemini-3.7-flash</code>, agentic mode): 50.9K total tokens across five passes versus ~2.70M estimated for 1 FPS static ingestion (98.1% reduction, ~$0.011/run). Pass 3 (Resource Usage) accounts for 46.2% of tokens, whereas Pass 2 (Debugging) finishes in 1.1K tokens via transcript scanning." %}
 
 | Pass | Input tokens | Output tokens | Total tokens | % of total |
 | :--- | ---: | ---: | ---: | ---: |
@@ -277,9 +271,7 @@ For Proof of Work's 5-pass pipeline on a 31-minute video, total cost was ~$0.011
 
 Evaluating an open-ended engineering session in a single monolithic prompt causes **attention overload**: asking one pass to judge architecture, stack-trace debugging, originality, code iteration, and time management simultaneously produces shallow, noisy grades. Proof of Work decomposes evaluation into **five focused passes** that chain structured evidence into a final weighted scorecard:
 
-![Proof of Work five-pass evaluation pipeline showing Passes 1 through 4 analyzing timeline, debugging, resources, and code iteration before chaining 5,359 characters of evidence into Pass 5 to emit a 9.3/10 Verified Original Process scorecard](/assets/images/opt/proof-of-work-pipeline.svg){: .ed-light-art}
-
-*Decomposed five-pass pipeline on a 31-minute session: Passes 1–4 isolate distinct behavioral signals (`48.6K` tokens combined), then inject `5,359` characters of timestamped evidence into Pass 5 (`2.3K` tokens) to synthesize the calibrated scorecard (`9.3/10`, `~$0.011` total).*
+{% include figure-svg.html file="proof-of-work-pipeline.svg" alt="Proof of Work five-pass evaluation pipeline showing Passes 1 through 4 analyzing timeline, debugging, resources, and code iteration before chaining 5,359 characters of evidence into Pass 5 to emit a 9.3/10 Verified Original Process scorecard" caption="Decomposed five-pass pipeline on a 31-minute session: Passes 1–4 isolate distinct behavioral signals (48.6K tokens combined), then inject 5,359 characters of timestamped evidence into Pass 5 (2.3K tokens) to synthesize the calibrated scorecard (9.3/10, ~$0.011 total)." %}
 
 Each pass isolates one behavioral signal and feeds the final weighted synthesis:
 
@@ -391,9 +383,7 @@ The model identified iterative parameter experimentation as the primary code evo
 
 ### Time Distribution (Measured)
 
-![Horizontal bar chart of the six autonomously detected session phases across 00:00 to 30:55 showing 85% conceptual walkthrough across five phases and 15% live JupyterLab code demo and parameter sweep](/assets/images/opt/proof-of-work-timeline.svg){: .ed-light-art}
-
-*Measured time distribution across the 31-minute PyTorch CNN session (`00:00–30:55`): Gemini 3.7 Flash segmented five conceptual phases (`85%` total, peaking at `29%` on convolution math) and isolated the live JupyterLab parameter sweep (`26:20–30:55`, `15%`).*
+{% include figure-svg.html file="proof-of-work-timeline.svg" alt="Horizontal bar chart of the six autonomously detected session phases across 00:00 to 30:55 showing 85% conceptual walkthrough across five phases and 15% live JupyterLab code demo and parameter sweep" caption="Measured time distribution across the 31-minute PyTorch CNN session (00:00–30:55): Gemini 3.7 Flash segmented five conceptual phases (85% total, peaking at 29% on convolution math) and isolated the live JupyterLab parameter sweep (26:20–30:55, 15%)." %}
 
 ---
 

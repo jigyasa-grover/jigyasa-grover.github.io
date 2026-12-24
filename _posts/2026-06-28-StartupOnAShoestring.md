@@ -59,9 +59,7 @@ Instead of auditing API bills retroactively at the end of the month, a reliable 
 
 To capture these metrics with zero extra network latency, we attach directly to the Google Antigravity SDK's event hooks. Because callbacks execute locally in the reader thread, they add negligible overhead while letting us inspect and mutate agent state before and after every action:
 
-![Google Antigravity SDK turn lifecycle hooks and escalating token budget policy thresholds at 50%, 80%, and 100% escrow consumption](/assets/images/opt/shoestring-lifecycle-guardrails.svg){: .ed-light-art}
-
-*Synchronous Antigravity SDK lifecycle hooks (`pre_turn` through `post_turn`) paired with escalating policy interventions: context pruning at 50%, deterministic steering (`temperature=0.0`, `thinking_budget=0`) at 80%, and a hard kill-switch at 100%.*
+{% include figure-svg.html file="shoestring-lifecycle-guardrails.svg" alt="Google Antigravity SDK turn lifecycle hooks and escalating token budget policy thresholds at 50%, 80%, and 100% escrow consumption" caption="Synchronous Antigravity SDK lifecycle hooks (<code>pre_turn</code> through <code>post_turn</code>) paired with escalating policy interventions: context pruning at 50%, deterministic steering (<code>temperature=0.0</code>, <code>thinking_budget=0</code>) at 80%, and a hard kill-switch at 100%." %}
 
 ---
 
@@ -309,9 +307,7 @@ python3 demo.py --mock --limit-tokens 1000
 
 The `--mock` simulator uses an accelerated synthetic per-turn dollar multiplier so the 50¢ escrow thresholds trigger visibly inside 2,500 tokens. Plotting cumulative cost and token burn across the 7 turns shows exactly where each policy fires:
 
-![Cumulative cost burn and token burn across 7 turns under active policy steering, crossing the 50% pruning threshold at turn 4, the 80% deterministic steering threshold at turn 5, and shipping at 98.0% ($0.49) below the 100% kill-switch](/assets/images/opt/shoestring-burn-trajectory.svg){: .ed-light-art}
-
-*Seven-turn mock trajectory (`$0.50` / `2,500`-token cap): `ContextPruningPolicy` activates after Turn 4 (`72.0%` cost burn), deterministic steering (`temperature=0.0`, `thinking_budget=0`) fires at Turn 5 (`86.0%`), and the agent ships the MVP at Turn 7 (`98.0%`, `$0.49` / `2,250` tokens) without tripping the 100% kill-switch.*
+{% include figure-svg.html file="shoestring-burn-trajectory.svg" alt="Cumulative cost burn and token burn across 7 turns under active policy steering, crossing the 50% pruning threshold at turn 4, the 80% deterministic steering threshold at turn 5, and shipping at 98.0% ($0.49) below the 100% kill-switch" caption="Seven-turn mock trajectory ($0.50 / 2,500-token cap): <code>ContextPruningPolicy</code> activates after Turn 4 (72.0% cost burn), deterministic steering (<code>temperature=0.0</code>, <code>thinking_budget=0</code>) fires at Turn 5 (86.0%), and the agent ships the MVP at Turn 7 (98.0%, $0.49 / 2,250 tokens) without tripping the 100% kill-switch." %}
 
 Compare the unguarded baseline against the steered run in the terminal traces below:
 

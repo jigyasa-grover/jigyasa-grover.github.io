@@ -652,8 +652,36 @@ def _replace_media_splits(text: str) -> str:
     return out
 
 
+SVG_SRC_DIR = REPO_ROOT / "assets" / "images" / "opt"
+SVG_INC_DIR = REPO_ROOT / "_includes" / "svg"
+FIGURE_SVG_RE = re.compile(r"\{%-?\s*include\s+figure-svg\.html\s+(.*?)\s*-?%\}", re.S)
+
+
+def _replace_figure_svg_includes(raw_body: str, sync_files: bool = True) -> str:
+    """Mirror referenced SVGs to _includes/svg/ and render clean GFM image+caption blocks."""
+    def _repl(m: re.Match[str]) -> str:
+        attrs = dict(re.findall(r'(\w+)="([^"]*)"', m.group(1)))
+        fname = attrs.get("file", "").strip()
+        alt = attrs.get("alt") or attrs.get("title") or fname
+        caption = attrs.get("caption", "").strip()
+        if sync_files and fname:
+            src_svg = SVG_SRC_DIR / fname
+            if src_svg.is_file():
+                SVG_INC_DIR.mkdir(parents=True, exist_ok=True)
+                (SVG_INC_DIR / fname).write_text(src_svg.read_text(encoding="utf-8"), encoding="utf-8")
+        if not fname:
+            return ""
+        url = abs_url(f"/assets/images/opt/{fname}")
+        lines = [f"![{alt}]({url})"]
+        if caption:
+            lines.append(f"*{_inline_html_to_md(caption)}*")
+        return "\n\n" + "\n\n".join(lines) + "\n\n"
+
+    return FIGURE_SVG_RE.sub(_repl, raw_body)
+
+
 def convert_post_body(raw_body: str) -> str:
-    body = raw_body.strip()
+    body = _replace_figure_svg_includes(raw_body.strip(), sync_files=True)
     body_stripped = re.sub(r"<figure\b[^>]*>.*?</figure>", "", body, flags=re.S | re.I)
     body_stripped = _replace_media_splits(body_stripped)
     html_block_count = len(re.findall(r"<(?:p|h[1-6]|div|figure|table|ul|ol|blockquote)\b", body, re.I))
