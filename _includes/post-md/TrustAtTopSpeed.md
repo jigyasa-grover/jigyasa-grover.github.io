@@ -20,7 +20,7 @@ I’ll be honest: I’m an ML engineer, and I've never worked with hardware befo
 >
 > At 150 mph, cloud LLM latency and probabilistic hallucinations become physical hazards. Our Thunderhill Raceway field test solved this with a Split-Brain architecture: schema-constrained on-device Gemini Nano reflexes (~15 ms) gated by deterministic physics heuristics and a pro driver's 1:57 Golden Lap, paired with asynchronous Gemini 3.0 Flash lap strategy on Cloud Run.
 
-**What holds:** Splitting sub-20 ms local reflexes from asynchronous cloud reasoning behind deterministic physics safety gates remains the right pattern for embodied and real-time physical AI. **What shifted:** Browser-native on-device model APIs and quantized local inference matured steadily across 2026, making schema-constrained offline fallbacks far simpler to deploy without fragile cable or cloud dependencies.
+*Looking back a year later (December 2026):* Splitting sub-20 ms on-device reflexes from asynchronous cloud strategy behind deterministic physics gates still feels like the right blueprint whenever AI meets real-world motion. Browser-native local model APIs and quantized edge runtimes matured nicely through 2026, making schema-constrained offline fallbacks much easier to run without babysitting fragile cables or cellular links.
 
 ## Trust is Built on Ground Truth 🏎️
 

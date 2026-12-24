@@ -321,37 +321,34 @@
 
   aside.ed-revisit,
   blockquote.ed-revisit {
-    margin: 1.5rem 0 1.9rem;
-    padding: 0.9rem 1.2rem;
-    background-color: var(--bg-subtle);
+    margin: 1.15rem 0 1.75rem;
+    padding: 0.1rem 0 0.1rem 1.05rem;
+    background: transparent;
     border: 0;
-    border-top: 1px solid var(--rule-strong);
-    border-bottom: 1px solid var(--rule-light);
-    border-left: 2.5px solid var(--brass);
+    border-left: 1.5px solid var(--brass);
     border-radius: 0;
     font-family: var(--font-sans);
-    font-size: 0.91rem;
+    font-size: 0.9rem;
     font-style: normal;
-    line-height: 1.62;
-    color: var(--ink-secondary);
-
-    &::before {
-      content: "Revisiting in December 2026";
-      display: block;
-      font-family: var(--font-serif);
-      font-size: 0.96rem;
-      font-style: italic;
-      font-weight: 500;
-      color: var(--brass);
-      margin-bottom: 0.3rem;
-    }
+    line-height: 1.66;
+    color: var(--ink-muted);
 
     p:last-child {
       margin-bottom: 0;
     }
 
+    p > em:first-child {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 500;
+      font-size: 0.98rem;
+      color: var(--brass);
+      margin-right: 0.25rem;
+    }
+
     strong {
-      color: var(--ink-primary);
+      color: var(--ink-secondary);
+      font-weight: 600;
     }
   }
 

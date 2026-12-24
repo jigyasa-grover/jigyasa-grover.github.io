@@ -13,7 +13,7 @@ redirect_from:
 
 <blockquote class="ed-lead-thesis"><p>Book Buddy implements an end-to-end open-weights RAG pipeline in Python: it chunks a full book with overlapping windows (1,000 characters, 200 overlap), embeds passages with <code>all-MiniLM-L6-v2</code> into ChromaDB, fetches diverse context using Maximal Marginal Relevance (<code>k=2</code>), and grounds <code>google/gemma-1.1-2b-it</code> at <code>temperature=0.1</code> for multi-turn Q&amp;A.</p></blockquote>
 
-<aside class="ed-revisit"><p><strong>What holds:</strong> The core RAG building blocks in this walkthrough (overlapping chunking, MMR diversity retrieval, low-temperature grounding, and chat-history rephrasing) remain foundational for document Q&amp;A. <strong>What shifted:</strong> Gemma 1.1 2B has progressed to the much stronger Gemma 3 family (1B to 27B), LangChain's deprecated <code>ConversationalRetrievalChain</code> moved to LCEL and <code>langchain-huggingface</code>, and managed File Search / hybrid vector stores now handle most ingestion boilerplate.</p></aside>
+<aside class="ed-revisit"><p><em>Quick update from December 2026:</em> Overlapping chunking, MMR diversity retrieval, low-temperature grounding, and chat-history rephrasing still form the backbone of clean document Q&amp;A. If you rebuild this today, swap <code>google/gemma-1.1-2b-it</code> for Gemma 3, migrate the deprecated <code>ConversationalRetrievalChain</code> and <code>langchain_community</code> imports to LCEL or <code>langchain-huggingface</code>, or lean on managed File Search and hybrid vector stores to skip most of the ingestion glue.</p></aside>
 
 <h2 class="wp-block-heading">RAG and Gemma 🤝🏻</h2>
 

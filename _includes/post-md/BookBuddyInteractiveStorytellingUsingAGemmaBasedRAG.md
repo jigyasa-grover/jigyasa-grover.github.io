@@ -4,7 +4,7 @@ Compact open-weights language models frequently hallucinate plot specifics when 
 >
 > Book Buddy implements an end-to-end open-weights RAG pipeline in Python: it chunks a full book with overlapping windows (1,000 characters, 200 overlap), embeds passages with `all-MiniLM-L6-v2` into ChromaDB, fetches diverse context using Maximal Marginal Relevance (`k=2`), and grounds `google/gemma-1.1-2b-it` at `temperature=0.1` for multi-turn Q&A.
 
-**What holds:** The core RAG building blocks in this walkthrough (overlapping chunking, MMR diversity retrieval, low-temperature grounding, and chat-history rephrasing) remain foundational for document Q&A. **What shifted:** Gemma 1.1 2B has progressed to the much stronger Gemma 3 family (1B to 27B), LangChain's deprecated `ConversationalRetrievalChain` moved to LCEL and `langchain-huggingface`, and managed File Search / hybrid vector stores now handle most ingestion boilerplate.
+*Quick update from December 2026:* Overlapping chunking, MMR diversity retrieval, low-temperature grounding, and chat-history rephrasing still form the backbone of clean document Q&A. If you rebuild this today, swap `google/gemma-1.1-2b-it` for Gemma 3, migrate the deprecated `ConversationalRetrievalChain` and `langchain_community` imports to LCEL or `langchain-huggingface`, or lean on managed File Search and hybrid vector stores to skip most of the ingestion glue.
 
 ## RAG and Gemma 🤝🏻
 

@@ -6,7 +6,7 @@ And for a bit of fun, add **Gemini Code Assist**, an AI‑powered coding buddy, 
 >
 > The official Google Colab extension for VS Code decouples where you write Python from where you execute it: you keep Git branching, modular `.py` files, IntelliSense, and Gemini Code Assist locally while offloading heavy compute to hosted T4, L4, A100, or TPU runtimes (cutting a 2048×2048 CuPy benchmark from 32.21 s on CPU to 0.52 s on GPU, a 62.5× speedup).
 
-**What holds:** Editing modular `.py` packages and notebooks inside a Git-backed IDE while bursting heavy compute to managed Colab GPUs and TPUs remains one of the lowest-friction workflows for solo ML prototyping. **What shifted:** Agentic coding assistants (including Gemini Code Assist, Antigravity, and CLI agents) now operate directly inside the same workspace alongside the Colab kernel bridge, making reproducible benchmark sweeps far faster than browser-only notebooks.
+*One year later (December 2026):* Keeping modular `.py` files and notebooks inside a Git-backed IDE while bursting heavy runs to Colab GPUs and TPUs is still one of the smoothest solo ML setups around. The biggest quality-of-life jump since launch is having agentic coding tools (Gemini Code Assist, Antigravity, and CLI agents) live right beside that same Colab kernel bridge for quick, reproducible benchmark sweeps.
 
 [![Supercharging VS Code Python and ML development with Gemini Code Assist and the Google Colab extension](https://jigyasa-grover.github.io/assets/images/wp-archive/2025/supercharging-vs-code-vibe-coding-with-gemini-code-assis-943b0e18.jpg)](https://jigyasa-grover.github.io/assets/images/wp-archive/2025/supercharging-vs-code-vibe-coding-with-gemini-code-assis-943b0e18.jpg)
 

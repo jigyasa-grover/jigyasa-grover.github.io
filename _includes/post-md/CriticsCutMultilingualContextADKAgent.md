@@ -12,7 +12,7 @@ The landscape of conversational AI is rapidly evolving. Conversational AI is no 
 >
 > Critic's Cut demonstrates evaluation-driven agent design in Google ADK: pairing a Gemini 2.0 Flash `Agent`, live `google_search` grounding, and `InMemorySessionService` memory with a deterministic wrapper that screens every response for PII (Microsoft Presidio), profanity, prompt injection, language match, and citation formatting before display.
 
-**What holds:** Separating tool-augmented LLM generation from deterministic safety, formatting, and citation gates remains the most reliable way to prevent silent agent failures, and multi-turn implicit follow-ups still expose blind spots in single-turn evaluators. **What shifted:** Post-generation Presidio filtering fits consumer demos well, whereas regulated enterprise stacks now enforce PII redaction *pre-model* before user text leaves the VPC and run ADK trajectory evals continuously in CI.
+*Revisiting this in December 2026:* Keeping deterministic safety, formatting, and citation checks outside the LLM loop still prevents the quietest agent failures, and implicit follow-up turns still trip up single-turn graders. Post-generation Presidio filtering works comfortably for consumer demos like movie reviews, whereas regulated enterprise deployments now scrub PII *pre-model* before user inputs leave the VPC and run ADK trajectory assertions in CI.
 
 [![Critic's Cut multilingual movie review multi-agent architecture built with Google ADK and Gemini 2.0](https://jigyasa-grover.github.io/assets/images/wp-archive/2025/image-7b993ce9.jpg)](https://jigyasa-grover.github.io/assets/images/wp-archive/2025/image-7b993ce9.jpg)
 

@@ -6,7 +6,7 @@ Here, we walk through a side-by-side evaluation using the **[LLM Comparator](htt
 >
 > Single-number LLM leaderboards hide why one model beats another on real user slices. Google PAIR's open-source LLM Comparator pairs automated Vertex AI LLM-as-a-Judge verdicts with bulletized rationales and embedding-clustered themes, letting engineers audit exact per-prompt accuracy, clarity, and safety regressions side by side.
 
-**What holds:** Pairwise LLM-as-a-Judge scoring backed by clustered textual rationales and slice-level human review remains far more diagnostic than aggregate accuracy alone. **What shifted:** Vertex AI's 2024 default checkpoints (`gemini-pro` and `textembedding-gecko@003`) have been superseded by Gemini 2.5/3.x and `gemini-embedding-001`, and production teams now pair pairwise response grading with multi-turn `Pass^k` trajectory evals for tool-using agents.
+*Note from December 2026:* Pairwise LLM-as-a-Judge verdicts paired with clustered rationales and slice-level human review still catch subtle regressions that single aggregate leaderboards blur right over. Just swap the retired 2024 defaults (`gemini-pro` and `textembedding-gecko@003`) for Gemini 2.5/3.x and `gemini-embedding-001`, and layer in multi-turn `Pass^k` trajectory checks whenever you evaluate tool-using agents.
 
 [![Smarter than a 5th Grader LLM benchmarking study on Google Vertex AI](https://jigyasa-grover.github.io/assets/images/wp-archive/2024/1-1-9c14fb5a.png)](https://jigyasa-grover.github.io/assets/images/wp-archive/2024/1-1-9c14fb5a.png)
 

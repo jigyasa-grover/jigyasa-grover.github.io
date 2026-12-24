@@ -14,7 +14,7 @@ At its core, the goal of differential privacy is simple: **learn accurate patter
 > **Differential privacy is a property of the training or release algorithm, not of a static dataset.** Bounding per-record sensitivity and injecting calibrated Laplace or Gaussian noise guarantees that adding or removing any single user shifts output probabilities by at most `exp(ε)` plus `δ`, even against attackers with rich side information.
 {: .ed-lead-thesis}
 
-> **What holds:** `(ε, δ)`-DP and DP-SGD remain the cleanest mathematical guarantee for aggregate telemetry and privacy-bounded fine-tuning, and user-level privacy bounds still catch most production mistakes. **What shifted:** For enterprise LLM workflows, teams rarely train frontier models with DP-SGD from scratch; instead, privacy boundaries now pair pre-training deduplication with **pre-model PII redaction** and narrow tool-permission scopes before tokens ever leave a VPC.
+> *Looking back in December 2026:* `(ε, δ)`-DP and DP-SGD remain the sharpest mathematical tool we have for aggregate telemetry and privacy-bounded fine-tuning, and forgetting to bound per-user contribution still causes the most painful bugs. In day-to-day enterprise LLM deployments, teams rarely train frontier models with DP-SGD from scratch; instead, they pair deduplicated corpora with pre-model PII redaction and tight tool-permission scopes inside the VPC.
 {: .ed-revisit}
 
 ---

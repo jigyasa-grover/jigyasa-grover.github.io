@@ -11,7 +11,7 @@ mathjax: false
 
 <blockquote class="ed-lead-thesis"><p>Berkeley BAIR's core thesis is that state-of-the-art AI quality increasingly comes from Compound AI Systems (orchestrating models, retrievers, external tools, routers, and verifiers) rather than scaling a single monolithic model alone. Below, we unpack that systems architecture and compare two Gemini 1.5 Pro synthesis levels side by side: an executive primer (V1) and a practitioner systems breakdown (V2).</p></blockquote>
 
-<aside class="ed-revisit"><p><strong>What holds:</strong> BAIR's February 2024 prediction held cleanly: production reliability, live grounding, and unit economics still come from system architecture (retrieval, tool routing, and deterministic verification) rather than weights alone. <strong>What shifted:</strong> Gemini 1.5 Pro has been succeeded by Gemini 2.5 and 3.x models, and early static chains have largely evolved into tool-calling agents wired over standardized MCP servers and graded with multi-turn <code>Pass^k</code> reliability suites.</p></aside>
+<aside class="ed-revisit"><p><em>Revisiting this in December 2026:</em> Berkeley BAIR's early-2024 bet aged remarkably well: live grounding, latency budgets, and real-world reliability still come from system design (retrieval, routing, and verification) rather than weights alone. Gemini 1.5 Pro has since given way to Gemini 2.5 and 3.x models, and those hand-wired chains evolved into tool-calling agents wired over MCP servers and tested with multi-turn <code>Pass^k</code> reliability evals.</p></aside>
 
 <h2 class="wp-block-heading">Why use Google's Gemini 1.5 Pro for summarizing a research publication as opposed to Gemini 1.0 Pro?</h2>
 

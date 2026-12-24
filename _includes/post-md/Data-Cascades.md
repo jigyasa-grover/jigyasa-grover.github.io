@@ -7,7 +7,7 @@ Years later, across large-scale ranking systems, recommendation engines, and mod
 
 > **Data cascades rarely crash your training job; they silently poison evaluation, serving, and retraining tables.** Preventing them requires treating input data with the same contract engineering as model code: per-slice null ceilings, schema and unit assertions, distribution drift checks, and explicit upstream producer ownership.
 
-> **What holds:** Sambasivan et al.'s finding that 92% of AI teams hit silent upstream data debt still describes day-to-day ranking and ML ops accurately. **What shifted:** By late 2026, a fifth cascade mode took center stage: **recursive synthetic data and stale RAG indexes** (what I call the *Pretraining Ouroboros* in [Merge Conflict: Open Source in the Era of AI](https://jigyasa-grover.github.io/OpenSourceInTheEraOfAI/)), where unverified LLM outputs cycle straight back into retrieval stores and training corpora.
+> *Revisiting this five years later (December 2026):* Sambasivan et al.'s finding that 92% of AI teams run into silent upstream data debt still describes real ranking and MLOps work to a tee. The newest cascade mode I keep seeing now is recursive synthetic data and stale RAG indexes (what I call the *Pretraining Ouroboros* in [Merge Conflict: Open Source in the Era of AI](https://jigyasa-grover.github.io/OpenSourceInTheEraOfAI/)), where unverified LLM outputs quietly cycle right back into retrieval stores and training tables.
 
 ---
 
