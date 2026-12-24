@@ -1,0 +1,116 @@
+<svg class="zfig-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 318" width="750" height="318" role="img" aria-label="Yahoo! Research Deeply Supervised Semantic Model (DSM) architecture showing dual bi-LSTM and attention towers for queries and ads supervised jointly by intermediate cohort negative sampling matching loss Q(W) and top-layer logistic CTR loss P(W), achieving 0.775 AUC, 0.991 bias, and 0.742 accuracy over 1 billion query-ad pairs.">
+  <style>
+    :where(.zfig-svg) .zfig-bg { fill: #FAF8F5; }
+    :where(.zfig-svg) .zfig-mask { fill: #FAF8F5; }
+    :where(.zfig-svg) .zfig-serif { font-family: "Newsreader", Georgia, serif; fill: #141413; }
+    :where(.zfig-svg) .zfig-sans { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #141413; }
+    :where(.zfig-svg) .zfig-sans-sec { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #373530; }
+    :where(.zfig-svg) .zfig-sans-muted { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #5F5B53; }
+    :where(.zfig-svg) .zfig-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #141413; }
+    :where(.zfig-svg) .zfig-mono-sec { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #373530; }
+    :where(.zfig-svg) .zfig-mono-muted { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #5F5B53; }
+    :where(.zfig-svg) .zfig-ink-teal { fill: #1B4D44; }
+    :where(.zfig-svg) .zfig-ink-brass { fill: #8F5706; }
+    :where(.zfig-svg) .zfig-ink-carmine { fill: #9A1B38; }
+    :where(.zfig-svg) .zfig-ink-slate { fill: #5F5B53; }
+    :where(.zfig-svg) .zfig-rule { stroke: #E4DFD5; stroke-width: 1; }
+    :where(.zfig-svg) .zfig-rule-mid { stroke: #CCC5B8; stroke-width: 1; }
+    :where(.zfig-svg) .zfig-rule-strong { stroke: #141413; stroke-width: 1.25; }
+    :where(.zfig-svg) .zfig-rule-teal { stroke: #1B4D44; stroke-width: 2; }
+    :where(.zfig-svg) .zfig-rule-brass { stroke: #D99B26; stroke-width: 2; }
+    :where(.zfig-svg) .zfig-rule-carmine { stroke: #9A1B38; stroke-width: 2; }
+    :where(.zfig-svg) .zfig-arrow { stroke: #141413; stroke-width: 1.3; fill: none; stroke-linecap: square; }
+    :where(.zfig-svg) .zfig-head { fill: #141413; }
+    :where(.zfig-svg) .zfig-arrow-muted { stroke: #5F5B53; stroke-width: 1.15; fill: none; }
+    :where(.zfig-svg) .zfig-head-muted { fill: #5F5B53; }
+    :where(.zfig-svg) .zfig-dash { stroke: #5F5B53; stroke-width: 1.15; stroke-dasharray: 4 3; fill: none; }
+    :where(.zfig-svg) .zfig-node-paper { fill: #FAF8F5; stroke: #141413; stroke-width: 1.15; }
+    :where(.zfig-svg) .zfig-node-subtle { fill: #F2EFE9; stroke: #CCC5B8; stroke-width: 1; }
+    :where(.zfig-svg) .zfig-wash-subtle { fill: #F2EFE9; }
+    :where(.zfig-svg) .zfig-wash-teal { fill: #EAF2F0; }
+    :where(.zfig-svg) .zfig-wash-carmine { fill: #F7ECEF; }
+    :where(.zfig-svg) .zfig-dark-box { fill: #171715; stroke: #171715; stroke-width: 1; }
+    :where(.zfig-svg) .zfig-dark-txt { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #FAF8F5; }
+    :where(.zfig-svg) .zfig-dark-sub { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: rgba(250, 248, 245, 0.78); }
+    :where(.zfig-svg) .zfig-dark-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #FAF8F5; }
+  </style>
+
+  <rect class="zfig-bg" width="750" height="318" />
+  <!-- Top architecture: Dual-Tower Encoders -> Deep Supervision -> Dual Loss -->
+  <text x="1" y="13" class="zfig-sans-muted" font-size="11.4" font-weight="600">1. Deeply Supervised Semantic Model (DSM): dual-tower text encoding + joint losses</text>
+
+  <!-- Query Tower (top left) & Ad Tower (bottom left) -->
+  <rect x="1" y="26" width="224" height="50" rx="2" class="zfig-node-paper" />
+  <text x="13" y="47" class="zfig-sans" font-size="11.5" font-weight="700">Query tower (word emb → bi-LSTM)</text>
+  <text x="13" y="64" class="zfig-sans-sec" font-size="10.5">Linear proj + Attention → vector h_q</text>
+
+  <rect x="1" y="92" width="224" height="50" rx="2" class="zfig-node-paper" />
+  <text x="13" y="113" class="zfig-sans" font-size="11.5" font-weight="700">Ad tower (word emb → bi-LSTM)</text>
+  <text x="13" y="130" class="zfig-sans-sec" font-size="10.5">Linear proj + Attention → vector h_a</text>
+
+  <!-- Merge bracket into Interaction + Deep Supervision -->
+  <line x1="225" y1="51" x2="246" y2="51" class="zfig-arrow" />
+  <line x1="225" y1="117" x2="246" y2="117" class="zfig-arrow" />
+  <line x1="246" y1="51" x2="246" y2="117" class="zfig-arrow" />
+  <line x1="246" y1="84" x2="266" y2="84" class="zfig-arrow" />
+  <polygon points="274,84 265,80.5 265,87.5" class="zfig-head" />
+
+  <!-- Middle Interaction + Intermediate Matching Loss branch -->
+  <rect x="274" y="26" width="218" height="116" rx="2" class="zfig-node-subtle" />
+  <text x="286" y="47" class="zfig-sans" font-size="11.6" font-weight="700">Interaction &amp; deep supervision</text>
+  <text x="286" y="66" class="zfig-sans-sec" font-size="10.7">1. Cosine / dot match (h_q, h_a)</text>
+  <text x="286" y="83" class="zfig-sans-sec" font-size="10.7">2. Cohort negative sampling:</text>
+  <text x="286" y="99" class="zfig-sans-muted" font-size="10.2">clicked (+) vs. shown/unclicked (-)</text>
+  <text x="286" y="121" class="zfig-mono zfig-ink-teal" font-size="10.3" font-weight="700">Matching Loss Q(W)</text>
+
+  <line x1="492" y1="84" x2="518" y2="84" class="zfig-arrow" />
+  <polygon points="526,84 517,80.5 517,87.5" class="zfig-head" />
+
+  <!-- Right Classification + Joint Loss Box -->
+  <rect x="526" y="26" width="223" height="116" rx="2" class="zfig-dark-box" />
+  <text x="538" y="47" class="zfig-dark-txt" font-size="11.6" font-weight="700">CTR Classifier &amp; Joint Loss</text>
+  <text x="538" y="66" class="zfig-dark-sub" font-size="10.7">FC + ReLU + Max-pool → pCTR</text>
+  <text x="538" y="84" class="zfig-dark-mono" font-size="10.3">L(W) = P(W) + Q(W)</text>
+  <text x="538" y="103" class="zfig-dark-sub" font-size="10.5">Logistic CTR + Semantic Match</text>
+  <text x="538" y="121" class="zfig-dark-mono" font-size="10.2" font-weight="700">Trained on ~1B Yahoo pairs</text>
+
+  <!-- Bottom booktabs benchmark table -->
+  <text x="1" y="168" class="zfig-sans-muted" font-size="11.4" font-weight="600">2. Sponsored search CTR benchmark (Gligorijevic et al., 2018; ideal Bias = 1.000)</text>
+
+  <rect x="0" y="206" width="750" height="27" class="zfig-wash-teal" opacity="0.65" />
+  <line x1="0" y1="178" x2="750" y2="178" class="zfig-rule-strong" />
+  <text x="4" y="197" class="zfig-sans-muted" font-size="11.2" font-weight="700">Model</text>
+  <text x="214" y="197" class="zfig-sans-muted" font-size="11.2" font-weight="700">Architecture summary</text>
+  <text x="562" y="197" class="zfig-sans-muted" font-size="11.2" font-weight="700" text-anchor="end">AUC</text>
+  <text x="654" y="197" class="zfig-sans-muted" font-size="11.2" font-weight="700" text-anchor="end">Bias</text>
+  <text x="746" y="197" class="zfig-sans-muted" font-size="11.2" font-weight="700" text-anchor="end">Accuracy</text>
+  <line x1="0" y1="206" x2="750" y2="206" class="zfig-rule-strong" />
+
+  <text x="4" y="224" class="zfig-sans zfig-ink-teal" font-size="11.2" font-weight="700">DSM (Yahoo!)</text>
+  <text x="214" y="224" class="zfig-sans" font-size="11" font-weight="600">Dual bi-LSTM + attention + cohort Q(W) + P(W)</text>
+  <text x="562" y="224" class="zfig-mono zfig-ink-teal" font-size="10.8" font-weight="700" text-anchor="end">0.775</text>
+  <text x="654" y="224" class="zfig-mono zfig-ink-teal" font-size="10.8" font-weight="700" text-anchor="end">0.991</text>
+  <text x="746" y="224" class="zfig-mono zfig-ink-teal" font-size="10.8" font-weight="700" text-anchor="end">0.742</text>
+  <line x1="0" y1="233" x2="750" y2="233" class="zfig-rule" />
+
+  <text x="4" y="251" class="zfig-sans-sec" font-size="11.1">DeepMatch (DM)</text>
+  <text x="214" y="251" class="zfig-sans-sec" font-size="10.9">Deep interaction matching network</text>
+  <text x="562" y="251" class="zfig-mono-sec" font-size="10.6" text-anchor="end">0.755</text>
+  <text x="654" y="251" class="zfig-mono-sec" font-size="10.6" text-anchor="end">1.033</text>
+  <text x="746" y="251" class="zfig-mono-sec" font-size="10.6" text-anchor="end">0.719</text>
+  <line x1="0" y1="259" x2="750" y2="259" class="zfig-rule" />
+
+  <text x="4" y="277" class="zfig-sans-sec" font-size="11.1">MatchTensor / VDCNN</text>
+  <text x="214" y="277" class="zfig-sans-sec" font-size="10.9">2D match tensor (0.745) / deep char CNN (0.744)</text>
+  <text x="562" y="277" class="zfig-mono-sec" font-size="10.6" text-anchor="end">0.745</text>
+  <text x="654" y="277" class="zfig-mono-sec" font-size="10.6" text-anchor="end">1.046</text>
+  <text x="746" y="277" class="zfig-mono-sec" font-size="10.6" text-anchor="end">0.703</text>
+  <line x1="0" y1="285" x2="750" y2="285" class="zfig-rule" />
+
+  <text x="4" y="303" class="zfig-sans-sec" font-size="11.1">Linear Model (LM)</text>
+  <text x="214" y="303" class="zfig-sans-sec" font-size="10.9">Logistic regression over word embeddings</text>
+  <text x="562" y="303" class="zfig-mono-sec" font-size="10.6" text-anchor="end">0.711</text>
+  <text x="654" y="303" class="zfig-mono-sec" font-size="10.6" text-anchor="end">0.965</text>
+  <text x="746" y="303" class="zfig-mono-sec" font-size="10.6" text-anchor="end">0.711</text>
+  <line x1="0" y1="312" x2="750" y2="312" class="zfig-rule-strong" />
+</svg>

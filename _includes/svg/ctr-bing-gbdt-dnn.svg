@@ -1,0 +1,120 @@
+<svg class="zfig-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 288" width="750" height="288" role="img" aria-label="Microsoft Bing Search Ads NN+GBDT residual boosting architecture and benchmark table showing NN+GBDT achieving +0.40% AUC and +2.81% Relative Information Gain at Position ML1 over the baseline neural network, outperforming GBDT2LR cascading, standalone GBDT, and score averaging.">
+  <style>
+    :where(.zfig-svg) .zfig-bg { fill: #FAF8F5; }
+    :where(.zfig-svg) .zfig-mask { fill: #FAF8F5; }
+    :where(.zfig-svg) .zfig-serif { font-family: "Newsreader", Georgia, serif; fill: #141413; }
+    :where(.zfig-svg) .zfig-sans { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #141413; }
+    :where(.zfig-svg) .zfig-sans-sec { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #373530; }
+    :where(.zfig-svg) .zfig-sans-muted { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #5F5B53; }
+    :where(.zfig-svg) .zfig-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #141413; }
+    :where(.zfig-svg) .zfig-mono-sec { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #373530; }
+    :where(.zfig-svg) .zfig-mono-muted { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #5F5B53; }
+    :where(.zfig-svg) .zfig-ink-teal { fill: #1B4D44; }
+    :where(.zfig-svg) .zfig-ink-brass { fill: #8F5706; }
+    :where(.zfig-svg) .zfig-ink-carmine { fill: #9A1B38; }
+    :where(.zfig-svg) .zfig-ink-slate { fill: #5F5B53; }
+    :where(.zfig-svg) .zfig-rule { stroke: #E4DFD5; stroke-width: 1; }
+    :where(.zfig-svg) .zfig-rule-mid { stroke: #CCC5B8; stroke-width: 1; }
+    :where(.zfig-svg) .zfig-rule-strong { stroke: #141413; stroke-width: 1.25; }
+    :where(.zfig-svg) .zfig-rule-teal { stroke: #1B4D44; stroke-width: 2; }
+    :where(.zfig-svg) .zfig-rule-brass { stroke: #D99B26; stroke-width: 2; }
+    :where(.zfig-svg) .zfig-rule-carmine { stroke: #9A1B38; stroke-width: 2; }
+    :where(.zfig-svg) .zfig-arrow { stroke: #141413; stroke-width: 1.3; fill: none; stroke-linecap: square; }
+    :where(.zfig-svg) .zfig-head { fill: #141413; }
+    :where(.zfig-svg) .zfig-arrow-muted { stroke: #5F5B53; stroke-width: 1.15; fill: none; }
+    :where(.zfig-svg) .zfig-head-muted { fill: #5F5B53; }
+    :where(.zfig-svg) .zfig-dash { stroke: #5F5B53; stroke-width: 1.15; stroke-dasharray: 4 3; fill: none; }
+    :where(.zfig-svg) .zfig-node-paper { fill: #FAF8F5; stroke: #141413; stroke-width: 1.15; }
+    :where(.zfig-svg) .zfig-node-subtle { fill: #F2EFE9; stroke: #CCC5B8; stroke-width: 1; }
+    :where(.zfig-svg) .zfig-wash-subtle { fill: #F2EFE9; }
+    :where(.zfig-svg) .zfig-wash-teal { fill: #EAF2F0; }
+    :where(.zfig-svg) .zfig-wash-carmine { fill: #F7ECEF; }
+    :where(.zfig-svg) .zfig-dark-box { fill: #171715; stroke: #171715; stroke-width: 1; }
+    :where(.zfig-svg) .zfig-dark-txt { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #FAF8F5; }
+    :where(.zfig-svg) .zfig-dark-sub { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: rgba(250, 248, 245, 0.78); }
+    :where(.zfig-svg) .zfig-dark-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #FAF8F5; }
+  </style>
+
+  <rect class="zfig-bg" width="750" height="288" />
+  <!-- Top architecture: NN+GBDT Residual Boosting Flow -->
+  <text x="1" y="13" class="zfig-sans-muted" font-size="11.4" font-weight="600">1. Winning Bing Search Ads ensemble: residual boosting (NN + GBDT)</text>
+
+  <!-- 4 blocks across 750px: 162, 162, 174, 174 + 3 arrows of 26px = 750 -->
+  <rect x="1" y="25" width="161" height="86" rx="2" class="zfig-node-paper" />
+  <text x="12" y="46" class="zfig-sans" font-size="11.6" font-weight="700">Feature inputs</text>
+  <text x="12" y="65" class="zfig-sans-sec" font-size="10.6">Sparse LR scores</text>
+  <text x="12" y="81" class="zfig-sans-sec" font-size="10.6">Dense count/semantic</text>
+  <text x="12" y="98" class="zfig-mono-muted" font-size="10">Position bias (ML1)</text>
+
+  <line x1="162" y1="68" x2="180" y2="68" class="zfig-arrow" />
+  <polygon points="188,68 179,64.5 179,71.5" class="zfig-head" />
+
+  <rect x="188" y="25" width="162" height="86" rx="2" class="zfig-node-subtle" />
+  <text x="199" y="46" class="zfig-sans" font-size="11.6" font-weight="700">Parametric DNN</text>
+  <text x="199" y="65" class="zfig-sans-sec" font-size="10.6">Learns smooth dense</text>
+  <text x="199" y="81" class="zfig-sans-sec" font-size="10.6">base score f_NN(x)</text>
+  <text x="199" y="98" class="zfig-mono zfig-ink-teal" font-size="10">Init logit for GBDT</text>
+
+  <line x1="350" y1="68" x2="368" y2="68" class="zfig-arrow" />
+  <polygon points="376,68 367,64.5 367,71.5" class="zfig-head" />
+
+  <rect x="376" y="25" width="174" height="86" rx="2" class="zfig-node-subtle" />
+  <text x="387" y="46" class="zfig-sans" font-size="11.6" font-weight="700">Residual GBDT trees</text>
+  <text x="387" y="65" class="zfig-sans-sec" font-size="10.6">Fits T trees on residual</text>
+  <text x="387" y="81" class="zfig-sans-sec" font-size="10.6">y - sigmoid(f_NN(x))</text>
+  <text x="387" y="98" class="zfig-mono-muted" font-size="10">Non-parametric splits</text>
+
+  <line x1="550" y1="68" x2="568" y2="68" class="zfig-arrow" />
+  <polygon points="576,68 567,64.5 567,71.5" class="zfig-head" />
+
+  <rect x="576" y="25" width="173" height="86" rx="2" class="zfig-dark-box" />
+  <text x="587" y="46" class="zfig-dark-txt" font-size="11.6" font-weight="700">Calibrated pClick</text>
+  <text x="587" y="65" class="zfig-dark-sub" font-size="10.6">sigmoid(f_NN + sum T_k)</text>
+  <text x="587" y="82" class="zfig-dark-mono" font-size="10.4" font-weight="700">+0.40% AUC (ML1)</text>
+  <text x="587" y="99" class="zfig-dark-mono" font-size="10.4" font-weight="700">+2.81% RIG (ML1)</text>
+
+  <!-- Bottom booktabs comparison against Bing ensemble variants -->
+  <text x="1" y="136" class="zfig-sans-muted" font-size="11.4" font-weight="600">2. Bing Search Ads offline benchmark (Ling et al., WWW 2017; gains relative to baseline NN)</text>
+
+  <rect x="0" y="254" width="750" height="28" class="zfig-wash-teal" opacity="0.65" />
+  <line x1="0" y1="146" x2="750" y2="146" class="zfig-rule-strong" />
+  <text x="4" y="165" class="zfig-sans-muted" font-size="11.2" font-weight="700">Ensemble variant</text>
+  <text x="160" y="165" class="zfig-sans-muted" font-size="11.2" font-weight="700">Strategy</text>
+  <text x="478" y="165" class="zfig-sans-muted" font-size="11.2" font-weight="700" text-anchor="end">ML1 AUC</text>
+  <text x="574" y="165" class="zfig-sans-muted" font-size="11.2" font-weight="700" text-anchor="end">ML1 RIG</text>
+  <text x="662" y="165" class="zfig-sans-muted" font-size="11.2" font-weight="700" text-anchor="end">ALL AUC</text>
+  <text x="746" y="165" class="zfig-sans-muted" font-size="11.2" font-weight="700" text-anchor="end">ALL RIG</text>
+  <line x1="0" y1="174" x2="750" y2="174" class="zfig-rule-strong" />
+
+  <text x="4" y="193" class="zfig-mono-sec" font-size="10.8">GBDT2LR</text>
+  <text x="160" y="193" class="zfig-sans-sec" font-size="11">Cascade GBDT leaves to LR (Facebook style)</text>
+  <text x="478" y="193" class="zfig-mono-sec" font-size="10.6" text-anchor="end">+0.06%</text>
+  <text x="574" y="193" class="zfig-mono zfig-ink-carmine" font-size="10.6" text-anchor="end">-0.17%</text>
+  <text x="662" y="193" class="zfig-mono-sec" font-size="10.6" text-anchor="end">+0.05%</text>
+  <text x="746" y="193" class="zfig-mono-sec" font-size="10.6" text-anchor="end">+0.44%</text>
+  <line x1="0" y1="201" x2="750" y2="201" class="zfig-rule" />
+
+  <text x="4" y="219" class="zfig-mono-sec" font-size="10.8">GBDT</text>
+  <text x="160" y="219" class="zfig-sans-sec" font-size="11">Best standalone model (with inv. position bias)</text>
+  <text x="478" y="219" class="zfig-mono-sec" font-size="10.6" text-anchor="end">+0.14%</text>
+  <text x="574" y="219" class="zfig-mono-sec" font-size="10.6" text-anchor="end">+0.36%</text>
+  <text x="662" y="219" class="zfig-mono-sec" font-size="10.6" text-anchor="end">+0.03%</text>
+  <text x="746" y="219" class="zfig-mono-sec" font-size="10.6" text-anchor="end">+0.91%</text>
+  <line x1="0" y1="227" x2="750" y2="227" class="zfig-rule" />
+
+  <text x="4" y="245" class="zfig-mono-sec" font-size="10.8">GBDT+DNN</text>
+  <text x="160" y="245" class="zfig-sans-sec" font-size="11">Independent train + score averaging (stack)</text>
+  <text x="478" y="245" class="zfig-mono-sec" font-size="10.6" text-anchor="end">+0.25%</text>
+  <text x="574" y="245" class="zfig-mono-sec" font-size="10.6" text-anchor="end">+1.33%</text>
+  <text x="662" y="245" class="zfig-mono-sec" font-size="10.6" text-anchor="end">+0.15%</text>
+  <text x="746" y="245" class="zfig-mono zfig-ink-teal" font-size="10.8" font-weight="700" text-anchor="end">+1.52%</text>
+  <line x1="0" y1="254" x2="750" y2="254" class="zfig-rule" />
+
+  <text x="4" y="272" class="zfig-mono zfig-ink-teal" font-size="11" font-weight="700">NN+GBDT</text>
+  <text x="160" y="272" class="zfig-sans" font-size="11.1" font-weight="700">Residual boosting (GBDT initialized from DNN)</text>
+  <text x="478" y="272" class="zfig-mono zfig-ink-teal" font-size="10.8" font-weight="700" text-anchor="end">+0.40%</text>
+  <text x="574" y="272" class="zfig-mono zfig-ink-teal" font-size="10.8" font-weight="700" text-anchor="end">+2.81%</text>
+  <text x="662" y="272" class="zfig-mono zfig-ink-teal" font-size="10.8" font-weight="700" text-anchor="end">+0.15%</text>
+  <text x="746" y="272" class="zfig-mono-sec" font-size="10.6" text-anchor="end">+1.30%</text>
+  <line x1="0" y1="282" x2="750" y2="282" class="zfig-rule-strong" />
+</svg>

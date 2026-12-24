@@ -832,28 +832,119 @@
   category: "Personalization & Ranking"
   tags: ["CTR Prediction", "Ads Ranking", "DIEN", "Recommender Systems"]
   featured: false
-  seo_title: "CTR Estimation Part 3: Alibaba DIEN Ranking — Jigyasa Grover"
+  seo_title: "Alibaba DIEN Explained: Sequential CTR & AUGRU Ranking"
   og_image: "/assets/images/wp-archive/2019/screen-shot-2019-12-24-at-5-26-26-pm-c1bc640f.png"
   og_image_alt: "Alibaba Deep Interest Evolution Network (DIEN) architecture for sequential CTR prediction"
-  summary: "Part 3 of the CTR estimation research series: dissecting Alibaba's AAAI 2019 Deep Interest Evolution Network (DIEN) for modeling temporal user interest shifts."
+  summary: "Deep dive into Alibaba's AAAI 2019 DIEN CTR architecture: GRU Interest Extractor with auxiliary loss, target-ad AUGRU gating, and +20.7% Taobao CTR lift."
+  md_url: "/research-reading-approaches-to-click-through-rate-estimation-3-x.md"
+  entities:
+    - name: "Deep Interest Evolution Network (DIEN)"
+      type: "Thing"
+      sameAs: "https://ojs.aaai.org/index.php/AAAI/article/view/4545"
+    - name: "Click-through rate"
+      type: "Thing"
+      sameAs: "https://en.wikipedia.org/wiki/Click-through_rate"
+    - name: "Gated recurrent unit"
+      type: "Thing"
+      sameAs: "https://en.wikipedia.org/wiki/Gated_recurrent_unit"
+    - name: "Alibaba Group"
+      type: "Organization"
+      sameAs: "https://en.wikipedia.org/wiki/Alibaba_Group"
+  citations:
+    - "https://www.aaai.org/ojs/index.php/AAAI/article/view/4545"
+    - "https://arxiv.org/abs/1809.03672"
+    - "https://arxiv.org/abs/1706.06978"
+  related:
+    - "/research-reading-approaches-to-click-through-rate-estimation-1-x/"
+    - "/research-reading-approaches-to-click-through-rate-estimation-2-x/"
+    - "/HyperPersonalizedAdsGenAI/"
+  faqs:
+    - q: "How does Alibaba's DIEN improve on Deep Interest Network (DIN) for CTR prediction?"
+      a: "While DIN applies static target-item attention over unordered past clicks, DIEN models how latent user interests evolve chronologically using a GRU Interest Extractor supervised by next-click auxiliary loss plus a target-ad AUGRU Interest Evolving layer."
+    - q: "Why does DIEN add an auxiliary loss (L_aux) to the Interest Extractor GRU?"
+      a: "Standard click log-loss only supervises the final hidden state at step T. Adding step-wise auxiliary supervision (predicting the user's actual next clicked item vs. a sampled non-clicked item at every step t) forces each intermediate hidden state to capture true latent user interest."
+    - q: "What makes AUGRU better than AI-GRU and A-GRU in DIEN's Interest Evolving Layer?"
+      a: "AUGRU scales the GRU's vector update gate element-wise by the target-ad attention score (u_tilde_t = a_t * u_t), suppressing unrelated interest drift while preserving per-dimension gating flexibility."
+    - q: "What offline and live production gains did DIEN achieve at Alibaba Taobao?"
+      a: "DIEN lifted Amazon Electronics AUC to 0.7792 (vs. 0.7603 for DIN) and Alibaba industrial AUC to 0.6541, delivering +20.7% CTR, +17.1% eCPM, and -3.0% PPC in a 5-week live Taobao online A/B test."
 
 "/research-reading-approaches-to-click-through-rate-estimation-2-x/":
   category: "Personalization & Ranking"
   tags: ["CTR Prediction", "Sponsored Search", "Deep Semantic Models", "Ads ML"]
   featured: false
-  seo_title: "CTR Estimation Part 2: Yahoo! Semantic Ads — Jigyasa Grover"
+  seo_title: "Yahoo! Deeply Supervised Semantic Model (DSM) for CTR"
   og_image: "/assets/images/wp-archive/2019/screen-shot-2019-12-24-at-4-50-59-pm-5ff2dd16.png"
   og_image_alt: "Yahoo! Research deeply supervised semantic architecture for sponsored search CTR prediction"
-  summary: "Part 2 of the CTR estimation research series: examining Yahoo! Research's Deeply Supervised Semantic Model for sponsored search click prediction."
+  summary: "Technical breakdown of Yahoo! Research's Deeply Supervised Semantic Model (DSM): dual bi-LSTM towers, cohort negative sampling, and 0.775 AUC on 1B ads."
+  md_url: "/research-reading-approaches-to-click-through-rate-estimation-2-x.md"
+  entities:
+    - name: "Click-through rate"
+      type: "Thing"
+      sameAs: "https://en.wikipedia.org/wiki/Click-through_rate"
+    - name: "Search advertising"
+      type: "Thing"
+      sameAs: "https://en.wikipedia.org/wiki/Search_advertising"
+    - name: "Long short-term memory"
+      type: "Thing"
+      sameAs: "https://en.wikipedia.org/wiki/Long_short-term_memory"
+    - name: "Yahoo! Research"
+      type: "Organization"
+      sameAs: "https://research.yahoo.com/"
+  citations:
+    - "https://arxiv.org/abs/1803.10739"
+    - "https://arxiv.org/pdf/1803.10739.pdf"
+  related:
+    - "/research-reading-approaches-to-click-through-rate-estimation-1-x/"
+    - "/research-reading-approaches-to-click-through-rate-estimation-3-x/"
+    - "/HyperPersonalizedAdsGenAI/"
+  faqs:
+    - q: "Why do classical feature-engineered CTR models fail on cold-start search ads?"
+      a: "Models relying on historical click counts and ID crosses cannot generalize to unseen tail queries or brand-new ads that lack prior impressions, whereas DSM encodes query and ad text directly into dense semantic representations."
+    - q: "How does Yahoo! Research's DSM combine semantic matching and CTR prediction?"
+      a: "DSM pairs dual query and ad bi-LSTM + attention towers with a joint objective L(W) = P(W) + Q(W), enforcing an intermediate semantic matching loss Q(W) on tower representations alongside a top-layer logistic CTR loss P(W)."
+    - q: "What is cohort negative sampling in sponsored search CTR training?"
+      a: "Instead of sampling random pairs that might accidentally be semantically relevant, cohort negative sampling mines implicit negatives from real search impression cohorts (pairing clicked positives against displayed-but-unclicked ads and cross-query cohort negatives)."
+    - q: "How did DSM perform against DeepMatch, MatchTensor, and VDCNN on Yahoo! search ads?"
+      a: "Trained on roughly 1 billion Yahoo! query-ad pairs, DSM achieved 0.775 AUC, 0.742 Accuracy, and 0.991 calibration Bias, beating DeepMatch (0.755 AUC), MatchTensor (0.745), VDCNN (0.744), and Linear baselines (0.711)."
 
 "/research-reading-approaches-to-click-through-rate-estimation-1-x/":
   category: "Personalization & Ranking"
   tags: ["CTR Prediction", "Model Ensembles", "Search Ads", "GBDT + Neural Nets"]
   featured: false
-  seo_title: "CTR Estimation Part 1: Bing GBDT + DNN Ads — Jigyasa Grover"
+  seo_title: "Bing Search Ads CTR: NN+GBDT Residual Boosting Explained"
   og_image: "/assets/images/wp-archive/2019/screen-shot-2019-12-24-at-1-49-01-pm-e1577176734426-3e41577c.png"
   og_image_alt: "Microsoft Bing GBDT + neural ensemble architecture for large-scale search ad CTR prediction"
-  summary: "Part 1 of the CTR estimation research series: analyzing Microsoft Bing's production model-ensemble architectures for large-scale search ad click prediction."
+  summary: "Breakdown of Microsoft Bing's WWW 2017 CTR ensemble paper: why NN+GBDT residual boosting (+0.40% AUC, +2.81% RIG) beats GBDT2LR cascading and averaging."
+  md_url: "/research-reading-approaches-to-click-through-rate-estimation-1-x.md"
+  entities:
+    - name: "Click-through rate"
+      type: "Thing"
+      sameAs: "https://en.wikipedia.org/wiki/Click-through_rate"
+    - name: "Gradient boosting"
+      type: "Thing"
+      sameAs: "https://en.wikipedia.org/wiki/Gradient_boosting"
+    - name: "Microsoft Research"
+      type: "Organization"
+      sameAs: "https://www.microsoft.com/en-us/research/"
+    - name: "Microsoft Bing"
+      type: "WebApplication"
+      sameAs: "https://www.bing.com/"
+  citations:
+    - "https://www.microsoft.com/en-us/research/wp-content/uploads/2017/04/main-1.pdf"
+    - "https://dl.acm.org/doi/10.1145/3041021.3054192"
+  related:
+    - "/research-reading-approaches-to-click-through-rate-estimation-2-x/"
+    - "/research-reading-approaches-to-click-through-rate-estimation-3-x/"
+    - "/HyperPersonalizedAdsGenAI/"
+  faqs:
+    - q: "Why did NN+GBDT residual boosting outperform GBDT2LR cascading in Bing Search Ads?"
+      a: "In Bing Search Ads, initializing GBDT with the neural network's base logit score lets boosted trees directly fit residual non-linear errors across dense statistics and position bias (+0.40% AUC and +2.81% RIG at ML1), whereas GBDT2LR leaf cascading lost calibration (-0.17% RIG)."
+    - q: "How does Bing handle high-dimensional sparse features alongside dense statistics?"
+      a: "Rather than training one giant linear model over millions of sparse one-hot features and a handful of dense features together, Bing trains Logistic Regression models on sparse features first and feeds their scores plus dense statistics and position bias into the neural/tree ensemble."
+    - q: "What is Relative Information Gain (RIG) and why do ads teams pair it with AUC?"
+      a: "AUC evaluates pairwise rank ordering regardless of probability scale, while RIG (LL_predict / LL_empirical - 1) measures normalized log-loss calibration quality independently of average CTR, which is essential when bidding uses bid x pClick."
+    - q: "How do Bing's 2017 CTR ensemble lessons map to modern 2026 ads ranking stacks?"
+      a: "Heterogeneous feature-interaction modeling and strict RIG/AUC calibration remain core principles, even though modern production systems mostly replace shallow MLPs + offline GBDT cascades with end-to-end multi-task deep rankers like DCNv2, DLRM, and sequence transformers."
 
 "/perceiving-python-programming-paradigms/":
   category: "Open Source & Python"

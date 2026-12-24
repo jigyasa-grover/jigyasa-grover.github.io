@@ -1,0 +1,116 @@
+<svg class="zfig-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 280" width="750" height="280" role="img" aria-label="Alibaba Deep Interest Evolution Network (DIEN, AAAI 2019) architecture flowing from chronological user behavior embeddings through a GRU Interest Extractor supervised by step-wise auxiliary next-click loss and a target-ad AUGRU Interest Evolving layer to final MLP CTR prediction, paired with offline AUC and Taobao live A/B test gains (+20.7% CTR, +17.1% eCPM).">
+  <style>
+    :where(.zfig-svg) .zfig-bg { fill: #FAF8F5; }
+    :where(.zfig-svg) .zfig-mask { fill: #FAF8F5; }
+    :where(.zfig-svg) .zfig-serif { font-family: "Newsreader", Georgia, serif; fill: #141413; }
+    :where(.zfig-svg) .zfig-sans { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #141413; }
+    :where(.zfig-svg) .zfig-sans-sec { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #373530; }
+    :where(.zfig-svg) .zfig-sans-muted { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #5F5B53; }
+    :where(.zfig-svg) .zfig-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #141413; }
+    :where(.zfig-svg) .zfig-mono-sec { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #373530; }
+    :where(.zfig-svg) .zfig-mono-muted { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #5F5B53; }
+    :where(.zfig-svg) .zfig-ink-teal { fill: #1B4D44; }
+    :where(.zfig-svg) .zfig-ink-brass { fill: #8F5706; }
+    :where(.zfig-svg) .zfig-ink-carmine { fill: #9A1B38; }
+    :where(.zfig-svg) .zfig-ink-slate { fill: #5F5B53; }
+    :where(.zfig-svg) .zfig-rule { stroke: #E4DFD5; stroke-width: 1; }
+    :where(.zfig-svg) .zfig-rule-mid { stroke: #CCC5B8; stroke-width: 1; }
+    :where(.zfig-svg) .zfig-rule-strong { stroke: #141413; stroke-width: 1.25; }
+    :where(.zfig-svg) .zfig-rule-teal { stroke: #1B4D44; stroke-width: 2; }
+    :where(.zfig-svg) .zfig-rule-brass { stroke: #D99B26; stroke-width: 2; }
+    :where(.zfig-svg) .zfig-rule-carmine { stroke: #9A1B38; stroke-width: 2; }
+    :where(.zfig-svg) .zfig-arrow { stroke: #141413; stroke-width: 1.3; fill: none; stroke-linecap: square; }
+    :where(.zfig-svg) .zfig-head { fill: #141413; }
+    :where(.zfig-svg) .zfig-arrow-muted { stroke: #5F5B53; stroke-width: 1.15; fill: none; }
+    :where(.zfig-svg) .zfig-head-muted { fill: #5F5B53; }
+    :where(.zfig-svg) .zfig-dash { stroke: #5F5B53; stroke-width: 1.15; stroke-dasharray: 4 3; fill: none; }
+    :where(.zfig-svg) .zfig-node-paper { fill: #FAF8F5; stroke: #141413; stroke-width: 1.15; }
+    :where(.zfig-svg) .zfig-node-subtle { fill: #F2EFE9; stroke: #CCC5B8; stroke-width: 1; }
+    :where(.zfig-svg) .zfig-wash-subtle { fill: #F2EFE9; }
+    :where(.zfig-svg) .zfig-wash-teal { fill: #EAF2F0; }
+    :where(.zfig-svg) .zfig-wash-carmine { fill: #F7ECEF; }
+    :where(.zfig-svg) .zfig-dark-box { fill: #171715; stroke: #171715; stroke-width: 1; }
+    :where(.zfig-svg) .zfig-dark-txt { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #FAF8F5; }
+    :where(.zfig-svg) .zfig-dark-sub { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: rgba(250, 248, 245, 0.78); }
+    :where(.zfig-svg) .zfig-dark-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #FAF8F5; }
+  </style>
+
+  <rect class="zfig-bg" width="750" height="280" />
+  <!-- Top architecture: Behavior Sequence -> Interest Extractor (GRU + L_aux) -> Interest Evolving (AUGRU) -> MLP -->
+  <text x="1" y="13" class="zfig-sans-muted" font-size="11.4" font-weight="600">1. Alibaba DIEN architecture (Zhou et al., AAAI 2019): two-layer sequential interest modeling</text>
+
+  <!-- 4 blocks across 750px: 158, 184, 192, 138 + 3 arrows of 26px = 750 -->
+  <rect x="1" y="26" width="157" height="102" rx="2" class="zfig-node-paper" />
+  <text x="12" y="46" class="zfig-sans" font-size="11.5" font-weight="700">1. Behavior layer</text>
+  <text x="12" y="65" class="zfig-sans-sec" font-size="10.5">Time-ordered clicks</text>
+  <text x="12" y="81" class="zfig-mono-muted" font-size="10">e(1), e(2), ..., e(T)</text>
+  <text x="12" y="99" class="zfig-sans-muted" font-size="10.2">+ User profile, context</text>
+  <text x="12" y="114" class="zfig-sans-muted" font-size="10.2">&amp; target ad embedding</text>
+
+  <line x1="158" y1="77" x2="176" y2="77" class="zfig-arrow" />
+  <polygon points="184,77 175,73.5 175,80.5" class="zfig-head" />
+
+  <rect x="184" y="26" width="184" height="102" rx="2" class="zfig-node-subtle" />
+  <text x="195" y="46" class="zfig-sans" font-size="11.5" font-weight="700">2. Interest Extractor</text>
+  <text x="195" y="65" class="zfig-sans-sec" font-size="10.5">GRU extracts latent state</text>
+  <text x="195" y="81" class="zfig-sans-sec" font-size="10.5">h_t from raw behavior e_t</text>
+  <text x="195" y="99" class="zfig-mono zfig-ink-brass" font-size="10" font-weight="700">Auxiliary loss L_aux:</text>
+  <text x="195" y="115" class="zfig-sans-muted" font-size="10">predicts next click e(t+1)</text>
+
+  <line x1="368" y1="77" x2="386" y2="77" class="zfig-arrow" />
+  <polygon points="394,77 385,73.5 385,80.5" class="zfig-head" />
+
+  <rect x="394" y="26" width="192" height="102" rx="2" class="zfig-node-subtle" />
+  <text x="405" y="46" class="zfig-sans zfig-ink-teal" font-size="11.5" font-weight="700">3. Interest Evolving</text>
+  <text x="405" y="65" class="zfig-sans-sec" font-size="10.5">Target-ad attention a_t</text>
+  <text x="405" y="81" class="zfig-sans-sec" font-size="10.5">scales AUGRU update gate</text>
+  <text x="405" y="99" class="zfig-mono zfig-ink-teal" font-size="10" font-weight="700">ũ_t = a_t · u_t</text>
+  <text x="405" y="115" class="zfig-sans-muted" font-size="10">suppresses unrelated drift</text>
+
+  <line x1="586" y1="77" x2="604" y2="77" class="zfig-arrow" />
+  <polygon points="612,77 603,73.5 603,80.5" class="zfig-head" />
+
+  <rect x="612" y="26" width="137" height="102" rx="2" class="zfig-dark-box" />
+  <text x="623" y="46" class="zfig-dark-txt" font-size="11.5" font-weight="700">4. Final MLP</text>
+  <text x="623" y="65" class="zfig-dark-sub" font-size="10.5">Concat h'_T +</text>
+  <text x="623" y="81" class="zfig-dark-sub" font-size="10.5">target ad + user</text>
+  <text x="623" y="99" class="zfig-dark-mono" font-size="10">L = L_tgt + α·L_aux</text>
+  <text x="623" y="116" class="zfig-dark-mono" font-size="10.2" font-weight="700">→ pCTR score</text>
+
+  <!-- Bottom booktabs offline AUC & Taobao live A/B test results -->
+  <text x="1" y="154" class="zfig-sans-muted" font-size="11.4" font-weight="600">2. Offline AUC &amp; Taobao production online A/B test (June 7 to July 12, 2018)</text>
+
+  <rect x="0" y="246" width="750" height="28" class="zfig-wash-teal" opacity="0.65" />
+  <line x1="0" y1="164" x2="750" y2="164" class="zfig-rule-strong" />
+  <text x="4" y="183" class="zfig-sans-muted" font-size="11.2" font-weight="700">Model</text>
+  <text x="278" y="183" class="zfig-sans-muted" font-size="11.2" font-weight="700" text-anchor="end">Amazon Elec. AUC</text>
+  <text x="406" y="183" class="zfig-sans-muted" font-size="11.2" font-weight="700" text-anchor="end">Alibaba AUC</text>
+  <text x="534" y="183" class="zfig-sans-muted" font-size="11.2" font-weight="700" text-anchor="end">Online CTR</text>
+  <text x="640" y="183" class="zfig-sans-muted" font-size="11.2" font-weight="700" text-anchor="end">Online eCPM</text>
+  <text x="746" y="183" class="zfig-sans-muted" font-size="11.2" font-weight="700" text-anchor="end">Online PPC</text>
+  <line x1="0" y1="192" x2="750" y2="192" class="zfig-rule-strong" />
+
+  <text x="4" y="211" class="zfig-sans-sec" font-size="11.1">BaseModel (Embedding + MLP)</text>
+  <text x="278" y="211" class="zfig-mono-sec" font-size="10.6" text-anchor="end">0.7435</text>
+  <text x="406" y="211" class="zfig-mono-sec" font-size="10.6" text-anchor="end">0.6350</text>
+  <text x="534" y="211" class="zfig-mono-muted" font-size="10.6" text-anchor="end">0.0%</text>
+  <text x="640" y="211" class="zfig-mono-muted" font-size="10.6" text-anchor="end">0.0%</text>
+  <text x="746" y="211" class="zfig-mono-muted" font-size="10.6" text-anchor="end">0.0%</text>
+  <line x1="0" y1="219" x2="750" y2="219" class="zfig-rule" />
+
+  <text x="4" y="237" class="zfig-sans-sec" font-size="11.1">DIN (Zhou et al., KDD 2018)</text>
+  <text x="278" y="237" class="zfig-mono-sec" font-size="10.6" text-anchor="end">0.7603</text>
+  <text x="406" y="237" class="zfig-mono-sec" font-size="10.6" text-anchor="end">0.6428</text>
+  <text x="534" y="237" class="zfig-mono-sec" font-size="10.6" text-anchor="end">+8.9%</text>
+  <text x="640" y="237" class="zfig-mono-sec" font-size="10.6" text-anchor="end">+6.7%</text>
+  <text x="746" y="237" class="zfig-mono-sec" font-size="10.6" text-anchor="end">-2.0%</text>
+  <line x1="0" y1="246" x2="750" y2="246" class="zfig-rule" />
+
+  <text x="4" y="264" class="zfig-sans zfig-ink-teal" font-size="11.2" font-weight="700">DIEN (GRU + L_aux + AUGRU)</text>
+  <text x="278" y="264" class="zfig-mono zfig-ink-teal" font-size="10.8" font-weight="700" text-anchor="end">0.7792</text>
+  <text x="406" y="264" class="zfig-mono zfig-ink-teal" font-size="10.8" font-weight="700" text-anchor="end">0.6541</text>
+  <text x="534" y="264" class="zfig-mono zfig-ink-teal" font-size="10.8" font-weight="700" text-anchor="end">+20.7%</text>
+  <text x="640" y="264" class="zfig-mono zfig-ink-teal" font-size="10.8" font-weight="700" text-anchor="end">+17.1%</text>
+  <text x="746" y="264" class="zfig-mono-sec" font-size="10.8" font-weight="700" text-anchor="end">-3.0%</text>
+  <line x1="0" y1="274" x2="750" y2="274" class="zfig-rule-strong" />
+</svg>
