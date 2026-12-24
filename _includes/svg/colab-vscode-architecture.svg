@@ -1,0 +1,94 @@
+<svg class="zfig-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 230" width="750" height="230" role="img" aria-label="Architecture of the Google Colab VS Code extension showing bidirectional communication from a local VS Code IDE (Git, modular Python files, Gemini Code Assist) through the Colab Kernel Bridge to a remote Cloud GPU or TPU runtime achieving a 62.5x CuPy benchmark speedup, alongside local vs. remote operational caveats.">
+  <style>
+    :where(.zfig-svg) .zfig-bg { fill: #FAF8F5; }
+    :where(.zfig-svg) .zfig-mask { fill: #FAF8F5; }
+    :where(.zfig-svg) .zfig-serif { font-family: "Newsreader", Georgia, serif; fill: #141413; }
+    :where(.zfig-svg) .zfig-sans { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #141413; }
+    :where(.zfig-svg) .zfig-sans-sec { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #373530; }
+    :where(.zfig-svg) .zfig-sans-muted { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #5F5B53; }
+    :where(.zfig-svg) .zfig-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #141413; }
+    :where(.zfig-svg) .zfig-mono-sec { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #373530; }
+    :where(.zfig-svg) .zfig-mono-muted { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #5F5B53; }
+    :where(.zfig-svg) .zfig-ink-teal { fill: #1B4D44; }
+    :where(.zfig-svg) .zfig-ink-brass { fill: #8F5706; }
+    :where(.zfig-svg) .zfig-ink-carmine { fill: #9A1B38; }
+    :where(.zfig-svg) .zfig-ink-slate { fill: #5F5B53; }
+    :where(.zfig-svg) .zfig-rule { stroke: #E4DFD5; stroke-width: 1; }
+    :where(.zfig-svg) .zfig-rule-mid { stroke: #CCC5B8; stroke-width: 1; }
+    :where(.zfig-svg) .zfig-rule-strong { stroke: #141413; stroke-width: 1.25; }
+    :where(.zfig-svg) .zfig-rule-teal { stroke: #1B4D44; stroke-width: 2; }
+    :where(.zfig-svg) .zfig-rule-brass { stroke: #D99B26; stroke-width: 2; }
+    :where(.zfig-svg) .zfig-rule-carmine { stroke: #9A1B38; stroke-width: 2; }
+    :where(.zfig-svg) .zfig-rule-ink { stroke: #141413; stroke-width: 2; }
+    :where(.zfig-svg) .zfig-arrow { stroke: #141413; stroke-width: 1.3; fill: none; stroke-linecap: square; }
+    :where(.zfig-svg) .zfig-head { fill: #141413; }
+    :where(.zfig-svg) .zfig-arrow-muted { stroke: #5F5B53; stroke-width: 1.15; fill: none; }
+    :where(.zfig-svg) .zfig-head-muted { fill: #5F5B53; }
+    :where(.zfig-svg) .zfig-dash { stroke: #5F5B53; stroke-width: 1.15; stroke-dasharray: 4 3; fill: none; }
+    :where(.zfig-svg) .zfig-node-paper { fill: #FAF8F5; stroke: #141413; stroke-width: 1.15; }
+    :where(.zfig-svg) .zfig-node-subtle { fill: #F2EFE9; stroke: #CCC5B8; stroke-width: 1; }
+    :where(.zfig-svg) .zfig-wash-subtle { fill: #F2EFE9; }
+    :where(.zfig-svg) .zfig-wash-teal { fill: #EAF2F0; }
+    :where(.zfig-svg) .zfig-wash-carmine { fill: #F7ECEF; }
+    :where(.zfig-svg) .zfig-dark-box { fill: #171715; stroke: #171715; stroke-width: 1; }
+    :where(.zfig-svg) .zfig-dark-txt { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #FAF8F5; }
+    :where(.zfig-svg) .zfig-dark-sub { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: rgba(250, 248, 245, 0.78); }
+    :where(.zfig-svg) .zfig-dark-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #FAF8F5; }
+    :where(.zfig-svg) .zfig-dot-teal { fill: #1B4D44; }
+    :where(.zfig-svg) .zfig-dot-carmine { fill: #9A1B38; }
+    :where(.zfig-svg) .zfig-dot-brass { fill: #B07314; }
+    :where(.zfig-svg) .zfig-dot-slate { fill: #757067; }
+  </style>
+
+  <rect class="zfig-bg" width="750" height="230" />
+  <!-- Top pipeline: 3 nodes across 750px -->
+  <rect x="1" y="6" width="218" height="104" rx="2" class="zfig-node-paper" />
+  <text x="14" y="28" class="zfig-sans" font-size="12.2" font-weight="700">1. Local VS Code IDE</text>
+  <text x="14" y="49" class="zfig-sans-sec" font-size="11.2">Modular .py files + .ipynb</text>
+  <text x="14" y="66" class="zfig-sans-sec" font-size="11.2">Git diffs, linter &amp; debugger</text>
+  <text x="14" y="83" class="zfig-sans-sec" font-size="11.2">Gemini Code Assist inline</text>
+  <text x="14" y="100" class="zfig-mono zfig-ink-teal" font-size="10.2">Zero local GPU heat/RAM</text>
+
+  <!-- Bidirectional arrows 1 <-> 2 -->
+  <line x1="219" y1="48" x2="255" y2="48" class="zfig-arrow" />
+  <polygon points="263,48 254,44.5 254,51.5" class="zfig-head" />
+  <line x1="263" y1="68" x2="227" y2="68" class="zfig-arrow-muted" />
+  <polygon points="219,68 228,64.5 228,71.5" class="zfig-head-muted" />
+
+  <rect x="263" y="6" width="218" height="104" rx="2" class="zfig-node-subtle" />
+  <text x="276" y="28" class="zfig-sans" font-size="12.2" font-weight="700">2. Colab Kernel Bridge</text>
+  <text x="276" y="49" class="zfig-sans-sec" font-size="11.2">Microsoft Jupyter + Colab ext</text>
+  <text x="276" y="66" class="zfig-sans-sec" font-size="11.2">Google OAuth kernel picker</text>
+  <text x="276" y="83" class="zfig-sans-sec" font-size="11.2">Streams cell outputs &amp; plots</text>
+  <text x="276" y="100" class="zfig-mono-muted" font-size="10.2">Auto-Connect resume flow</text>
+
+  <!-- Bidirectional arrows 2 <-> 3 -->
+  <line x1="481" y1="48" x2="517" y2="48" class="zfig-arrow" />
+  <polygon points="525,48 516,44.5 516,51.5" class="zfig-head" />
+  <line x1="525" y1="68" x2="489" y2="68" class="zfig-arrow-muted" />
+  <polygon points="481,68 490,64.5 490,71.5" class="zfig-head-muted" />
+
+  <rect x="525" y="6" width="224" height="104" rx="2" class="zfig-dark-box" />
+  <text x="538" y="28" class="zfig-dark-txt" font-size="12.2" font-weight="700">3. Cloud GPU / TPU VM</text>
+  <text x="538" y="49" class="zfig-dark-sub" font-size="11.2">Hosted T4, L4, A100 or TPU</text>
+  <text x="538" y="66" class="zfig-dark-sub" font-size="11.2">CuPy 2048×2048 benchmark:</text>
+  <text x="538" y="84" class="zfig-dark-mono" font-size="10.8" font-weight="700">GPU 0.52 s vs CPU 32.21 s</text>
+  <text x="538" y="101" class="zfig-dark-sub" font-size="10.5">62.5× compute speedup</text>
+
+  <!-- Bottom booktabs operational boundary ledger -->
+  <line x1="0" y1="130" x2="750" y2="130" class="zfig-rule-strong" />
+  <text x="2" y="150" class="zfig-sans-muted" font-size="11.2" font-weight="700">Boundary</text>
+  <text x="166" y="150" class="zfig-sans zfig-ink-teal" font-size="11.2" font-weight="700">What runs best here</text>
+  <text x="466" y="150" class="zfig-sans zfig-ink-brass" font-size="11.2" font-weight="700">Watch-outs &amp; launch caveats</text>
+  <line x1="0" y1="160" x2="750" y2="160" class="zfig-rule-mid" />
+
+  <text x="2" y="180" class="zfig-sans" font-size="11.3" font-weight="700">Local editor &amp; Git</text>
+  <text x="166" y="180" class="zfig-sans-sec" font-size="11.2">Refactoring, unit tests, modular imports</text>
+  <text x="466" y="180" class="zfig-sans-sec" font-size="11.2">Local Pylance lags remote pip installs</text>
+  <line x1="0" y1="191" x2="750" y2="191" class="zfig-rule" />
+
+  <text x="2" y="211" class="zfig-sans" font-size="11.3" font-weight="700">Remote Colab VM</text>
+  <text x="166" y="211" class="zfig-sans-sec" font-size="11.2">Vector math, fine-tuning, heavy sweeps</text>
+  <text x="466" y="211" class="zfig-sans-sec" font-size="11.2">Idle disconnects, Drive mount &amp; file I/O</text>
+  <line x1="0" y1="224" x2="750" y2="224" class="zfig-rule-strong" />
+</svg>

@@ -2,13 +2,18 @@
 layout: post
 type: blog
 title: Smarter than a 5th Grader? 🎓 Using LLM Comparator on Google Vertex AI to find out.
+last_modified_at: 2026-12-24
 comments: true
 mathjax: false
 ---
 
-<p>Ever wondered which <em>Large Language Model (LLM)</em> stands out not just for providing accurate responses, but also for being clear, respectful, and detail-oriented? With the ever-expanding list of LLMs, each boasting different configurations and capabilities, it is crucial to have a way to quantitatively assess their performance. The goal is to help us select the best model for building applications that prioritize precision, safety, and ethical considerations.</p>
+<p>Ever wondered which <em>Large Language Model (LLM)</em> stands out not just for providing accurate responses, but also for being clear, respectful, and detail-oriented? With the ever-expanding list of LLMs, each boasting different configurations and capabilities, teams need a structured way to quantitatively assess their performance. The goal is to help us select the best model for building applications that prioritize precision, safety, and ethical considerations.</p>
 
-<p>Here, we shall embark on an exciting exploration using the <strong><a href="https://github.com/PAIR-code/llm-comparator">LLM Comparator</a></strong>, a cutting-edge tool from Google's Responsible Generative AI Toolkit. This tool is designed to offer a comprehensive evaluation of LLMs, allowing us to compare their ability to handle various tasks with clarity and thoroughness. By testing these sophisticated AI models against questions typically aimed at a 5th Grader (inspired by the American quiz game show called <a href="https://www.imdb.com/title/tt9845152/">"<em>Are You Smarter than a 5th Grader?</em>"</a>), we aim to uncover which models not only perform accurately but also align with high standards of communication and respect.</p>
+<p>Here, we walk through a side-by-side evaluation using the <strong><a href="https://github.com/PAIR-code/llm-comparator">LLM Comparator</a></strong>, an open-source interactive tool from Google's PAIR team and Responsible Generative AI Toolkit. This tool compares how two models handle identical prompts with clarity and thoroughness. By testing models against fifth-grade questions (inspired by the quiz show <a href="https://www.imdb.com/title/tt9845152/">"<em>Are You Smarter than a 5th Grader?</em>"</a>), we examine which responses are accurate, clear, and well-reasoned.</p>
+
+<blockquote class="ed-lead-thesis"><p>Single-number LLM leaderboards hide why one model beats another on real user slices. Google PAIR's open-source LLM Comparator pairs automated Vertex AI LLM-as-a-Judge verdicts with bulletized rationales and embedding-clustered themes, letting engineers audit exact per-prompt accuracy, clarity, and safety regressions side by side.</p></blockquote>
+
+<aside class="ed-revisit"><p><strong>What holds:</strong> Pairwise LLM-as-a-Judge scoring backed by clustered textual rationales and slice-level human review remains far more diagnostic than aggregate accuracy alone. <strong>What shifted:</strong> Vertex AI's 2024 default checkpoints (<code>gemini-pro</code> and <code>textembedding-gecko@003</code>) have been superseded by Gemini 2.5/3.x and <code>gemini-embedding-001</code>, and production teams now pair pairwise response grading with multi-turn <code>Pass^k</code> trajectory evals for tool-using agents.</p></aside>
 
 <figure class="wp-block-image size-medium"><a href="https://jigyasa-grover.github.io/assets/images/wp-archive/2024/1-1-9c14fb5a.png"><img src="/assets/images/wp-archive/2024/1-1-9c14fb5a.png" alt="Smarter than a 5th Grader LLM benchmarking study on Google Vertex AI" class="wp-image-3448"/></a></figure>
 
@@ -24,13 +29,13 @@ mathjax: false
 
 <figure class="wp-block-image size-large"><a href="https://jigyasa-grover.github.io/assets/images/wp-archive/2024/image-3b041b5e.png"><img src="/assets/images/wp-archive/2024/image-3b041b5e.png" alt="PAIR LLM Comparator side-by-side rubric evaluation UI on Vertex AI" class="wp-image-3452"/></a></figure>
 
-<h4 class="wp-block-heading">Features</h4>
+<h3 class="wp-block-heading">Features</h3>
 
 <p>One of the standout features of the LLM Comparator is its capacity to deliver comprehensive feedback on individual responses. Developers can dive into specific responses, gaining a deeper understanding of how and why a model produces certain answers, and uncovering the nuances behind the metrics. </p>
 
-<p>Beyond just numerical scores, it offers qualitative descriptions that highlight the strengths and weaknesses of each answer. This detailed analysis allows developers to pinpoint exact areas where a model excels or falls short, whether they are comparing different models, evaluating multiple versions of the same model, or testing various prompting strategies. This capability is crucial for iterative development, helping developers fine-tune models to enhance their performance and safety.</p>
+<p>Beyond just numerical scores, it offers qualitative descriptions that highlight the strengths and weaknesses of each answer. This detailed analysis allows developers to pinpoint exact areas where a model excels or falls short, whether they are comparing different models, evaluating multiple versions of the same model, or testing various prompting strategies. This capability anchors iterative development, helping developers fine-tune models to enhance their performance and safety.</p>
 
-<h4 class="wp-block-heading">Value Addition</h4>
+<h3 class="wp-block-heading">Value Addition</h3>
 
 <p>The tool is particularly valuable for developers working on refining LLMs. It provides a clear, visual interface to compare model outputs across different categories, making it easier to assess how each model performs in various contexts. This feature helps users analyze performance based on criteria set by developers, facilitating a more targeted and effective evaluation process.</p>
 
@@ -52,15 +57,15 @@ mathjax: false
 
 <h2 class="wp-block-heading">Bottom Line</h2>
 
-<p>While AI tools like the LLM Comparator offer powerful automated evaluations, they can't always anticipate the specific needs or interests of developers Ultimately, having a human in the loop is crucial, especially when dealing with issues that are delicate, nuanced, or related to safety concerns. For instance, certain nuances in language or context might be missed by the AI but are essential for particular use cases. This is where human oversight becomes invaluable, allowing developers to address specific concerns and tailor evaluations to their needs.</p>
+<p>While AI tools like the LLM Comparator offer powerful automated evaluations, they can't always anticipate the specific needs or interests of developers. Ultimately, keeping a human in the loop matters most when dealing with issues that are delicate, nuanced, or related to safety concerns. For instance, certain nuances in language or context might be missed by the AI but are essential for particular use cases. This is where human oversight becomes invaluable, allowing developers to address specific concerns and tailor evaluations to their needs.</p>
 
 <p>The LLM Comparator enhances this human-AI collaboration by allowing users to define custom functions to check for particular elements in model responses. This customization ensures that the evaluation is not just a one-size-fits-all process but is adapted to the unique requirements of each project. It enables developers to probe deeper into the responses, uncovering insights that standard metrics might overlook.</p>
 
-<p>As LLM performance continues to advance, it is crucial for developers to move beyond aggregated benchmark scores and perform more granular assessments of model capabilities. The human-in-the-loop approach facilitated by tools like the LLM Comparator allows for a detailed analysis of model behavior. By integrating human judgment into the evaluation process, developers can more accurately gauge how well a model performs in real-world scenarios, ensuring that it meets both technical and contextual requirements. This nuanced analysis helps in refining models to better align with specific needs and addresses any potential gaps that automated systems might miss.</p>
+<p>As LLM performance continues to advance, developers need to move beyond aggregated benchmark scores and perform more granular assessments of model capabilities. The human-in-the-loop approach facilitated by tools like the LLM Comparator allows for a detailed analysis of model behavior. By integrating human judgment into the evaluation process, developers can more accurately gauge how well a model performs in real-world scenarios, ensuring that it meets both technical and contextual requirements. This nuanced analysis helps in refining models to better align with specific needs and addresses any potential gaps that automated systems might miss.</p>
 
 <h2 class="wp-block-heading">Tutorial</h2>
 
-<h4 class="wp-block-heading">Setup</h4>
+<h3 class="wp-block-heading">Setup</h3>
 
 ```
 # Install the LLM Comparator package
@@ -97,7 +102,7 @@ auth.authenticate_user()
 vertexai.init(project=PROJECT_ID, location=REGION)
 ```
 
-<h4 class="wp-block-heading">Input Prep</h4>
+<h3 class="wp-block-heading">Input Prep</h3>
 
 <p>The <code>llm_judge_inputs</code> structure is designed to facilitate a detailed comparison between two different model responses for a set of prompts. Here is a breakdown of its components:</p>
 <ul>
@@ -226,19 +231,13 @@ llm_judge_inputs = [
 ]
 ```
 
-<h4 class="wp-block-heading">LLM Comparator Model Initialization</h4>
+<h3 class="wp-block-heading">LLM Comparator Model Initialization</h3>
 
-<h5 class="wp-block-heading">Generator Model</h5>
+<p><strong>Generator Model:</strong> The generator model can be any Text-to-Text LLM offered by Vertex AI. This model performs a series of tasks (judge, bulletize, and cluster), so using a larger model is often advantageous. By default, the library uses <code>gemini-pro</code>, and you can specify a different model with the <code>model_name=</code> parameter. For a complete list of available models for this task, visit the <a href="https://console.cloud.google.com/vertex-ai/model-garden?pageState=(%22galleryStateKey%22:(%22f%22:(%22g%22:%5B%5D,%22o%22:%5B%5D),%22s%22:%22%22))">Model Garden</a>.</p>
 
-<p>The generator model can be any Text-to-Text LLM offered by Vertex AI. This model will perform a series of tasks, such as - judge, bulletize, and cluster, so using a larger model is often advantageous. By default, we use <code>gemini-pro</code>, but you can specify a different model with the <code>model_name=</code> parameter. For a complete list of available models for this task, visit the <a href="https://console.cloud.google.com/vertex-ai/model-garden?pageState=(%22galleryStateKey%22:(%22f%22:(%22g%22:%5B%5D,%22o%22:%5B%5D),%22s%22:%22%22))">Model Garden</a>.</p>
+<p><strong>Embedding Model:</strong> The embedding model can be any text embedder provided by Vertex AI. The library defaults to <code>'textembedding-gecko@003'</code>, and you can change this with the <code>model_name=</code> parameter. For a complete list of available models for this task, visit the <a href="https://console.cloud.google.com/vertex-ai/model-garden?pageState=(%22galleryStateKey%22:(%22f%22:(%22g%22:%5B%5D,%22o%22:%5B%5D),%22s%22:%22%22))">Model Garden</a>.</p>
 
-<h5 class="wp-block-heading">Embedding Model</h5>
-
-<p>The embedding model can be any text embedder provided by Vertex AI. We default to <code>'textembedding-gecko@003'</code> but you can change this with the <code>model_name=</code> parameter. For a complete list of available models for this task, visit the <a href="https://console.cloud.google.com/vertex-ai/model-garden?pageState=(%22galleryStateKey%22:(%22f%22:(%22g%22:%5B%5D,%22o%22:%5B%5D),%22s%22:%22%22))">Model Garden</a>.</p>
-
-<h5 class="wp-block-heading">Judge, Bulletize, and Cluster</h5>
-
-<p>The following models do the core work of a Comparative Evaluation: judge, bulletize, and cluster. Each class provides a <code>.run()</code> function, and the <code>llm_comparator.comparison.run()</code> API orchestrates configuring and calling these APIs on the instances you pass in. </p>
+<p><strong>Judge, Bulletize, and Cluster:</strong> The following models do the core work of a Comparative Evaluation: judge, bulletize, and cluster. Each class provides a <code>.run()</code> function, and the <code>llm_comparator.comparison.run()</code> API orchestrates configuring and calling these APIs on the instances you pass in. </p>
 
 <p><code>judge</code></p>
 
@@ -278,7 +277,7 @@ clusterer = rationale_cluster_generator.RationaleClusterGenerator(
 )
 ```
 
-<h4 class="wp-block-heading">LLM Comparator Evaluation</h4>
+<h3 class="wp-block-heading">LLM Comparator Evaluation</h3>
 
 <p>The <code>comparison.run()</code> function is the main interface for conducting a Comparative Evaluation. It processes your prepared inputs, along with a judge, a bulletizer, and a clusterer, and returns a Python dictionary formatted for use in the LLM Comparator web app. While you can examine this dictionary directly in Python, it is most useful when saved to a file.</p>
 
@@ -291,7 +290,7 @@ comparison_result = comparison.run(
 )
 ```
 
-<h4 class="wp-block-heading">LLM Comparator Evaluation Results</h4>
+<h3 class="wp-block-heading">LLM Comparator Evaluation Results</h3>
 
 ```
 file_path = 'json_for_llm_comparator.json'
@@ -300,7 +299,7 @@ comparison.write(comparison_result, file_path)
 ```
 comparison.show_in_colab(file_path)
 ```
-![image](https://github.com/user-attachments/assets/e3e6a20f-71b8-467b-bed2-1d62e0132582)
+![LLM Comparator interactive side-by-side dashboard showing model win rates and clustered rationales on fifth-grade questions](https://github.com/user-attachments/assets/e3e6a20f-71b8-467b-bed2-1d62e0132582)
 
 <figure class="wp-block-pullquote"><blockquote><p>Hope you enjoyed this piece, check out the entire code on <a href="https://github.com/jigyasa-grover/Smarter-than-a-5th-Grader-Using-LLM-Comparator-on-Google-Vertex-AI" data-type="link" data-id="https://github.com/jigyasa-grover/Smarter-than-a-5th-Grader-Using-LLM-Comparator-on-Google-Vertex-AI" target="_blank" rel="noreferrer noopener">github</a> 🎓</p></blockquote></figure>
 

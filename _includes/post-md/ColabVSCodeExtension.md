@@ -1,7 +1,12 @@
 {% raw %}
 If you write Python for data, ML, generative art, or heavy compute, you know the bottlenecks: your local machine slows down, GPUs cost money, and environments get messy. Now, with **Google’s newly launched Colab extension for VS Code**, you can run notebooks with **cloud GPUs and TPUs directly inside your favorite editor**, all while keeping your workflow modular, version-controlled, and lightning fast.
 
-And for a bit of fun, add **Gemini Code Assist**, an AI‑powered coding buddy, and you get the ultimate combo: your code executes on a Colab GPU while Gemini suggests optimizations, helper functions, or creative tweaks - letting you focus on experimentation, not environment setup!
+And for a bit of fun, add **Gemini Code Assist**, an AI‑powered coding buddy, and you get the ultimate combo: your code executes on a Colab GPU while Gemini suggests optimizations, helper functions, or creative tweaks, letting you focus on experimentation rather than environment setup.
+
+>
+> The official Google Colab extension for VS Code decouples where you write Python from where you execute it: you keep Git branching, modular `.py` files, IntelliSense, and Gemini Code Assist locally while offloading heavy compute to hosted T4, L4, A100, or TPU runtimes (cutting a 2048×2048 CuPy benchmark from 32.21 s on CPU to 0.52 s on GPU, a 62.5× speedup).
+
+**What holds:** Editing modular `.py` packages and notebooks inside a Git-backed IDE while bursting heavy compute to managed Colab GPUs and TPUs remains one of the lowest-friction workflows for solo ML prototyping. **What shifted:** Agentic coding assistants (including Gemini Code Assist, Antigravity, and CLI agents) now operate directly inside the same workspace alongside the Colab kernel bridge, making reproducible benchmark sweeps far faster than browser-only notebooks.
 
 [![Supercharging VS Code Python and ML development with Gemini Code Assist and the Google Colab extension](https://jigyasa-grover.github.io/assets/images/wp-archive/2025/supercharging-vs-code-vibe-coding-with-gemini-code-assis-943b0e18.jpg)](https://jigyasa-grover.github.io/assets/images/wp-archive/2025/supercharging-vs-code-vibe-coding-with-gemini-code-assis-943b0e18.jpg)
 
@@ -30,6 +35,10 @@ No more juggling browser notebooks and local scripts - everything runs in one fa
 - Clean workflow for experiments, visualizations, and reproducible ML pipelines
 
 This setup turns notebooks into maintainable, production-ready projects without losing the flexibility of Colab.
+
+![Architecture of the Google Colab VS Code extension linking a local VS Code IDE and Git workspace through the Colab Kernel Bridge to a remote Cloud GPU or TPU runtime achieving a 62.5x CuPy speedup, alongside local versus remote operational caveats.](https://jigyasa-grover.github.io/assets/images/opt/colab-vscode-architecture.svg)
+
+*How the Google Colab VS Code extension splits responsibilities: editing, Git diffs, and Gemini Code Assist stay responsive locally while the Colab Kernel Bridge routes notebook execution to hosted Cloud GPUs or TPUs (62.5× faster on the 2048×2048 CuPy streamplot benchmark), subject to remote idle timeouts and Pylance environment sync caveats.*
 
 [![Google Colab integration with Visual Studio Code](https://jigyasa-grover.github.io/assets/images/wp-archive/2025/colab-hearts-vsc2x-original-bfc1d64b.png)](https://jigyasa-grover.github.io/assets/images/wp-archive/2025/colab-hearts-vsc2x-original-bfc1d64b.png)
 
@@ -83,7 +92,7 @@ To showcase the power of **VS Code + Colab extension + GPU compute**, I *vibe-
 
 - Result - Dramatic speed‑up! Your GPU computes the animation in seconds; the CPU takes tens of seconds.
 
-- Gemini Code Assist contributed visualization tweaks, helper functions, alternative flow parameters -making creative experimentation faster and more fun.
+- Gemini Code Assist contributed visualization tweaks, helper functions, and alternative flow parameters, making creative experimentation faster and more fun.
 
 **Outcome:** Rapid experimentation and creative exploration without bogging down your laptop 🎨
 
@@ -389,7 +398,7 @@ Every powerful workflow has trade‑offs; especially at launch time:
 
 - Free‑tier runtime limits. Colab free tier imposes idle timeouts, maximum session durations and GPU assignment policies.
 
-- Workflow complexity. Initial setup (kernel selection, tunnels) is slightly more intricate than pure browser Colab.
+- Workflow complexity. Initial setup (kernel selection, tunnels) is slightly more involved than pure browser Colab.
 
 - Large file transfers or I/O from local to remote VM may be slower than local execution.
 

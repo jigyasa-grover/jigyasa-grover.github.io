@@ -1,7 +1,12 @@
 {% raw %}
 On a Sunday like today, I just sat down to do some regular work, sort out bills, renew my lease and insurances and continuously looking at the date made the reality hit me hard – 2019 is *almost* over – oh, how time flies 🚀
 
-Nonetheless, blessed as 2019 has been a great year for me, both personally and professionally 👼🏻 I was honored to have received so many opportunities and invites to speak at various technical conferences in different parts of the world (my special one for this year would be *Central America*) and a ton of cities in the United States. One of my most loved talks would be the one where I talked about the rapid rise and modern dominance of **Python** since it won the celebrated title of being the **Programming Language of the Year 2018** 🏆 after scoring the most search engine ranking points as calculated by [TIOBE](https://www.tiobe.com/tiobe-index/).
+Nonetheless, blessed as 2019 has been a rewarding year for me, both personally and professionally 👼🏻 I was honored to have received so many opportunities and invites to speak at various technical conferences in different parts of the world (my special one for this year would be *Central America*) and a ton of cities in the United States. One of my most loved talks would be the one where I talked about the rapid rise and modern dominance of **Python** since it won the celebrated title of being the **Programming Language of the Year 2018** 🏆 after scoring the most search engine ranking points as calculated by [TIOBE](https://www.tiobe.com/tiobe-index/).
+
+>
+> Python's staying power comes from being natively multi-paradigm: engineers can write imperative training loops, modular procedural pipelines, encapsulated object-oriented services, and functional data transformations inside the same codebase rather than forcing every problem into one rigid abstraction.
+
+**What holds:** Python's multi-paradigm flexibility is still why it anchors modern AI/ML engineering from notebook experiments to distributed training code. **What shifted:** Since 2019, production Python (3.12+) converged on mixing pure functional data transforms and comprehensions with strictly typed `@dataclass` models, `Protocol` interfaces, and structural pattern matching, while idiomatic code favors readable loops or `"".join()` over `functools.reduce`.
 
 My talk points the reasons for the contemporary bloom owing to the ease of learning and availability of extensive libraries and frameworks making the tasks easier, modular and portable in nature. But what wins the cake 🎂  is the flexibility it provides in terms of being multi paradigm and dispensing the freedom to all kinds of developers to choose their own style, be comfortable with the entire environment and not restrict the creativity. After discussing the different paradigms of programming Python supports alongside a very simple hands-on example and discussing how it lets you be the snake charmer 🐍 I also reviewed the different cases in Machine Learning, Data Manipulation giving out pointers on which paradigm was suitable for which use-case and some hints on how to choose one for your case to develop an efficient design solution.
 
@@ -13,7 +18,7 @@ I have also written a detailed article on it for [opensource.com](https://openso
 
 Early each year, TIOBE announces its Programming Language of The Year. When its latest annual [TIOBE index](https://www.tiobe.com/tiobe-index//programming-languages-definition/) report came out, I was not at all surprised to see [Python again winning the title](https://www.tiobe.com/tiobe-index/python/), which was based on capturing the most search engine ranking points (especially on Google, Bing, Yahoo, Wikipedia, Amazon, YouTube, and Baidu) in 2018.
 
-![Illustration 1 — Perceiving Python Programming Paradigms](https://jigyasa-grover.github.io/assets/images/wp-archive/2019/screen-shot-2019-09-25-at-2-18-41-pm-29d65656.png)
+![Illustration 1: Perceiving Python Programming Paradigms](https://jigyasa-grover.github.io/assets/images/wp-archive/2019/screen-shot-2019-09-25-at-2-18-41-pm-29d65656.png)
 
 Adding weight to TIOBE’s findings, earlier this year, nearly 90,000 developers took Stack Overflow’s annual [Developer Survey](https://insights.stackoverflow.com/survey/2019), which is the largest and most comprehensive survey of people who code around the world. The main takeaway from this year’s results was:
 
@@ -31,7 +36,11 @@ While working with Python, you are like a snake charmer. This allows you to take
 
 ## Python Programming Paradigms
 
-Python supports four main [programming paradigms](https://en.wikipedia.org/wiki/Programming_paradigm): imperative, functional, procedural, and object-oriented. Whether you agree that they are valid or even useful, Python strives to make all four available and working. Before we dive in to see which programming paradigm is most suitable for specific use cases, it is a good time to do a quick review of them.
+Python supports four main [programming paradigms](https://en.wikipedia.org/wiki/Programming_paradigm): imperative, functional, procedural, and object-oriented. Whether you agree that they are valid or even useful, Python strives to make all four available and working. Before we dive in to see which programming paradigm is most suitable for specific use cases, it is a good time to do a quick review of them.
+
+![Booktabs comparison matrix of Python's four programming paradigms (imperative, procedural, object-oriented, and functional) across state and control model, core Python idioms, and best machine learning and engineering fit.](https://jigyasa-grover.github.io/assets/images/opt/python-paradigms-matrix.svg)
+
+*Side-by-side reference of Python's four supported programming paradigms, contrasting state handling, idiomatic Python constructs, and where each style fits best in production machine learning and software engineering pipelines.*
 
 ### Imperative Programming Paradigm
 
@@ -43,27 +52,27 @@ Talk is cheap, show me the code.
 
 Consider this example task, where the goal is to take a list of characters and concatenate it to form a string. A way to do it in an imperative programming style would be something like: 
 
-![Illustration 2 — Perceiving Python Programming Paradigms](https://jigyasa-grover.github.io/assets/images/wp-archive/2019/screen-shot-2019-09-25-at-3-31-24-pm-5661312e.png)
+![Illustration 2: Perceiving Python Programming Paradigms](https://jigyasa-grover.github.io/assets/images/wp-archive/2019/screen-shot-2019-09-25-at-3-31-24-pm-5661312e.png)
 
 Here, the variable **sample_string** is also like a state of the program that is getting changed after executing the series of commands, and it can be easily extracted to track the progress of the program. The same can be done using a **for** loop (also considered imperative programming) in a shorter version of the above code:
 
-![Illustration 3 — Perceiving Python Programming Paradigms](https://jigyasa-grover.github.io/assets/images/wp-archive/2019/screen-shot-2019-09-25-at-3-37-43-pm-877e2a5b.png)
+![Illustration 3: Perceiving Python Programming Paradigms](https://jigyasa-grover.github.io/assets/images/wp-archive/2019/screen-shot-2019-09-25-at-3-37-43-pm-877e2a5b.png)
 
 ### Functional Programming Paradigm
 
-The [functional programming paradigm](https://en.wikipedia.org/wiki/Functional_programming) treats program computation as the evaluation of mathematical functions based on [lambda calculus](https://en.wikipedia.org/wiki/Lambda_calculus). Lambda calculus is a formal system in mathematical logic for expressing computation based on function abstraction and application using variable binding and substitution. It follows the “what-to-solve” approach — that is, it expresses logic without describing its control flow — hence it is also classified as the declarative programming model. 
+The [functional programming paradigm](https://en.wikipedia.org/wiki/Functional_programming) treats program computation as the evaluation of mathematical functions based on [lambda calculus](https://en.wikipedia.org/wiki/Lambda_calculus). Lambda calculus is a formal system in mathematical logic for expressing computation based on function abstraction and application using variable binding and substitution. It follows the “what-to-solve” approach (that is, it expresses logic without describing its control flow), hence it is also classified as the declarative programming model.
 
-The functional programming paradigm promotes stateless functions, but it’s important to note that Python’s implementation of functional programming deviates from standard implementation. Python is said to be an *impure* functional language because it is possible to maintain state and create side effects if you are not careful. That said, functional programming is handy for parallel processing and is super-efficient for tasks requiring recursion and concurrent execution.
+The functional programming paradigm promotes stateless functions, but it’s important to note that Python’s implementation of functional programming deviates from standard implementation. Python is said to be an *impure* functional language because it is possible to maintain state and create side effects if you are not careful. That said, functional programming is handy for parallel processing and is super-efficient for tasks requiring recursion and concurrent execution.
 
-![Illustration 4 — Perceiving Python Programming Paradigms](https://jigyasa-grover.github.io/assets/images/wp-archive/2019/screen-shot-2019-09-25-at-4-23-50-pm-091f1e76.png)
+![Illustration 4: Perceiving Python Programming Paradigms](https://jigyasa-grover.github.io/assets/images/wp-archive/2019/screen-shot-2019-09-25-at-4-23-50-pm-091f1e76.png)
 
-Using the same example, the functional way of concatenating a list of characters to form a string would be the same as above. Since the computation happens in a single line, there is no explicit way to obtain the state of the program with **sample_string** and track the progress. The functional programming implementation of this example is fascinating, as it reduces the lines of code and simply does its job in a single line, with the exception of using the **functools** module and the **reduce** method. The three keywords—**functools**, **reduce**, and **lambda**—are defined as follows:
+Using the same example, the functional way of concatenating a list of characters to form a string would be the same as above. Since the computation happens in a single line, there is no explicit way to obtain the state of the program with **sample_string** and track the progress. The functional programming implementation of this example is fascinating, as it reduces the lines of code and simply does its job in a single line, with the exception of using the **functools** module and the **reduce** method. The three keywords (**functools**, **reduce**, and **lambda**) are defined as follows:
 
 - **functools** is a module for higher-order functions and provides for functions that act on or return other functions. It encourages writing reusable code, as it is easier to replicate existing functions with some arguments already passed and create a new version of a function in a well-documented manner.
 
 - **reduce** is a method that applies a function of two arguments cumulatively to the items in sequence, from left to right, to reduce the sequence to a single value. For example:
 
-![Illustration 5 — Perceiving Python Programming Paradigms](https://jigyasa-grover.github.io/assets/images/wp-archive/2019/screen-shot-2019-09-25-at-4-35-58-pm-eeef01b2.png)
+![Illustration 5: Perceiving Python Programming Paradigms](https://jigyasa-grover.github.io/assets/images/wp-archive/2019/screen-shot-2019-09-25-at-4-35-58-pm-eeef01b2.png)
 
 - **lambda functions** are small, anonymized (i.e., nameless) functions that can take any number of arguments but spit out only one value. They are useful when they are used as an argument for another function or reside inside another function; hence they are meant to be used only for one instance at a time.
 
@@ -73,13 +82,13 @@ The [procedural programming paradigm](https://en.wikipedia.org/wiki/Procedural_
 
 This modularized form of development is a very old development style. The different modules in a program can have no relationship with each other and can be located in different locations, but having a multitude of modules creates hardships for many developers, as it not only leads to duplication of logic but also a lot of overhead in terms of finding and making the right calls. Note that in the following implementation, the method **stringify** could be defined anywhere in the universe and, to do its trick, only require the proper call with the desired arguments.
 
-![Illustration 6 — Perceiving Python Programming Paradigms](https://jigyasa-grover.github.io/assets/images/wp-archive/2019/screen-shot-2019-09-25-at-7-22-05-pm-dde29d9e.png)
+![Illustration 6: Perceiving Python Programming Paradigms](https://jigyasa-grover.github.io/assets/images/wp-archive/2019/screen-shot-2019-09-25-at-7-22-05-pm-dde29d9e.png)
 
 ### Object-Oriented Programming Paradigm
 
-The [object-oriented programming paradigm](https://en.wikipedia.org/wiki/Object-oriented_programming) considers basic entities as objects whose instance can contain both data and the corresponding methods to modify that data. The different principles of object-oriented design help code reusability, data hiding, etc., but it is a complex beast, and writing the same logic an in object-oriented method is tricky. For example:
+The [object-oriented programming paradigm](https://en.wikipedia.org/wiki/Object-oriented_programming) considers basic entities as objects whose instance can contain both data and the corresponding methods to modify that data. The different principles of object-oriented design help code reusability, data hiding, etc., but it is a complex beast, and writing the same logic in an object-oriented method is tricky. For example:
 
-![Illustration 7 — Perceiving Python Programming Paradigms](https://jigyasa-grover.github.io/assets/images/wp-archive/2019/screen-shot-2019-09-25-at-7-39-40-pm-0e47b173.png)
+![Illustration 7: Perceiving Python Programming Paradigms](https://jigyasa-grover.github.io/assets/images/wp-archive/2019/screen-shot-2019-09-25-at-7-39-40-pm-0e47b173.png)
 
 ## What programming paradigm should I choose?
 

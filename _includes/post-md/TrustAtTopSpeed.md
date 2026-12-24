@@ -17,6 +17,11 @@ The prompt wasn't to *"build a chatbot."* It was to build a verifiable, real-tim
 
 I’ll be honest: I’m an ML engineer, and I've never worked with hardware before. My day job is training recommendation models for personalization and monetization, a world far removed from the physical constraints of a racecar. I’m far more at home with stochastic gradient descent in a loss landscape than I am optimizing a friction circle at the limit of traction. But taking AI out of the sterile cloud & notebooks and into a vibrating, 150 mph + 100-degree cockpit was exactly why this challenge mattered!
 
+>
+> At 150 mph, cloud LLM latency and probabilistic hallucinations become physical hazards. Our Thunderhill Raceway field test solved this with a Split-Brain architecture: schema-constrained on-device Gemini Nano reflexes (~15 ms) gated by deterministic physics heuristics and a pro driver's 1:57 Golden Lap, paired with asynchronous Gemini 3.0 Flash lap strategy on Cloud Run.
+
+**What holds:** Splitting sub-20 ms local reflexes from asynchronous cloud reasoning behind deterministic physics safety gates remains the right pattern for embodied and real-time physical AI. **What shifted:** Browser-native on-device model APIs and quantized local inference matured steadily across 2026, making schema-constrained offline fallbacks far simpler to deploy without fragile cable or cloud dependencies.
+
 ## Trust is Built on Ground Truth 🏎️
 
 Early on, we hit a fundamental limitation of Large Language Models: in high-velocity physical systems, standard probabilistic outputs are a safety hazard. You can't ask a model to "innovate" a racing line at 150 mph; a single incorrect token isn't just a typo, it's a safety risk.
@@ -31,7 +36,7 @@ This created a three-layer verification system: any AI advice that deviated sign
 
 We quickly found that one model couldn't do it all. You can't have a deep reasoning model trying to shout *"BRAKE!"* in 50 milliseconds. It's too slow! So, we architected a **Split-Brain System**, treating the car like a biological organism with reflexes and reasoning.
 
-- **The Reflexes <> Gemini Nano**. For the "Hot Path", the safety-critical alerts, we went to the Edge. We used Chrome's experimental `window.ai` API to run [Gemini Nano](https://developer.android.com/ai/gemini-nano) directly in the browser.
+- **The Reflexes <> Gemini Nano**. For the "Hot Path", the time-sensitive safety alerts, we went to the Edge. We used Chrome's experimental `window.ai` API to run [Gemini Nano](https://developer.android.com/ai/gemini-nano) directly in the browser.
 
   - To stop the model from hallucinating, we used Schema-Constrained Generation. We forced it to output strict JSON enums like `["COMMIT", "TRAIL_BRAKE"]`.
 
@@ -85,9 +90,9 @@ The track is a cruel testing ground. Here is what I actually learned when code m
 
 ## Bottom Line 💡
 
-This experience proved something critical: you *can* trust AI in high-stakes environments, but only if you move beyond simple prompting and embrace rigorous orchestration.
+This experience proved a hard lesson: you *can* trust AI in high-stakes environments, but only if you move beyond simple prompting and embrace rigorous orchestration.
 
-The **"Split-Brain"** architecture we validated - Edge AI for reflexes, Cloud AI for strategy, and Human expertise as Ground Truth - applies far beyond the track. Whether it's precision robotics, autonomous drone navigation, industrial floor safety, emergency response coordination, or assistive technologies for the visually impaired, the philosophy is the same.
+The **"Split-Brain"** architecture we validated (Edge AI for reflexes, Cloud AI for strategy, and human expertise as Ground Truth) applies far beyond the track. Whether it's precision robotics, autonomous drone navigation, industrial floor safety, emergency response coordination, or assistive technologies for the visually impaired, the philosophy is the same.
 
 By weaving together **Gemini Nano**, **Gemini3.0Flash**, **Google Cloud**, and **Antigravity**, we didn't just build a smart app.
 

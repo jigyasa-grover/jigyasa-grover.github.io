@@ -2,7 +2,7 @@
 layout: post
 type: blog
 title: Supercharging VS Code Vibe Coding with Gemini Code Assist + New Google Colab Extension 🔋
-last_modified_at: 2026-11-22
+last_modified_at: 2026-12-24
 comments: true
 mathjax: false
 redirect_from:
@@ -11,7 +11,11 @@ redirect_from:
 
 <p>If you write Python for data, ML, generative art, or heavy compute, you know the bottlenecks: your local machine slows down, GPUs cost money, and environments get messy. Now, with <strong>Google’s newly launched Colab extension for VS Code</strong>, you can run notebooks with <strong>cloud GPUs and TPUs directly inside your favorite editor</strong>, all while keeping your workflow modular, version-controlled, and lightning fast.</p>
 
-<p>And for a bit of fun, add <strong>Gemini Code Assist</strong>, an AI‑powered coding buddy, and you get the ultimate combo: your code executes on a Colab GPU while Gemini suggests optimizations, helper functions, or creative tweaks - letting you focus on experimentation, not environment setup!</p>
+<p>And for a bit of fun, add <strong>Gemini Code Assist</strong>, an AI‑powered coding buddy, and you get the ultimate combo: your code executes on a Colab GPU while Gemini suggests optimizations, helper functions, or creative tweaks, letting you focus on experimentation rather than environment setup.</p>
+
+<blockquote class="ed-lead-thesis"><p>The official Google Colab extension for VS Code decouples where you write Python from where you execute it: you keep Git branching, modular <code>.py</code> files, IntelliSense, and Gemini Code Assist locally while offloading heavy compute to hosted T4, L4, A100, or TPU runtimes (cutting a 2048×2048 CuPy benchmark from 32.21 s on CPU to 0.52 s on GPU, a 62.5× speedup).</p></blockquote>
+
+<aside class="ed-revisit"><p><strong>What holds:</strong> Editing modular <code>.py</code> packages and notebooks inside a Git-backed IDE while bursting heavy compute to managed Colab GPUs and TPUs remains one of the lowest-friction workflows for solo ML prototyping. <strong>What shifted:</strong> Agentic coding assistants (including Gemini Code Assist, Antigravity, and CLI agents) now operate directly inside the same workspace alongside the Colab kernel bridge, making reproducible benchmark sweeps far faster than browser-only notebooks.</p></aside>
 
 <figure class="wp-block-image size-large"><a href="https://jigyasa-grover.github.io/assets/images/wp-archive/2025/supercharging-vs-code-vibe-coding-with-gemini-code-assis-943b0e18.jpg"><img src="/assets/images/wp-archive/2025/supercharging-vs-code-vibe-coding-with-gemini-code-assis-943b0e18.jpg" alt="Supercharging VS Code Python and ML development with Gemini Code Assist and the Google Colab extension" class="wp-image-3617"/></a></figure>
 
@@ -36,6 +40,8 @@ redirect_from:
     <li>Clean workflow for experiments, visualizations, and reproducible ML pipelines</li>
 </ul>
 <p>This setup turns notebooks into maintainable, production-ready projects without losing the flexibility of Colab.</p>
+
+{% include figure-svg.html file="colab-vscode-architecture.svg" title="VS Code + Google Colab Extension: Local IDE to Cloud GPU/TPU Loop" alt="Architecture of the Google Colab VS Code extension linking a local VS Code IDE and Git workspace through the Colab Kernel Bridge to a remote Cloud GPU or TPU runtime achieving a 62.5x CuPy speedup, alongside local versus remote operational caveats." caption="How the Google Colab VS Code extension splits responsibilities: editing, Git diffs, and Gemini Code Assist stay responsive locally while the Colab Kernel Bridge routes notebook execution to hosted Cloud GPUs or TPUs (62.5× faster on the 2048×2048 CuPy streamplot benchmark), subject to remote idle timeouts and Pylance environment sync caveats." %}
 
 <figure class="wp-block-image size-large"><a href="https://jigyasa-grover.github.io/assets/images/wp-archive/2025/colab-hearts-vsc2x-original-bfc1d64b.png"><img src="/assets/images/wp-archive/2025/colab-hearts-vsc2x-original-bfc1d64b.png" alt="Google Colab integration with Visual Studio Code" class="wp-image-3619"/></a></figure>
 
@@ -84,7 +90,7 @@ redirect_from:
     <li><code>zen_garden(vibe, ax)</code> draws pastel, flowing vector‑field streamplots inspired by vibes like “tranquil stream”, “stormy sea”, “neon city dream”.</li>
     <li>CPU (NumPy) vs GPU (CuPy) on a 2048×2048 grid for 100 frames executed on the remote Colab GPU.</li>
     <li>Result - Dramatic speed‑up! Your GPU computes the animation in seconds; the CPU takes tens of seconds.</li>
-    <li>Gemini Code Assist contributed visualization tweaks, helper functions, alternative flow parameters -making creative experimentation faster and more fun.</li>
+    <li>Gemini Code Assist contributed visualization tweaks, helper functions, and alternative flow parameters, making creative experimentation faster and more fun.</li>
 </ul>
 <p><strong>Outcome:</strong> Rapid experimentation and creative exploration without bogging down your laptop 🎨</p>
 
@@ -384,7 +390,7 @@ The actual rendering with `streamplot` happens on the CPU for both versions.
     <li>Duplicate or “zombie” sessions. Signing out/reconnecting may leave orphaned resources.</li>
     <li>Editor language‑server mismatch. Remote VM packages may not reflect locally; VS Code linting/IntelliSense may complain unless synced.</li>
     <li>Free‑tier runtime limits. Colab free tier imposes idle timeouts, maximum session durations and GPU assignment policies.</li>
-    <li>Workflow complexity. Initial setup (kernel selection, tunnels) is slightly more intricate than pure browser Colab.</li>
+    <li>Workflow complexity. Initial setup (kernel selection, tunnels) is slightly more involved than pure browser Colab.</li>
     <li>Large file transfers or I/O from local to remote VM may be slower than local execution.</li>
 </ul>
 

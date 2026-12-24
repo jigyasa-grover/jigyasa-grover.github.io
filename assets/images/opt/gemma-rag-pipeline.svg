@@ -1,0 +1,118 @@
+<svg class="zfig-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 254" width="750" height="254" role="img" aria-label="Book Buddy two-phase Gemma RAG architecture showing offline indexing (WebBaseLoader, RecursiveCharacterTextSplitter with chunk size 1000 and overlap 200, all-MiniLM-L6-v2 384-dim embeddings, ChromaDB vector index) connected to online Maximal Marginal Relevance (k=2) retrieval, grounded prompt stuffing, and Gemma 1.1 2B Instruct generation at temperature 0.1.">
+  <style>
+    :where(.zfig-svg) .zfig-bg { fill: #FAF8F5; }
+    :where(.zfig-svg) .zfig-mask { fill: #FAF8F5; }
+    :where(.zfig-svg) .zfig-serif { font-family: "Newsreader", Georgia, serif; fill: #141413; }
+    :where(.zfig-svg) .zfig-sans { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #141413; }
+    :where(.zfig-svg) .zfig-sans-sec { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #373530; }
+    :where(.zfig-svg) .zfig-sans-muted { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #5F5B53; }
+    :where(.zfig-svg) .zfig-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #141413; }
+    :where(.zfig-svg) .zfig-mono-sec { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #373530; }
+    :where(.zfig-svg) .zfig-mono-muted { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #5F5B53; }
+    :where(.zfig-svg) .zfig-ink-teal { fill: #1B4D44; }
+    :where(.zfig-svg) .zfig-ink-brass { fill: #8F5706; }
+    :where(.zfig-svg) .zfig-ink-carmine { fill: #9A1B38; }
+    :where(.zfig-svg) .zfig-ink-slate { fill: #5F5B53; }
+    :where(.zfig-svg) .zfig-rule { stroke: #E4DFD5; stroke-width: 1; }
+    :where(.zfig-svg) .zfig-rule-mid { stroke: #CCC5B8; stroke-width: 1; }
+    :where(.zfig-svg) .zfig-rule-strong { stroke: #141413; stroke-width: 1.25; }
+    :where(.zfig-svg) .zfig-rule-teal { stroke: #1B4D44; stroke-width: 2; }
+    :where(.zfig-svg) .zfig-rule-brass { stroke: #D99B26; stroke-width: 2; }
+    :where(.zfig-svg) .zfig-rule-carmine { stroke: #9A1B38; stroke-width: 2; }
+    :where(.zfig-svg) .zfig-rule-ink { stroke: #141413; stroke-width: 2; }
+    :where(.zfig-svg) .zfig-arrow { stroke: #141413; stroke-width: 1.3; fill: none; stroke-linecap: square; }
+    :where(.zfig-svg) .zfig-head { fill: #141413; }
+    :where(.zfig-svg) .zfig-arrow-muted { stroke: #5F5B53; stroke-width: 1.15; fill: none; }
+    :where(.zfig-svg) .zfig-head-muted { fill: #5F5B53; }
+    :where(.zfig-svg) .zfig-dash { stroke: #5F5B53; stroke-width: 1.15; stroke-dasharray: 4 3; fill: none; }
+    :where(.zfig-svg) .zfig-node-paper { fill: #FAF8F5; stroke: #141413; stroke-width: 1.15; }
+    :where(.zfig-svg) .zfig-node-subtle { fill: #F2EFE9; stroke: #CCC5B8; stroke-width: 1; }
+    :where(.zfig-svg) .zfig-wash-subtle { fill: #F2EFE9; }
+    :where(.zfig-svg) .zfig-wash-teal { fill: #EAF2F0; }
+    :where(.zfig-svg) .zfig-wash-carmine { fill: #F7ECEF; }
+    :where(.zfig-svg) .zfig-dark-box { fill: #171715; stroke: #171715; stroke-width: 1; }
+    :where(.zfig-svg) .zfig-dark-txt { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #FAF8F5; }
+    :where(.zfig-svg) .zfig-dark-sub { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: rgba(250, 248, 245, 0.78); }
+    :where(.zfig-svg) .zfig-dark-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #FAF8F5; }
+    :where(.zfig-svg) .zfig-dot-teal { fill: #1B4D44; }
+    :where(.zfig-svg) .zfig-dot-carmine { fill: #9A1B38; }
+    :where(.zfig-svg) .zfig-dot-brass { fill: #B07314; }
+    :where(.zfig-svg) .zfig-dot-slate { fill: #757067; }
+  </style>
+
+  <rect class="zfig-bg" width="750" height="254" />
+  <!-- Row 1: Offline Indexing Pipeline -->
+  <text x="1" y="13" class="zfig-sans-muted" font-size="11.4" font-weight="600">1. Offline indexing pipeline (build once per corpus)</text>
+
+  <!-- 4 equal boxes across 750px: w=168, 3 arrows of 26px => 4*168 + 78 = 750 -->
+  <rect x="1" y="25" width="167" height="76" rx="2" class="zfig-node-paper" />
+  <text x="13" y="46" class="zfig-sans" font-size="11.8" font-weight="700">1. Source corpus</text>
+  <text x="13" y="65" class="zfig-sans-sec" font-size="10.8">Project Gutenberg text</text>
+  <text x="13" y="83" class="zfig-mono-muted" font-size="10">WebBaseLoader</text>
+
+  <line x1="168" y1="63" x2="186" y2="63" class="zfig-arrow" />
+  <polygon points="194,63 185,59.5 185,66.5" class="zfig-head" />
+
+  <rect x="194" y="25" width="168" height="76" rx="2" class="zfig-node-subtle" />
+  <text x="206" y="46" class="zfig-sans" font-size="11.8" font-weight="700">2. Chunk &amp; overlap</text>
+  <text x="206" y="65" class="zfig-sans-sec" font-size="10.8">Recursive char splitter</text>
+  <text x="206" y="83" class="zfig-mono zfig-ink-teal" font-size="10">size=1000, ovlp=200</text>
+
+  <line x1="362" y1="63" x2="380" y2="63" class="zfig-arrow" />
+  <polygon points="388,63 379,59.5 379,66.5" class="zfig-head" />
+
+  <rect x="388" y="25" width="168" height="76" rx="2" class="zfig-node-subtle" />
+  <text x="400" y="46" class="zfig-sans" font-size="11.8" font-weight="700">3. Dense embeddings</text>
+  <text x="400" y="65" class="zfig-sans-sec" font-size="10.8">384-dim chunk vectors</text>
+  <text x="400" y="83" class="zfig-mono-muted" font-size="10">all-MiniLM-L6-v2</text>
+
+  <line x1="556" y1="63" x2="574" y2="63" class="zfig-arrow" />
+  <polygon points="582,63 573,59.5 573,66.5" class="zfig-head" />
+
+  <rect x="582" y="25" width="167" height="76" rx="2" class="zfig-node-paper" />
+  <text x="594" y="46" class="zfig-sans zfig-ink-teal" font-size="11.8" font-weight="700">4. ChromaDB index</text>
+  <text x="594" y="65" class="zfig-sans-sec" font-size="10.8">Stored chunk embeddings</text>
+  <text x="594" y="83" class="zfig-mono-muted" font-size="10">Chroma.from_documents</text>
+
+  <!-- Dashed routing connector from ChromaDB index (x=665, y=101) down-left to MMR Retriever (x=296, y=166) -->
+  <polyline points="665,101 665,128 296,128 296,158" class="zfig-dash" />
+  <polygon points="296,166 292.5,157 299.5,157" class="zfig-head-muted" />
+  <rect x="394" y="119" width="186" height="17" class="zfig-mask" />
+  <text x="487" y="131" class="zfig-sans-muted" font-size="10.3" text-anchor="middle">Vector similarity + diversity lookup</text>
+
+  <!-- Row 2: Online Query & Grounded Generation -->
+  <text x="1" y="154" class="zfig-sans zfig-ink-teal" font-size="11.4" font-weight="700">2. Online query &amp; grounded generation</text>
+
+  <rect x="1" y="166" width="167" height="82" rx="2" class="zfig-node-paper" />
+  <text x="13" y="187" class="zfig-sans" font-size="11.8" font-weight="700">5. Reader question</text>
+  <text x="13" y="206" class="zfig-sans-sec" font-size="10.8">Rephrase with prior</text>
+  <text x="13" y="222" class="zfig-sans-sec" font-size="10.8">dialogue turns</text>
+  <text x="13" y="239" class="zfig-mono-muted" font-size="10">chat_history + query</text>
+
+  <line x1="168" y1="207" x2="186" y2="207" class="zfig-arrow" />
+  <polygon points="194,207 185,203.5 185,210.5" class="zfig-head" />
+
+  <rect x="194" y="166" width="168" height="82" rx="2" class="zfig-node-subtle" />
+  <text x="206" y="187" class="zfig-sans" font-size="11.8" font-weight="700">6. MMR retriever</text>
+  <text x="206" y="206" class="zfig-sans-sec" font-size="10.8">Balances relevance &amp;</text>
+  <text x="206" y="222" class="zfig-sans-sec" font-size="10.8">chunk diversity</text>
+  <text x="206" y="239" class="zfig-mono zfig-ink-teal" font-size="10">search_type="mmr", k=2</text>
+
+  <line x1="362" y1="207" x2="380" y2="207" class="zfig-arrow" />
+  <polygon points="388,207 379,203.5 379,210.5" class="zfig-head" />
+
+  <rect x="388" y="166" width="168" height="82" rx="2" class="zfig-node-subtle" />
+  <text x="400" y="187" class="zfig-sans" font-size="11.8" font-weight="700">7. Grounded prompt</text>
+  <text x="400" y="206" class="zfig-sans-sec" font-size="10.8">Injects top-k passages</text>
+  <text x="400" y="222" class="zfig-sans-sec" font-size="10.8">plus refusal guard</text>
+  <text x="400" y="239" class="zfig-mono-muted" font-size="10">StuffDocumentsChain</text>
+
+  <line x1="556" y1="207" x2="574" y2="207" class="zfig-arrow" />
+  <polygon points="582,207 573,203.5 573,210.5" class="zfig-head" />
+
+  <rect x="582" y="166" width="167" height="82" rx="2" class="zfig-dark-box" />
+  <text x="594" y="187" class="zfig-dark-txt" font-size="11.8" font-weight="700">8. Gemma generator</text>
+  <text x="594" y="206" class="zfig-dark-sub" font-size="10.8">Open-weights synthesis</text>
+  <text x="594" y="222" class="zfig-dark-sub" font-size="10.8">at low temperature</text>
+  <text x="594" y="239" class="zfig-dark-mono" font-size="9.8" font-weight="700">gemma-1.1-2b-it (T=0.1)</text>
+</svg>

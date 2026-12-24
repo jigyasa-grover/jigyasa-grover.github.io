@@ -1167,6 +1167,13 @@
       fill: var(--ink-muted);
     }
 
+    .zfig-dash {
+      stroke: var(--ink-muted);
+      stroke-width: 1.15;
+      stroke-dasharray: 4 3;
+      fill: none;
+    }
+
     .zfig-gap-arrow {
       stroke: var(--accent);
       stroke-width: 1.35;

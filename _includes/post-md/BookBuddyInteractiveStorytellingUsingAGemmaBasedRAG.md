@@ -1,5 +1,10 @@
 {% raw %}
-In the realm of AI-driven interactive storytelling, the fusion of Retrieval Augmented Generation (RAG) and Google's Gemma language model opens new avenues for creating engaging narratives and educational experiences. RAG, often likened to an "open-book" approach for AI, empowers models like Gemma to access and synthesize vast amounts of information to answer specific queries or weave intricate tales.
+Compact open-weights language models frequently hallucinate plot specifics when asked about long texts outside their parametric memory. Pairing Retrieval-Augmented Generation (RAG) with Google's Gemma turns the model into an "open-book" reader that retrieves exact passages first and synthesizes grounded answers on demand.
+
+>
+> Book Buddy implements an end-to-end open-weights RAG pipeline in Python: it chunks a full book with overlapping windows (1,000 characters, 200 overlap), embeds passages with `all-MiniLM-L6-v2` into ChromaDB, fetches diverse context using Maximal Marginal Relevance (`k=2`), and grounds `google/gemma-1.1-2b-it` at `temperature=0.1` for multi-turn Q&A.
+
+**What holds:** The core RAG building blocks in this walkthrough (overlapping chunking, MMR diversity retrieval, low-temperature grounding, and chat-history rephrasing) remain foundational for document Q&A. **What shifted:** Gemma 1.1 2B has progressed to the much stronger Gemma 3 family (1B to 27B), LangChain's deprecated `ConversationalRetrievalChain` moved to LCEL and `langchain-huggingface`, and managed File Search / hybrid vector stores now handle most ingestion boilerplate.
 
 ## RAG and Gemma 🤝🏻
 
@@ -7,7 +12,7 @@ In the realm of AI-driven interactive storytelling, the fusion of Retrieval Augm
 
 [Gemma](https://ai.google.dev/gemma), a lightweight, text-to-text, decoder-only large language model, is known for its precision and efficiency, emerges as an ideal candidate for such tasks, making it a potent tool for interactive storytelling.
 
-![image](https://github.com/jigyasa-grover/Book-Buddy-Interactive-Storytelling-using-a-Gemma-based-RAG-/assets/9291400/6a281de4-b369-415c-839e-63c48f3422df)
+![Generic Retrieval-Augmented Generation (RAG) architecture from arXiv 2402.19473](https://github.com/jigyasa-grover/Book-Buddy-Interactive-Storytelling-using-a-Gemma-based-RAG-/assets/9291400/6a281de4-b369-415c-839e-63c48f3422df)
 
 *[A generic RAG architecture, courtesy (arxiv) 'Retrieval-Augmented Generation for AI-Generated Content: A Survey'](https://arxiv.org/pdf/2402.19473)*.
 
@@ -17,11 +22,15 @@ Imagine a scenario where readers can interact with a virtual "Book Buddy," a cha
 
 ## **Let's Build "Book Buddy" 🛠️**
 
-To delve deeper into the capabilities of Gemma-based RAG for interactive storytelling, let's embark on a hands-on journey that creates a dynamic system capable of answering questions about the classic text ["Alice's Adventures in Wonderland" by Lewis Carroll](https://www.gutenberg.org/files/11/11-0.txt), available from Project Gutenberg.
+To build a working Gemma RAG pipeline from scratch, let's walk through a hands-on implementation that answers multi-turn questions over ["Alice's Adventures in Wonderland" by Lewis Carroll](https://www.gutenberg.org/files/11/11-0.txt) from Project Gutenberg.
 
 By leveraging Gemma's capabilities, we can prototype interactive narratives that respond intelligently to user prompts, offering a personalized storytelling experience. Whether deployed in educational settings to elucidate historical events or within gaming environments to create dynamic quests, the versatility of Gemma-based RAG enriches the user experience through immersive, responsive storytelling.
 
 [![Book Buddy Gemma-based Retrieval-Augmented Generation (RAG) architecture diagram](https://jigyasa-grover.github.io/assets/images/wp-archive/2024/book-buddy-af714930.png)](https://jigyasa-grover.github.io/assets/images/wp-archive/2024/book-buddy-af714930.png)
+
+![Two-phase Book Buddy Gemma RAG architecture diagram showing offline document chunking, all-MiniLM-L6-v2 embeddings, and ChromaDB indexing linked to online Maximal Marginal Relevance (k=2) retrieval, grounded context prompting, and Gemma 1.1 2B Instruct generation.](https://jigyasa-grover.github.io/assets/images/opt/gemma-rag-pipeline.svg)
+
+*End-to-end Book Buddy RAG architecture: offline indexing splits the Project Gutenberg text into overlapping 1,000-character chunks embedded via all-MiniLM-L6-v2 into ChromaDB; online turns rephrase follow-up questions with chat history, fetch diverse passages via Maximal Marginal Relevance (k=2), and ground google/gemma-1.1-2b-it at temperature=0.1.*
 
 ## Setting up the environment 🌳
 

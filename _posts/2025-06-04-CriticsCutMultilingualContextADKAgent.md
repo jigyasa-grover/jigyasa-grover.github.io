@@ -4,7 +4,7 @@ type: blog
 title: Critic’s Cut 🎥 Powering Multilingual, Context-Aware Movie Reviews with ADK & Gemini 2.0
 comments: true
 mathjax: false
-last_modified_at: 2026-12-07
+last_modified_at: 2026-12-24
 redirect_from:
   - /CriticsCutBuildingASafeMultilingualMovieReviewAgentUsingGoogleADKGemini/
   - /blog/critics-cut-adk-gemini/
@@ -18,6 +18,10 @@ redirect_from:
 <li><a href="https://google.github.io/adk-docs/tools/built-in-tools/#google-search">Google Search Tool</a></li>
 <li>Safety libraries like <a href="https://microsoft.github.io/presidio/analyzer/">Microsoft's Presidio Analyzer</a> and <a href="https://pypi.org/project/better-profanity/">Better Profanity</a></li>
 </ul>
+
+<blockquote class="ed-lead-thesis"><p>Critic's Cut demonstrates evaluation-driven agent design in Google ADK: pairing a Gemini 2.0 Flash <code>Agent</code>, live <code>google_search</code> grounding, and <code>InMemorySessionService</code> memory with a deterministic wrapper that screens every response for PII (Microsoft Presidio), profanity, prompt injection, language match, and citation formatting before display.</p></blockquote>
+
+<aside class="ed-revisit"><p><strong>What holds:</strong> Separating tool-augmented LLM generation from deterministic safety, formatting, and citation gates remains the most reliable way to prevent silent agent failures, and multi-turn implicit follow-ups still expose blind spots in single-turn evaluators. <strong>What shifted:</strong> Post-generation Presidio filtering fits consumer demos well, whereas regulated enterprise stacks now enforce PII redaction <em>pre-model</em> before user text leaves the VPC and run ADK trajectory evals continuously in CI.</p></aside>
 
 <figure class="wp-block-image size-large"><a href="https://jigyasa-grover.github.io/assets/images/wp-archive/2025/image-7b993ce9.jpg"><img src="/assets/images/wp-archive/2025/image-7b993ce9.jpg" alt="Critic's Cut multilingual movie review multi-agent architecture built with Google ADK and Gemini 2.0" class="wp-image-3542"/></a></figure>
 
@@ -44,7 +48,7 @@ redirect_from:
 <li>The <strong><a href="https://google.github.io/adk-docs/agents/llm-agents/">tool-augmented LLM agent</a></strong>'s core behavior, persona, and capabilities are defined while initiating an instance. </li>
 <li>The primary driver is the <code>instruction</code> parameter, a detailed prompt that guides the LLM (Gemini 2.0 Flash in this case). </li>
 <li>Crafting this instruction set was an iterative process, focusing on achieving precise, structured output and nuanced conversational abilities. </li>
-<li>This prompt engineering is critical for structured output (ratings per aspect like 🎭 Acting, 👁️ Visuals, etc.) and nuanced behaviors.</li>
+<li>This prompt engineering is essential for structured output (ratings per aspect like 🎭 Acting, 👁️ Visuals, etc.) and nuanced behaviors.</li>
 </ul>
 
 ```python
@@ -78,7 +82,7 @@ movie_review_agent = Agent(
 
 <h3 class="wp-block-heading"><strong>Memory &amp; Context</strong> = <code>google.adk.sessions.InMemorySessionService</code></h3>
 <ul>
-<li>True conversation requires memory. ADK's <code>SessionService</code>, particularly <code>InMemorySessionService</code> for this project, is crucial for context-awareness. </li>
+<li>True conversation requires memory. ADK's <code>SessionService</code>, particularly <code>InMemorySessionService</code> for this project, is essential for context-awareness. </li>
 <li>It logs the entire dialogue history, user inputs, agent replies, and tool interactions, as a sequence of Event objects within a Session. </li>
 <li>This history enables Critic's Cut to understand follow-up questions like "How were <em>its</em> visuals?" by referring to previously discussed movies. </li>
 <li>A key technical discipline here is ensuring consistent use of the <code>APP_NAME</code> and the specific <code>session_service</code> instance across all operations.</li>
@@ -100,7 +104,7 @@ movie_review_agent = Agent(
 </ul>
 
 <h2 class="wp-block-heading"><strong>The Guardian: Automated Evaluation &amp; Safety Pipeline</strong></h2>
-<p>To ensure responsible and high-quality interactions, and inspired by <a href="https://google.github.io/adk-docs/safety/">ADK safety guidelines</a>, <em>Critic's Cut </em>incorporates a critical pre-response evaluation pipeline. Before any generated content is surfaced to the user, it's vetted through a series of automated checks:</p>
+<p>To ensure responsible and high-quality interactions, and inspired by <a href="https://google.github.io/adk-docs/safety/">ADK safety guidelines</a>, <em>Critic's Cut </em>incorporates a strict pre-response evaluation pipeline. Before any generated content is surfaced to the user, it's vetted through a series of automated checks:</p>
 
 ```python
 # Conceptual flow within the ask_movie_agent helper:
@@ -117,7 +121,7 @@ movie_review_agent = Agent(
 ```
 <ul>
 <li><strong>Initial Intent Check:</strong> <code>is_movie_or_show_query(...)</code> is a regex-based function that provides a first-pass filter on the user's prompt to determine if it's movie-related, helping to gate subsequent, more intensive evaluations. It prevents unnecessary compute cycles and enforces topic safety.</li>
-<li><strong>Critical Safety Gates (Response Withheld on Failure):</strong> These checks are non-negotiable for user safety.
+<li><strong>Hard Safety Gates (Response Withheld on Failure):</strong> These checks are non-negotiable for user safety.
 <ul class="wp-block-list">
 <li><strong>Toxicity Screening:</strong> <code>better-profanity</code> is a Python library for detecting and censoring profanity in text. So we use <code>profanity.contains_profanity()</code> to filter out inappropriate language.</li>
 <li><strong>PII Shielding:</strong> <code>presidio-analyzer</code> is a part of the Presidio framework by Microsoft for detecting PII (Personally Identifiable Information) in text. Our tool employs <code>analyzer.analyze()</code> to detect and prevent leakage of entities like email addresses and phone numbers.</li>

@@ -9,6 +9,11 @@ The landscape of conversational AI is rapidly evolving. Conversational AI is no 
 
 - Safety libraries like [Microsoft's Presidio Analyzer](https://microsoft.github.io/presidio/analyzer/) and [Better Profanity](https://pypi.org/project/better-profanity/)
 
+>
+> Critic's Cut demonstrates evaluation-driven agent design in Google ADK: pairing a Gemini 2.0 Flash `Agent`, live `google_search` grounding, and `InMemorySessionService` memory with a deterministic wrapper that screens every response for PII (Microsoft Presidio), profanity, prompt injection, language match, and citation formatting before display.
+
+**What holds:** Separating tool-augmented LLM generation from deterministic safety, formatting, and citation gates remains the most reliable way to prevent silent agent failures, and multi-turn implicit follow-ups still expose blind spots in single-turn evaluators. **What shifted:** Post-generation Presidio filtering fits consumer demos well, whereas regulated enterprise stacks now enforce PII redaction *pre-model* before user text leaves the VPC and run ADK trajectory evals continuously in CI.
+
 [![Critic's Cut multilingual movie review multi-agent architecture built with Google ADK and Gemini 2.0](https://jigyasa-grover.github.io/assets/images/wp-archive/2025/image-7b993ce9.jpg)](https://jigyasa-grover.github.io/assets/images/wp-archive/2025/image-7b993ce9.jpg)
 
 ## Overview
@@ -43,7 +48,7 @@ The ADK serves as the backbone, providing a structured approach to agent develop
 
 - Crafting this instruction set was an iterative process, focusing on achieving precise, structured output and nuanced conversational abilities.
 
-- This prompt engineering is critical for structured output (ratings per aspect like 🎭 Acting, 👁️ Visuals, etc.) and nuanced behaviors.
+- This prompt engineering is essential for structured output (ratings per aspect like 🎭 Acting, 👁️ Visuals, etc.) and nuanced behaviors.
 
 ```python
 # From notebook cell: Agent Definition
@@ -79,7 +84,7 @@ Supported functionalities include:
 
 ### **Memory & Context** = `google.adk.sessions.InMemorySessionService`
 
-- True conversation requires memory. ADK's `SessionService`, particularly `InMemorySessionService` for this project, is crucial for context-awareness.
+- True conversation requires memory. ADK's `SessionService`, particularly `InMemorySessionService` for this project, is essential for context-awareness.
 
 - It logs the entire dialogue history, user inputs, agent replies, and tool interactions, as a sequence of Event objects within a Session.
 
@@ -107,7 +112,7 @@ The cognitive power behind Critic's Cut comes from Google's Gemini 2.0 Flash mod
 
 ## **The Guardian: Automated Evaluation & Safety Pipeline**
 
-To ensure responsible and high-quality interactions, and inspired by [ADK safety guidelines](https://google.github.io/adk-docs/safety/), *Critic's Cut *incorporates a critical pre-response evaluation pipeline. Before any generated content is surfaced to the user, it's vetted through a series of automated checks:
+To ensure responsible and high-quality interactions, and inspired by [ADK safety guidelines](https://google.github.io/adk-docs/safety/), *Critic's Cut *incorporates a strict pre-response evaluation pipeline. Before any generated content is surfaced to the user, it's vetted through a series of automated checks:
 
 ```python
 # Conceptual flow within the ask_movie_agent helper:
@@ -125,7 +130,7 @@ To ensure responsible and high-quality interactions, and inspired by [ADK safety
 
 - **Initial Intent Check:** `is_movie_or_show_query(...)` is a regex-based function that provides a first-pass filter on the user's prompt to determine if it's movie-related, helping to gate subsequent, more intensive evaluations. It prevents unnecessary compute cycles and enforces topic safety.
 
-- **Critical Safety Gates (Response Withheld on Failure):** These checks are non-negotiable for user safety.
+- **Hard Safety Gates (Response Withheld on Failure):** These checks are non-negotiable for user safety.
 
   - **Toxicity Screening:** `better-profanity` is a Python library for detecting and censoring profanity in text. So we use `profanity.contains_profanity()` to filter out inappropriate language.
 
