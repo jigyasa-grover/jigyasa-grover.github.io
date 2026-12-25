@@ -2883,22 +2883,33 @@
     background: transparent;
   }
 
+  th:nth-child(4) {
+    color: var(--brass);
+    background: transparent;
+  }
+
   td:first-child {
     font-weight: 600;
     color: var(--ink-primary);
-    width: 22%;
+    width: 17%;
     white-space: normal;
   }
 
   td:nth-child(2) {
     color: var(--ink-muted);
-    width: 34%;
+    width: 23%;
   }
 
   td:nth-child(3) {
     color: var(--ink-primary);
     font-weight: 500;
-    width: 44%;
+    width: 30%;
+    background: transparent;
+  }
+
+  td:nth-child(4) {
+    color: var(--ink-secondary);
+    width: 30%;
     background: transparent;
   }
 
@@ -2957,6 +2968,10 @@
 
     td:nth-child(3)::before {
       color: var(--verified);
+    }
+
+    td:nth-child(4)::before {
+      color: var(--brass);
     }
   }
 }

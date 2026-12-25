@@ -1,0 +1,151 @@
+<svg class="zfig-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 368" width="750" height="368" role="img" aria-label="Bimodal B1 diagram and three-column technical ledger of the Open-Source Value Barbell. Comparing the 2015-2023 convenience-package bell curve against the 2026+ AI barbell shows value surging at two extremes: bespoke inline repo synthesis on the left (under 30 seconds, zero external pip/npm or slopsquatting surface) and invariant-heavy core open source on the right (LLVM, XLA, torch_tpu, SQLite, BoringSSL, OSS-Fuzz, and Lean), while mid-tier wrappers and docs-funded packages hollow out in the center.">
+  <style>
+    :where(.zfig-svg) .zfig-bg { fill: #FAF8F5; }
+    :where(.zfig-svg) .zfig-mask { fill: #FAF8F5; }
+    :where(.zfig-svg) .zfig-serif { font-family: "Newsreader", Georgia, serif; fill: #141413; }
+    :where(.zfig-svg) .zfig-sans { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #141413; }
+    :where(.zfig-svg) .zfig-sans-sec { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #373530; }
+    :where(.zfig-svg) .zfig-sans-muted { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #5F5B53; }
+    :where(.zfig-svg) .zfig-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #141413; }
+    :where(.zfig-svg) .zfig-mono-sec { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #373530; }
+    :where(.zfig-svg) .zfig-mono-muted { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #5F5B53; }
+    :where(.zfig-svg) .zfig-ink-teal { fill: #1B4D44; }
+    :where(.zfig-svg) .zfig-ink-carmine { fill: #9A1B38; }
+    :where(.zfig-svg) .zfig-ink-slate { fill: #5F5B53; }
+    :where(.zfig-svg) .zfig-axis { stroke: #141413; stroke-width: 1.15; fill: none; }
+    :where(.zfig-svg) .zfig-grid { stroke: #E4DFD5; stroke-width: 1; stroke-dasharray: 2.5 3; }
+    :where(.zfig-svg) .zfig-grid-top { stroke: #CCC5B8; stroke-width: 0.9; stroke-dasharray: 2.5 3; }
+    :where(.zfig-svg) .zfig-rule { stroke: #E4DFD5; stroke-width: 1; }
+    :where(.zfig-svg) .zfig-rule-mid { stroke: #CCC5B8; stroke-width: 1; }
+    :where(.zfig-svg) .zfig-rule-strong { stroke: #141413; stroke-width: 1.35; }
+    :where(.zfig-svg) .zfig-wash-teal { fill: #EAF2F0; }
+    :where(.zfig-svg) .zfig-wash-carmine { fill: #F7ECEF; }
+    :where(.zfig-svg) .zfig-stroke-teal { stroke: #1B4D44; fill: none; }
+    :where(.zfig-svg) .zfig-stroke-carmine { stroke: #9A1B38; fill: none; }
+    :where(.zfig-svg) .zfig-stroke-slate { stroke: #757067; fill: none; }
+    :where(.zfig-svg) .zfig-dot-teal { fill: #1B4D44; }
+    :where(.zfig-svg) .zfig-dot-carmine { fill: #9A1B38; }
+    :where(.zfig-svg) .zfig-gap-arrow { stroke: #9A1B38; stroke-width: 1.35; fill: none; }
+    :where(.zfig-svg) .zfig-gap-head { fill: #9A1B38; }
+    :where(.zfig-svg) .zfig-teal-arrow { stroke: #1B4D44; stroke-width: 1.35; fill: none; }
+    :where(.zfig-svg) .zfig-teal-head { fill: #1B4D44; }
+  </style>
+
+  <rect class="zfig-bg" width="750" height="368" />
+
+  <!-- Top Legend & Axis Subtitle -->
+  <text x="54" y="15" class="zfig-sans" font-size="11.5" font-weight="600">Where software creation &amp; dependency value concentrates</text>
+  <line x1="422" y1="11" x2="444" y2="11" class="zfig-stroke-slate" stroke-width="1.6" stroke-dasharray="4 3" />
+  <text x="450" y="15" class="zfig-sans-muted" font-size="10.5">2015–2023 package curve</text>
+  <line x1="598" y1="11" x2="620" y2="11" class="zfig-stroke-teal" stroke-width="2.4" />
+  <text x="626" y="15" class="zfig-sans" font-size="10.5" font-weight="600">2026+ bimodal barbell</text>
+
+  <!-- Horizontal Gridlines (Plot area: x=54..744, y=30..156) -->
+  <line x1="54" y1="42" x2="744" y2="42" class="zfig-grid-top" />
+  <line x1="54" y1="80" x2="744" y2="80" class="zfig-grid" />
+  <line x1="54" y1="118" x2="744" y2="118" class="zfig-grid" />
+
+  <!-- Vertical Regime Guides -->
+  <line x1="266" y1="30" x2="266" y2="156" class="zfig-grid" />
+  <line x1="504" y1="30" x2="504" y2="156" class="zfig-grid" />
+
+  <!-- Shaded Bimodal Washes (Left Pole Teal, Hollowed Center Carmine, Right Pole Teal) -->
+  <path d="M 60,48 C 125,44 195,52 266,108 L 266,156 L 60,156 Z" class="zfig-wash-teal" opacity="0.58" />
+  <path d="M 266,68 C 315,49 455,49 504,68 L 504,108 C 455,144 315,144 266,108 Z" class="zfig-wash-carmine" opacity="0.62" />
+  <path d="M 504,108 C 558,64 624,42 742,40 L 742,156 L 504,156 Z" class="zfig-wash-teal" opacity="0.72" />
+
+  <!-- 2015–2023 Pre-Agent Bell Curve (Peaked in shared convenience packages & mid-tier SDK wrappers) -->
+  <path d="M 60,120 C 145,112 250,48 385,48 C 520,48 625,82 742,88" class="zfig-stroke-slate" stroke-width="1.65" stroke-dasharray="4.5 3.5" />
+
+  <!-- 2026+ Barbell Curve: High Left Inline Pole -> Deeply Hollowed Package Middle -> High Right Core OSS Pole -->
+  <path d="M 60,48 C 125,44 195,52 266,108" class="zfig-stroke-teal" stroke-width="2.55" />
+  <path d="M 266,108 C 315,144 455,144 504,108" class="zfig-stroke-carmine" stroke-width="2.4" />
+  <path d="M 504,108 C 558,64 624,42 742,40" class="zfig-stroke-teal" stroke-width="2.65" />
+
+  <!-- L-Axis -->
+  <polyline points="54,28 54,156 744,156" class="zfig-axis" />
+
+  <!-- Y-Axis Labels -->
+  <text x="46" y="159" class="zfig-mono-muted" font-size="10" text-anchor="end">0</text>
+  <text x="46" y="121" class="zfig-mono-muted" font-size="10" text-anchor="end">Low</text>
+  <text x="46" y="83" class="zfig-mono-muted" font-size="10" text-anchor="end">Mid</text>
+  <text x="46" y="45" class="zfig-mono-muted" font-size="10" text-anchor="end">High</text>
+
+  <!-- Left Pole Surge Arrow & Callout (x=82: y=114 -> y=56) -->
+  <line x1="82" y1="114" x2="82" y2="58" class="zfig-teal-arrow" />
+  <polygon points="82,52 78.5,59 85.5,59" class="zfig-teal-head" />
+  <rect x="96" y="75" width="160" height="31" class="zfig-mask" opacity="0.92" />
+  <text x="176" y="88" class="zfig-sans zfig-ink-teal" font-size="11" font-weight="700" text-anchor="middle">Bespoke inline code</text>
+  <text x="176" y="101" class="zfig-sans-sec" font-size="10" text-anchor="middle">&lt;30 s in-repo · 0 external deps</text>
+
+  <!-- Middle Hollowing Drop Arrow & Callout (x=385: y=54 -> y=135) -->
+  <line x1="385" y1="54" x2="385" y2="132" class="zfig-gap-arrow" />
+  <polygon points="385,138 381.5,131 388.5,131" class="zfig-gap-head" />
+  <rect x="290" y="78" width="190" height="32" class="zfig-mask" opacity="0.94" />
+  <text x="385" y="91" class="zfig-sans zfig-ink-carmine" font-size="11" font-weight="700" text-anchor="middle">Hollowed package middle</text>
+  <text x="385" y="105" class="zfig-sans-muted" font-size="10" text-anchor="middle">Inlined, AI-forked, or docs-bypassed</text>
+
+  <!-- Right Pole Surge Arrow & Callout (x=662: y=82 -> y=48) -->
+  <line x1="662" y1="82" x2="662" y2="50" class="zfig-teal-arrow" />
+  <polygon points="662,44 658.5,51 665.5,51" class="zfig-teal-head" />
+  <rect x="556" y="88" width="176" height="31" class="zfig-mask" opacity="0.92" />
+  <text x="644" y="100" class="zfig-sans zfig-ink-teal" font-size="11" font-weight="700" text-anchor="middle">10× verification moat</text>
+  <text x="644" y="113" class="zfig-sans-sec" font-size="10" text-anchor="middle">Cheap to call, hard to prove safe</text>
+
+  <!-- X-Axis Regime Ticks -->
+  <text x="160" y="174" class="zfig-mono-sec" font-size="10" text-anchor="middle">Local unit check (20–200 LOC)</text>
+  <text x="385" y="174" class="zfig-mono-sec" font-size="10" text-anchor="middle">Shared micro-pkgs &amp; SDK glue</text>
+  <text x="624" y="174" class="zfig-mono" font-size="10" font-weight="600" text-anchor="middle">Silicon, kernels &amp; formal invariants</text>
+
+  <!-- BOTTOM HALF: Booktabs 3-Regime Technical Ledger (y=192..364) -->
+  <line x1="0" y1="192" x2="750" y2="192" class="zfig-rule-strong" />
+
+  <!-- Column Headers -->
+  <circle cx="8" cy="207" r="3.5" class="zfig-dot-teal" />
+  <text x="18" y="211" class="zfig-sans zfig-ink-teal" font-size="11.5" font-weight="700">I. Inline Repo Synthesis (Surging)</text>
+
+  <circle cx="260" cy="207" r="3.5" class="zfig-dot-carmine" />
+  <text x="270" y="211" class="zfig-sans zfig-ink-carmine" font-size="11.5" font-weight="700">II. Commodity Glue (Hollowed)</text>
+
+  <circle cx="512" cy="207" r="3.5" class="zfig-dot-teal" />
+  <text x="522" y="211" class="zfig-sans zfig-ink-teal" font-size="11.5" font-weight="700">III. Core Systems OSS (Compounding)</text>
+
+  <line x1="0" y1="221" x2="750" y2="221" class="zfig-rule-mid" />
+
+  <!-- Row 1: Representative Stack -->
+  <text x="4" y="238" class="zfig-mono-muted" font-size="9.5">Representative stack</text>
+  <text x="4" y="253" class="zfig-sans-sec" font-size="11">Date/string shims, retry/backoff,</text>
+  <text x="4" y="267" class="zfig-sans-sec" font-size="11">CSV/JSON parsers, CLI &amp; test fixtures</text>
+
+  <text x="256" y="238" class="zfig-mono-muted" font-size="9.5">Representative stack</text>
+  <text x="256" y="253" class="zfig-sans-sec" font-size="11">Micro-packages, thin REST/LLM SDKs,</text>
+  <text x="256" y="267" class="zfig-sans-sec" font-size="11">CRUD wrappers, docs-funded UI kits</text>
+
+  <text x="508" y="238" class="zfig-mono-muted" font-size="9.5">Representative stack</text>
+  <text x="508" y="253" class="zfig-mono" font-size="10.5">LLVM · XLA · torch_tpu · SQLite</text>
+  <text x="508" y="267" class="zfig-mono" font-size="10.5">BoringSSL · Linux · OSS-Fuzz · Lean</text>
+
+  <line x1="0" y1="278" x2="750" y2="278" class="zfig-rule" />
+
+  <!-- Row 2: Agent & Supply-Chain Shift -->
+  <text x="4" y="294" class="zfig-mono-muted" font-size="9.5">Agent &amp; supply-chain shift</text>
+  <text x="4" y="309" class="zfig-sans-sec" font-size="11">Generated in-repo on demand; cuts</text>
+  <text x="4" y="323" class="zfig-sans-sec" font-size="11">transitive <tspan class="zfig-mono" font-size="10">pip</tspan>/<tspan class="zfig-mono" font-size="10">npm</tspan> &amp; slopsquatting risk</text>
+
+  <text x="256" y="294" class="zfig-mono-muted" font-size="9.5">Agent &amp; supply-chain shift</text>
+  <text x="256" y="309" class="zfig-sans-sec" font-size="11">Squeezed from both sides: inlined by</text>
+  <text x="256" y="323" class="zfig-sans-sec" font-size="11">agents or forked via private AI rebasing</text>
+
+  <text x="508" y="294" class="zfig-mono-muted" font-size="9.5">Agent &amp; supply-chain shift</text>
+  <text x="508" y="309" class="zfig-sans-sec" font-size="11">Every agent stack calls them; models</text>
+  <text x="508" y="323" class="zfig-sans-sec" font-size="11">still hallucinate kernel &amp; race bugs</text>
+
+  <line x1="0" y1="334" x2="750" y2="334" class="zfig-rule" />
+
+  <!-- Row 3: Verification Moat -->
+  <text x="4" y="352" class="zfig-sans" font-size="11"><tspan font-weight="700">Moat: Repo-local</tspan> (<tspan class="zfig-mono" font-size="10">Pass^k</tspan> unit CI)</text>
+  <text x="256" y="352" class="zfig-sans" font-size="11"><tspan font-weight="700" class="zfig-ink-carmine">Moat: Eroding</tspan> (wrapper &amp; docs collapse)</text>
+  <text x="508" y="352" class="zfig-sans" font-size="11"><tspan font-weight="700" class="zfig-ink-teal">Moat: Multi-year</tspan> (silicon &amp; formal proofs)</text>
+
+  <line x1="0" y1="364" x2="750" y2="364" class="zfig-rule-strong" />
+</svg>
