@@ -83,7 +83,47 @@ last_modified_at: 2026-12-25
   </div>
 </section>
 
-<!-- 2. Builder-First Proof: Selected Production Builds (Top 3) -->
+<!-- 2. Categorized High-Signal Ecosystem Collaborations -->
+<section class="section section--compact section--subtle" aria-label="Selected ecosystem, training, media, and launch collaborations">
+  <div class="container">
+    <div class="eyebrow mb-xs">Selected Ecosystem, Training, Media &amp; Launch Collaborations</div>
+    <div class="ecosystem-tiers" aria-label="Categorized collaborations across stages, training, and developer launches">
+      {% for tier in site.data.recognition.home_ecosystem_tiers %}
+      <div class="ecosystem-tier">
+        <div class="ecosystem-tier__head">
+          <span class="ecosystem-tier__label">{{ tier.label }}</span>
+          <a class="ecosystem-tier__link" href="{{ tier.cta_url }}">{{ tier.cta_label }}</a>
+        </div>
+        <div class="ecosystem-tier__logos" role="list" aria-label="{{ tier.label }}">
+          {% for item in tier.logos %}
+          <span class="ecosystem-tier__item" role="listitem">
+            <img
+              src="{{ item.logo }}"
+              width="{{ item.width }}"
+              height="{{ item.height }}"
+              loading="lazy"
+              decoding="async"
+              alt="{{ item.name }}"
+            />
+          </span>
+          {% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="brand-showcase__footer">
+      <span class="brand-showcase__note">70+ organizations across corporate workshops, keynotes, brand launches, boards &amp; Afterdays advisory</span>
+      <div class="brand-showcase__links">
+        <a class="brand-logo-strip__more" href="/experience/">Career Timeline →</a>
+        <a class="brand-logo-strip__more" href="/advisory/">Advisory Roster →</a>
+        <a class="brand-logo-strip__more" href="/partnerships/">Brand Partnerships →</a>
+        <a class="brand-logo-strip__more" href="/media-kit/">Creator &amp; PR Kit →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Builder-First Proof: Selected Production Builds (Top 3) -->
 <section class="section" aria-labelledby="selected-work-heading">
   <div class="container">
     <div class="section-header">
@@ -126,7 +166,7 @@ last_modified_at: 2026-12-25
   </div>
 </section>
 
-<!-- 3. Published Book & Recent Essays -->
+<!-- 4. Published Book & Recent Essays -->
 <section class="section section--subtle" aria-labelledby="education-heading">
   <div class="container">
     <div class="section-header">
@@ -209,7 +249,7 @@ last_modified_at: 2026-12-25
   </div>
 </section>
 
-<!-- 4. High-Intent Collaboration Pathways + Categorized High-Signal Ecosystem -->
+<!-- 5. High-Intent Collaboration Pathways -->
 <section class="section" id="collaborate" aria-labelledby="pillars-heading">
   <div class="container">
     <div class="section-header">
@@ -243,47 +283,10 @@ last_modified_at: 2026-12-25
       </article>
       {% endfor %}
     </div>
-
-    <div class="section-divider">
-      <div class="eyebrow mb-xs">Selected Ecosystem, Training, Media &amp; Launch Collaborations</div>
-      <div class="ecosystem-tiers" aria-label="Categorized collaborations across stages, training, and developer launches">
-        {% for tier in site.data.recognition.home_ecosystem_tiers %}
-        <div class="ecosystem-tier">
-          <div class="ecosystem-tier__head">
-            <span class="ecosystem-tier__label">{{ tier.label }}</span>
-            <a class="ecosystem-tier__link" href="{{ tier.cta_url }}">{{ tier.cta_label }}</a>
-          </div>
-          <div class="ecosystem-tier__logos" role="list" aria-label="{{ tier.label }}">
-            {% for item in tier.logos %}
-            <span class="ecosystem-tier__item" role="listitem">
-              <img
-                src="{{ item.logo }}"
-                width="{{ item.width }}"
-                height="{{ item.height }}"
-                loading="lazy"
-                decoding="async"
-                alt="{{ item.name }}"
-              />
-            </span>
-            {% endfor %}
-          </div>
-        </div>
-        {% endfor %}
-      </div>
-      <div class="brand-showcase__footer">
-        <span class="brand-showcase__note">70+ organizations across corporate workshops, keynotes, brand launches, boards &amp; Afterdays advisory</span>
-        <div class="brand-showcase__links">
-          <a class="brand-logo-strip__more" href="/experience/">Career Timeline →</a>
-          <a class="brand-logo-strip__more" href="/advisory/">Advisory Roster →</a>
-          <a class="brand-logo-strip__more" href="/partnerships/">Brand Partnerships →</a>
-          <a class="brand-logo-strip__more" href="/media-kit/">Creator &amp; PR Kit →</a>
-        </div>
-      </div>
-    </div>
   </div>
 </section>
 
-<!-- 5. Keynote & Stage Authority (Visual Anchor) -->
+<!-- 6. Keynote & Stage Authority (Visual Anchor) -->
 <section class="section section--subtle" aria-labelledby="speaking-spotlight-heading">
   <div class="container">
     <div class="feature-split">
@@ -454,7 +457,7 @@ last_modified_at: 2026-12-25
   </div>
 </section>
 
-<!-- 6. 5.0★ Social Proof + Streamlined Lead Capture -->
+<!-- 7. 5.0★ Social Proof + Streamlined Lead Capture -->
 <section class="section section--no-border" aria-labelledby="testimonials-heading">
   <div class="container">
     <div class="section-header">
