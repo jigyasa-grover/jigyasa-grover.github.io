@@ -123,171 +123,8 @@ last_modified_at: 2026-12-25
   </div>
 </section>
 
-<!-- 3. Builder-First Proof: Selected Production Builds (Top 3) -->
-<section class="section" aria-labelledby="selected-work-heading">
-  <div class="container">
-    <div class="section-header">
-      <div>
-        <div class="eyebrow">Hands-On AI &amp; Open-Source Engineering</div>
-        <h2 id="selected-work-heading">Selected systems &amp; upstream open source</h2>
-      </div>
-      <a class="section-header__link" href="/projects/">Hugging Face peft PR, 12+ systems &amp; 76+ repos →</a>
-    </div>
-
-    {% assign home_projects = site.data.projects | where: "home_featured", true %}
-    <div class="project-grid project-grid--3col">
-      {% for proj in home_projects %}
-      <article class="project-dossier">
-        <div>
-          <div class="project-dossier__meta">
-            <span>{{ proj.category }}</span>
-            <span>{{ proj.year }}</span>
-          </div>
-          <h3 class="project-dossier__title">
-            {% if proj.post_url %}
-              <a href="{{ proj.post_url }}">{{ proj.short_title | default: proj.title }}</a>
-            {% elsif proj.live_url %}
-              <a href="{{ proj.live_url }}" target="_blank" rel="noopener">{{ proj.short_title | default: proj.title }}</a>
-            {% else %}
-              <a href="{{ proj.repo_url }}" target="_blank" rel="noopener">{{ proj.short_title | default: proj.title }}</a>
-            {% endif %}
-          </h3>
-          <p class="project-dossier__summary">{{ proj.home_summary | default: proj.summary }}</p>
-        </div>
-        <div class="dossier-links">
-          {% if proj.post_url %}<a href="{{ proj.post_url }}">Deep Dive →</a>{% endif %}
-          {% if proj.repo_url %}<a href="{{ proj.repo_url }}" target="_blank" rel="noopener">{{ proj.repo_label | default: "GitHub ↗" }}</a>{% endif %}
-          {% if proj.secondary_repo_url %}<a href="{{ proj.secondary_repo_url }}" target="_blank" rel="noopener">{{ proj.secondary_repo_label | default: "PR ↗" }}</a>{% endif %}
-          {% if proj.video_url %}<a href="{{ proj.video_url }}" target="_blank" rel="noopener">▶ Watch Film</a>{% endif %}
-        </div>
-      </article>
-      {% endfor %}
-    </div>
-  </div>
-</section>
-
-<!-- 4. Published Book & Recent Essays -->
-<section class="section section--subtle" aria-labelledby="education-heading">
-  <div class="container">
-    <div class="section-header">
-      <div>
-        <div class="eyebrow">Book, Courses &amp; Journal</div>
-        <h2 id="education-heading">Published book &amp; recent essays</h2>
-      </div>
-      <a class="section-header__link" href="/blog/">All 36 technical articles →</a>
-    </div>
-
-    <div class="writing-showcase">
-      <div class="book-compact">
-        <a class="book-compact__cover" href="{{ site.data.publications.featured_book.amazon_url }}" target="_blank" rel="noopener">
-          <img
-            src="{{ site.data.publications.featured_book.cover_image }}"
-            width="517"
-            height="800"
-            loading="lazy"
-            alt="Book cover of Sculpting Data for ML: The First Act of Machine Learning"
-          />
-        </a>
-        <div>
-          <div class="book-compact__kicker">Book · 100+ Citations · 4.8★</div>
-          <h3 class="book-compact__title">Sculpting Data for ML</h3>
-          <p class="book-compact__desc">
-            {{ site.data.publications.featured_book.home_summary | default: site.data.publications.featured_book.summary }}
-          </p>
-          <div class="dossier-links dossier-links--bare">
-            <a href="{{ site.data.publications.featured_book.amazon_url }}" target="_blank" rel="noopener">Amazon ↗</a>
-            <a href="/teaching/">AI Courses (45K+) →</a>
-            <a href="/publications/">Papers →</a>
-          </div>
-        </div>
-
-        <div class="book-compact__shelf">
-          <div class="book-compact__shelf-head">
-            <span class="book-compact__shelf-label">Reviewed, Endorsed &amp; Featured · {{ site.data.publications.reviewed_books.size }} Books</span>
-            <a class="book-compact__shelf-link" href="/publications/#reviewed-books">Details →</a>
-          </div>
-          <div class="book-compact__shelf-covers">
-            {% for rb in site.data.publications.reviewed_books %}
-            <a
-              class="book-compact__mini-cover"
-              href="{{ rb.url }}"
-              target="_blank"
-              rel="noopener"
-              title="{{ rb.role }}: {{ rb.title }} ({{ rb.publisher }}, {{ rb.year }})"
-            >
-              <img
-                src="{{ rb.cover_image }}"
-                width="{{ rb.width }}"
-                height="{{ rb.height }}"
-                loading="lazy"
-                alt="{{ rb.role }}: {{ rb.title }} ({{ rb.publisher }}, {{ rb.year }})"
-              />
-            </a>
-            {% endfor %}
-          </div>
-        </div>
-      </div>
-
-      <div class="ledger ledger--compact">
-        {% assign post_count = 0 %}
-        {% for post in site.posts %}
-          {% assign pmeta = site.data.posts_meta[post.url] %}
-          {% if post.url != "/archive/" and post.archival != true and pmeta and pmeta.home_spotlight and post_count < 5 %}
-            {% assign post_count = post_count | plus: 1 %}
-            <div class="ledger-row">
-              <div class="ledger-row__date">{{ post.date | date: "%b %Y" }}</div>
-              <div>
-                <div class="ledger-row__title"><a href="{{ post.url }}">{{ post.title }}</a></div>
-                {% if pmeta.summary %}<p class="ledger-row__sub">{{ pmeta.summary | truncate: 115 }}</p>{% endif %}
-              </div>
-              <div class="ledger-row__aside">{{ pmeta.category }}</div>
-            </div>
-          {% endif %}
-        {% endfor %}
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 5. High-Intent Collaboration Pathways -->
-<section class="section" id="collaborate" aria-labelledby="pillars-heading">
-  <div class="container">
-    <div class="section-header">
-      <div>
-        <div class="eyebrow">Selective Collaborations</div>
-        <h2 id="pillars-heading">How we can work together</h2>
-      </div>
-      <a class="section-header__link" href="/work-with-me/">All scopes, press &amp; instant booking →</a>
-    </div>
-
-    {% assign core_pillars = site.data.pillars | where: "home_featured", true %}
-    <div class="pillar-matrix">
-      {% for p in core_pillars %}
-      <article class="pillar-cell">
-        <div>
-          <div class="pillar-cell__top">
-            <span class="pillar-cell__num">{{ p.number }}</span>
-            <span class="pillar-cell__audience">{{ p.audience }}</span>
-          </div>
-          <h3 class="pillar-cell__title"><a href="{{ p.cta_url }}">{{ p.title }}</a></h3>
-          <p class="pillar-cell__summary">{{ p.home_hook | default: p.summary }}</p>
-        </div>
-        <div class="pillar-cell__actions">
-          <a class="pillar-cell__cta" href="{{ p.cta_url }}">{{ p.cta_label }} <span aria-hidden="true">→</span></a>
-          {% if p.fast_cta_url %}
-            <a class="pillar-cell__fast-cta" href="{{ p.fast_cta_url }}" {% if p.fast_cta_url contains "http" %}target="_blank" rel="noopener"{% endif %}>
-              {{ p.fast_cta_label }} {% if p.fast_cta_url contains "http" %}↗{% else %}→{% endif %}
-            </a>
-          {% endif %}
-        </div>
-      </article>
-      {% endfor %}
-    </div>
-  </div>
-</section>
-
-<!-- 6. Keynote & Stage Authority (Visual Anchor) -->
-<section class="section section--subtle" aria-labelledby="speaking-spotlight-heading">
+<!-- 3. Keynote & Stage Authority (Visual Anchor) -->
+<section class="section" aria-labelledby="speaking-spotlight-heading">
   <div class="container">
     <div class="feature-split">
       <div class="media-frame">
@@ -457,8 +294,134 @@ last_modified_at: 2026-12-25
   </div>
 </section>
 
-<!-- 7. 5.0★ Social Proof + Streamlined Lead Capture -->
-<section class="section section--no-border" aria-labelledby="testimonials-heading">
+<!-- 4. Published Book & Recent Essays -->
+<section class="section section--subtle" aria-labelledby="education-heading">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <div class="eyebrow">Book, Courses &amp; Journal</div>
+        <h2 id="education-heading">Published book &amp; recent essays</h2>
+      </div>
+      <a class="section-header__link" href="/blog/">All 36 technical articles →</a>
+    </div>
+
+    <div class="writing-showcase">
+      <div class="book-compact">
+        <a class="book-compact__cover" href="{{ site.data.publications.featured_book.amazon_url }}" target="_blank" rel="noopener">
+          <img
+            src="{{ site.data.publications.featured_book.cover_image }}"
+            width="517"
+            height="800"
+            loading="lazy"
+            alt="Book cover of Sculpting Data for ML: The First Act of Machine Learning"
+          />
+        </a>
+        <div>
+          <div class="book-compact__kicker">Book · 100+ Citations · 4.8★</div>
+          <h3 class="book-compact__title">Sculpting Data for ML</h3>
+          <p class="book-compact__desc">
+            {{ site.data.publications.featured_book.home_summary | default: site.data.publications.featured_book.summary }}
+          </p>
+          <div class="dossier-links dossier-links--bare">
+            <a href="{{ site.data.publications.featured_book.amazon_url }}" target="_blank" rel="noopener">Amazon ↗</a>
+            <a href="/teaching/">AI Courses (45K+) →</a>
+            <a href="/publications/">Papers →</a>
+          </div>
+        </div>
+
+        <div class="book-compact__shelf">
+          <div class="book-compact__shelf-head">
+            <span class="book-compact__shelf-label">Reviewed, Endorsed &amp; Featured · {{ site.data.publications.reviewed_books.size }} Books</span>
+            <a class="book-compact__shelf-link" href="/publications/#reviewed-books">Details →</a>
+          </div>
+          <div class="book-compact__shelf-covers">
+            {% for rb in site.data.publications.reviewed_books %}
+            <a
+              class="book-compact__mini-cover"
+              href="{{ rb.url }}"
+              target="_blank"
+              rel="noopener"
+              title="{{ rb.role }}: {{ rb.title }} ({{ rb.publisher }}, {{ rb.year }})"
+            >
+              <img
+                src="{{ rb.cover_image }}"
+                width="{{ rb.width }}"
+                height="{{ rb.height }}"
+                loading="lazy"
+                alt="{{ rb.role }}: {{ rb.title }} ({{ rb.publisher }}, {{ rb.year }})"
+              />
+            </a>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+
+      <div class="ledger ledger--compact">
+        {% assign post_count = 0 %}
+        {% for post in site.posts %}
+          {% assign pmeta = site.data.posts_meta[post.url] %}
+          {% if post.url != "/archive/" and post.archival != true and pmeta and pmeta.home_spotlight and post_count < 5 %}
+            {% assign post_count = post_count | plus: 1 %}
+            <div class="ledger-row">
+              <div class="ledger-row__date">{{ post.date | date: "%b %Y" }}</div>
+              <div>
+                <div class="ledger-row__title"><a href="{{ post.url }}">{{ post.title }}</a></div>
+                {% if pmeta.summary %}<p class="ledger-row__sub">{{ pmeta.summary | truncate: 115 }}</p>{% endif %}
+              </div>
+              <div class="ledger-row__aside">{{ pmeta.category }}</div>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Builder-First Proof: Selected Production Builds (Top 3) -->
+<section class="section" aria-labelledby="selected-work-heading">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <div class="eyebrow">Hands-On AI &amp; Open-Source Engineering</div>
+        <h2 id="selected-work-heading">Selected systems &amp; upstream open source</h2>
+      </div>
+      <a class="section-header__link" href="/projects/">Hugging Face peft PR, 12+ systems &amp; 76+ repos →</a>
+    </div>
+
+    {% assign home_projects = site.data.projects | where: "home_featured", true %}
+    <div class="project-grid project-grid--3col">
+      {% for proj in home_projects %}
+      <article class="project-dossier">
+        <div>
+          <div class="project-dossier__meta">
+            <span>{{ proj.category }}</span>
+            <span>{{ proj.year }}</span>
+          </div>
+          <h3 class="project-dossier__title">
+            {% if proj.post_url %}
+              <a href="{{ proj.post_url }}">{{ proj.short_title | default: proj.title }}</a>
+            {% elsif proj.live_url %}
+              <a href="{{ proj.live_url }}" target="_blank" rel="noopener">{{ proj.short_title | default: proj.title }}</a>
+            {% else %}
+              <a href="{{ proj.repo_url }}" target="_blank" rel="noopener">{{ proj.short_title | default: proj.title }}</a>
+            {% endif %}
+          </h3>
+          <p class="project-dossier__summary">{{ proj.home_summary | default: proj.summary }}</p>
+        </div>
+        <div class="dossier-links">
+          {% if proj.post_url %}<a href="{{ proj.post_url }}">Deep Dive →</a>{% endif %}
+          {% if proj.repo_url %}<a href="{{ proj.repo_url }}" target="_blank" rel="noopener">{{ proj.repo_label | default: "GitHub ↗" }}</a>{% endif %}
+          {% if proj.secondary_repo_url %}<a href="{{ proj.secondary_repo_url }}" target="_blank" rel="noopener">{{ proj.secondary_repo_label | default: "PR ↗" }}</a>{% endif %}
+          {% if proj.video_url %}<a href="{{ proj.video_url }}" target="_blank" rel="noopener">▶ Watch Film</a>{% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 6. 5.0★ Social Proof -->
+<section class="section section--subtle" aria-labelledby="testimonials-heading">
   <div class="container">
     <div class="section-header">
       <div>
@@ -469,6 +432,43 @@ last_modified_at: 2026-12-25
     </div>
 
     {% include testimonials-grid.html key="home" columns=3 show_badges=false %}
+  </div>
+</section>
+
+<!-- 7. High-Intent Collaboration Pathways + Streamlined Lead Capture -->
+<section class="section section--no-border" id="collaborate" aria-labelledby="pillars-heading">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <div class="eyebrow">Selective Collaborations</div>
+        <h2 id="pillars-heading">How we can work together</h2>
+      </div>
+      <a class="section-header__link" href="/work-with-me/">All scopes, press &amp; instant booking →</a>
+    </div>
+
+    {% assign core_pillars = site.data.pillars | where: "home_featured", true %}
+    <div class="pillar-matrix">
+      {% for p in core_pillars %}
+      <article class="pillar-cell">
+        <div>
+          <div class="pillar-cell__top">
+            <span class="pillar-cell__num">{{ p.number }}</span>
+            <span class="pillar-cell__audience">{{ p.audience }}</span>
+          </div>
+          <h3 class="pillar-cell__title"><a href="{{ p.cta_url }}">{{ p.title }}</a></h3>
+          <p class="pillar-cell__summary">{{ p.home_hook | default: p.summary }}</p>
+        </div>
+        <div class="pillar-cell__actions">
+          <a class="pillar-cell__cta" href="{{ p.cta_url }}">{{ p.cta_label }} <span aria-hidden="true">→</span></a>
+          {% if p.fast_cta_url %}
+            <a class="pillar-cell__fast-cta" href="{{ p.fast_cta_url }}" {% if p.fast_cta_url contains "http" %}target="_blank" rel="noopener"{% endif %}>
+              {{ p.fast_cta_label }} {% if p.fast_cta_url contains "http" %}↗{% else %}→{% endif %}
+            </a>
+          {% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
 
     <div class="lead-panel" aria-labelledby="cta-banner-heading">
       <div>
