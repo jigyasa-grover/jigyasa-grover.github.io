@@ -183,20 +183,20 @@ That whole cycle ran on Linus Torvalds' August 25, 2000 Linux kernel mailing-lis
 
 Now code is cheap. Throughput asymmetry is the structural mismatch created when generating a plausible 300-line pull request takes twenty seconds while human review, invariant checking, and five-year maintenance bandwidth remain fixed. It flips open source's oldest rule on its head: **code is cheap; show me the proof**.
 
-2026 telemetry shows how sharply that split plays out between internal teams and public maintainers. [GitHub Octoverse 2026](https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/) logged 34.3 billion commits and 1.3 billion merged PRs across public and private repositories in the 12 months ending September 2026, with over 40% of pull requests starting as an agent draft (up from 17% in March) and 90% of agent-assisted PRs merging within two weeks versus ~86% for non-agent PRs. Inside private team repositories where engineers share codebase context and scope tickets tightly, agents genuinely speed delivery. Public open-source queues absorb the context-free side of that curve: [Linux Foundation Research (October 2026)](https://www.linuxfoundation.org/research/oss-development-gen-ai-era-2026) found 19% to 52% authoring time savings colliding with slower public reviews and sparse governance, as only 45% of surveyed projects had a formal AI policy (35% permitting AI under rules, 10% banning it) while 32% had neither a policy nor plans to write one.
+2026 telemetry shows how differently coding agents land across workflows. [GitHub Octoverse 2026](https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/) logged 34.3 billion commits and 1.3 billion merged PRs across public and private repositories in the 12 months ending September 2026, with over 40% of pull requests starting as an agent draft (up from 17% in March) and 90% of agent-assisted PRs merging within two weeks versus ~86% for PRs without detected agent involvement. My reading of why overall merge rates look healthy while public maintainers feel swamped comes down to repository context: most GitHub PR volume lives inside team repositories where engineers share codebase context and scope tickets tightly, whereas public open-source queues absorb unsolicited diffs from strangers. On that public side, [Linux Foundation Research (October 2026)](https://www.linuxfoundation.org/research/oss-development-gen-ai-era-2026) found 19% to 52% authoring time savings colliding with slower reviews and sparse governance, as only 45% of surveyed projects had a formal AI policy (35% permitting AI under rules, 10% banning it) while 32% had neither a policy nor plans to write one.
 
 <figure class="ed-figure">
   <div class="ed-card">
     <div class="ed-header">
       <div class="ed-eyebrow">Verified 2026 Telemetry</div>
       <div class="ed-title">Open Source Under Throughput Asymmetry</div>
-      <p class="ed-sub">Fast merges inside high-context teams colliding with review bottlenecks across public repositories and security trackers.</p>
+      <p class="ed-sub">Platform-wide agent velocity colliding with review bottlenecks across public repositories and security trackers.</p>
     </div>
     <ul class="ed-kpi-grid">
       <li class="ed-kpi-cell">
         <div class="ed-kpi-val">&gt;40%</div>
         <div class="ed-kpi-label">GitHub PRs started with an agent</div>
-        <div class="ed-kpi-scope">Sept 2026 across public + private repos (up from 17% in Mar; 90% merge in 2 wks).</div>
+        <div class="ed-kpi-scope">Sept 2026 across public + private repos (up from 17% in Mar; 90% vs. ~86% 2-wk merge rate).</div>
       </li>
       <li class="ed-kpi-cell">
         <div class="ed-kpi-val">25–31%</div>
@@ -211,11 +211,11 @@ Now code is cheap. Throughput asymmetry is the structural mismatch created when 
       <li class="ed-kpi-cell">
         <div class="ed-kpi-val">&lt;5% → 16%</div>
         <div class="ed-kpi-label">curl valid bug rate after dropping cash bounties</div>
-        <div class="ed-kpi-scope">Fell &lt;5% under paid HackerOne spam; hit 15–16% by Apr 2026 sans cash, before volume forced a July pause.</div>
+        <div class="ed-kpi-scope">Fell &lt;5% under paid HackerOne spam; returned to 15–16% by Apr 2026 sans cash, before curl paused intake for July rest.</div>
       </li>
     </ul>
   </div>
-  <figcaption class="ed-caption">Sources: <a href="https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/">GitHub Octoverse 2026</a>, <a href="https://www.linuxfoundation.org/research/oss-development-gen-ai-era-2026">Linux Foundation Research</a> (Oct 2026), <a href="https://daniel.haxx.se/blog/2026/01/26/the-end-of-the-curl-bug-bounty/">Daniel Stenberg on curl</a> (Jan 2026), and April–July 2026 post-bounty follow-ups (<a href="https://www.cloudspress.com/curl-ended-its-hackerone-bug-bounty-over-ai-generated-reports-but-kept-security-reporting/">Cloudspress</a>, <a href="https://www.heise.de/en/news/Due-to-AI-Bug-bounty-programs-without-rewards-now-also-at-Nextcloud-11271443.html">Heise</a>).</figcaption>
+  <figcaption class="ed-caption">Sources: <a href="https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/">GitHub Octoverse 2026</a>, <a href="https://www.linuxfoundation.org/research/oss-development-gen-ai-era-2026">Linux Foundation Research</a> (Oct 2026), and Daniel Stenberg on curl (<a href="https://daniel.haxx.se/blog/2026/01/26/the-end-of-the-curl-bug-bounty/">Jan 2026</a>, <a href="https://daniel.haxx.se/blog/2026/04/22/high-quality-chaos/">Apr 2026</a>, <a href="https://daniel.haxx.se/blog/2026/06/15/curl-summer-of-bliss/">Jun 2026</a>).</figcaption>
 </figure>
 
 If this wave of low-context pull requests feels familiar, we survived a smaller dress rehearsal during **Hacktoberfest 2020**, when free t-shirt incentives triggered a global flood of trivial README PRs until DigitalOcean switched from default opt-out to opt-in (`hacktoberfest` topic or `hacktoberfest-accepted` label). Coding agents industrialized that misaligned dynamic 100× year-round, powered by a mix of autonomous bounty hunters, resume-driven PR farming, and well-meaning juniors misled by confident agent output.
@@ -249,10 +249,6 @@ Across 2026, prominent projects across every layer of the stack retreated from d
     </div>
     <ul class="ed-resp-grid">
       <li class="ed-resp-card">
-        <div class="ed-resp-head"><strong><a href="https://daniel.haxx.se/blog/2026/01/26/the-end-of-the-curl-bug-bounty/">curl</a></strong><span class="ed-resp-date">Jan–Jul 2026</span></div>
-        <div>Ended paid HackerOne bounties in Jan (&lt;5% valid); dropping cash restored a 15–16% confirmation rate by Apr, though doubled report volume still forced a July intake pause.</div>
-      </li>
-      <li class="ed-resp-card">
         <div class="ed-resp-head"><strong><a href="https://tldraw.dev/blog/stay-away-from-my-trash">tldraw</a></strong><span class="ed-resp-date">Q1 · Jan 2026</span></div>
         <div>Auto-closed external pull requests to halt low-context agent loops from draining reviewer focus.</div>
       </li>
@@ -272,13 +268,17 @@ Across 2026, prominent projects across every layer of the stack retreated from d
         <div class="ed-resp-head"><strong><a href="https://github.com/honojs/hono">Hono</a></strong><span class="ed-resp-date">Q4 · Oct 2026</span></div>
         <div>Restricted PR creation to project collaborators after exploding PR volume swamped maintainer triage.</div>
       </li>
+      <li class="ed-resp-card">
+        <div class="ed-resp-head"><strong><a href="https://github.com/huggingface/transformers/pull/50267">Transformers</a></strong><span class="ed-resp-date">Q4 · Nov 2026</span></div>
+        <div>Barred first-time contributors from submitting code-agent PRs and asked autonomous agents not to open PRs or issues.</div>
+      </li>
     </ul>
     <div class="ed-resp-banner">
       <blockquote>“This is not an anti-AI stance. This is an anti-idiot stance.”</blockquote>
       <div class="ed-resp-cite"><strong>Mitchell Hashimoto</strong>, creator of Ghostty and <a href="https://github.com/mitchellh/vouch"><code>mitchellh/vouch</code></a>. Ghostty's maintainers use AI daily; what broke was drive-by diffs shipped with zero human accountability.</div>
     </div>
   </div>
-  <figcaption class="ed-caption">From curl and tldraw in Q1 through Ghostty's shift from prose policy to Vouch code, maintainers converged on explicit trust gates.</figcaption>
+  <figcaption class="ed-caption">From tldraw and Ghostty in Q1 through Hono and Hugging Face Transformers in Q4, maintainers converged on explicit pull-request gates.</figcaption>
 </figure>
 
 Maintainers reached for blunt language out of exhaustion after thousands of unvetted submissions. Seasoned technical leads know well-steered AI code already matches human quality, yet broader community sentiment is hardening into reflexive anti-AI bans. At the October 2026 Linux Kernel Maintainers Summit in Prague, kernel leadership [moved to drop mandatory `Assisted-by:` AI disclosure tags](https://lwn.net/Articles/1099594/) after tracking showed roughly 10% of non-merge changesets carried the tag while unlabelled LLM code kept arriving anyway. Linus Torvalds compared coding assistants to compilers: policing the tool misses the point when only a human can certify [`Signed-off-by:` under the Developer Certificate of Origin](https://docs.kernel.org/process/submitting-patches.html) and answer for every regression.
@@ -307,7 +307,7 @@ Comparing only 2015 to 2026 leaves an obvious question: in 2022, Google expanded
 
 Twelve consecutive years of [Google Open Source Blog](https://opensource.googleblog.com/) statistics show why eligibility expansion alone does not explain the jump. Proposals dipped to 5,155 in 2022 right after eligibility widened, stayed near their 2020 remote-work peak (8,902) through 2024 (9,107), and then surged 2.59× in a single year to 23,559 in 2025 as agentic drafting went mainstream, pushing competition from 7.5 to 20.5 proposals per accepted slot by 2026 while published mentor lower bounds shifted from 2,800+ to 2,000+:
 
-{% include figure-svg.html file="oss-gsoc-cliff-2015-2026.svg" title="GSoC proposals jumped 2.59× in 2025–2026 to 20.5 proposals per accepted slot" sub="Across all twelve seasons from 2015 to 2026, proposals stayed between 5,155 and 9,107 through the 2020 remote peak and 2022 18+ expansion before tripling competition in 2025–2026." alt="Two-panel 12-year B1 chart of official Google Summer of Code statistics from 2015 through 2026 with zero omitted years. Left panel plots proposals submitted every season: 6,409 (2015), 7,543 (2016), 7,089 (2017), 7,209 (2018), 7,555 (2019), 8,902 (2020), 6,991 (2021), 5,155 (2022), 7,723 (2023), 9,107 (2024), jumping 2.59x to 23,559 (2025) and 23,371 (2026). Right panel plots exact proposals per accepted contributor slot, holding between 4.3 and 8.0 from 2015 to 2024 before surging to 18.4 in 2025 and 20.5 in 2026 while published mentor lower bounds shifted from 2,800+ in 2024 to 2,000+ in 2026." caption="Source: <a href='https://opensource.googleblog.com/'>Google Open Source Blog</a> annual GSoC statistics across all twelve seasons (2015–2026). Ratios in the right panel divide exact submitted proposals by exact accepted projects; published mentor counts are rounded lower bounds (2,800+ in 2024 vs. 2,000+ in 2026, or &gt;11 proposals per mentor)." %}
+{% include figure-svg.html file="oss-gsoc-cliff-2015-2026.svg" title="GSoC proposals jumped 2.59× in 2025–2026 to 20.5 proposals per accepted slot" sub="Across all twelve seasons from 2015 to 2026, proposals stayed between 5,155 and 9,107 through the 2020 remote peak and 2022 18+ expansion before tripling competition in 2025–2026." alt="Two-panel 12-year chart of official Google Summer of Code statistics from 2015 through 2026 with zero omitted years. Left panel plots proposals submitted every season: 6,409 (2015), 7,543 (2016), 7,089 (2017), 7,209 (2018), 7,555 (2019), 8,902 (2020), 6,991 (2021), 5,155 (2022), 7,723 (2023), 9,107 (2024), jumping 2.59x to 23,559 (2025) and 23,371 (2026). Right panel plots exact proposals per accepted contributor slot, holding between 4.3 and 8.0 from 2015 to 2024 before surging to 18.4 in 2025 and 20.5 in 2026 while published mentor lower bounds shifted from 2,800+ in 2024 to 2,000+ in 2026." caption="Source: <a href='https://opensource.googleblog.com/'>Google Open Source Blog</a> annual GSoC statistics across all twelve seasons (2015–2026). Ratios in the right panel divide exact submitted proposals by exact accepted projects; published mentor counts are rounded lower bounds (2,800+ in 2024 vs. 2,000+ in 2026, implying up to ~11.7 proposals per mentor on average in 2026 versus at most ~3.3 in 2024)." %}
 
 In October 2026, researchers from Oregon State University, VCU, and Google published [*"Mentorship, Interrupted"*](https://arxiv.org/abs/2610.38167) (arXiv:2610.38167), analyzing every GSoC mentor mailing-list thread from November 2022 through March 2026 alongside 15 mentor interviews. Glossy proposals stopped proving readiness, and even disclosed GenAI patches triggered extra verification (one interviewed mentor estimated **20% to 30% extra review time**).
 
@@ -492,7 +492,7 @@ If default-open queues are gone and mechanical friction no longer filters intent
 
 Once an agent can synthesize a tailored 200-line helper inside your repository in thirty seconds, software dependencies split into a bimodal barbell: bespoke repo-local helpers surge on the left (cutting transitive `pip`/`npm` and slopsquatting exposure), mid-tier convenience packages and thin SDK wrappers hollow out in the center, and invariant-heavy systems infrastructure (`LLVM`, `XLA`, `torch_tpu`, `SQLite`, `BoringSSL`, `OSS-Fuzz`) compounds in importance on the right.
 
-{% include figure-svg.html file="oss-value-barbell-2026.svg" title="The Open-Source Value Barbell: Inline Synthesis vs. Invariant-Heavy Core" sub="Agents absorb 20–200 line helpers in-repo and hollow out mid-tier wrappers, while compounding reliance on compilers, kernels, crypto, and silicon runtimes." alt="Bimodal B1 diagram and three-column technical ledger of the Open-Source Value Barbell. Comparing the 2015-2023 convenience-package bell curve against the 2026+ AI barbell shows value surging at two extremes: bespoke inline repo synthesis on the left (under 30 seconds, zero external pip/npm or slopsquatting surface) and invariant-heavy core open source on the right (LLVM, XLA, torch_tpu, SQLite, BoringSSL, OSS-Fuzz, and Lean), while mid-tier wrappers and docs-funded packages hollow out in the center." caption="Open source's value barbell: inline agent synthesis eliminates micro-dependency risk on the left and squeezes mid-tier glue in the center, while concentrating ecosystem leverage in hard-to-verify systems infrastructure on the right." %}
+{% include figure-svg.html file="oss-value-barbell-2026.svg" title="The Open-Source Value Barbell: Inline Synthesis vs. Invariant-Heavy Core" sub="Agents absorb 20–200 line helpers in-repo and hollow out mid-tier wrappers, while compounding reliance on compilers, kernels, crypto, and silicon runtimes." alt="Bimodal diagram and three-column technical ledger of the Open-Source Value Barbell. Comparing the 2015-2023 convenience-package bell curve against the 2026+ AI barbell shows value surging at two extremes: bespoke inline repo synthesis on the left (under 30 seconds, zero external pip/npm or slopsquatting surface) and invariant-heavy core open source on the right (LLVM, XLA, torch_tpu, SQLite, BoringSSL, OSS-Fuzz, and Lean), while mid-tier wrappers and docs-funded packages hollow out in the center." caption="Open source's value barbell: inline agent synthesis eliminates micro-dependency risk on the left and squeezes mid-tier glue in the center, while concentrating ecosystem leverage in hard-to-verify systems infrastructure on the right." %}
 
 There is a quieter threat hiding inside Steve Ruiz's question (*"If writing code is easy, why take outside PRs?"*). Coding agents also make it cheap for enterprises to maintain private AI-rebased forks instead of waiting weeks for upstream review, eroding the *incentive to upstream fixes at all*. Unless upstream verification stays fast and predictable, shared infrastructure fractures into silent private copies.
 
@@ -594,18 +594,18 @@ To address all three without burning out maintainers, projects can run a three-t
   <figcaption class="ed-caption">Keep the entry ramp wide open on verification while protecting core architectural review time.</figcaption>
 </figure>
 
-**Hardening the Tier 0 workflow:** Never execute untrusted fork code under `pull_request_target` (which exposes repository secrets and write tokens to *"pwn requests"*), and never burn paid GPU/TPU runners before triage. Enforce `repro-contract` via a base-branch **GitHub Repository Ruleset** (so a fork PR cannot bypass the check by editing or deleting `.github/workflows/`), keep `GITHUB_TOKEN` strictly read-only, and verify that any repro test under `tests/repro/` passes on `HEAD` while failing against the unpatched base branch:
+**Hardening the Tier 0 workflow:** Never execute untrusted fork code under `pull_request_target` (which exposes repository secrets and write tokens to *"pwn requests"*), and never burn paid GPU/TPU runners before triage. On any public repository (including **GitHub Free**), mark `repro-contract` as a **Required Status Check** in Branch Protection or a Repository Ruleset and protect `.github/` via `CODEOWNERS` so a fork PR cannot bypass the check by editing or deleting the workflow. Skip docs-only and non-bug PRs cleanly with `exit 0` (so the required check never hangs in `"Pending"`), install each revision's own dependencies in isolated virtualenvs, and require `pytest` exit code `1` (an actual test failure, not a collection error) against the unpatched base branch:
 
 <figure class="ed-figure">
   <div class="ed-code-card">
     <div class="ed-code-card__bar">
       <span>.github/workflows/tier0-repro-gate.yml</span>
-      <span>Block-Style YAML · Verified Repro Gate</span>
+      <span>Block-Style YAML · Verified Bug-Repro Gate</span>
     </div>
     <pre><code class="language-yaml">{% raw %}name: tier0-repro-gate
 on:
   pull_request:
-    types: [opened, synchronize, reopened, edited] # Never pull_request_target
+    types: [opened, synchronize, reopened, edited, labeled, unlabeled] # Never pull_request_target
 permissions:
   contents: read # Zero write scopes; fork PRs receive no secrets
 jobs:
@@ -614,23 +614,60 @@ jobs:
     timeout-minutes: 10
     env:
       PR_BODY: ${{ github.event.pull_request.body }}
+      PR_LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Verify linked issue, untouched workflows, and failing-on-base repro
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Enforce untouched workflows and failing-on-base bug repro
         run: |
           BASE="origin/${GITHUB_BASE_REF}"
-          printf '%s\n' "$PR_BODY" | grep -Eiq '(fix|clos|resolv|ref)[a-z]*\s+(#[0-9]+|https://github\.com/.*/issues/[0-9]+)'
-          ! git diff --name-only "$BASE...HEAD" | grep -Eq '^\.github/(workflows|actions)/'
-          mapfile -t TESTS < <(git diff --name-only --diff-filter=AMR "$BASE...HEAD" -- 'tests/repro/test_*.py')
-          [ "${#TESTS[@]}" -gt 0 ]
-          PYTHONPATH=. pytest -- "${TESTS[@]}"
+          if git diff --name-only "$BASE...HEAD" | grep -Eq '^\.github/(workflows|actions)/|^\.github/CODEOWNERS$'; then
+            echo "Workflow or CODEOWNERS changes require a separate maintainer PR." >&2
+            exit 1
+          fi
+          if ! git diff --name-only "$BASE...HEAD" | grep -Evq '^(docs/|.*\.md$)'; then
+            echo "Docs-only diff; skipping bug-repro check."
+            exit 0
+          fi
+          if [[ ",${PR_LABELS}," != *",bug,"* ]] && ! printf '%s\n' "$PR_BODY" | grep -Eiq '(fix|bug|repro)'; then
+            echo "Non-bug PR; skipping bug-repro check."
+            exit 0
+          fi
+          if ! printf '%s\n' "$PR_BODY" | grep -Eiq '(fix|clos|resolv|ref)[a-z]*[[:space:]]+(#[0-9]+|https://github\.com/.*/issues/[0-9]+)'; then
+            echo "Bug-fix PRs must reference an open issue." >&2
+            exit 1
+          fi
+          TESTS=()
+          while IFS= read -r f; do
+            [ -n "$f" ] && TESTS+=("$f")
+          done < <(git diff --name-only --diff-filter=AMR "$BASE...HEAD" -- 'tests/repro/test_*.py')
+          if [ "${#TESTS[@]}" -eq 0 ]; then
+            echo "Bug-fix PRs must add or update tests/repro/test_*.py." >&2
+            exit 1
+          fi
+          python -m venv /tmp/head-venv
+          /tmp/head-venv/bin/pip install -q -e ".[test]"
+          /tmp/head-venv/bin/pytest -q -- "${TESTS[@]}"
           git worktree add --detach /tmp/base-tree "$BASE"
           tar -cf - "${TESTS[@]}" | tar -xf - -C /tmp/base-tree
-          (cd /tmp/base-tree && ! PYTHONPATH=. pytest -- "${TESTS[@]}"){% endraw %}</code></pre>
+          python -m venv /tmp/base-venv
+          /tmp/base-venv/bin/pip install -q -e "/tmp/base-tree[test]"
+          (
+            cd /tmp/base-tree
+            /tmp/base-venv/bin/pytest --collect-only -q -- "${TESTS[@]}"
+            rc=0
+            /tmp/base-venv/bin/pytest -q -- "${TESTS[@]}" || rc=$?
+            if [ "$rc" -ne 1 ]; then
+              echo "Expected pytest test failure (exit 1) on base; got exit $rc." >&2
+              exit 1
+            fi
+          ){% endraw %}</code></pre>
   </div>
-  <figcaption class="ed-caption">Tier 0 pre-gate: valid block-style YAML, read-only permissions, workflow-tamper guard (pair with a base-branch Repository Ruleset), and a detached worktree check proving the repro test fails before the fix. Note that <code>pull_request</code> still runs fork tests on ephemeral hosted runners (gated by manual approval for first-time contributors).</figcaption>
+  <figcaption class="ed-caption">Tier 0 bug-repro gate tested under <code>bash -eo pipefail</code>: explicit <code>if ... exit 1</code> workflow-tamper guard (pair with a GitHub Free Required Status Check on <code>repro-contract</code>), docs/feature early exit, per-tree editable installs preserving base fixtures, and <code>--collect-only</code> plus strict <code>pytest</code> exit code <code>1</code> on base. Write repro tests against existing public entrypoints (a lazy import of a brand-new symbol inside a test body would also exit <code>1</code>), and note that <code>pull_request</code> still runs fork tests on ephemeral hosted runners (gated by manual approval for first-time contributors).</figcaption>
 </figure>
 
 ### `AGENTS.md` Is `robots.txt`, Not a Firewall

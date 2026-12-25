@@ -931,7 +931,7 @@ def gfm_to_gutenberg(
     blocks.append(wp_separator())
     blocks.append(
         wp_paragraph(
-            f'<em>Read the canonical edition (with interactive B1 diagrams, FAQs, and clean Markdown copy) at '
+            f'<em>Read the canonical edition (with interactive diagrams, FAQs, and clean Markdown copy) at '
             f'<a href="{canonical_url}">jigyasa-grover.github.io/{slug}/</a>, or explore all technical essays at '
             f'<a href="{SITE_URL}/blog/">jigyasa-grover.github.io/blog/</a>.</em>',
             font_size="small",
