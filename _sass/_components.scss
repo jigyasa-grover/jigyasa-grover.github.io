@@ -76,11 +76,11 @@
 
 // Flagship Homepage Hero (Compact Swiss-Grid C4 Above-the-Fold)
 .hero {
-  padding: 1.45rem 0 1.4rem;
+  padding: 2rem 0;
   border-bottom: 1px solid var(--rule-light);
 
   @include mobile {
-    padding: 1.75rem 0 1.65rem;
+    padding: 1.75rem 0;
   }
 }
 
@@ -4114,22 +4114,38 @@
 // Categorized High-Signal Ecosystem Tiers & Streamlined Booking Hierarchy
 // ============================================================================
 .section--ecosystem-fold {
-  padding: 1.05rem 0 1.2rem;
+  padding: 2rem 0;
+
+  .eyebrow {
+    margin-bottom: 0.75rem;
+  }
 
   .brand-showcase__footer {
-    margin-top: 0.6rem;
+    margin-top: 0.75rem;
   }
 }
 
-.section--speaking-fold {
-  padding-top: 2.25rem;
+.section--home {
+  padding: 3rem 0;
+
+  @include mobile {
+    padding: 2.5rem 0;
+  }
+
+  .section-header {
+    margin-bottom: 2rem;
+
+    @include tablet {
+      margin-bottom: 1.5rem;
+    }
+  }
 }
 
 .ecosystem-tiers {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.95rem;
-  margin-top: 0.55rem;
+  margin-top: 0;
 
   @include tablet {
     grid-template-columns: minmax(0, 1fr);

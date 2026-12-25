@@ -248,12 +248,13 @@ html:not([data-theme="dark"]) .icon-sun {
 }
 
 .eyebrow {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 0.55rem;
   font-family: var(--font-mono);
   font-size: 0.74rem;
   font-weight: 500;
+  line-height: 1.25;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--accent);
