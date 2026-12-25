@@ -74,8 +74,8 @@
   tags: ["DevTools GTM", "Technical Advisory Board", "Developer Marketing", "Responsible AI", "AI Startups"]
   featured: true
   home_spotlight: true
-  seo_title: "Technical Advisory Boards as a GTM Channel for DevTools & AI"
-  summary: "How AI and DevTools startups run Builder TABs vs. Buyer CABs as a GTM channel: pre-GA SDK triage, Pass^k evals, FAST equity (0.25%–0.50%), FTC & PIIA rules."
+  seo_title: "DevTools & AI GTM Advisory Boards: FAST Equity, Cost & Playbook"
+  summary: "DevTools & AI GTM advisory playbook: Builder TAB vs. Buyer CAB rubric, FAST equity (0.25%–0.50%), sprint costs ($3K–$20K), Pass^k evals, FTC & PIIA rules."
   md_url: "/TechnicalAdvisoryBoardsDevToolsGTM/index.md"
   entities:
     - name: "Technical Advisory Board"
@@ -123,10 +123,10 @@
   tags: ["TorchTPU", "PyTorch", "Cloud TPU", "Agent Skills"]
   featured: true
   home_spotlight: true
-  seo_title: "TorchTPU (torch_tpu) Profiler: 2,537× Cloud TPU v6e Speedup"
+  seo_title: "TorchTPU (torch_tpu) Profiler & GitHub CLI: Fix TPU v6e Stalls"
   og_image: "/assets/images/opt/torchtpu-doctor-cover.jpg"
   og_image_alt: "TorchTPU Doctor — 7-rule AST linter and Cloud TPU v6e PyTorch profiler by Jigyasa Grover"
-  summary: "Open-source torch_tpu profiler on GitHub: use TorchDispatchMode & AST linting to fix Cloud TPU v6e-1 host syncs & XLA recompiles for a 2,537× LoRA speedup."
+  summary: "Free GitHub CLI & 7-rule AST linter for torch_tpu: use TorchDispatchMode & 128-tile bucketing to fix Cloud TPU v6e host syncs & XLA stalls (47.3 s to 18.6 ms)."
   repo_url: "https://github.com/jigyasa-grover/TorchTPU-Doctor"
   live_url: "https://colab.research.google.com/github/jigyasa-grover/TorchTPU-Doctor/blob/main/notebooks/torchtpu_doctor_demo.ipynb"
   skill_url: "https://raw.githubusercontent.com/jigyasa-grover/TorchTPU-Doctor/main/.agents/skills/torchtpu-doctor/SKILL.md"
