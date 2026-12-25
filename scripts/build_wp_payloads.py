@@ -296,7 +296,13 @@ def wp_image(url: str, alt: str, caption_html: str = "", href: str = "") -> str:
     if href:
         h = html.escape(href, quote=True)
         img_tag = f'<a href="{h}">{img_tag}</a>'
-    cap = f'<figcaption class="wp-element-caption">{caption_html}</figcaption>' if caption_html else ""
+    cap = ""
+    if caption_html:
+        c = caption_html.strip()
+        # Italicize captions so Baskerville visually distinguishes them from upright body prose
+        if not (c.startswith("<em>") and c.endswith("</em>")):
+            c = f"<em>{c}</em>"
+        cap = f'<figcaption class="wp-element-caption">{c}</figcaption>'
     return (
         '<!-- wp:image {"sizeSlug":"large"} -->\n'
         f'<figure class="wp-block-image size-large">{img_tag}{cap}</figure>\n'
@@ -510,10 +516,11 @@ def gfm_to_gutenberg(md: str, slug: str, has_deck: bool = False) -> str:
                 cols = 2
                 gallery_items = [(u, a, "", h) for (u, a, _, h, _) in run]
                 blocks.append(wp_gallery(gallery_items, columns=cols))
-                blocks.append(wp_spacer(18))
+                blocks.append(wp_spacer(22))
             else:
                 for (u, a, c, h, _) in run:
                     blocks.append(wp_image(u, a, c, h))
+                    blocks.append(wp_spacer(22))
             continue
 
         # GFM Table
@@ -528,6 +535,7 @@ def gfm_to_gutenberg(md: str, slug: str, has_deck: bool = False) -> str:
                 rows.append(row_cells[: len(hdr)])
                 i += 1
             blocks.append(wp_table(hdr, rows))
+            blocks.append(wp_spacer(22))
             continue
 
         # Blockquote
