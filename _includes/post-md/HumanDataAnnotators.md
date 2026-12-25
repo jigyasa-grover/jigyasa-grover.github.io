@@ -45,7 +45,9 @@ Before scaling any annotation queue (whether for classical classification or LLM
 4. **Compensate Fairly and Measure Calibration, Not Raw Speed:** Fair wages, reasonable throughput targets, and paid calibration sessions directly reduce rater turnover and lift downstream model accuracy.
 5. **Pair Human Audits With Automated Noise Detection:** After collection, run out-of-fold confident-learning checks (such as [Cleanlab label-issue detection](https://jigyasa-grover.github.io/DataCleaning-Cleanlab/)) to catch systematic mislabeling across large splits before retraining.
 
-*(Originally shared in my [August 2022 X thread on human data annotators ↗](https://x.com/jigyasa_grover/status/1554709163111919616).)*
+> Just read this article - it talks about the life of human (esp women) data annotators in rural parts of India 🤓
+
+Oblivious to the global impact of their work, they are doing a fab job curating quality training data for ML models! [#DataForML](https://twitter.com/hashtag/DataForML?src=hash&ref_src=twsrc%5Etfw) [#HumansOfAI](https://twitter.com/hashtag/HumansOfAI?src=hash&ref_src=twsrc%5Etfw)[https://t.co/LDbQRjh6ow](https://t.co/LDbQRjh6ow)— Jigyasa Grover ✨ (@jigyasa_grover) [August 3, 2022](https://twitter.com/jigyasa_grover/status/1554709163111919616?ref_src=twsrc%5Etfw)
 
 ---
 

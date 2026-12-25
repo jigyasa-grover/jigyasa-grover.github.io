@@ -93,7 +93,7 @@ Do not treat `find_label_issues` as an automatic `df.drop()` button. Three opera
 - **Relabel Validation Sets Separately From Training Sets:** Fixing training noise helps convergence; fixing test-set noise changes your evaluation yardstick. Version both splits independently so historical metrics stay comparable.
 - **Trace Root Causes Back to Upstream Producers:** If 40% of flagged errors share one ingestion source, vendor batch, or annotation rubric clause, fix the upstream guideline instead of repeatedly cleaning downstream exports.
 
-*(Originally shared in my [August 2022 X thread on benchmark label errors ↗](https://x.com/jigyasa_grover/status/1555587915492708352) following Snorkel AI's Data-Centric AI conference.)*
+> Did you know that the ML benchmark datasets we heavily rely on like MNIST, ImageNet, CIFAR, etc., can have thousands of errors in their labels? 😱 Check out [https://t.co/Ok0aa7JZWX](https://t.co/Ok0aa7JZWX) for a few examples.[https://t.co/KvOlEtbnGk](https://t.co/KvOlEtbnGk)— Jigyasa Grover ✨ (@jigyasa_grover) [August 5, 2022](https://twitter.com/jigyasa_grover/status/1555587915492708352?ref_src=twsrc%5Etfw)
 
 ---
 

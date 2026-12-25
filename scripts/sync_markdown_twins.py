@@ -754,6 +754,12 @@ def _aside_revisit_to_quote(match: re.Match[str]) -> str:
 def convert_post_body(raw_body: str) -> str:
     body = _replace_figure_svg_includes(raw_body.strip(), sync_files=True)
     body_stripped = re.sub(r"<figure\b[^>]*>.*?</figure>", "", body, flags=re.S | re.I)
+    body_stripped = re.sub(
+        r'<blockquote\b[^>]*class="[^"]*twitter-tweet[^"]*"[^>]*>.*?</blockquote>(?:\s*<script\b[^>]*platform\.twitter\.com/widgets\.js[^>]*></script>)?',
+        "",
+        body_stripped,
+        flags=re.S | re.I,
+    )
     body_stripped = _replace_media_splits(body_stripped)
     html_block_count = len(re.findall(r"<(?:p|h[1-6]|div|figure|table|ul|ol|blockquote)\b", body, re.I))
     is_markdown_authored = bool(re.search(r"^##\s+", body_stripped, re.M)) and not bool(
@@ -764,6 +770,12 @@ def convert_post_body(raw_body: str) -> str:
         clean = re.sub(r"<!--.*?-->", "", body, flags=re.S)
         clean = _replace_media_splits(clean)
         clean = re.sub(r"<figure\b[^>]*>.*?</figure>", _convert_html_fragment_to_gfm, clean, flags=re.S | re.I)
+        clean = re.sub(
+            r'<blockquote\b[^>]*class="[^"]*twitter-tweet[^"]*"[^>]*>.*?</blockquote>(?:\s*<script\b[^>]*platform\.twitter\.com/widgets\.js[^>]*></script>)?',
+            _convert_html_fragment_to_gfm,
+            clean,
+            flags=re.S | re.I,
+        )
         clean = re.sub(r'<aside\b[^>]*class="[^"]*ed-revisit[^"]*"[^>]*>(.*?)</aside>', _aside_revisit_to_quote, clean, flags=re.S | re.I)
         clean = re.sub(r'<pre\b[^>]*class="[^"]*wp-block-preformatted[^"]*"[^>]*>(.*?)</pre>', _preformatted_to_quote, clean, flags=re.S | re.I)
         clean = re.sub(r"\{:[^}\n]+\}", "", clean)
