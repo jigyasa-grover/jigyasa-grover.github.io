@@ -35,7 +35,6 @@ ED_HTML_PLATES: list[tuple[str, str, str]] = [
     ("oss-ed-archives-2016-2019", "ed-contact-stack", "Six archival frames from 2016 to 2019 across New Delhi, LinuxCon Toronto with Linus Torvalds, IRD Paris, Red Hat Summit Boston, Google Mentor Summit, and PyCon US Cleveland"),
     ("oss-ed-telemetry-kpi", "ed-kpi-grid", "Verified 2026 telemetry KPIs under Throughput Asymmetry across GitHub PRs, slop share, review delays, and formal AI policies"),
     ("oss-ed-policy-shifts-2026", "ed-resp-grid", "Six open-source projects shifting from default-open queues to explicit trust gates in 2026 alongside curl maintainer Daniel Stenberg's quote"),
-    ("oss-ed-gsoc-cliff-2015-2026", "ed-gsoc-grid", "Google Summer of Code 2015 to 2026 bar chart showing proposals rising 2.6x while volunteer mentor floors stayed flat or fell"),
     ("oss-ed-new-currency", "ed-currency-table", "Comparison table contrasting 2015 friction-gated open source with 2026 verification-gated open source across proof of work, bottlenecks, trust, audience, and openness"),
     ("oss-ed-three-legal-tiers", "ed-tier-grid", "Three legal tiers behind Open AI comparing custom-licensed weights, OSI-licensed weights, and full OSAID open-source AI"),
     ("oss-ed-representation-2018", "ed-plate-asym", "February 2018 Open Source 101 keynote photo and live audience reaction to GitHub's 2017 open-source representation survey"),
@@ -197,7 +196,10 @@ def collect_plates() -> list[tuple[str, str, str]]:
             attrs = dict(re.findall(r'(\w+)="([^"]*)"', m.group(1)))
             fname = attrs.get("file", "").strip()
             if fname and fname not in seen:
-                seen[fname] = (attrs.get("title", "").strip(), attrs.get("subtitle", "").strip())
+                seen[fname] = (
+                    attrs.get("title", "").strip(),
+                    (attrs.get("sub") or attrs.get("subtitle") or "").strip(),
+                )
     return [(k, v[0], v[1]) for k, v in seen.items()]
 
 

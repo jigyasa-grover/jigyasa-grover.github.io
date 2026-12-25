@@ -47,7 +47,6 @@ ED_HTML_PLATE_PNGS: list[tuple[str, str, str]] = [
     ("How Legible Commits Compounded Into Research", "oss-ed-archives-2016-2019", "Six archival frames from 2016 to 2019 across New Delhi, LinuxCon Toronto with Linus Torvalds, IRD Paris, Red Hat Summit Boston, Google Mentor Summit, and PyCon US Cleveland"),
     ("Open Source Under Throughput Asymmetry", "oss-ed-telemetry-kpi", "Verified 2026 telemetry KPIs under Throughput Asymmetry across GitHub PRs, slop share, review delays, and formal AI policies"),
     ("Six Projects, One Direction", "oss-ed-policy-shifts-2026", "Six open-source projects shifting from default-open queues to explicit trust gates in 2026 alongside curl maintainer Daniel Stenberg's quote"),
-    ("GSoC Proposals Hit a 2.6", "oss-ed-gsoc-cliff-2015-2026", "Google Summer of Code 2015 to 2026 bar chart showing proposals rising 2.6x while volunteer mentor floors stayed flat or fell"),
     ("The New Currency of Open Source", "oss-ed-new-currency", "Comparison table contrasting 2015 friction-gated open source with 2026 verification-gated open source across proof of work, bottlenecks, trust, audience, and openness"),
     ("Three Legal Tiers Behind", "oss-ed-three-legal-tiers", "Three legal tiers behind Open AI comparing custom-licensed weights, OSI-licensed weights, and full OSAID open-source AI"),
     ("Why Contribution Gates Must Filter Bots", "oss-ed-representation-2018", "February 2018 Open Source 101 keynote photo and live audience reaction to GitHub's 2017 open-source representation survey"),

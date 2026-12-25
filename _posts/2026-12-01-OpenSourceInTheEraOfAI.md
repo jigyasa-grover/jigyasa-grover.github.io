@@ -307,124 +307,7 @@ Comparing only 2015 to 2026 leaves an obvious objection: in **2022**, Google exp
 
 Official [Google Open Source Blog](https://opensource.googleblog.com/) statistics settle the question. Proposals actually *fell* in 2022 after eligibility opened up, climbed modestly through 2024, and then hit a **2.59× vertical cliff in a single year** in 2025 right as volunteer mentor floors contracted by nearly a third:
 
-<figure class="ed-figure">
-  <div class="ed-card">
-    <div class="ed-header">
-      <div class="ed-eyebrow">Official Google Open Source Blog Data (2015–2026)</div>
-      <div class="ed-title">GSoC Proposals Hit a 2.6× Cliff While Mentor Floors Fell ~29%</div>
-      <p class="ed-sub">Expanding eligibility to 18+ non-students in 2022 did not trigger the surge; agentic drafting in 2025–2026 drove proposals to ~11.7 per mentor.</p>
-    </div>
-    <div class="ed-gsoc-legend">
-      <div class="ed-gsoc-keys">
-        <span class="ed-tl-key ed-tl-key--build">Proposals submitted (top bar)</span>
-        <span class="ed-tl-key ed-tl-key--steward">Volunteer mentors &amp; admins (lower bar vs. 2024 peak)</span>
-      </div>
-      <span>Note: 2017–2021 omitted across axis break</span>
-    </div>
-    <div class="ed-gsoc-grid" role="group" aria-label="GSoC proposals, accepted contributors, volunteer mentors, and proposals per mentor ratio from 2015 to 2026">
-      <div class="ed-gsoc-col">
-        <div class="ed-gsoc-stage">
-          <span class="ed-gsoc-count">6,409</span>
-          <div class="ed-gsoc-bar ed-gsoc-bar--2015"></div>
-        </div>
-        <div class="ed-gsoc-year">2015</div>
-        <div class="ed-gsoc-tag">Students only</div>
-        <div class="ed-gsoc-foot">
-          <div class="ed-gsoc-mtrack" aria-hidden="true"><div class="ed-gsoc-mbar ed-gsoc-mbar--2015"></div></div>
-          <span class="ed-gsoc-mentors">1,903 mentors</span>
-          <span class="ed-gsoc-accepted">1,051 accepted</span>
-          <span class="ed-gsoc-ratio">~3.4 / mentor</span>
-        </div>
-      </div>
-      <div class="ed-gsoc-col">
-        <div class="ed-gsoc-stage">
-          <span class="ed-gsoc-count">7,543</span>
-          <div class="ed-gsoc-bar ed-gsoc-bar--2016"></div>
-        </div>
-        <div class="ed-gsoc-year">2016</div>
-        <div class="ed-gsoc-tag">Pre-LLM baseline</div>
-        <div class="ed-gsoc-foot">
-          <div class="ed-gsoc-mtrack" aria-hidden="true"><div class="ed-gsoc-mbar ed-gsoc-mbar--2016"></div></div>
-          <span class="ed-gsoc-mentors">2,524 mentors</span>
-          <span class="ed-gsoc-accepted">1,206 accepted</span>
-          <span class="ed-gsoc-ratio">~3.0 / mentor</span>
-        </div>
-      </div>
-      <div class="ed-gsoc-break" aria-hidden="true"></div>
-      <div class="ed-gsoc-col">
-        <div class="ed-gsoc-stage">
-          <span class="ed-gsoc-count">5,155</span>
-          <div class="ed-gsoc-bar ed-gsoc-bar--2022"></div>
-        </div>
-        <div class="ed-gsoc-year">2022</div>
-        <div class="ed-gsoc-tag">18+ opened (fell)</div>
-        <div class="ed-gsoc-foot">
-          <div class="ed-gsoc-mtrack" aria-hidden="true"><div class="ed-gsoc-mbar ed-gsoc-mbar--2022"></div></div>
-          <span class="ed-gsoc-mentors">1,882 mentors</span>
-          <span class="ed-gsoc-accepted">1,209 accepted</span>
-          <span class="ed-gsoc-ratio">~2.7 / mentor</span>
-        </div>
-      </div>
-      <div class="ed-gsoc-col">
-        <div class="ed-gsoc-stage">
-          <span class="ed-gsoc-count">7,723</span>
-          <div class="ed-gsoc-bar ed-gsoc-bar--2023"></div>
-        </div>
-        <div class="ed-gsoc-year">2023</div>
-        <div class="ed-gsoc-tag">Early LLM era</div>
-        <div class="ed-gsoc-foot">
-          <div class="ed-gsoc-mtrack" aria-hidden="true"><div class="ed-gsoc-mbar ed-gsoc-mbar--2023"></div></div>
-          <span class="ed-gsoc-mentors">2,400+ mentors</span>
-          <span class="ed-gsoc-accepted">967 accepted</span>
-          <span class="ed-gsoc-ratio">~3.2 / mentor</span>
-        </div>
-      </div>
-      <div class="ed-gsoc-col">
-        <div class="ed-gsoc-stage">
-          <span class="ed-gsoc-count">9,107</span>
-          <div class="ed-gsoc-bar ed-gsoc-bar--2024"></div>
-        </div>
-        <div class="ed-gsoc-year">2024</div>
-        <div class="ed-gsoc-tag ed-gsoc-tag--verified">Mentor peak</div>
-        <div class="ed-gsoc-foot">
-          <div class="ed-gsoc-mtrack" aria-hidden="true"><div class="ed-gsoc-mbar ed-gsoc-mbar--2024"></div></div>
-          <span class="ed-gsoc-mentors">2,800+ mentors</span>
-          <span class="ed-gsoc-accepted">1,220 accepted</span>
-          <span class="ed-gsoc-ratio">~3.3 / mentor</span>
-        </div>
-      </div>
-      <div class="ed-gsoc-col ed-gsoc-col--cliff">
-        <div class="ed-gsoc-stage">
-          <span class="ed-gsoc-count">23,559</span>
-          <div class="ed-gsoc-bar ed-gsoc-bar--2025"></div>
-        </div>
-        <div class="ed-gsoc-year">2025</div>
-        <div class="ed-gsoc-tag ed-gsoc-tag--accent">2.6× AI cliff</div>
-        <div class="ed-gsoc-foot">
-          <div class="ed-gsoc-mtrack" aria-hidden="true"><div class="ed-gsoc-mbar ed-gsoc-mbar--2025"></div></div>
-          <span class="ed-gsoc-mentors">2,100+ mentors</span>
-          <span class="ed-gsoc-accepted">1,280 accepted</span>
-          <span class="ed-gsoc-ratio">~11.2 / mentor</span>
-        </div>
-      </div>
-      <div class="ed-gsoc-col ed-gsoc-col--cliff">
-        <div class="ed-gsoc-stage">
-          <span class="ed-gsoc-count">23,371</span>
-          <div class="ed-gsoc-bar ed-gsoc-bar--2026"></div>
-        </div>
-        <div class="ed-gsoc-year">2026</div>
-        <div class="ed-gsoc-tag ed-gsoc-tag--accent">Floors −29%</div>
-        <div class="ed-gsoc-foot">
-          <div class="ed-gsoc-mtrack" aria-hidden="true"><div class="ed-gsoc-mbar ed-gsoc-mbar--2026"></div></div>
-          <span class="ed-gsoc-mentors">2,000+ mentors</span>
-          <span class="ed-gsoc-accepted">1,141 accepted</span>
-          <span class="ed-gsoc-ratio">~11.7 / mentor</span>
-        </div>
-      </div>
-    </div>
-  </div>
-  <figcaption class="ed-caption">Source: <a href="https://opensource.googleblog.com/">Google Open Source Blog</a> GSoC annual statistics (2015–2026). Note 2017–2021 omitted; 2023–2026 mentor counts are published lower-bound floor estimates.</figcaption>
-</figure>
+{% include figure-svg.html file="oss-gsoc-cliff-2015-2026.svg" title="GSoC proposals jumped 2.6× in 2025–2026 while mentor floors fell 29%" sub="Expanding eligibility to 18+ newcomers in 2022 did not trigger the surge; agentic drafting drove review load to 11.7 proposals per mentor." alt="Two-panel B1 chart of Google Summer of Code statistics from 2015 to 2026 showing proposals jumping 2.6x from 9,107 in 2024 to 23,559 in 2025 and 23,371 in 2026 while proposals per mentor climbed from 3.3 to 11.7 as volunteer mentor floors fell 29 percent." caption="Source: <a href='https://opensource.googleblog.com/'>Google Open Source Blog</a> GSoC annual statistics (2015–2026). Note 2017–2021 omitted across the axis break; 2023–2026 mentor counts are published lower-bound floor estimates." %}
 
 In October 2026, researchers from Oregon State University, VCU, and Google published [*"Mentorship, Interrupted"*](https://arxiv.org/abs/2610.38167) (arXiv:2610.38167), analyzing every GSoC mentor mailing-list thread from November 2022 through March 2026 alongside 15 mentor interviews. Glossy proposals stopped proving readiness, and even disclosed GenAI patches triggered extra verification (one interviewed mentor estimated **20% to 30% extra review time**).
 
@@ -714,67 +597,49 @@ To address all three without burning out core maintainers, projects need a concr
   <figcaption class="ed-caption">Keep the entry ramp wide open on verification while protecting core architectural review time.</figcaption>
 </figure>
 
-**Closing the Tier 0 CI Loophole:** Experienced maintainers will rightly spot two hazards inside Tier 0. Running untrusted external code in repository CI opens `pull_request_target` remote-code-execution and crypto-mining risks (*"pwn requests"*), which is why GitHub holds first-time fork workflows for manual approval. And executing heavy benchmarks or fuzzers on 10,000 free agent PRs simply trades *maintainer burnout* for *CI minute and GPU bankruptcy*.
-
-Tier 0 only scales when gated by **hermetic zero-secret sandboxes**, **reproducible local attestation logs** (so the contributor's machine bears the compute cost before maintainer-approved CI runs), or **foundation- and lab-sponsored runner pools**. Set repository fork policy to require manual approval only for accounts new to GitHub so this zero-secret structural pre-gate runs automatically (including on PR description edits via `edited`), while keeping paid GPU/TPU test suites behind a maintainer label or protected GitHub Environment:
+**Closing the Tier 0 CI loophole:** Never execute untrusted fork code under `pull_request_target` (which exposes secrets to *"pwn requests"*), and never burn paid GPU/TPU minutes on unvetted PRs. Keep Tier 0 strictly a fast, read-only, zero-secret structural check that verifies a linked issue and a `tests/` or `repro/` diff before maintainer approval triggers heavy CI:
 
 <figure class="ed-figure">
   <div class="ed-code-card">
     <div class="ed-code-card__bar">
       <span>.github/workflows/tier0-repro-gate.yml</span>
-      <span>Read-Only Hermetic Pre-Gate</span>
+      <span>Read-Only Pre-Gate</span>
     </div>
-    <pre><code class="language-yaml">{% raw %}on:
-  pull_request: # NEVER pull_request_target on untrusted fork code
-    types: [opened, synchronize, reopened, edited] # Re-evaluate when PR body is edited
-permissions:
-  contents: read # Read-only checkout; zero write scopes or repo secrets
+    <pre><code class="language-yaml">{% raw %}on: { pull_request: { types: [opened, synchronize, reopened, edited] } } # Never pull_request_target
+permissions: { contents: read } # Zero write scopes or secrets
 jobs:
-  verify-repro-contract:
+  repro-contract:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0 # On huge monorepos, query the PR Files API instead
-      - name: Require linked issue &amp; repro/test diff
-        env:
-          PR_BODY: ${{ github.event.pull_request.body }}
+        with: { fetch-depth: 0 }
+      - env: { PR_BODY: ${{ github.event.pull_request.body }} }
         run: |
-          KW='(fix(es|ed)?|clos(e|es|ed)|resolv(e|es|ed)|refs?)'
-          REF='([^[:space:]]*#[0-9]+|https://github\.com/[^[:space:]]+/issues/[0-9]+)'
-          printf '%s\n' "$PR_BODY" | grep -Eiq "${KW}[[:space:]]+${REF}" \
-            || { echo "Link an issue (e.g., Fixes #123 or Resolves #123)"; exit 1; }
-          git diff --name-only "origin/${GITHUB_BASE_REF}...HEAD" \
-            | grep -Eq '^(tests/|repro/|benchmarks/)' \
-            || { echo "Missing repro or benchmark artifact"; exit 1; }{% endraw %}</code></pre>
+          printf '%s\n' "$PR_BODY" | grep -Eiq '(fix|clos|resolv|ref)[a-z]*\s+(#[0-9]+|https://github\.com/.*/issues/[0-9]+)'
+          git diff --name-only "origin/${GITHUB_BASE_REF}...HEAD" | grep -Eq '^(tests/|repro/|benchmarks/)'{% endraw %}</code></pre>
   </div>
-  <figcaption class="ed-caption">Minimal safe Tier 0 pre-gate: read-only checkout, zero write scopes or repo secrets, automatic re-runs on PR body edits, and a 5-minute structural diff check before maintainer review or paid GPU/TPU CI runs.</figcaption>
+  <figcaption class="ed-caption">Minimal safe Tier 0 pre-gate: read-only checkout, zero secrets, and a 5-minute structural check before human review or paid hardware CI.</figcaption>
 </figure>
 
 ### `AGENTS.md` Is `robots.txt`, Not a Firewall
 
-Alongside automated CI gates, ignoring coding agents inside the repository itself leaves well-intentioned tools guessing from outdated training weights. The Processing Foundation's mentor-first `AGENTS.md` approach ([`processing/processing4#1453`](https://github.com/processing/processing4/pull/1453) and [`p5.js`'s `AGENTS.md`](https://github.com/processing/p5.js/blob/main/AGENTS.md)) models a smarter path: instructing interactive coding assistants not to analyze the codebase or edit files until they have spoken with the contributor, pointed them to `CONTRIBUTING.md`, `AI_USAGE_POLICY.md`, and community channels, and confirmed they actually understand the issue.
-
-Be clear-eyed about enforcement, though: **`AGENTS.md` is `robots.txt` for cooperative builders, not a security firewall** against autonomous "OpenClaw"-like bounty bots. Cooperative assistants obey repository contracts; bad actors ignore them. Pair the 8-rule contributor contract below with hard CI and vouch checks underneath:
+The Processing Foundation's mentor-first `AGENTS.md` ([`processing/processing4#1453`](https://github.com/processing/processing4/pull/1453) and [`p5.js`](https://github.com/processing/p5.js/blob/main/AGENTS.md)) instructs coding assistants to pause, walk newcomers through `CONTRIBUTING.md`, and verify local reproduction before editing code. Be clear-eyed about enforcement, though: **`AGENTS.md` is `robots.txt` for cooperative builders, not a security firewall** against autonomous bounty bots. Pair a short repository contract with hard CI and vouch checks underneath:
 
 <figure class="ed-figure">
   <div class="ed-code-card ed-code-card--wrap">
     <div class="ed-code-card__bar">
       <span>AGENTS.md · Cooperative Repository Contract</span>
-      <span>8 Rules · Drop-In Template</span>
+      <span>5 Rules · Drop-In Template</span>
     </div>
     <pre><code class="language-markdown"># AGENTS.md — Repository Contract for Coding Agents
-1. STOP before editing code: summarize CONTRIBUTING.md and ask which open issue the human reproduced locally.
-2. NEVER open a PR or issue comment autonomously without explicit human review of every line.
-3. Require a minimal failing test or hardware/profiler trace before proposing any bug or performance fix.
-4. Preserve public APIs and runtime contracts; do not add workarounds without maintainer sign-off.
-5. Do not loosen assertions or mock away invariants to make CI pass.
-6. Run the local test, lint, and typecheck suite and paste exact output.
-7. Disclose substantive AI assistance honestly; the human author owns every line and all follow-up review.
-8. If the contributor is new, guide them through reproducing the issue rather than writing the final patch for them.</code></pre>
+1. STOP before editing: summarize CONTRIBUTING.md and confirm the human reproduced an open issue locally.
+2. NEVER open PRs or issue comments autonomously; a human must review and own every line.
+3. Attach a minimal failing test or profiler trace plus exact local test/lint output before proposing fixes.
+4. Preserve public APIs and invariants; never weaken assertions or add core workarounds without sign-off.
+5. Disclose substantive AI help honestly, and guide first-time contributors to reproduce rather than writing the patch for them.</code></pre>
   </div>
-  <figcaption class="ed-caption">Cooperative agent contract for volunteer and foundation repos; pair with automated CI gates to catch non-compliant bots.</figcaption>
+  <figcaption class="ed-caption">Five-rule cooperative agent contract for volunteer and foundation repos; pair with automated CI gates to catch non-compliant bots.</figcaption>
 </figure>
 
 Put team capacity, threat model, and onboarding goals together, and no single AI contribution policy fits every repository. Match the gate directly to your project's structure:
@@ -861,10 +726,10 @@ Working inside large-scale production ML organizations and sharing frontier AI w
 
 Four concrete moves separate responsible AI leaders from extractive ones:
 
-1. **Audit internal performance incentives and ban raw external PRs:** Strip raw external PR or commit counts out of engineering performance packets so junior hires never feel pressured to spam public repos for "OSS impact," and make submitting unverified agent diffs upstream an internal engineering violation.
-2. **Upstream clean fixes from internal AI-rebased forks:** When internal agents fix a bug or hardware regression in a forked dependency, allocate explicit sprint hours to turn that patch into a minimal upstream reproduction rather than letting private forks drift permanently.
-3. **Tie AI budgets directly to maintenance funding:** Join the [Open Source Pledge](https://opensourcepledge.com/) (USD 2,000+ per developer per year paid transparently to maintainers) or co-fund public-good infrastructure modeled on Germany's [Sovereign Tech Agency](https://www.sovereign.tech/) (€60M+ invested across foundational open infrastructure).
-4. **Fund upstream verification compute and open evals:** Frontier labs whose models train on public code should contribute shared open evaluation suites, continuous fuzzing compute, and GPU/TPU CI runner grants directly to volunteer ecosystems.
+1. **Ban raw external PR quotas:** Remove external commit/PR counts from engineering performance packets and treat unverified upstream agent diffs as an internal engineering violation.
+2. **Budget time to upstream fork fixes:** When internal agents patch a forked dependency, allocate sprint hours to turn the fix into a minimal upstream reproduction rather than letting private forks drift.
+3. **Tie AI budgets to maintenance funding:** Join the [Open Source Pledge](https://opensourcepledge.com/) (USD 2,000+/dev/year to maintainers) or co-fund public infrastructure like Germany's [Sovereign Tech Agency](https://www.sovereign.tech/) (€60M+ invested).
+4. **Sponsor upstream verification compute:** Frontier labs training on public code should contribute shared open evals, continuous fuzzing, and GPU/TPU CI runner pools directly to volunteer ecosystems.
 
 ### Resolving the Merge Conflict: A Three-Branch Playbook
 
