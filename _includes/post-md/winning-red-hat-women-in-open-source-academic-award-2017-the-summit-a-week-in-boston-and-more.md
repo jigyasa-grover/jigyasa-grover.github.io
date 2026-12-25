@@ -9,25 +9,25 @@ Next day was spent in exploring the summit, attending innovative talk sessions, 
 
 **May the Fourth **was the grand day with the award giving ceremony. Getting my make-up and hair done backstage and viewing the huge audience from screens backstage literally gave me chills. *DeLisa Alexander* (Executive Vice President & Chief People Officer, Red Hat) begun the ceremony with a much loved reference to Star Wars. After the introductions, videos, I climbed up on the humongous stage when my name was announced with all flashlights beaming on my face I could not feel less proud and delighted.
 
-![Illustration 1 — Winning Red Hat Women in Open Source Academic Award 2017, The Summit, A week in Boston and more](https://jigyasa-grover.github.io/assets/images/wp-archive/2017/screen-shot-2017-06-23-at-2-02-29-pm-9e83c44f.png)
+![Life at Red Hat tweet announcing 2017 Women in Open Source Award winners Avni Khatri and Jigyasa Grover](https://jigyasa-grover.github.io/assets/images/wp-archive/2017/screen-shot-2017-06-23-at-2-02-29-pm-9e83c44f.png)
 
-![18341720_1338373192975886_9037540316727938953_n](https://jigyasa-grover.github.io/assets/images/wp-archive/2017/18341720_1338373192975886_9037540316727938953_n-cae680e6.jpg)
+![Jigyasa Grover on the Red Hat Summit 2017 main stage receiving the Women in Open Source Academic Award with DeLisa Alexander and Avni Khatri](https://jigyasa-grover.github.io/assets/images/wp-archive/2017/18341720_1338373192975886_9037540316727938953_n-cae680e6.jpg)
 
-![Illustration 3 — Winning Red Hat Women in Open Source Academic Award 2017, The Summit, A week in Boston and more](https://jigyasa-grover.github.io/assets/images/wp-archive/2017/screen-shot-2017-06-23-at-2-02-41-pm-5c5ffe66.png)
+![Life at Red Hat tweet congratulating the 2017 Women in Open Source Award winners with the official Red Hat video](https://jigyasa-grover.github.io/assets/images/wp-archive/2017/screen-shot-2017-06-23-at-2-02-41-pm-5c5ffe66.png)
 
 The entire day was packed with different activities chiefly involving press meets and photo shoots. We ended up clicking loads of pictures with the sparkling crystal glass trophy at different locations in and out of the centre. Around noon was the time for SiliconANGLE *live* TV Interview at theCUBE, and another which was later featured in the “Woman in Tech of the Week” series. Lunch was organised with Julia White from Microsoft Azure and other leading ladies at the summit. Late afternoon we again had a press panel followed by some other random interviews and pictures for blogs, news articles, magazine, journals etc.
 
-![Illustration 4 — Winning Red Hat Women in Open Source Academic Award 2017, The Summit, A week in Boston and more](https://jigyasa-grover.github.io/assets/images/wp-archive/2017/screen-shot-2017-06-23-at-2-11-31-pm-c3e8cd0e.png)
+![theCUBE tweet sharing the SiliconANGLE Red Hat Summit 2017 interview video with DeLisa Alexander, Avni Khatri, and Jigyasa Grover](https://jigyasa-grover.github.io/assets/images/wp-archive/2017/screen-shot-2017-06-23-at-2-11-31-pm-c3e8cd0e.png)
 
-![Illustration 5 — Winning Red Hat Women in Open Source Academic Award 2017, The Summit, A week in Boston and more](https://jigyasa-grover.github.io/assets/images/wp-archive/2017/screen-shot-2017-06-23-at-3-01-14-pm-4f1e287a.png)
-
-![Illustration 6 — Winning Red Hat Women in Open Source Academic Award 2017, The Summit, A week in Boston and more](https://jigyasa-grover.github.io/assets/images/wp-archive/2017/screen-shot-2017-06-23-at-3-02-13-pm-aab7657b.png)
+![theCUBE quote card featuring Jigyasa Grover at Red Hat Summit 2017 on mentoring teenage developers](https://jigyasa-grover.github.io/assets/images/wp-archive/2017/screen-shot-2017-06-23-at-3-01-14-pm-4f1e287a.png)
 
 Very happy yet tired from so many celebrations, I spent the rest of the week exploring Boston and going sight-seeing with a friend. She took me around for a tour of the Northeastern University, and we chatted while trying out various eateries in Quincy Market and roaming around the Prudential Tower, Faneuil Hall Marketplace, Harbour-side and others. I also managed to squeeze out time for a short trip to Cambridge and visit MIT and Harvard Square.
 
 All in all, it was an exciting week and too memorable a trip 😊 Cheers to the time that was, and the time to come !
 
 > *I am thrilled, encouraged, and humbled to be presented with the prestigious Women in Open Source Academic Award. As a proud member of the open source community, I aspire to continue my work and exploration of new open source technologies, and to keep connecting people with the range of opportunities open source offers. Thank you, Red Hat, for this recognition and honor.*
+
+![theCUBE quote card of Jigyasa Grover with the Red Hat Women in Open Source Academic Award trophy discussing how mentorship keeps young girls coding](https://jigyasa-grover.github.io/assets/images/wp-archive/2017/screen-shot-2017-06-23-at-3-02-13-pm-aab7657b.png)
 
 Here are a few videos from the Summit, do check them out 🙂
 

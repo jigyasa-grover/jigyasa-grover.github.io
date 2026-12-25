@@ -453,7 +453,22 @@ def _is_short_bold_plate_caption(line: str, next_non_empty: str) -> bool:
     return False
 
 
-def gfm_to_gutenberg(md: str, slug: str, has_deck: bool = False) -> str:
+def _extract_gallery_grid_urls(post_path: Path) -> set[str]:
+    """Return image src paths explicitly grouped inside <div class="wp-gallery-grid">."""
+    text = post_path.read_text(encoding="utf-8")
+    urls: set[str] = set()
+    for block in re.findall(r'<div\s+class="wp-gallery-grid"[^>]*>(.*?)</div>', text, re.S | re.I):
+        for src in re.findall(r'<img\b[^>]*\bsrc="([^"]+)"', block, re.I):
+            urls.add(src.strip())
+    return urls
+
+
+def gfm_to_gutenberg(
+    md: str,
+    slug: str,
+    has_deck: bool = False,
+    gallery_urls: set[str] | None = None,
+) -> str:
     md = md.strip()
     md = re.sub(r"^\{%\s*raw\s*%\}\s*", "", md)
     md = re.sub(r"\s*\{%\s*endraw\s*%\}$", "", md)
@@ -590,12 +605,20 @@ def gfm_to_gutenberg(md: str, slug: str, has_deck: bool = False) -> str:
             # Use core/gallery ONLY for uncaptioned multi-image grids where either it's a slide deck
             # (has_deck=True) OR every image has compatible aspect ratios (<=1.55x spread) so there
             # are no lopsided empty white gaps under short images. Never put captions inside core/gallery.
-            all_uncaptioned = len(run) >= 3 and all(not item[2] for item in run)
+            # Use 3 columns for 3-image non-deck galleries so the 3rd image doesn't stretch 2x wide.
+            all_uncaptioned = all(not item[2] for item in run)
             ars = [ar for ar in (_local_image_aspect_ratio(item[0]) for item in run) if ar is not None]
             compatible_ar = bool(ars) and (max(ars) / max(0.01, min(ars)) <= 1.55)
+            in_wp_gallery = bool(gallery_urls) and all(
+                any(item[0].endswith(g) for g in gallery_urls) for item in run
+            )
+            use_gallery = all_uncaptioned and (
+                (has_deck and len(run) >= 3)
+                or (compatible_ar and (len(run) >= 3 or (len(run) == 2 and in_wp_gallery)))
+            )
 
-            if all_uncaptioned and (has_deck or compatible_ar):
-                cols = 2
+            if use_gallery:
+                cols = 3 if (not has_deck and len(run) == 3) else 2
                 gallery_items = [(u, a, "", h) for (u, a, _, h, _) in run]
                 blocks.append(wp_gallery(gallery_items, columns=cols))
                 blocks.append(wp_spacer(22))
@@ -759,7 +782,8 @@ def build_payload_for_slug(
         )
     fm = read_post_frontmatter(post_path)
     md = twin_path.read_text(encoding="utf-8")
-    content = gfm_to_gutenberg(md, slug, has_deck=has_deck)
+    gallery_urls = _extract_gallery_grid_urls(post_path)
+    content = gfm_to_gutenberg(md, slug, has_deck=has_deck, gallery_urls=gallery_urls)
     validate_gutenberg(content, slug)
     return {
         "slug": slug,
