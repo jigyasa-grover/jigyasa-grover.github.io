@@ -277,7 +277,7 @@ def render_ed_html_plates(chrome_bin: str, only_missing: bool = False) -> int:
                 cards_by_marker[stem] = card_html
 
     pending: list[tuple[str, str]] = []
-    post_mtime = (POSTS_DIR / "2026-12-01-OpenSourceInTheEraOfAI.md").stat().st_mtime
+    post_mtime = next(POSTS_DIR.glob("*-OpenSourceInTheEraOfAI.md")).stat().st_mtime
     for stem, _, _ in ED_HTML_PLATES:
         if stem not in cards_by_marker:
             continue

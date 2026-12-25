@@ -2,7 +2,7 @@
 layout: post
 type: blog
 title: "Merge Conflict: Open Source in the Era of AI 🔀"
-date: 2026-12-01 08:00:00 +0000
+date: 2026-12-25 08:00:00 +0000
 last_modified_at: 2026-12-25
 prose_read_mins: 22
 comments: true

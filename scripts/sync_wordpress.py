@@ -320,6 +320,8 @@ def main() -> None:
                 "title": p["title"],
                 "content": p["content"],
             }
+            if p.get("date_override"):
+                body["date"] = p["date_override"]
             resp = wp_api_request(site_id, f"posts/{wp_id}", token, method="POST", payload=body)
             action_label = "UPDATED"
         else:

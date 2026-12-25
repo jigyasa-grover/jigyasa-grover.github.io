@@ -993,6 +993,7 @@ def build_payload_for_slug(
         "wp_id": wp_id,
         "mode": mode,
         "date": date_override or fm.get("date"),
+        "date_override": date_override,
         "title": fm["title"],
         "canonical_url": f"{SITE_URL}/{slug}/",
         "content": content,
