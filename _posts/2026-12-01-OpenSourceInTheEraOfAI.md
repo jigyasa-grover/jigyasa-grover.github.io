@@ -18,7 +18,7 @@ redirect_from:
   </div>
 </figure>
 
-In November 2026, I clicked *Create pull request* on [`huggingface/transformers`](https://github.com/huggingface/transformers/pull/50267) to submit a three-line Cloud TPU speedup. Inside the pull-request template sat a blunt **Code Agent Policy**: the repository was overwhelmed by agent-written PRs and issue comments, first-time contributors were barred from submitting code-agent PRs, and autonomous "OpenClaw"-like agents were asked not to open PRs or issues at all.
+In early November 2026, I clicked *Create pull request* on [`huggingface/transformers`](https://github.com/huggingface/transformers/pull/50267) to submit a three-line Cloud TPU speedup. Inside the pull-request template sat a blunt **Code Agent Policy**: the repository was overwhelmed by agent-written PRs and issue comments, first-time contributors were barred from submitting code-agent PRs, and autonomous "OpenClaw"-like agents were asked not to open PRs or issues at all.
 
 Eleven years earlier, at 1:00 AM in late April 2015, I had refreshed [Google Melange](https://www.google-melange.com/archive/gsoc/2015) (Google's retired open-source web portal that ran student mentorship programs from 2009 to 2015), seen my name accepted into [**Google Summer of Code (GSoC)**](https://summerofcode.withgoogle.com/) (Google's global stipend-backed program pairing newcomers with open-source organizations, in my case **FOSSASIA**; [my 2015 acceptance night](/google-summer-of-code-2015-dreams-do-come-true/)), and called my family to celebrate. Back then, maintainers *hunted* for newcomers willing to wrestle with a broken build. Today, maintainers erect barricades just to find the *humans* inside their queues.
 
@@ -258,7 +258,7 @@ Across 2026, prominent projects across every layer of the stack retreated from d
       </li>
       <li class="ed-resp-card">
         <div class="ed-resp-head"><strong><a href="https://github.com/huggingface/transformers/pull/44890">Transformers</a></strong><span class="ed-resp-date">Mar–Nov 2026</span></div>
-        <div>Added <code>Code Agent Policy</code> in Mar (<code>#44890</code>), barred first-time agent PRs in Jul (<a href="https://github.com/huggingface/transformers/pull/45790"><code>#45790</code></a>), and required triaged issues or failing-on-<code>main</code> repros in Nov (<a href="https://github.com/huggingface/transformers/pull/49783"><code>#49783</code></a>).</div>
+        <div>Added a <code>Code Agent Policy</code> in Mar (<code>#44890</code>), barred first-time agent PRs in Jul (<a href="https://github.com/huggingface/transformers/pull/45790"><code>#45790</code></a>), then in Nov (<a href="https://github.com/huggingface/transformers/pull/49783"><code>#49783</code></a>) replaced that template section with rules requiring an open-for-contribution issue or standalone evidence (repro or benchmarks).</div>
       </li>
       <li class="ed-resp-card">
         <div class="ed-resp-head"><strong><a href="https://ladybird.org/posts/changing-how-we-develop-ladybird/">Ladybird</a></strong><span class="ed-resp-date">Q2 · Jun 2026</span></div>
@@ -650,12 +650,12 @@ jobs:
             exit 1
           fi
           python -m venv /tmp/head-venv
-          /tmp/head-venv/bin/pip install -q -e ".[test]"
+          /tmp/head-venv/bin/pip install -q ".[test]"
           /tmp/head-venv/bin/pytest -q -- "${TESTS[@]}"
           git worktree add --detach /tmp/base-tree "$BASE"
           tar -cf - "${TESTS[@]}" | tar -xf - -C /tmp/base-tree
           python -m venv /tmp/base-venv
-          /tmp/base-venv/bin/pip install -q -e "/tmp/base-tree[test]"
+          /tmp/base-venv/bin/pip install -q "/tmp/base-tree[test]"
           (
             cd /tmp/base-tree
             /tmp/base-venv/bin/pytest --collect-only -q -- "${TESTS[@]}"
@@ -667,7 +667,7 @@ jobs:
             fi
           ){% endraw %}</code></pre>
   </div>
-  <figcaption class="ed-caption">Tier 0 gate for an installable Python package with a <code>[test]</code> extra (including <code>pytest</code>), tested under <code>bash -eo pipefail</code>: applies to all non-docs code PRs regardless of PR wording unless a maintainer sets <code>enhancement</code> or <code>repro-exempt</code>, installs each tree's dependencies in its own virtualenv, and requires <code>--collect-only</code> plus <code>pytest</code> exit code <code>1</code> on base. Write repro tests against existing public entrypoints (a lazy import of a brand-new symbol inside a test body also exits <code>1</code>), and remember that <code>pull_request</code> runs fork tests on ephemeral hosted runners (manual approval gates first-time contributors).</figcaption>
+  <figcaption class="ed-caption">Tier 0 gate for an installable Python package with a <code>[test]</code> extra (including <code>pytest</code>), tested end-to-end with <code>pip</code> and <code>pytest</code> under <code>bash -eo pipefail</code>: applies to all non-docs code PRs regardless of PR wording unless a maintainer sets <code>enhancement</code> or <code>repro-exempt</code>, installs each tree's dependencies in its own virtualenv, and requires <code>--collect-only</code> plus <code>pytest</code> exit code <code>1</code> on base. Write repro tests against existing public entrypoints (a lazy import of a brand-new symbol inside a test body also exits <code>1</code>), and remember that <code>pull_request</code> runs fork tests on ephemeral hosted runners (manual approval gates first-time contributors).</figcaption>
 </figure>
 
 ### `AGENTS.md` Is `robots.txt`, Not a Firewall

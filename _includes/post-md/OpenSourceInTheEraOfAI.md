@@ -1,7 +1,7 @@
 {% raw %}
 ![Merge Conflict: Open Source in the Era of AI, hand-drawn wax crayon and colored-pencil editorial caricature of Jigyasa Grover with her teal latte cup surrounded by sketched carmine and teal git branches, fluttering pull-request pages, and paper airplanes](https://jigyasa-grover.github.io/assets/images/opt/open-source-ai-era-cover.jpg)
 
-In November 2026, I clicked *Create pull request* on [`huggingface/transformers`](https://github.com/huggingface/transformers/pull/50267) to submit a three-line Cloud TPU speedup. Inside the pull-request template sat a blunt **Code Agent Policy**: the repository was overwhelmed by agent-written PRs and issue comments, first-time contributors were barred from submitting code-agent PRs, and autonomous "OpenClaw"-like agents were asked not to open PRs or issues at all.
+In early November 2026, I clicked *Create pull request* on [`huggingface/transformers`](https://github.com/huggingface/transformers/pull/50267) to submit a three-line Cloud TPU speedup. Inside the pull-request template sat a blunt **Code Agent Policy**: the repository was overwhelmed by agent-written PRs and issue comments, first-time contributors were barred from submitting code-agent PRs, and autonomous "OpenClaw"-like agents were asked not to open PRs or issues at all.
 
 Eleven years earlier, at 1:00 AM in late April 2015, I had refreshed [Google Melange](https://www.google-melange.com/archive/gsoc/2015) (Google's retired open-source web portal that ran student mentorship programs from 2009 to 2015), seen my name accepted into [**Google Summer of Code (GSoC)**](https://summerofcode.withgoogle.com/) (Google's global stipend-backed program pairing newcomers with open-source organizations, in my case **FOSSASIA**; [my 2015 acceptance night](https://jigyasa-grover.github.io/google-summer-of-code-2015-dreams-do-come-true/)), and called my family to celebrate. Back then, maintainers *hunted* for newcomers willing to wrestle with a broken build. Today, maintainers erect barricades just to find the *humans* inside their queues.
 
@@ -139,7 +139,7 @@ Across 2026, prominent projects across every layer of the stack retreated from d
 | --- | --- | --- |
 | **[tldraw](https://tldraw.dev/blog/stay-away-from-my-trash)** | Q1 · Jan 2026 | Auto-closed external pull requests to halt low-context agent loops from draining reviewer focus. |
 | **[Ghostty](https://github.com/mitchellh/vouch)** | Q1 · Jan–Feb 2026 | Shipped strict [`AI_POLICY.md`](https://github.com/ghostty-org/ghostty/blob/main/AI_POLICY.md) in Jan, then launched deterministic `VOUCHED.td` gating in Feb. |
-| **[Transformers](https://github.com/huggingface/transformers/pull/44890)** | Mar–Nov 2026 | Added `Code Agent Policy` in Mar (`#44890`), barred first-time agent PRs in Jul ([`#45790`](https://github.com/huggingface/transformers/pull/45790)), and required triaged issues or failing-on-`main` repros in Nov ([`#49783`](https://github.com/huggingface/transformers/pull/49783)). |
+| **[Transformers](https://github.com/huggingface/transformers/pull/44890)** | Mar–Nov 2026 | Added a `Code Agent Policy` in Mar (`#44890`), barred first-time agent PRs in Jul ([`#45790`](https://github.com/huggingface/transformers/pull/45790)), then in Nov ([`#49783`](https://github.com/huggingface/transformers/pull/49783)) replaced that template section with rules requiring an open-for-contribution issue or standalone evidence (repro or benchmarks). |
 | **[Ladybird](https://ladybird.org/posts/changing-how-we-develop-ladybird/)** | Q2 · Jun 2026 | Closed public pull requests to safeguard browser security review capacity ahead of alpha. |
 | **[Godot](https://godotengine.org/article/contribution-policy-2026/)** | Q2 · Jun 2026 | Banned vibe coding, large AI diffs, and AI-written PR/issue prose (Jun 30) while permitting disclosed minor uses (autocomplete, regex, human-source translation). |
 | **[Hono](https://github.com/honojs/hono)** | Q4 · Oct 2026 | Restricted PR creation to project collaborators after exploding PR volume swamped maintainer triage. |
@@ -382,12 +382,12 @@ jobs:
             exit 1
           fi
           python -m venv /tmp/head-venv
-          /tmp/head-venv/bin/pip install -q -e ".[test]"
+          /tmp/head-venv/bin/pip install -q ".[test]"
           /tmp/head-venv/bin/pytest -q -- "${TESTS[@]}"
           git worktree add --detach /tmp/base-tree "$BASE"
           tar -cf - "${TESTS[@]}" | tar -xf - -C /tmp/base-tree
           python -m venv /tmp/base-venv
-          /tmp/base-venv/bin/pip install -q -e "/tmp/base-tree[test]"
+          /tmp/base-venv/bin/pip install -q "/tmp/base-tree[test]"
           (
             cd /tmp/base-tree
             /tmp/base-venv/bin/pytest --collect-only -q -- "${TESTS[@]}"
@@ -400,7 +400,7 @@ jobs:
           )
 ```
 
-*Tier 0 gate for an installable Python package with a `[test]` extra (including `pytest`), tested under `bash -eo pipefail`: applies to all non-docs code PRs regardless of PR wording unless a maintainer sets `enhancement` or `repro-exempt`, installs each tree's dependencies in its own virtualenv, and requires `--collect-only` plus `pytest` exit code `1` on base. Write repro tests against existing public entrypoints (a lazy import of a brand-new symbol inside a test body also exits `1`), and remember that `pull_request` runs fork tests on ephemeral hosted runners (manual approval gates first-time contributors).*
+*Tier 0 gate for an installable Python package with a `[test]` extra (including `pytest`), tested end-to-end with `pip` and `pytest` under `bash -eo pipefail`: applies to all non-docs code PRs regardless of PR wording unless a maintainer sets `enhancement` or `repro-exempt`, installs each tree's dependencies in its own virtualenv, and requires `--collect-only` plus `pytest` exit code `1` on base. Write repro tests against existing public entrypoints (a lazy import of a brand-new symbol inside a test body also exits `1`), and remember that `pull_request` runs fork tests on ephemeral hosted runners (manual approval gates first-time contributors).*
 
 ### `AGENTS.md` Is `robots.txt`, Not a Firewall
 
