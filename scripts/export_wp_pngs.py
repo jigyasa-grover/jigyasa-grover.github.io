@@ -9,18 +9,41 @@ under assets/images/opt/wp-png/<name>.png for zero-drift cross-posting.
 from __future__ import annotations
 
 import argparse
+import functools
+import http.server
 import os
 import re
 import shutil
+import socketserver
 import subprocess
 import sys
 import tempfile
+import threading
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 POSTS_DIR = REPO_ROOT / "_posts"
+SITE_DIR = REPO_ROOT / "_site"
 SVG_DIR = REPO_ROOT / "assets" / "images" / "opt"
 OUT_DIR = SVG_DIR / "wp-png"
+
+# Bespoke .ed-card editorial HTML plates in _site/OpenSourceInTheEraOfAI/index.html
+# keyed by stable PNG stem -> unique CSS class marker inside .ed-card
+ED_HTML_PLATES: list[tuple[str, str, str]] = [
+    ("oss-ed-timeline", "ed-tl-ledger", "Dual-track 2015 to 2026 timeline comparing shipping code and hardware traces against mentoring, reviewing, and governance"),
+    ("oss-ed-workbench-2015-2016", "ed-workbench-grid", "Three 2015 to 2016 Ubuntu Unity archival artifacts: Google Melange GSoC acceptance, Inria Jenkins CI build configuration, and GCI mentor pull request review"),
+    ("oss-ed-archives-2016-2019", "ed-contact-stack", "Six archival frames from 2016 to 2019 across New Delhi, LinuxCon Toronto with Linus Torvalds, IRD Paris, Red Hat Summit Boston, Google Mentor Summit, and PyCon US Cleveland"),
+    ("oss-ed-telemetry-kpi", "ed-kpi-grid", "Verified 2026 telemetry KPIs under Throughput Asymmetry across GitHub PRs, slop share, review delays, and formal AI policies"),
+    ("oss-ed-policy-shifts-2026", "ed-resp-grid", "Six open-source projects shifting from default-open queues to explicit trust gates in 2026 alongside curl maintainer Daniel Stenberg's quote"),
+    ("oss-ed-gsoc-cliff-2015-2026", "ed-gsoc-grid", "Google Summer of Code 2015 to 2026 bar chart showing proposals rising 2.6x while volunteer mentor floors stayed flat or fell"),
+    ("oss-ed-new-currency", "ed-currency-table", "Comparison table contrasting 2015 friction-gated open source with 2026 verification-gated open source across proof of work, bottlenecks, trust, audience, and openness"),
+    ("oss-ed-three-legal-tiers", "ed-tier-grid", "Three legal tiers behind Open AI comparing custom-licensed weights, OSI-licensed weights, and full OSAID open-source AI"),
+    ("oss-ed-representation-2018", "ed-plate-asym", "February 2018 Open Source 101 keynote photo and live audience reaction to GitHub's 2017 open-source representation survey"),
+    ("oss-ed-three-blind-spots", "ed-trio-grid", "Three blind spots where naive AI bans backfire: English fluency bias, false-positive detectors, and hidden agent usage"),
+    ("oss-ed-repro-funnel", "ed-funnel-grid", "Three-tier repro-first contribution funnel separating documentation, scoped bug fixes, and architectural changes by automated verification gates"),
+    ("oss-ed-governance-matrix", "ed-matrix-frame", "2x2 Maintainer Governance Matrix matching contribution gates to maintainer bandwidth and primary repository objective"),
+    ("oss-ed-three-branch-playbook", "ed-playbook-grid", "Three-branch merge-conflict playbook aligning contributors, maintainers, and enterprise AI leaders around proof of verification"),
+]
 
 
 def find_chrome() -> str:
@@ -230,39 +253,170 @@ def render_plate(fname: str, title: str, subtitle: str, tmpdir: Path, chrome_bin
     return png_file
 
 
+def render_ed_html_plates(chrome_bin: str, only_missing: bool = False) -> int:
+    """Screenshot bespoke .ed-card HTML plates from built _site/OpenSourceInTheEraOfAI/index.html at 2x Retina."""
+    built_html = SITE_DIR / "OpenSourceInTheEraOfAI" / "index.html"
+    if not built_html.exists():
+        print(f"Skipping .ed-card HTML plates ({built_html} not built yet; run `bundle exec jekyll build` first).")
+        return 0
+
+    src = built_html.read_text(encoding="utf-8")
+    figures = list(re.finditer(r'<figure class="ed-figure">(.*?)</figure>', src, re.S))
+    cards_by_marker: dict[str, str] = {}
+    for m in figures:
+        frag = m.group(1)
+        if 'class="ed-card"' not in frag:
+            continue
+        # Extract the <div class="ed-card">...</div> up to <figcaption>
+        card_html = re.sub(r"<figcaption\b.*?</figcaption>", "", frag, flags=re.S | re.I).strip()
+        card_html = re.sub(r'\s+loading="lazy"', ' loading="eager"', card_html)
+        for stem, marker, _ in ED_HTML_PLATES:
+            if marker in card_html and stem not in cards_by_marker:
+                cards_by_marker[stem] = card_html
+
+    pending: list[tuple[str, str]] = []
+    post_mtime = (POSTS_DIR / "2026-12-01-OpenSourceInTheEraOfAI.md").stat().st_mtime
+    for stem, _, _ in ED_HTML_PLATES:
+        if stem not in cards_by_marker:
+            continue
+        png_path = OUT_DIR / f"{stem}.png"
+        if only_missing and png_path.exists() and png_path.stat().st_mtime >= post_mtime:
+            continue
+        pending.append((stem, cards_by_marker[stem]))
+
+    if not pending:
+        print(f"All {len(ED_HTML_PLATES)} editorial .ed-card PNG plates in {OUT_DIR} are already up to date.")
+        return 0
+
+    # Serve _site/ + a temp overlay dir via local HTTP server so /assets/... resolves identically to production
+    shot_dir = SITE_DIR / "_wp_plate_shots"
+    shot_dir.mkdir(exist_ok=True)
+
+    class QuietHandler(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, format: str, *args: object) -> None:
+            pass
+
+    handler = functools.partial(QuietHandler, directory=str(SITE_DIR))
+    httpd = socketserver.TCPServer(("127.0.0.1", 0), handler)
+    port = httpd.server_address[1]
+    thread = threading.Thread(target=httpd.serve_forever, daemon=True)
+    thread.start()
+
+    override_css = """
+    @import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+    html, body { margin: 0; padding: 0; background: #FAF8F5 !important; }
+    .wp-shot-wrap { width: 798px; padding: 18px 24px 18px; background: #FAF8F5; box-sizing: border-box; }
+    .wp-shot-wrap .post-prose { width: 750px; max-width: 750px; margin: 0; padding: 0; }
+    .wp-shot-wrap .ed-figure { margin: 0 !important; }
+    .wp-shot-wrap .ed-plate-zoom, .wp-shot-wrap .ed-roadmap { display: none !important; }
+    """
+
+    rendered = 0
+    try:
+        for stem, card_html in pending:
+            shot_html = shot_dir / f"{stem}.html"
+            png_file = OUT_DIR / f"{stem}.png"
+            doc = f"""<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="/assets/css/style.css">
+<style>{override_css}</style>
+</head><body>
+<div class="wp-shot-wrap"><div class="post-prose"><figure class="ed-figure">{card_html}</figure></div></div>
+<script>
+(async () => {{
+  try {{ await document.fonts.ready; }} catch (e) {{}}
+  const imgs = Array.from(document.images);
+  await Promise.all(imgs.map(im => im.complete ? Promise.resolve() : new Promise(r => {{ im.onload = r; im.onerror = r; }})));
+  const h = Math.ceil(document.querySelector('.wp-shot-wrap').getBoundingClientRect().height);
+  document.title = 'SHOT_H:' + h;
+}})();
+</script>
+</body></html>"""
+            shot_html.write_text(doc, encoding="utf-8")
+            url = f"http://127.0.0.1:{port}/_wp_plate_shots/{stem}.html"
+
+            base_flags = [chrome_bin, "--headless=new", "--disable-gpu", "--hide-scrollbars"]
+            if sys.platform.startswith("linux"):
+                base_flags.extend(["--no-sandbox", "--disable-dev-shm-usage"])
+
+            dom_out = subprocess.check_output(
+                base_flags + ["--window-size=798,2400", "--virtual-time-budget=5000", "--dump-dom", url],
+                text=True,
+                stderr=subprocess.DEVNULL,
+            )
+            hm = re.search(r"SHOT_H:(\d+)", dom_out)
+            win_h = int(hm.group(1)) + 2 if hm else 640
+
+            subprocess.run(
+                base_flags
+                + [
+                    "--force-device-scale-factor=2",
+                    f"--window-size=798,{win_h}",
+                    "--virtual-time-budget=5000",
+                    f"--screenshot={png_file}",
+                    url,
+                ],
+                check=True,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+            kb = png_file.stat().st_size / 1024
+            print(f"  {png_file.name:42} ({kb:5.1f} KB, 798x{win_h}@2x)")
+            rendered += 1
+    finally:
+        httpd.shutdown()
+        httpd.server_close()
+        shutil.rmtree(shot_dir, ignore_errors=True)
+
+    print(f"Exported {rendered} editorial .ed-card PNG plates to {OUT_DIR}")
+    return rendered
+
+
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Export B1 inline SVGs to 2x Retina PNGs for WordPress/RSS.")
+    parser = argparse.ArgumentParser(description="Export B1 inline SVGs and editorial plates to 2x Retina PNGs.")
     parser.add_argument(
         "--only-missing",
         action="store_true",
-        help="Only render SVGs that do not yet have a PNG (or whose SVG is newer than the PNG).",
+        help="Only render plates that do not yet have a PNG (or whose source is newer than the PNG).",
+    )
+    parser.add_argument(
+        "--ed-plates-only",
+        action="store_true",
+        help="Only render bespoke .ed-card HTML plates from _site/OpenSourceInTheEraOfAI/index.html.",
     )
     args = parser.parse_args()
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    plates = collect_plates()
-    to_render: list[tuple[str, str, str]] = []
-    for fname, title, subtitle in plates:
-        svg_path = SVG_DIR / fname
-        png_path = OUT_DIR / f"{Path(fname).stem}.png"
-        if not svg_path.exists():
-            continue
-        if args.only_missing and png_path.exists() and png_path.stat().st_mtime >= svg_path.stat().st_mtime:
-            continue
-        to_render.append((fname, title, subtitle))
+    chrome_bin: str | None = None
 
-    if not to_render:
-        print(f"All {len(plates)} B1 PNG plates in {OUT_DIR} are already up to date.")
-        return
+    if not args.ed_plates_only:
+        plates = collect_plates()
+        to_render: list[tuple[str, str, str]] = []
+        for fname, title, subtitle in plates:
+            svg_path = SVG_DIR / fname
+            png_path = OUT_DIR / f"{Path(fname).stem}.png"
+            if not svg_path.exists():
+                continue
+            if args.only_missing and png_path.exists() and png_path.stat().st_mtime >= svg_path.stat().st_mtime:
+                continue
+            to_render.append((fname, title, subtitle))
 
-    chrome_bin = find_chrome()
-    with tempfile.TemporaryDirectory() as td:
-        tmp = Path(td)
-        for fname, title, subtitle in to_render:
-            out = render_plate(fname, title, subtitle, tmp, chrome_bin)
-            kb = out.stat().st_size / 1024
-            print(f"  {out.name:42} ({kb:5.1f} KB)")
-    print(f"Exported {len(to_render)} B1 PNG plates to {OUT_DIR}")
+        if to_render:
+            chrome_bin = find_chrome()
+            with tempfile.TemporaryDirectory() as td:
+                tmp = Path(td)
+                for fname, title, subtitle in to_render:
+                    out = render_plate(fname, title, subtitle, tmp, chrome_bin)
+                    kb = out.stat().st_size / 1024
+                    print(f"  {out.name:42} ({kb:5.1f} KB)")
+            print(f"Exported {len(to_render)} B1 SVG PNG plates to {OUT_DIR}")
+        else:
+            print(f"All {len(plates)} B1 SVG PNG plates in {OUT_DIR} are already up to date.")
+
+    if chrome_bin is None:
+        chrome_bin = find_chrome()
+    render_ed_html_plates(chrome_bin, only_missing=args.only_missing)
 
 
 if __name__ == "__main__":

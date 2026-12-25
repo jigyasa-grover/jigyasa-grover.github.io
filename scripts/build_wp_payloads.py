@@ -39,6 +39,58 @@ WP_LEGACY_URL_MAP = {
     "perceiving-python-programming-paradigms": f"{SITE_URL}/perceiving-python-programming-paradigms/",
 }
 
+# Editorial HTML plates exported at 2x Retina to assets/images/opt/wp-png/<stem>.png.
+# Matches each plate's serialized Markdown twin header -> (png_stem, alt_text)
+ED_HTML_PLATE_PNGS: list[tuple[str, str, str]] = [
+    ("Building Code vs. Stewarding Communities", "oss-ed-timeline", "Dual-track 2015 to 2026 timeline comparing shipping code and hardware traces against mentoring, reviewing, and governance"),
+    ("When Mechanical Friction Acted as Open Source", "oss-ed-workbench-2015-2016", "Three 2015 to 2016 Ubuntu Unity archival artifacts: Google Melange GSoC acceptance, Inria Jenkins CI build configuration, and GCI mentor pull request review"),
+    ("How Legible Commits Compounded Into Research", "oss-ed-archives-2016-2019", "Six archival frames from 2016 to 2019 across New Delhi, LinuxCon Toronto with Linus Torvalds, IRD Paris, Red Hat Summit Boston, Google Mentor Summit, and PyCon US Cleveland"),
+    ("Open Source Under Throughput Asymmetry", "oss-ed-telemetry-kpi", "Verified 2026 telemetry KPIs under Throughput Asymmetry across GitHub PRs, slop share, review delays, and formal AI policies"),
+    ("Six Projects, One Direction", "oss-ed-policy-shifts-2026", "Six open-source projects shifting from default-open queues to explicit trust gates in 2026 alongside curl maintainer Daniel Stenberg's quote"),
+    ("GSoC Proposals Hit a 2.6", "oss-ed-gsoc-cliff-2015-2026", "Google Summer of Code 2015 to 2026 bar chart showing proposals rising 2.6x while volunteer mentor floors stayed flat or fell"),
+    ("The New Currency of Open Source", "oss-ed-new-currency", "Comparison table contrasting 2015 friction-gated open source with 2026 verification-gated open source across proof of work, bottlenecks, trust, audience, and openness"),
+    ("Three Legal Tiers Behind", "oss-ed-three-legal-tiers", "Three legal tiers behind Open AI comparing custom-licensed weights, OSI-licensed weights, and full OSAID open-source AI"),
+    ("Why Contribution Gates Must Filter Bots", "oss-ed-representation-2018", "February 2018 Open Source 101 keynote photo and live audience reaction to GitHub's 2017 open-source representation survey"),
+    ("Where Naive AI Bans Backfire", "oss-ed-three-blind-spots", "Three blind spots where naive AI bans backfire: English fluency bias, false-positive detectors, and hidden agent usage"),
+    ("The 3-Tier Repro-First Contribution Funnel", "oss-ed-repro-funnel", "Three-tier repro-first contribution funnel separating documentation, scoped bug fixes, and architectural changes by automated verification gates"),
+    ("2×2 Maintainer Governance Matrix", "oss-ed-governance-matrix", "2x2 Maintainer Governance Matrix matching contribution gates to maintainer bandwidth and primary repository objective"),
+    ("How to Resolve the Conflict Today", "oss-ed-three-branch-playbook", "Three-branch merge-conflict playbook aligning contributors, maintainers, and enterprise AI leaders around proof of verification"),
+]
+
+
+def swap_ed_plates_to_pngs(md: str) -> str:
+    """Replace serialized .ed-card text/gallery blocks with crisp 2x Retina PNG plates when exported."""
+    lines = md.splitlines()
+    out: list[str] = []
+    i = 0
+    n = len(lines)
+    while i < n:
+        ln = lines[i]
+        matched = None
+        if ln.startswith("**"):
+            for needle, stem, alt in ED_HTML_PLATE_PNGS:
+                if needle in ln and (WP_PNG_DIR / f"{stem}.png").exists():
+                    matched = (stem, alt)
+                    break
+        if matched is not None:
+            stem, alt = matched
+            # Find closing single-line *caption* terminating this editorial figure
+            cap_idx = None
+            for k in range(i + 1, min(n, i + 70)):
+                s = lines[k].strip()
+                if s.startswith("*") and s.endswith("*") and not s.startswith("**") and len(s) > 15:
+                    cap_idx = k
+                    break
+            if cap_idx is not None:
+                out.append(f"![{alt}]({SITE_URL}/assets/images/opt/wp-png/{stem}.png)")
+                out.append("")
+                out.append(lines[cap_idx])
+                i = cap_idx + 1
+                continue
+        out.append(ln)
+        i += 1
+    return "\n".join(out)
+
 
 def load_wp_sync_config() -> dict[str, Any]:
     """Parse _data/wp_sync_map.yml using pure Python stdlib (zero third-party deps)."""
@@ -200,8 +252,22 @@ def render_inline_no_links(text: str, code_slots: list[str]) -> str:
     return s
 
 
-def wp_paragraph(inner_html: str) -> str:
+def wp_paragraph(inner_html: str, font_size: str = "") -> str:
+    if font_size:
+        return (
+            f'<!-- wp:paragraph {{"fontSize":"{font_size}"}} -->\n'
+            f'<p class="has-{font_size}-font-size">{inner_html}</p>\n'
+            "<!-- /wp:paragraph -->"
+        )
     return f"<!-- wp:paragraph -->\n<p>{inner_html}</p>\n<!-- /wp:paragraph -->"
+
+
+def wp_spacer(height_px: int = 18) -> str:
+    return (
+        f'<!-- wp:spacer {{"height":"{height_px}px"}} -->\n'
+        f'<div style="height:{height_px}px" aria-hidden="true" class="wp-block-spacer"></div>\n'
+        "<!-- /wp:spacer -->"
+    )
 
 
 def wp_heading(level: int, inner_html: str) -> str:
@@ -328,14 +394,17 @@ def gfm_to_gutenberg(md: str, slug: str, has_deck: bool = False) -> str:
     md = md.strip()
     md = re.sub(r"^\{%\s*raw\s*%\}\s*", "", md)
     md = re.sub(r"\s*\{%\s*endraw\s*%\}$", "", md)
+    md = swap_ed_plates_to_pngs(md)
     lines = md.splitlines()
 
     canonical_url = f"{SITE_URL}/{slug}/"
     blocks: list[str] = [
-        wp_quote([
+        wp_paragraph(
             f'<em>Originally published and maintained (with interactive figures, dark mode, and full references) at '
-            f'<a href="{canonical_url}">jigyasa-grover.github.io/{slug}/</a>.</em>'
-        ])
+            f'<a href="{canonical_url}">jigyasa-grover.github.io/{slug}/</a>.</em>',
+            font_size="small",
+        ),
+        wp_separator(),
     ]
 
     i = 0
@@ -433,26 +502,16 @@ def gfm_to_gutenberg(md: str, slug: str, has_deck: bool = False) -> str:
                 else:
                     break
 
-            all_plate_tiles = len(run) >= 2 and all(item[4] for item in run)
+            # Use core/gallery ONLY for uncaptioned multi-image grids (e.g., reading-group slide decks).
+            # Never put per-image <figcaption> inside core/gallery because WordPress overlays gallery
+            # captions in white text directly on top of the images.
             all_uncaptioned_slides = len(run) >= 3 and all(not item[2] for item in run)
 
-            if all_plate_tiles or all_uncaptioned_slides:
-                gallery_cap = ""
-                k, peek_cap = _peek_non_empty(i)
-                cap_is_single = k < n and (k + 1 >= n or not lines[k + 1].strip())
-                if (
-                    all_plate_tiles
-                    and cap_is_single
-                    and peek_cap.startswith("*")
-                    and peek_cap.endswith("*")
-                    and not peek_cap.startswith("**")
-                    and len(peek_cap) > 2
-                ):
-                    gallery_cap = render_inline(peek_cap[1:-1].strip(), slug)
-                    i = k + 1
-                cols = 3 if (all_plate_tiles and len(run) in (3, 6, 9)) else 2
-                gallery_items = [(u, a, c, h) for (u, a, c, h, _) in run]
-                blocks.append(wp_gallery(gallery_items, columns=cols, gallery_caption_html=gallery_cap))
+            if all_uncaptioned_slides:
+                cols = 2
+                gallery_items = [(u, a, "", h) for (u, a, _, h, _) in run]
+                blocks.append(wp_gallery(gallery_items, columns=cols))
+                blocks.append(wp_spacer(18))
             else:
                 for (u, a, c, h, _) in run:
                     blocks.append(wp_image(u, a, c, h))
@@ -488,7 +547,13 @@ def gfm_to_gutenberg(md: str, slug: str, has_deck: bool = False) -> str:
             if curr:
                 q_paras.append(render_inline(" ".join(curr), slug))
             if q_paras:
-                blocks.append(wp_quote(q_paras))
+                # Never stack two giant Baskerville blockquotes back-to-back (e.g., thesis quote
+                # immediately followed by a December 2026 revisit note); render the second as clean prose.
+                if blocks and blocks[-1].startswith("<!-- wp:quote"):
+                    for qp in q_paras:
+                        blocks.append(wp_paragraph(qp))
+                else:
+                    blocks.append(wp_quote(q_paras))
             continue
 
         # Unordered or Ordered List (handles both tight and loose Markdown lists + nested sub-bullets cleanly)
@@ -557,14 +622,15 @@ def gfm_to_gutenberg(md: str, slug: str, has_deck: bool = False) -> str:
         wp_paragraph(
             f'<em>Read the canonical edition (with interactive B1 diagrams, FAQs, and clean Markdown copy) at '
             f'<a href="{canonical_url}">jigyasa-grover.github.io/{slug}/</a>, or explore all technical essays at '
-            f'<a href="{SITE_URL}/blog/">jigyasa-grover.github.io/blog/</a>.</em>'
+            f'<a href="{SITE_URL}/blog/">jigyasa-grover.github.io/blog/</a>.</em>',
+            font_size="small",
         )
     )
     return "\n\n".join(blocks)
 
 
 def validate_gutenberg(content: str, slug: str) -> None:
-    """Assert zero broken links, unswapped SVGs, raw Markdown images, or escaped HTML leaks."""
+    """Assert zero broken links, unswapped SVGs, raw Markdown images, overlay gallery captions, or escaped HTML."""
     rel_links = re.findall(r'href="(?:/|#)[^"]*"', content)
     wp_links = re.findall(r'href="https?://jigyasagrover\.wordpress\.com[^"]*"', content)
     svg_refs = re.findall(r'assets/images/opt/[^"]+\.svg', content)
@@ -575,11 +641,19 @@ def validate_gutenberg(content: str, slug: str) -> None:
         no_code,
         re.I,
     )
+    overlay_galleries = [
+        g
+        for g in re.findall(r"<!-- wp:gallery.*?<!-- /wp:gallery -->", content, re.S)
+        if 'class="wp-element-caption"' in g.split("blocks-gallery-caption")[0]
+    ]
+    stacked_quotes = re.findall(r"<!-- /wp:quote -->\s*<!-- wp:quote -->", content)
     assert not rel_links, f"{slug}: relative links remained: {rel_links[:3]}"
     assert not wp_links, f"{slug}: wordpress.com links remained: {wp_links[:3]}"
     assert not svg_refs, f"{slug}: unswapped SVG refs remained: {svg_refs[:3]}"
     assert not raw_md_imgs, f"{slug}: unparsed markdown images remained: {raw_md_imgs[:3]}"
     assert not escaped_html, f"{slug}: escaped raw HTML leaked: {escaped_html[:3]}"
+    assert not overlay_galleries, f"{slug}: core/gallery contained overlaid per-image figcaptions!"
+    assert not stacked_quotes, f"{slug}: adjacent stacked wp:quote blocks found!"
 
 
 def build_payload_for_slug(
