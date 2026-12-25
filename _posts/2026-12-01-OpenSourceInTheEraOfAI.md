@@ -445,108 +445,17 @@ Mature scientific ecosystems are converging on the exact same balance independen
 
 ## 3. High-Signal Open Source in Practice: Profiling PyTorch on Cloud TPUs
 
-If raw diffs and starter bugs no longer carry signal, what does a high-signal open-source contribution actually look like in 2026? I ran into the answer firsthand after native PyTorch TPU support ([`torch_tpu`](https://github.com/google-pytorch/torch_tpu)) was open-sourced at PyTorch Conference 2026, when I ported a standard Hugging Face `transformers` + `peft` LoRA fine-tuning loop ([`Qwen/Qwen2.5-0.5B-Instruct`](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct)) onto a Cloud TPU `v6e-1` VM.
+In 2026, a high-signal open-source contribution is defined by reproducible hardware traces, narrow scope, and restraint rather than diff volume. I saw that shift firsthand after native PyTorch TPU support ([`torch_tpu`](https://github.com/google-pytorch/torch_tpu)) was open-sourced at PyTorch Conference 2026, when I ported a standard Hugging Face `transformers` + `peft` LoRA loop ([`Qwen/Qwen2.5-0.5B-Instruct`](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct)) onto a Cloud TPU `v6e-1` VM.
 
-Ask most coding agents for a PyTorch TPU script today and training-cutoff drift shows up immediately: they emit legacy `torch_xla` boilerplate or internal `PrivateUse1` hooks like `torch.tpu.is_available()`.
+Most coding agents immediately tripped over training-cutoff drift, emitting legacy `torch_xla` boilerplate instead of native `torch_tpu`. Even after fixing imports, a clean-looking `torch.compile(backend="tpu", dynamic=False)` run threw zero exceptions while running **2,537× slower than steady state** (`47.3 s/step` across six steps versus `18.6 ms/step` once statically bucketed to 128-tile shapes). Isolating the bottlenecks with `TorchDispatchMode` produced three upstream threads, only one of which needed to be merged:
 
-Even after fixing imports, wrapping my baseline loop in `torch.compile(backend="tpu", dynamic=False)` ran without throwing a single exception while losing **2,537× against steady state** (47,318.7 ms/step mean across six steps versus 18.6 ms/step). Two silent culprits drove almost all of that gap: ragged sequence padding (alongside a per-step `loss.item()` host readback) triggering five consecutive 44 to 77 second cold XLA recompiles, and **12 hidden device-to-host syncs inside `transformers`** that dragged down eager execution even after I bucketed tensor shapes and disabled compilation to inspect the loop.
+| Upstream Thread | Verified Signal | Outcome | Lesson for 2026 Open Source |
+| :--- | :--- | :--- | :--- |
+| [`huggingface/peft#4099`](https://github.com/huggingface/peft/pull/4099) ([`#4101`](https://github.com/huggingface/peft/issues/4101)) | `infer_device()` walked a hardcoded vendor allowlist and fell back to `'cpu'` on TPU VMs (`+33` lines, 2 files, 10 passing checks). | **Merged into `main`** | Narrow, hardware-verified bug fixes with tests still sail through review. |
+| [`google-pytorch/torch_tpu#6127`](https://github.com/google-pytorch/torch_tpu/issues/6127) | `TorchDispatchMode` stack traces caught two TPU-to-CPU boolean syncs (`aten::_local_scalar_dense`) per eager forward pass inside `transformers`. | **Closed as not planned** | Reproducible traces gave maintainers a fast boundary call: eager syncs are expected, `torch.compile` is the zero-sync path. |
+| [`huggingface/transformers#50267`](https://github.com/huggingface/transformers/pull/50267) | `+3 / -1` eager patch cut uncompiled step latency **2.06×** (`456.5 ms` → `221.5 ms/step`, dropping 12 host syncs to 0). | **Closed by choice** | Kept the eager workaround and drop-in `SKILL.md` outside `transformers` core rather than adding special-case maintenance debt. |
 
-Peeling those bottlenecks back layer by layer produced the latency waterfall below:
-
-<figure class="ed-figure">
-  <div class="ed-card">
-    <div class="ed-header">
-      <div class="ed-eyebrow">Cloud TPU v6e-1 · Qwen2.5-0.5B LoRA</div>
-      <div class="ed-title">Where the 47.3 Seconds Actually Went (Log₁₀-Scaled Waterfall)</div>
-      <p class="ed-sub">Diagnostic latency drop from naive compiled recompile thrash through uncompiled eager sync isolation to static-shape compiled steady state on <code>torch_tpu 0.2.0</code>.</p>
-    </div>
-    <div class="ed-wf-list">
-      <div class="ed-wf-stage">
-        <div class="ed-wf-label"><strong>1. Ragged XLA compile thrash</strong> <span>Naive <code>torch.compile</code> · <code>padding=True</code> · 5 cold compiles</span></div>
-        <div class="ed-wf-bar-wrap">
-          <div class="ed-wf-bar-head"><span>6-step mean with recompiles</span> <span>47,318.7&nbsp;ms/step</span></div>
-          <div class="ed-wf-track"><div class="ed-wf-fill ed-wf-fill--s1"></div></div>
-        </div>
-      </div>
-      <div class="ed-wf-delta">↓ −99.0% (103.7×) · Drop to bucketed 128-tile eager + remove loop <code>loss.item()</code></div>
-      <div class="ed-wf-stage">
-        <div class="ed-wf-label"><strong>2. Bucketed eager</strong> <span>128-tile shapes · 12 hidden HF syncs remain</span></div>
-        <div class="ed-wf-bar-wrap">
-          <div class="ed-wf-bar-head"><span>Eager baseline</span> <span>456.5&nbsp;ms/step</span></div>
-          <div class="ed-wf-track"><div class="ed-wf-fill ed-wf-fill--s2"></div></div>
-        </div>
-      </div>
-      <div class="ed-wf-delta">↓ 2.06× faster · Short-circuit 12 <code>transformers</code> SDPA host syncs</div>
-      <div class="ed-wf-stage">
-        <div class="ed-wf-label"><strong>3. Eager, zero host syncs</strong> <span><code>transformers#50267</code> / TorchTPU Doctor patch</span></div>
-        <div class="ed-wf-bar-wrap">
-          <div class="ed-wf-bar-head"><span>Clean eager debugging</span> <span>221.5&nbsp;ms/step</span></div>
-          <div class="ed-wf-track"><div class="ed-wf-fill ed-wf-fill--s3"></div></div>
-        </div>
-      </div>
-      <div class="ed-wf-delta">↓ 11.9× faster · Cached <code>torch.compile(backend="tpu")</code></div>
-      <div class="ed-wf-stage ed-wf-stage--best">
-        <div class="ed-wf-label"><strong>4. Compiled steady state</strong> <span>Amortized post-warmup · 2,537× vs. stage 1</span></div>
-        <div class="ed-wf-bar-wrap">
-          <div class="ed-wf-bar-head"><span>Production steady state</span> <span>18.6&nbsp;ms/step</span></div>
-          <div class="ed-wf-track"><div class="ed-wf-fill ed-wf-fill--s4"></div></div>
-        </div>
-      </div>
-      <div class="ed-wf-axis" aria-hidden="true">
-        <span class="ed-wf-axis-label">Log₁₀ scale (5 ms base)</span>
-        <div class="ed-wf-ticks">
-          <span class="t-10ms">10 ms</span>
-          <span class="t-100ms">100 ms</span>
-          <span class="t-1s">1 s</span>
-          <span class="t-10s">10 s</span>
-          <span class="t-max">47.3 s</span>
-        </div>
-      </div>
-    </div>
-  </div>
-  <figcaption class="ed-caption">Measured on Cloud TPU <code>v6e-1</code> (<code>torch_tpu 0.2.0</code>; 2,537× computed from unrounded <code>18.65 ms/step</code> steady state). Full notebook and AST scanner in <a href="/TorchTPUDoctor/">TorchTPU Doctor</a>.</figcaption>
-</figure>
-
-A decade on from configuring Jenkins inside Ubuntu Unity on a college laptop, the environment looks unrecognizable: remote Cloud TPU VMs, automated CI runners, and AI-gated GitHub templates. Untangling that waterfall produced three distinct upstream outcomes that show what earns trust today:
-
-### Patching a Verified Bug (`huggingface/peft#4099`)
-
-Tracing execution showed `peft.utils.other.infer_device()` walked a hardcoded vendor allowlist (`cuda`, `mps`, `mlu`, `xpu`, `npu`) and fell back to `'cpu'` on TPU VMs. I opened [`huggingface/peft#4099`](https://github.com/huggingface/peft/pull/4099) (linked to tracking issue [`#4101`](https://github.com/huggingface/peft/issues/4101)) adding `torch.accelerator` routing and unit tests. Narrow (+33 lines, 2 files), hardware-verified, and backed by 10 passing checks, it merged directly into `main`.
-
-<figure class="ed-figure">
-  <div class="ed-shot-frame">
-    <img src="/assets/images/opt/oss-ai-hf-peft-4099.png" width="1600" height="1002" loading="lazy" alt="Live GitHub screenshot of merged pull request huggingface/peft #4099 adding torch.accelerator TPU backend support to infer_device with 10 passing checks" />
-  </div>
-  <figcaption class="ed-caption">November 2026 (<a href="https://github.com/huggingface/peft/pull/4099"><code>huggingface/peft#4099</code></a>): narrow, hardware-verified upstream bug fix (+33 lines, 2 files, 10 checks passing) merged into <code>huggingface:main</code>.</figcaption>
-</figure>
-
-### Filing Reproducible Traces Even When Closed (`google-pytorch/torch_tpu#6127`)
-
-Instrumenting PyTorch's dispatcher with `TorchDispatchMode` caught two TPU-to-CPU boolean syncs (`aten::_local_scalar_dense`) per eager forward pass inside `transformers.masking_utils._ignore_causal_mask_sdpa`, documented with full stack traces in [`google-pytorch/torch_tpu#6127`](https://github.com/google-pytorch/torch_tpu/issues/6127) (the runnable `TorchDispatchMode` profiler snippet and AST scanner live in [TorchTPU Doctor](/TorchTPUDoctor/)).
-
-The issue resolved as **Closed as not planned**: in the thread discussion, maintainer `yilingyuan` confirmed eager Python control-flow syncs are documented expected behavior (`torch.compile` is the intended zero-sync path) and `peft.infer_device()` belonged on Hugging Face's side. Concrete hardware traces gave both teams a definitive boundary call in minutes.
-
-<figure class="ed-figure">
-  <div class="ed-shot-frame">
-    <img src="/assets/images/opt/oss-ai-torch-tpu-6127.png" width="1600" height="944" loading="lazy" alt="Live GitHub screenshot of google-pytorch/torch_tpu issue #6127 showing the Closed as not planned status, maintainer assignment, and TorchDispatchMode stack traces" />
-  </div>
-  <figcaption class="ed-caption">November 2026 (<a href="https://github.com/google-pytorch/torch_tpu/issues/6127"><code>google-pytorch/torch_tpu#6127</code></a>): reproducible hardware traces leading to a definitive Closed as not planned boundary confirmation.</figcaption>
-</figure>
-
-### Knowing When Not to Merge (`huggingface/transformers#50267`)
-
-I also opened [`huggingface/transformers#50267`](https://github.com/huggingface/transformers/pull/50267) showing the 2.06× eager speedup (456.5 ms → 221.5 ms/step, dropping the 12 `transformers` syncs across 6 bucketed steps to 0). Highlighted in carmine below is Hugging Face's **Code Agent Policy** from the PR template.
-
-Once maintainers confirmed `torch.compile(backend="tpu")` is the intended zero-sync contract, we closed #50267 without merging. I kept the eager debugging patch inside [TorchTPU Doctor](/TorchTPUDoctor/) rather than adding special-case complexity to `transformers` core, and shipped a drop-in `SKILL.md` so coding agents stop emitting stale `torch_xla` idioms.
-
-<figure class="ed-figure">
-  <div class="ed-shot-frame">
-    <img src="/assets/images/opt/oss-ai-hf-transformers-50267-callout.png" width="1568" height="1052" loading="lazy" alt="Annotated view of closed pull request huggingface/transformers #50267 highlighting Hugging Face Transformers' official Code Agent Policy beneath the benchmark summary" />
-  </div>
-  <figcaption class="ed-caption">November 2026 (<a href="https://github.com/huggingface/transformers/pull/50267"><code>huggingface/transformers#50267</code></a>): measured +3 / -1 benchmark findings closed once maintainers confirmed the compiler contract, spliced alongside Transformers' official Code Agent Policy.</figcaption>
-</figure>
-
-In 2015, success meant stacking merged PRs. In 2026, **a thoughtfully closed PR backed by profiler traces is just as healthy as a merged one**, because it clarifies library boundaries without inflating maintenance debt.
+In 2015, success meant stacking merged pull requests. In 2026, **a thoughtfully closed PR backed by profiler traces is just as healthy as a merged one**, because it clarifies library boundaries without inflating maintenance debt. For the full latency waterfall, `TorchDispatchMode` profiler, AST scanner, and `SKILL.md` agent guide, see the companion deep dive in [TorchTPU Doctor](/TorchTPUDoctor/).
 
 <figure class="ed-figure">
   <div class="ed-card">
