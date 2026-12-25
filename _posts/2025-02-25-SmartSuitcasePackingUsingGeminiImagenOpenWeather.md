@@ -6,17 +6,15 @@ comments: true
 mathjax: false
 ---
 
-<p><strong>Say goodbye to overpacking and hello to perfectly curated travel wardrobes!</strong> This project leverages the power of AI to create personalized packing lists that consider your destination's weather, your personal style, and planned activities, ensuring you're prepared for anything the trip throws your way.<br></p>
+<p><strong>Say goodbye to overpacking and hello to perfectly curated travel wardrobes!</strong> This project leverages the power of AI to create personalized packing lists that consider your destination's weather, your personal style, and planned activities, ensuring you're prepared for anything the trip throws your way.</p>
 
 <figure class="wp-block-image size-large"><a href="https://jigyasa-grover.github.io/assets/images/wp-archive/2025/image-3-eb95a8b8.jpg"><img src="/assets/images/wp-archive/2025/image-3-eb95a8b8.jpg" alt="Smart suitcase packing agent architecture combining Gemini 2.0, Imagen 3, and OpenWeather API" class="wp-image-3478"/></a></figure>
 
-<br><br>
-
-<p><em>Are you tired of staring blankly at your closet before a trip, unsure of what to pack? Do you end up with a suitcase overflowing with clothes you never wear, or worse, realize you've forgotten essential items like that specific adapter or your favorite sunscreen? </em></p>
+<p>Are you tired of staring blankly at your closet before a trip, unsure of what to pack? Do you end up with a suitcase overflowing with clothes you never wear, or worse, realize you've forgotten essential items like that specific adapter or your favorite sunscreen?</p>
 
 <p>We’ve all been there! The pre-trip packing process can be a significant source of stress and time consumption. This project aims to alleviate this common travel dilemma by harnessing the latest advancements in AI to generate smart, personalized packing lists that take the guesswork out of travel wardrobe planning. Instead of relying on generic checklists or outdated packing strategies, imagine having a perfectly curated list, complete with detailed outfit suggestions and realistic visual representations, tailored specifically to your trip’s unique requirements, from the climate and planned activities to your personal fashion preferences and cultural sensitivities.</p>
 
-<h2 class="wp-block-heading"><strong>The Tech Behind the Magic: A Deep Dive</strong></h2>
+<h2 class="wp-block-heading">The Tech Behind the Magic: A Deep Dive</h2>
 
 <p>This project isn’t just about generating random clothing lists; it's about intelligently understanding and responding to your travel needs. This is achieved through a synergistic combination of cutting-edge technologies, each playing a crucial role:</p>
 
@@ -380,7 +378,7 @@ mathjax: false
 </details>
 <figure class="wp-block-image size-large"><a href="https://jigyasa-grover.github.io/assets/images/wp-archive/2025/image-1-3797244a.jpg"><img src="/assets/images/wp-archive/2025/image-1-3797244a.jpg" alt="Structured packing checklist output synthesized by Gemini 2.0" class="wp-image-3470"/></a></figure>
 
-<h2 class="wp-block-heading"><strong>A Step-by-Step Journey to the Perfectly Packed Suitcase: From Input to Outfit Visualization</strong></h2>
+<h2 class="wp-block-heading">A Step-by-Step Journey to the Perfectly Packed Suitcase: From Input to Outfit Visualization</h2>
 
 <p>The process is designed to be intuitive and efficient. Here’s a more detailed breakdown of the steps involved:</p>
 
@@ -454,7 +452,7 @@ mathjax: false
 </li>
 </ul>
 
-<h2 class="wp-block-heading"><strong>What's Next? The Future of Smart Packing: Beyond the Basics</strong></h2>
+<h2 class="wp-block-heading">What's Next? The Future of Smart Packing: Beyond the Basics</h2>
 
 <p>This project is a solid foundation, but the possibilities for future development are vast. We envision a future where AI seamlessly integrates with all aspects of travel planning, making the entire experience more efficient, enjoyable, and stylish. Here are some exciting possibilities:</p>
 
@@ -500,10 +498,8 @@ mathjax: false
 
 <p>By pushing the boundaries of AI and travel technology, we can create a future where packing is no longer a chore, but a seamless and even enjoyable part of the travel experience. With the power and scalability of Vertex AI, we can continue to refine and improve this system, making it an indispensable tool for travelers around the world! This project is just the beginning, and we’re excited to see where it leads!</p>
 
-<br>
 <figure class="wp-block-pullquote"><blockquote><p>Hope you enjoyed this piece, check out the entire code on <a href="https://github.com/jigyasa-grover/smart-suitcase-packing" target="_blank" rel="noreferrer noopener">github</a> 🎓</p></blockquote></figure>
 
-<br><br>
 <pre class="wp-block-preformatted">
 Huge thanks to the Google ML Developer team for organizing #VertexAISprint ✨
 Google Cloud credits are provided for this project.

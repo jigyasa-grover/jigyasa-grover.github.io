@@ -111,7 +111,7 @@ To validate these claims under real-world engineering constraints, we deployed P
 | **Inference Feasibility** | Context Saturated | Trivially Fits Edge Budget | Deterministic Scaling |
 | **Granularity** | Single Monolithic Prompt | **5 Specialized Passes** | Deep Corroboration |
 
-*\*Static baseline estimated as (1,860 frames × 258 visual tokens/frame + 1,860 sec × 32 audio tokens/sec) × 5 passes = 2,697,000 tokens. Agentic column is measured from actual pipeline run.*
+*Note: Static baseline estimated as (1,860 frames × 258 visual tokens/frame + 1,860 sec × 32 audio tokens/sec) × 5 passes = 2,697,000 tokens. Agentic column is measured from actual pipeline run.*
 
 This efficiency gain turns process verification from a research curiosity into a production workflow capable of scoring thousands of submissions in real time.
 

@@ -15,9 +15,9 @@ Hey folks 👋🏻 For those who missed the talk by [@AndrewYNg](https://twitter
 
 **PRO TIP** 📖 [#DataCentric](https://twitter.com/hashtag/DataCentric) paradigm warrants learning how to build quality datasets to effectively solve [#MachineLearning](https://twitter.com/hashtag/MachineLearning) problems. Grab a copy of [@DataForML](https://twitter.com/DataForML) today and learn how to sculpt data the right way using [#Python](https://twitter.com/hashtag/Python) and other [#OpenSource](https://twitter.com/hashtag/OpenSource) tools!
 
-[Preview *Sculpting Data for ML* on Amazon →](https://www.amazon.com/dp/B08RN47C5T)
+[![Sculpting Data for ML: The First Act of Machine Learning book cover by Jigyasa Grover and Rishabh Misra](https://jigyasa-grover.github.io/assets/images/opt/book_cover.jpg)](https://www.amazon.com/Sculpting-Data-ML-Machine-Learning-ebook/dp/B08RN47C5T/)
 
-To listen to the whole talk by [@AndrewYNg](https://twitter.com/AndrewYNg) and other experts, check out [www.youtube.com/watch?v=Yqj7Kyjznh4](https://www.youtube.com/watch?v=Yqj7Kyjznh4)  ⏯
+*Sculpting Data for ML: The First Act of Machine Learning — available in Paperback, Kindle, and Audible on [Amazon](https://www.amazon.com/Sculpting-Data-ML-Machine-Learning-ebook/dp/B08RN47C5T/) and [Goodreads](https://www.goodreads.com/book/show/56698788-sculpting-data-for-ml).*
 
----
+To listen to the whole talk by [@AndrewYNg](https://twitter.com/AndrewYNg) and other experts, check out [www.youtube.com/watch?v=Yqj7Kyjznh4](https://www.youtube.com/watch?v=Yqj7Kyjznh4) ⏯
 {% endraw %}

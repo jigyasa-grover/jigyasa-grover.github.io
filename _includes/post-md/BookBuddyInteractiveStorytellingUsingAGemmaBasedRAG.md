@@ -13,13 +13,13 @@ Compact open-weights language models frequently hallucinate plot specifics when 
 
 ![Generic Retrieval-Augmented Generation (RAG) architecture from arXiv 2402.19473](https://github.com/jigyasa-grover/Book-Buddy-Interactive-Storytelling-using-a-Gemma-based-RAG-/assets/9291400/6a281de4-b369-415c-839e-63c48f3422df)
 
-*[A generic RAG architecture, courtesy (arxiv) 'Retrieval-Augmented Generation for AI-Generated Content: A Survey'](https://arxiv.org/pdf/2402.19473)*.
+*[A generic RAG architecture, courtesy (arxiv) 'Retrieval-Augmented Generation for AI-Generated Content: A Survey'.](https://arxiv.org/pdf/2402.19473)*
 
 ## Crafting Interactive Narratives 🏰
 
 Imagine a scenario where readers can interact with a virtual "Book Buddy," a character powered by Gemma-based RAG. This AI companion can dynamically respond to queries from the storylines and provide detailed explanations on demand. Whether guiding readers through complex plotlines or explaining background lore, Gemma excels in delivering coherent, engaging content tailored to user interactions.
 
-## **Let's Build "Book Buddy" 🛠️**
+## Let's Build "Book Buddy" 🛠️
 
 To build a working Gemma RAG pipeline from scratch, let's walk through a hands-on implementation that answers multi-turn questions over ["Alice's Adventures in Wonderland" by Lewis Carroll](https://www.gutenberg.org/files/11/11-0.txt) from Project Gutenberg.
 
@@ -392,7 +392,7 @@ class BookBuddy:
         return response["answer"], chat_history
 ```
 
-## **Testing BookBuddy** 🧪
+## Testing BookBuddy 🧪
 
 ```
 my_book_buddy = BookBuddy()

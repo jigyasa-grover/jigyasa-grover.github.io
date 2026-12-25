@@ -305,5 +305,4 @@ comparison.show_in_colab(file_path)
 
 
 
-<br><br>
 <pre class="wp-block-preformatted">#BuildWithAI  #BuildWithGemini  #AISprint  #GeminiSprint</pre>

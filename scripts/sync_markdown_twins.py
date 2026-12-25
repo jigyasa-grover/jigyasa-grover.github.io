@@ -405,20 +405,20 @@ class HTMLToGFM(HTMLParser):
         self.heading_level = 0
         self.heading_buf: list[str] = []
         self.in_video = False
-        self.in_wp_caption = False
+        self.caption_tag = ""
         self.wp_caption_buf: list[str] = []
 
     def _emit(self, text: str) -> None:
         if self.skip_depth > 0:
             return
-        if self.in_wp_caption:
-            self.wp_caption_buf.append(text)
-        elif self.in_pre:
+        if self.in_pre:
             self.pre_buf.append(text)
         elif self.curr_cell is not None:
             self.curr_cell.append(text)
         elif self.link_stack:
             self.link_stack[-1][1].append(text)
+        elif self.caption_tag:
+            self.wp_caption_buf.append(text)
         elif self.heading_level:
             self.heading_buf.append(text)
         else:
@@ -498,7 +498,7 @@ class HTMLToGFM(HTMLParser):
         elif tag == "p":
             cls = ad.get("class") or ""
             if "wp-caption-text" in cls:
-                self.in_wp_caption = True
+                self.caption_tag = "p"
                 self.wp_caption_buf = []
             elif self.in_blockquote:
                 tail = "".join(self.out[-2:]) if self.out else ""
@@ -533,7 +533,8 @@ class HTMLToGFM(HTMLParser):
             if src:
                 self._emit(f"\n\n![{alt}]({src})\n\n")
         elif tag == "figcaption":
-            self._emit("\n\n*")
+            self.caption_tag = "figcaption"
+            self.wp_caption_buf = []
         elif tag in ("header", "footer", "section", "article"):
             self._emit("\n\n")
         elif tag == "div":
@@ -570,8 +571,8 @@ class HTMLToGFM(HTMLParser):
                 self.skip_depth = max(0, self.skip_depth - 1)
             return
 
-        if tag == "p" and self.in_wp_caption:
-            self.in_wp_caption = False
+        if self.caption_tag and tag == self.caption_tag:
+            self.caption_tag = ""
             raw_cap = " ".join("".join(self.wp_caption_buf).split())
             raw_cap = re.sub(r"\*+", "", raw_cap).strip()
             self.wp_caption_buf = []
@@ -614,8 +615,6 @@ class HTMLToGFM(HTMLParser):
                 self._emit(f"[{label}]({href})")
             elif label:
                 self._emit(label)
-        elif tag == "figcaption":
-            self._emit("*\n\n")
         elif tag in ("header", "footer", "section", "article"):
             self._emit("\n\n")
         elif tag in ("td", "th") and self.curr_cell is not None and self.curr_row is not None:

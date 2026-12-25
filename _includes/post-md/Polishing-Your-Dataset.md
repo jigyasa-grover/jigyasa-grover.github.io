@@ -17,7 +17,7 @@ I have been professionally working as a Machine Learning Engineer since more tha
 
 **PRO TIP ✨📖👩🏻‍💻** Lastly, you are in no way restricted by the availability of public dataset repositories. Sky's the limit. Grab a copy of [@DataForML](https://twitter.com/DataForML) today and learn how to create your very own quality dataset using [#Python](https://twitter.com/hashtag/Python) and other [#OpenSource](https://twitter.com/hashtag/OpenSource) tools!
 
-[Preview *Sculpting Data for ML* on Amazon →](https://www.amazon.com/dp/B08RN47C5T)
+[![Sculpting Data for ML: The First Act of Machine Learning book cover by Jigyasa Grover and Rishabh Misra](https://jigyasa-grover.github.io/assets/images/opt/book_cover.jpg)](https://www.amazon.com/Sculpting-Data-ML-Machine-Learning-ebook/dp/B08RN47C5T/)
 
----
+*Sculpting Data for ML: The First Act of Machine Learning — available in Paperback, Kindle, and Audible on [Amazon](https://www.amazon.com/Sculpting-Data-ML-Machine-Learning-ebook/dp/B08RN47C5T/) and [Goodreads](https://www.goodreads.com/book/show/56698788-sculpting-data-for-ml).*
 {% endraw %}

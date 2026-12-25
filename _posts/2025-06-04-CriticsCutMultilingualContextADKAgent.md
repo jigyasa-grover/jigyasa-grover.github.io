@@ -41,9 +41,9 @@ redirect_from:
 </li>
 </ul>
 
-<h2 class="wp-block-heading"><strong>The Blueprint: Google's Agent Development Kit (ADK)</strong></h2>
+<h2 class="wp-block-heading">The Blueprint: Google's Agent Development Kit (ADK)</h2>
 <p>The ADK serves as the backbone, providing a structured approach to agent development:</p>
-<h3 class="wp-block-heading"><strong>Defining the Persona</strong> = <code>google.adk.agents.Agent</code></h3>
+<h3 class="wp-block-heading">Defining the Persona = <code>google.adk.agents.Agent</code></h3>
 <ul>
 <li>The <strong><a href="https://google.github.io/adk-docs/agents/llm-agents/">tool-augmented LLM agent</a></strong>'s core behavior, persona, and capabilities are defined while initiating an instance. </li>
 <li>The primary driver is the <code>instruction</code> parameter, a detailed prompt that guides the LLM (Gemini 2.0 Flash in this case). </li>
@@ -73,14 +73,14 @@ movie_review_agent = Agent(
 <li><strong>Safety enforcement</strong> inline during response generation</li>
 </ul>
 
-<h3 class="wp-block-heading"><strong>Extending Capabilities with Tools</strong> = <code>google.adk.tools.google_search</code></h3>
+<h3 class="wp-block-heading">Extending Capabilities with Tools = <code>google.adk.tools.google_search</code></h3>
 <ul>
 <li>To provide fresh and relevant movie reviews, Critic's Cut integrates the ADK's pre-built <code><a href="https://google.github.io/adk-docs/tools/built-in-tools/">Google Search Tool</a></code>. </li>
 <li>The agent's instructions guide it on when to leverage this tool to find authoritative reviews, ensuring information is current. </li>
 <li>This makes the agent dynamic and not limited by a knowledge cutoff. It fetches the latest web content and synthesizes informative answers in the user's preferred language. </li>
 </ul>
 
-<h3 class="wp-block-heading"><strong>Memory &amp; Context</strong> = <code>google.adk.sessions.InMemorySessionService</code></h3>
+<h3 class="wp-block-heading">Memory &amp; Context = <code>google.adk.sessions.InMemorySessionService</code></h3>
 <ul>
 <li>True conversation requires memory. ADK's <code>SessionService</code>, particularly <code>InMemorySessionService</code> for this project, is essential for context-awareness. </li>
 <li>It logs the entire dialogue history, user inputs, agent replies, and tool interactions, as a sequence of Event objects within a Session. </li>
@@ -103,7 +103,7 @@ movie_review_agent = Agent(
 <li><strong>Intelligent Tool Invocation:</strong> Based on the prompt and its instruction set, Gemini autonomously decides when to call the <code>google_search</code> tool to gather the necessary information for a review.</li>
 </ul>
 
-<h2 class="wp-block-heading"><strong>The Guardian: Automated Evaluation &amp; Safety Pipeline</strong></h2>
+<h2 class="wp-block-heading">The Guardian: Automated Evaluation &amp; Safety Pipeline</h2>
 <p>To ensure responsible and high-quality interactions, and inspired by <a href="https://google.github.io/adk-docs/safety/">ADK safety guidelines</a>, <em>Critic's Cut </em>incorporates a strict pre-response evaluation pipeline. Before any generated content is surfaced to the user, it's vetted through a series of automated checks:</p>
 
 ```python
@@ -138,7 +138,7 @@ movie_review_agent = Agent(
 </li>
 </ul>
 
-<h2 class="wp-block-heading"><strong>Some Insights &amp; The Path Forward</strong></h2>
+<h2 class="wp-block-heading">Some Insights &amp; The Path Forward</h2>
 <p>The development of Critic's Cut highlighted several key engineering considerations:</p>
 <ul>
 <li><strong>Asynchronous Operations in Interactive Environments:</strong> Managing <code>asyncio</code> correctly in Google Colab, especially ensuring that setup operations like session creation are fully awaited before dependent operations commence, is vital for stability. Wrapping cell logic in a main <code>async def</code> function and using top-level <code>await</code> proved effective.</li>
@@ -166,10 +166,8 @@ movie_review_agent = Agent(
 <li><strong>Multi-Agent Production Patterns:</strong> See how bounded state machines and structured evaluation loops extend this blueprint in <a href="/StartupOnAShoestring/">Startup on a Shoestring (Multi-Agent Google ADK)</a> and <a href="/SmarterThanA5thGrader-LLMComparatorOnGoogleVertexAI/">Evaluating LLMs with Vertex AI LLM Comparator</a>.</li>
 </ul>
 
-<br>
 <figure class="wp-block-pullquote"><blockquote><p>Hope you enjoyed this piece, check out the entire code on <a href="https://github.com/jigyasa-grover/critics-cut" target="_blank" rel="noreferrer noopener">github</a> 🎓</p></blockquote></figure>
 
-<br><br>
 <pre class="wp-block-preformatted">
 Huge thanks to the Google ML Developer team for organizing #AISprint ✨
 Google Cloud credits are provided for this project.

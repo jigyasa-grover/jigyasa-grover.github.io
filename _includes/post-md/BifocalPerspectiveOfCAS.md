@@ -41,37 +41,43 @@ Imagine you're building a complex machine. Instead of using just one type of too
 
 AI systems are becoming more sophisticated, moving beyond individual models to interconnected systems called **Compound AI Systems (CAS)**. These systems combine different components, such as language models, search engines, and specialized tools, to achieve better performance, handle dynamic data, and offer more control and trust.
 
-**Better performance:** By combining different strengths, compound systems can outperform single models on specific tasks. Think of it like a team of specialists working together, each contributing their expertise.
+- **Better performance:** By combining different strengths, compound systems can outperform single models on specific tasks. Think of it like a team of specialists working together, each contributing their expertise.
 
-**Adaptability:** These systems can access and process real-time information, making them more adaptable to changing situations. This is crucial for applications like search engines and personal assistants that need to stay up-to-date.
+- **Adaptability:** These systems can access and process real-time information, making them more adaptable to changing situations. This is crucial for applications like search engines and personal assistants that need to stay up-to-date.
 
-**Increased trust:** By incorporating mechanisms to verify information and explain their reasoning, compound systems can build trust with users. This is especially important in areas like healthcare and finance, where decisions have significant consequences.
+- **Increased trust:** By incorporating mechanisms to verify information and explain their reasoning, compound systems can build trust with users. This is especially important in areas like healthcare and finance, where decisions have significant consequences.
 
-**Cost-effectiveness:** Developers can choose the right combination of models and components to meet specific needs and budgets, making AI solutions more accessible and efficient.
+- **Cost-effectiveness:** Developers can choose the right combination of models and components to meet specific needs and budgets, making AI solutions more accessible and efficient.
 
-**CHALLENGESDesign complexity:** Choosing the right components and figuring out how to best combine them is a complex task. It's like figuring out the best way to assemble a team of specialists and ensure they work well together.
+### Challenges
 
-**Optimization difficulties:** Optimizing the entire system for a specific goal can be tricky, as different components may require different approaches. It's like finding the best way to train and coordinate a team of specialists with diverse skills.
+- **Design complexity:** Choosing the right components and figuring out how to best combine them is a complex task. It's like figuring out the best way to assemble a team of specialists and ensure they work well together.
 
-**Operational challenges:** Monitoring, debugging, and securing these complex systems require new tools and approaches. It's like managing a team of specialists and ensuring they work efficiently and securely.
+- **Optimization difficulties:** Optimizing the entire system for a specific goal can be tricky, as different components may require different approaches. It's like finding the best way to train and coordinate a team of specialists with diverse skills.
 
-**EMERGING SOLUTIONSFrameworks and Tools:** Developers can leverage frameworks and tools to design and build CAS more easily.
+- **Operational challenges:** Monitoring, debugging, and securing these complex systems require new tools and approaches. It's like managing a team of specialists and ensuring they work efficiently and securely.
 
-**Automatic Optimization:** Techniques like DSPy enable end-to-end optimization of CAS pipelines, including non-differentiable components.
+### Emerging Solutions
 
-**Cost Optimization:** Tools like FrugalGPT help optimize the allocation of resources to achieve the best results within budget constraints.
+- **Frameworks and Tools:** Developers can leverage frameworks and tools to design and build CAS more easily.
 
-**POTENTIAL APPLICATIONSCreating realistic and engaging content:** Imagine AI systems that can write captivating stories, design stunning visuals, and even compose music.
+- **Automatic Optimization:** Techniques like DSPy enable end-to-end optimization of CAS pipelines, including non-differentiable components.
 
-**Accelerating scientific discovery:** AI could help solve complex scientific problems and lead to breakthroughs in medicine, materials science, and other fields.
+- **Cost Optimization:** Tools like FrugalGPT help optimize the allocation of resources to achieve the best results within budget constraints.
 
-**Improving healthcare:** AI could assist doctors in diagnosing diseases, personalizing treatment plans, and developing new drugs.
+### Potential Applications
 
-**Making smarter financial decisions: **AI could help investors make informed decisions and manage financial risks more effectively.
+- **Creating realistic and engaging content:** Imagine AI systems that can write captivating stories, design stunning visuals, and even compose music.
 
-**Providing better customer service:** AI-powered customer service agents could understand customer needs and provide personalized and efficient support.
+- **Accelerating scientific discovery:** AI could help solve complex scientific problems and lead to breakthroughs in medicine, materials science, and other fields.
 
-**CONCLUSION**
+- **Improving healthcare:** AI could assist doctors in diagnosing diseases, personalizing treatment plans, and developing new drugs.
+
+- **Making smarter financial decisions:** AI could help investors make informed decisions and manage financial risks more effectively.
+
+- **Providing better customer service:** AI-powered customer service agents could understand customer needs and provide personalized and efficient support.
+
+### Conclusion
 
 While challenges remain, compound AI systems hold immense potential to revolutionize various fields. As research and development continue, we can expect these systems to become increasingly powerful and accessible, leading to a future where AI plays an even more significant role in our lives.
 
@@ -79,39 +85,45 @@ While challenges remain, compound AI systems hold immense potential to revolutio
 
 Generative AI models like LLMs have gained immense popularity, initially leading to a focus on models as the primary ingredient in AI application development. However, there is a growing shift towards **Compound AI Systems (CAS)**, which combine multiple components, including models, retrievers, and external tools, to achieve state-of-the-art AI results. This paper argues that compound AI systems, which combine multiple AI models and components, are becoming the dominant paradigm for achieving state-of-the-art results in AI, even as individual models continue to improve. This trend is driven by several factors:
 
-**Superior performance:** Compound systems can outperform monolithic models on specific tasks by leveraging specialized components and sophisticated system design. For example, AlphaCode 2 surpassed human performance in coding competitions by using multiple LLMs and filtering strategies, while AlphaGeometry combined an LLM with a symbolic solver to excel at olympiad problems.
+- **Superior performance:** Compound systems can outperform monolithic models on specific tasks by leveraging specialized components and sophisticated system design. For example, AlphaCode 2 surpassed human performance in coding competitions by using multiple LLMs and filtering strategies, while AlphaGeometry combined an LLM with a symbolic solver to excel at olympiad problems.
 
-**Dynamic adaptation:** Compound systems can incorporate real-time data and adapt to changing conditions, overcoming the limitations of static datasets used for training individual models. This enables applications like search engines and personalized assistants to provide up-to-date information.
+- **Dynamic adaptation:** Compound systems can incorporate real-time data and adapt to changing conditions, overcoming the limitations of static datasets used for training individual models. This enables applications like search engines and personalized assistants to provide up-to-date information.
 
-**Enhanced control and trust:** By incorporating filtering, verification, and explanation mechanisms, compound systems can offer greater control over AI behavior and increase user trust. This is crucial for applications in sensitive domains like healthcare and finance.
+- **Enhanced control and trust:** By incorporating filtering, verification, and explanation mechanisms, compound systems can offer greater control over AI behavior and increase user trust. This is crucial for applications in sensitive domains like healthcare and finance.
 
-**Flexible performance-cost trade-off: **Compound systems allow developers to adjust the complexity and cost of their applications by selecting appropriate models and components. This enables efficient resource allocation and caters to diverse user needs and budgets.
+- **Flexible performance-cost trade-off:** Compound systems allow developers to adjust the complexity and cost of their applications by selecting appropriate models and components. This enables efficient resource allocation and caters to diverse user needs and budgets.
 
-**CHALLENGESVast design space: **The numerous choices for models, components, and system architectures create a complex design space that is difficult to navigate.
+### Challenges
 
-**Optimization challenges:** Optimizing the entire system for a specific goal can be difficult due to the presence of non-differentiable components and the need for co-optimization of individual modules.
+- **Vast design space:** The numerous choices for models, components, and system architectures create a complex design space that is difficult to navigate.
 
-**Operational complexity:** Monitoring, debugging, and ensuring the security of compound systems require new tools and approaches compared to managing individual models.
+- **Optimization challenges:** Optimizing the entire system for a specific goal can be difficult due to the presence of non-differentiable components and the need for co-optimization of individual modules.
 
-**EMERGING PARADIGMS & TOOLSComposition frameworks and strategies:** Tools like LangChain and LlamaIndex enable developers to build applications by composing calls to various models and components. Additionally, research on inference strategies like chain-of-thought and self-consistency helps improve system outputs.
+- **Operational complexity:** Monitoring, debugging, and ensuring the security of compound systems require new tools and approaches compared to managing individual models.
 
-**Automatic optimization:** DSPy offers a framework for automatically optimizing compound systems by tuning prompts, examples, and parameters to maximize a target metric. This allows for end-to-end optimization similar to training neural networks.
+### Emerging Paradigms & Tools
 
-**Cost optimization:** FrugalGPT and AI Gateways dynamically route inputs to different models based on cost and performance considerations, enabling efficient resource allocation and cost reduction.
+- **Composition frameworks and strategies:** Tools like LangChain and LlamaIndex enable developers to build applications by composing calls to various models and components. Additionally, research on inference strategies like chain-of-thought and self-consistency helps improve system outputs.
 
-**LLMOps and DataOps: **Tools like LangSmith and Databricks Inference Tables facilitate monitoring and debugging of complex AI systems by tracking intermediate outputs and data pipeline quality. Research efforts like DSPy Assertions and AI-based quality evaluation methods aim to further automate and improve the operational aspects of compound systems.
+- **Automatic optimization:** DSPy offers a framework for automatically optimizing compound systems by tuning prompts, examples, and parameters to maximize a target metric. This allows for end-to-end optimization similar to training neural networks.
 
-**POTENTIAL APPLICATIONSContent creation:** Generating realistic and creative content like text, images, and videos.
+- **Cost optimization:** FrugalGPT and AI Gateways dynamically route inputs to different models based on cost and performance considerations, enabling efficient resource allocation and cost reduction.
 
-**Scientific discovery:** Solving complex scientific problems and accelerating research.
+- **LLMOps and DataOps:** Tools like LangSmith and Databricks Inference Tables facilitate monitoring and debugging of complex AI systems by tracking intermediate outputs and data pipeline quality. Research efforts like DSPy Assertions and AI-based quality evaluation methods aim to further automate and improve the operational aspects of compound systems.
 
-**Healthcare:** Diagnosing diseases, personalizing treatment plans, and developing new drugs.
+### Potential Applications
 
-**Finance:** Making informed investment decisions and managing financial risks.
+- **Content creation:** Generating realistic and creative content like text, images, and videos.
 
-**Customer service:** Providing personalized and efficient customer support.
+- **Scientific discovery:** Solving complex scientific problems and accelerating research.
 
-**CONCLUSION**
+- **Healthcare:** Diagnosing diseases, personalizing treatment plans, and developing new drugs.
+
+- **Finance:** Making informed investment decisions and managing financial risks.
+
+- **Customer service:** Providing personalized and efficient customer support.
+
+### Conclusion
 
 Overall, this paper emphasizes the growing importance of compound AI systems in achieving advanced AI capabilities. While challenges remain in designing, optimizing, and operating these systems, ongoing research and development of new tools and paradigms are paving the way for their wider adoption and transformative impact across various domains.
 
@@ -121,7 +133,7 @@ Overall, this paper emphasizes the growing importance of compound AI systems in 
 
 One of them is a more technical summary as compared to the other, and they differ in the following aspects:
 
-*Technical*
+**Technical**
 
 - Target audience: GenAI engineers with a strong understanding of AI concepts and terminology.
 
@@ -129,7 +141,7 @@ One of them is a more technical summary as compared to the other, and they diffe
 
 - Purpose: To provide a comprehensive overview of the research and its implications for engineers working in the field of GenAI.
 
-*Non-Technical*
+**Non-Technical**
 
 - Target audience: General audience with limited technical knowledge of AI.
 

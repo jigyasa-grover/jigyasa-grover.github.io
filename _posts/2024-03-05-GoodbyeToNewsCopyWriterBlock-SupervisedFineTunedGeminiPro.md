@@ -11,12 +11,9 @@ mathjax: false
 
 <p>Are you tired of staring at a blank screen, struggling to craft captivating headlines and categorize news articles effectively? Say goodbye to news copywriter's block as we harness the power of Gemini Pro. In this article, we'll explore how this cutting-edge technology can supercharge your productivity and creativity, helping you craft compelling headlines and easily categorize news articles.</p>
 
-<br><br>
-
 <figure class="wp-block-image size-large"><a href="/assets/images/wp-archive/2024/huge-d46b5d35.jpg"><img src="/assets/images/wp-archive/2024/huge-d46b5d35.jpg" alt="Supervised fine-tuning of Google Gemini Pro for news copywriting and headline generation" class="wp-image-3366"/></a></figure>
 
-<br><br>
-<h3 class="wp-block-heading"><strong>What is Gemini Pro? </strong></h3>
+<h3 class="wp-block-heading">What is Gemini Pro?</h3>
 
 <p><a href="https://blog.google/technology/ai/google-gemini-ai/">Gemini</a> is a family of highly capable multimodal models developed at Google. The Gemini models are trained jointly across image, audio, video, and text data to build a model with strong generalist capabilities across modalities alongside cutting-edge understanding and reasoning performance in each respective domain. Its state-of-the-art capabilities are aimed to significantly enhance the way developers and enterprise customers build and scale with AI. Google has optimized Gemini 1.0, the first version, for three different sizes:</p>
 
@@ -92,30 +89,22 @@ learning rate multiplier: 0.1
 batch size: 32
 </code></pre>
 
-<br><br>
-<figure class="wp-block-image size-large"><a href="/assets/images/wp-archive/2024/image-3-0a60acfe.png"><img src="/assets/images/wp-archive/2024/image-3-0a60acfe.png" alt="Google Gemini API supervised model tuning workflow diagram" class="wp-image-3355"/></a><figcaption class="wp-element-caption"><em>Check out this <a href="https://ai.google.dev/docs/model_tuning_guidance">guide</a> by Google for more on tuning the text model behind the Gemini API text service. </em></figcaption></figure>
+<figure class="wp-block-image size-large"><a href="/assets/images/wp-archive/2024/image-3-0a60acfe.png"><img src="/assets/images/wp-archive/2024/image-3-0a60acfe.png" alt="Google Gemini API supervised model tuning workflow diagram" class="wp-image-3355"/></a><figcaption class="wp-element-caption"><em>Check out this <a href="https://ai.google.dev/docs/model_tuning_guidance">guide</a> by Google for more on tuning the text model behind the Gemini API text service.</em></figcaption></figure>
 
-<br><br>
 <p>It took ~34 minutes to fine-tune the model with a learning rate of 0.00002. Here is a snapshot of the loss vs epoch curve and other details for the model <code>tunedModels/news-headline--category-generator-pvv2y3</code>.</p>
 
 <figure class="wp-block-image size-full is-style-default"><a href="/assets/images/wp-archive/2024/image-98a0d57b.png"><img src="/assets/images/wp-archive/2024/image-98a0d57b.png" alt="Training loss progression during Gemini Pro supervised fine-tuning" class="wp-image-3349"/></a></figure>
 
-<br><br>
 <p>Here are some examples in both structured and freeform prompts where it is creatively generating headlines for the given snippet and also providing relevant categories the news can be bucketed into. </p>
 
 <figure class="wp-block-image size-full"><a href="/assets/images/wp-archive/2024/image-1-0a0ab715.png"><img src="/assets/images/wp-archive/2024/image-1-0a0ab715.png" alt="Comparing baseline vs. fine-tuned Gemini Pro editorial headline predictions" class="wp-image-3351"/></a></figure>
 
 <figure class="wp-block-image size-full"><a href="/assets/images/wp-archive/2024/image-2-56dfd3a7.png"><img src="/assets/images/wp-archive/2024/image-2-56dfd3a7.png" alt="Fine-tuned Gemini Pro domain-adapted headline evaluation output" class="wp-image-3353"/></a></figure>
 
-<br><br>
 <p>In short, we can soon bid farewell to the dreaded news copywriter's block with Gemini Pro, powered by supervised fine-tuning. This blog has explored how this AI marvel is transforming the landscape of news headline generation, bringing unprecedented efficiency to the table. </p>
 
 <p>With its sophisticated algorithms, Gemini Pro not only alleviates the creative struggles of copywriters but also elevates the standard of news content production. As we embrace the future of automated journalism, Gemini Pro stands as a beacon of innovation, empowering writers to break free from constraints and ushering in a new era of dynamic and engaging news reporting. </p>
 
 <blockquote>Say goodbye to writer's block and hello to a more productive and inspired newsroom with the supercharged capabilities of Gemini Pro 🚀</blockquote>
 
-
-
-
-<br><br>
 <pre class="wp-block-preformatted">#BuildWithAI  #BuildWithGemini  #GeminiSprint</pre>

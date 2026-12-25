@@ -5,7 +5,7 @@ Are you tired of staring at a blank screen, struggling to craft captivating head
 
 [![Supervised fine-tuning of Google Gemini Pro for news copywriting and headline generation](https://jigyasa-grover.github.io/assets/images/wp-archive/2024/huge-d46b5d35.jpg)](https://jigyasa-grover.github.io/assets/images/wp-archive/2024/huge-d46b5d35.jpg)
 
-### **What is Gemini Pro? **
+### What is Gemini Pro?
 
 [Gemini](https://blog.google/technology/ai/google-gemini-ai/) is a family of highly capable multimodal models developed at Google. The Gemini models are trained jointly across image, audio, video, and text data to build a model with strong generalist capabilities across modalities alongside cutting-edge understanding and reasoning performance in each respective domain. Its state-of-the-art capabilities are aimed to significantly enhance the way developers and enterprise customers build and scale with AI. Google has optimized Gemini 1.0, the first version, for three different sizes:
 
@@ -83,7 +83,7 @@ batch size: 32
 
 [![Google Gemini API supervised model tuning workflow diagram](https://jigyasa-grover.github.io/assets/images/wp-archive/2024/image-3-0a60acfe.png)](https://jigyasa-grover.github.io/assets/images/wp-archive/2024/image-3-0a60acfe.png)
 
-**Check out this [guide](https://ai.google.dev/docs/model_tuning_guidance) by Google for more on tuning the text model behind the Gemini API text service. **
+*Check out this [guide](https://ai.google.dev/docs/model_tuning_guidance) by Google for more on tuning the text model behind the Gemini API text service.*
 
 It took ~34 minutes to fine-tune the model with a learning rate of 0.00002. Here is a snapshot of the loss vs epoch curve and other details for the model `tunedModels/news-headline--category-generator-pvv2y3`.
 

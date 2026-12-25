@@ -19,7 +19,7 @@ Volumes of crude data are available at our fingertips today, and the latest conc
 
 On that note, if you are someone who is still getting started on [#DataForML](https://twitter.com/hashtag/DataForML) and need a boost to your [#MachineLearning](https://twitter.com/hashtag/MachineLearning) dataset building skills using [#Python](https://twitter.com/hashtag/Python) and all things [#OpenSource](https://twitter.com/hashtag/OpenSource)! Check out [@DataForML](https://twitter.com/DataForML) on [@amazon](https://twitter.com/amazon) 🛒
 
-[Preview *Sculpting Data for ML* on Amazon →](https://www.amazon.com/dp/B08RN47C5T)
+[![Sculpting Data for ML: The First Act of Machine Learning book cover by Jigyasa Grover and Rishabh Misra](https://jigyasa-grover.github.io/assets/images/opt/book_cover.jpg)](https://www.amazon.com/Sculpting-Data-ML-Machine-Learning-ebook/dp/B08RN47C5T/)
 
----
+*Sculpting Data for ML: The First Act of Machine Learning — available in Paperback, Kindle, and Audible on [Amazon](https://www.amazon.com/Sculpting-Data-ML-Machine-Learning-ebook/dp/B08RN47C5T/) and [Goodreads](https://www.goodreads.com/book/show/56698788-sculpting-data-for-ml).*
 {% endraw %}

@@ -7,7 +7,7 @@ Since then, I have always worked remotely for *Pharo*, ranging from developing *
 
 Starting this year, I got an assignment to work on the applied modelling of relationship between societies and their environment initiated by **Centre de coopération internationale en recherche agronomique pour le développement** in the beautiful country of France. As expected, it was indeed a wonderful learning experience as I fabricated CORMAS’ Pharo extension from scratch at the esteemed **Institut de Recherche pour le Développement** under the supervision of Dr. Serge Stinckwich, Nick Papoulias and Pierre Bommel.
 
-![Illustration 8 — Paris, France to Maribor, Slovenia .. and beyond  Chronicles of CORMAS Pharo](https://jigyasa-grover.github.io/assets/images/wp-archive/2017/photogrid_1486052550585-0e97d0b5.jpg)
+![Jigyasa Grover sitting by the frozen pond on the sunny IRD campus in Paris during her CORMAS Pharo research fellowship](https://jigyasa-grover.github.io/assets/images/wp-archive/2017/photogrid_1486052550585-0e97d0b5.jpg)
 
 *After lunch break, on a sunny day in the beautiful campus of ‘Institut de Recherche pour le Développement’ featuring frozen pond in the background in Paris*
 
@@ -23,25 +23,21 @@ Once I was back home, I was in constant touch with all my supervisors as we bega
 
 After a few weeks of evaluation, re-working and finalising travel plans, I flew to Maribor (Slovenia) to present our work at the **ESUG 25th International Smalltalk Joint Conference** (🎉) which was published in ACM Library under *Proceedings of the 12th Edition of the International Workshop on Smalltalk Technologies*. Check it out [here](https://dl.acm.org/citation.cfm?id=3139915) !
 
- 
+![Jigyasa Grover tweet kicking off ESUG 2017 in Maribor, Slovenia representing Pharo](https://jigyasa-grover.github.io/assets/images/wp-archive/2017/screen-shot-2017-10-22-at-2-33-54-am-5214eb5c.png)
 
-![Illustration 1 — Paris, France to Maribor, Slovenia .. and beyond  Chronicles of CORMAS Pharo](https://jigyasa-grover.github.io/assets/images/wp-archive/2017/screen-shot-2017-10-22-at-2-33-54-am-5214eb5c.png)
+![Tweet from Rainer Winkler showing Jigyasa Grover presenting the CORMAS multi-agent simulation Pharo port at IWST ESUG 2017](https://jigyasa-grover.github.io/assets/images/wp-archive/2017/screen-shot-2017-10-22-at-2-34-30-am-034ad8e7.png)
 
-![Illustration 2 — Paris, France to Maribor, Slovenia .. and beyond  Chronicles of CORMAS Pharo](https://jigyasa-grover.github.io/assets/images/wp-archive/2017/screen-shot-2017-10-22-at-2-34-30-am-034ad8e7.png)
+![Tweet from Serge Stinckwich highlighting Jigyasa Grover's ESUG 2017 talk on Pharo and multi-agent simulation](https://jigyasa-grover.github.io/assets/images/wp-archive/2017/screen-shot-2017-10-22-at-2-34-47-am-867b1fe8.png)
 
-![Illustration 3 — Paris, France to Maribor, Slovenia .. and beyond  Chronicles of CORMAS Pharo](https://jigyasa-grover.github.io/assets/images/wp-archive/2017/screen-shot-2017-10-22-at-2-34-47-am-867b1fe8.png)
-
-![Illustration 4 — Paris, France to Maribor, Slovenia .. and beyond  Chronicles of CORMAS Pharo](https://jigyasa-grover.github.io/assets/images/wp-archive/2017/screen-shot-2017-10-22-at-2-35-15-am-d0de83c8.png)
+![Tweet from Serge Stinckwich noting Jigyasa Grover running the @esugsmalltalk Twitter account during ESUG 2017](https://jigyasa-grover.github.io/assets/images/wp-archive/2017/screen-shot-2017-10-22-at-2-35-15-am-d0de83c8.png)
 
 Not only was I speaker for two sessions (one was done as a responsible **Google Summer of Code Org Admin** – on the spot) but I also made myself available as a student volunteer in my venture to give back to the cozy little community of Pharo-ers !
 
- 
+![Tweet from Serge Stinckwich showing the Pharo Google Summer of Code mentors and students lunch meeting at ESUG 2017](https://jigyasa-grover.github.io/assets/images/wp-archive/2017/screen-shot-2017-10-22-at-3-05-11-am-a5c595e0.png)
 
-![Illustration 5 — Paris, France to Maribor, Slovenia .. and beyond  Chronicles of CORMAS Pharo](https://jigyasa-grover.github.io/assets/images/wp-archive/2017/screen-shot-2017-10-22-at-3-05-11-am-a5c595e0.png)
+![Tweet from Rainer Winkler showing Jigyasa Grover explaining Google Summer of Code for Pharo at ESUG 2017](https://jigyasa-grover.github.io/assets/images/wp-archive/2017/screen-shot-2017-10-22-at-3-04-15-am-20a977ea.png)
 
-![Illustration 6 — Paris, France to Maribor, Slovenia .. and beyond  Chronicles of CORMAS Pharo](https://jigyasa-grover.github.io/assets/images/wp-archive/2017/screen-shot-2017-10-22-at-3-04-15-am-20a977ea.png)
-
-![Illustration 7 — Paris, France to Maribor, Slovenia .. and beyond  Chronicles of CORMAS Pharo](https://jigyasa-grover.github.io/assets/images/wp-archive/2017/screen-shot-2017-10-22-at-3-02-39-am-ae3250d8.jpg)
+![Group dinner photo thanking the ESUG 2017 student volunteers in Maribor, Slovenia](https://jigyasa-grover.github.io/assets/images/wp-archive/2017/screen-shot-2017-10-22-at-3-02-39-am-ae3250d8.jpg)
 
 Of course, due acknowledgements – This work and all the associated travels were funded by the *FuturAgua Project (Belmont Forum)* with a complementary scholarship from *European Smalltalk Users Group*. A kind thanks to Pierre Bommel (CIRAD), Serge Stinckwich (IRD), Nick Papoylias (IRD) and Stéphane Ducasse (INRIA) for their continuous support and guidance.
 {% endraw %}

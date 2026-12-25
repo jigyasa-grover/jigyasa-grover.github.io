@@ -31,12 +31,6 @@ mathjax: false
 <p>If you are interested in reading more about QUALITY DATA and how to build your own dataset from scratch, grab a copy of <a href="https://www.amazon.com/dp/B08RN47C5T">Sculpting DataForML</a> today and learn how to sculpt data the right way using <a href="https://twitter.com/hashtag/Python">#Python</a> and other <a href="https://twitter.com/hashtag/OpenSource">#OpenSource</a> tools!</p>
 
  
- <center>
-  <iframe type="text/html" width="336" height="550" frameborder="0" allowfullscreen style="max-width:100%" src="https://read.amazon.com/kp/card?asin=B08RN47C5T&preview=inline&linkCode=kpe&ref_=cm_sw_r_kb_dp_SM5Z75YRJTFFDKF860QN&tag=mobile0a1329f-20" ></iframe>
- </center>
- 
- 
- <p>We found the following article very insightful, it talks about the concept of DATA QUALITY and ways to combat it. Do read it if you get a chance! gradientflow.com/data-quality-unpacked</p>
- 
+<figure class="wp-block-image"><a href="https://www.amazon.com/Sculpting-Data-ML-Machine-Learning-ebook/dp/B08RN47C5T/" target="_blank" rel="noreferrer noopener"><img src="/assets/images/opt/book_cover.jpg" alt="Sculpting Data for ML: The First Act of Machine Learning book cover by Jigyasa Grover and Rishabh Misra" loading="lazy" /></a><figcaption class="wp-element-caption"><em>Sculpting Data for ML: The First Act of Machine Learning — available in Paperback, Kindle, and Audible on <a href="https://www.amazon.com/Sculpting-Data-ML-Machine-Learning-ebook/dp/B08RN47C5T/" target="_blank" rel="noreferrer noopener">Amazon</a> and <a href="https://www.goodreads.com/book/show/56698788-sculpting-data-for-ml" target="_blank" rel="noreferrer noopener">Goodreads</a>.</em></figcaption></figure>
 
-<hr>
+<p>We found the following article very insightful, it talks about the concept of DATA QUALITY and ways to combat it. Do read it if you get a chance: <a href="https://gradientflow.com/data-quality-unpacked/" target="_blank" rel="noreferrer noopener">gradientflow.com/data-quality-unpacked</a>.</p>

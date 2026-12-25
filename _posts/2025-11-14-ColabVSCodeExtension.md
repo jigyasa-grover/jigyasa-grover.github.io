@@ -19,7 +19,7 @@ redirect_from:
 
 <figure class="wp-block-image size-large"><a href="https://jigyasa-grover.github.io/assets/images/wp-archive/2025/supercharging-vs-code-vibe-coding-with-gemini-code-assis-943b0e18.jpg"><img src="/assets/images/wp-archive/2025/supercharging-vs-code-vibe-coding-with-gemini-code-assis-943b0e18.jpg" alt="Supercharging VS Code Python and ML development with Gemini Code Assist and the Google Colab extension" class="wp-image-3617"/></a></figure>
 
-<p><br>Let’s see why the <a href="https://developers.googleblog.com/en/google-colab-is-coming-to-vs-code/">Colab extension for VS Code</a> matters, how to install and use it, the real advantages (and caveats), and how I used it - with a sprinkle of AI creativity thanks to Gemini.</p>
+<p>Let’s see why the <a href="https://developers.googleblog.com/en/google-colab-is-coming-to-vs-code/">Colab extension for VS Code</a> matters, how to install and use it, the real advantages (and caveats), and how I used it - with a sprinkle of AI creativity thanks to Gemini.</p>
 
 <h2 class="wp-block-heading">Why use the Colab VS&nbsp;Code extension?</h2>
 
@@ -57,15 +57,12 @@ redirect_from:
     <li><strong>Run your cells or script</strong> - code executes on the remote Colab VM with GPU acceleration, while results and outputs show in VS Code.</li>
     <li><strong>For subsequent sessions</strong>, you can often just select kernel → “Colab Auto‑Connect” (or reconnect via your tunnel) to resume quickly.</li>
 </ul>
-<br>
 
 {% raw %}
 <video controls width="75%" preload="metadata">
 <source src="https://storage.googleapis.com/gweb-developer-goog-blog-assets/original_videos/Copy_of_Colab_VS_Code_Extension_Demo_compressed.mp4" type="video/mp4">
 </video>
 {% endraw %}
-
-<br>
 
 <h2 class="wp-block-heading">Real Advantages - and what this DOES for you!</h2>
 <p>Here’s what you gain from using <strong>VS Code + Colab extension + Gemini Code Assist</strong>, beyond just faster compute:</p>
@@ -78,11 +75,8 @@ redirect_from:
     <li><strong>Cost and access:</strong> Free GPU access is available with Colab, and paid tiers (Colab Pro/Pro+) give even more compute power at a fraction of cloud provider costs.</li>
     <li><strong>Collaboration and sharing:</strong> Notebooks and scripts remain in <code>.ipynb</code> or <code>.py</code> format, making it easy to push to GitHub, share with colleagues, or switch between local and remote runtimes seamlessly.</li>
 </ul>
-<br>
 
 <figure class="wp-block-image size-large"><a href="https://jigyasa-grover.github.io/assets/images/wp-archive/2025/screenshot-2025-11-09-at-7-47-13-am-86468019.png"><img src="/assets/images/wp-archive/2025/screenshot-2025-11-09-at-7-47-13-am-86468019.png" alt="Selecting a Google Colab cloud GPU or TPU kernel inside VS Code" class="wp-image-3596"/></a></figure>
-
-<br>
 
 <h2 class="wp-block-heading">Quick Show &amp; Tell </h2>
 <p>To showcase the power of <strong>VS Code + Colab extension + GPU compute</strong>, I <em>vibe-coded</em> a <strong>Zen Garden</strong> generative visualization and benchmarking demo:</p>
@@ -93,8 +87,6 @@ redirect_from:
     <li>Gemini Code Assist contributed visualization tweaks, helper functions, and alternative flow parameters, making creative experimentation faster and more fun.</li>
 </ul>
 <p><strong>Outcome:</strong> Rapid experimentation and creative exploration without bogging down your laptop 🎨</p>
-
-<br>
 
 <pre class="wp-block-code"><code>import matplotlib.pyplot as plt
 import numpy as np
@@ -369,8 +361,6 @@ Note: The benchmark measures only the vector field calculation.
 The actual rendering with `streamplot` happens on the CPU for both versions.
 </code></pre>
 
-<br>
-
 <h3 class="wp-block-heading">Beyond the demo: Other compelling workflows...</h3>
 <p>The <strong>VS Code + Colab setup</strong> is versatile and extends well beyond generative visuals:</p>
 <ul>
@@ -379,8 +369,6 @@ The actual rendering with `streamplot` happens on the CPU for both versions.
     <li><strong>Collaborative or teaching workflows:</strong> Share reproducible workflows; students can connect to Colab via VS Code while instructors provide structured modules and notebooks.</li>
     <li><strong>Rapid prototyping:</strong> Experiment with new algorithms, parameter sweeps, and visualization experiments. Remote GPU compute plus AI-assisted coding drastically shortens iteration times.</li>
 </ul>
-
-<br>
 
 <h2 class="wp-block-heading">Known Issues &amp; Caveats (<em>at the moment</em>)</h2>
 <p>Every powerful workflow has trade‑offs; especially at launch time:</p>
@@ -394,8 +382,6 @@ The actual rendering with `streamplot` happens on the CPU for both versions.
     <li>Large file transfers or I/O from local to remote VM may be slower than local execution.</li>
 </ul>
 
-<br>
-
 <h2 class="wp-block-heading">Final Thoughts</h2>
 <p>The combination of <strong>VS Code + Colab extension + Gemini Code Assist</strong> creates a modern, powerful development workflow:</p>
 <ul>
@@ -404,8 +390,6 @@ The actual rendering with `streamplot` happens on the CPU for both versions.
     <li>AI‑assisted coding for creativity and speed</li>
     <li>Modular, version‑controlled projects for collaboration and reproducibility</li>
 </ul>
-
-<br>
 
 <p>Whether you’re a <strong>data scientist, ML researcher, or creative coder</strong>, this workflow removes bottlenecks, accelerates iteration, and makes experimentation effortless.</p>
 
@@ -417,7 +401,6 @@ The actual rendering with `streamplot` happens on the CPU for both versions.
     And have a playful AI sidekick to inspire creativity along the way!
 </blockquote>
 
-<br><br>
 <pre class="wp-block-preformatted">
 Huge thanks to the Google ML Developer team for the early access ✨
 #BuildWithAI #BuildWithGemini #ColabSprint #AISprint #GeminiSprint

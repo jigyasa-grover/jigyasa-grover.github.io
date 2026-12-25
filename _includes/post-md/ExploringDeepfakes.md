@@ -10,6 +10,4 @@ Bryan Lyon and Matt Tora have done a wonderful job covering the basics of deepfa
 In my opinion, books become more utilitarian when they dispense practical knowledge to their readers. The highlight of this book is the step-by-step instructions on how to create your own deepfakes using **Open Source** software. The authors have explained the technical concepts clearly and concisely.
 
 The book is well-written, informative, and thought-provoking, even for those with no prior experience with deepfakes or advanced ML. I would recommend checking out this book if you are interested to learn more about deepfakes.
-
----
 {% endraw %}

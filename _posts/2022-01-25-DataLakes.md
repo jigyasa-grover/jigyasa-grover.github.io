@@ -40,8 +40,4 @@ mathjax: false
 <p>On that note, if you are someone who is still getting started on <a href="https://twitter.com/hashtag/DataForML">#DataForML</a> and need a boost to your <a href="https://twitter.com/hashtag/MachineLearning">#MachineLearning</a> dataset building skills using <a href="https://twitter.com/hashtag/Python">#Python</a> and all things <a href="https://twitter.com/hashtag/OpenSource">#OpenSource</a>! Check out <a href="https://twitter.com/DataForML">@DataForML</a> on <a href="https://twitter.com/amazon">@amazon</a> 🛒</p>
 
 
-<center>
-  <iframe type="text/html" width="336" height="550" frameborder="0" allowfullscreen style="max-width:100%" src="https://read.amazon.com/kp/card?asin=B08RN47C5T&preview=inline&linkCode=kpe&ref_=cm_sw_r_kb_dp_SM5Z75YRJTFFDKF860QN&tag=mobile0a1329f-20" ></iframe>
- </center>
- 
-<hr>
+<figure class="wp-block-image"><a href="https://www.amazon.com/Sculpting-Data-ML-Machine-Learning-ebook/dp/B08RN47C5T/" target="_blank" rel="noreferrer noopener"><img src="/assets/images/opt/book_cover.jpg" alt="Sculpting Data for ML: The First Act of Machine Learning book cover by Jigyasa Grover and Rishabh Misra" loading="lazy" /></a><figcaption class="wp-element-caption"><em>Sculpting Data for ML: The First Act of Machine Learning — available in Paperback, Kindle, and Audible on <a href="https://www.amazon.com/Sculpting-Data-ML-Machine-Learning-ebook/dp/B08RN47C5T/" target="_blank" rel="noreferrer noopener">Amazon</a> and <a href="https://www.goodreads.com/book/show/56698788-sculpting-data-for-ml" target="_blank" rel="noreferrer noopener">Goodreads</a>.</em></figcaption></figure>

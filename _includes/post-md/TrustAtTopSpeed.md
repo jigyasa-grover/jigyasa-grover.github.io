@@ -55,7 +55,7 @@ We quickly found that one model couldn't do it all. You can't have a deep reason
 
 [![Split-brain Gemini Nano edge reflex and Cloud Run telemetry reasoning architecture for the AI Racing Coach](https://jigyasa-grover.github.io/assets/images/wp-archive/2025/image-68f4e07f.png)](https://jigyasa-grover.github.io/assets/images/wp-archive/2025/image-68f4e07f.png)
 
-**Credits: Vikram Tiwari**
+*Credits: Vikram Tiwari*
 
 ## **The Workflow: From Noob to Pro** ⚡️
 

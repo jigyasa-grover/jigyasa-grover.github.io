@@ -23,13 +23,13 @@ redirect_from:
 
 <figure class="wp-block-image"><img src="https://github.com/jigyasa-grover/Book-Buddy-Interactive-Storytelling-using-a-Gemma-based-RAG-/assets/9291400/6a281de4-b369-415c-839e-63c48f3422df" alt="Generic Retrieval-Augmented Generation (RAG) architecture from arXiv 2402.19473"/></figure>
 
-<p><em><a href="https://arxiv.org/pdf/2402.19473">A generic RAG architecture, courtesy (arxiv) 'Retrieval-Augmented Generation for AI-Generated Content: A Survey'</a></em>.</p>
+<p><em><a href="https://arxiv.org/pdf/2402.19473">A generic RAG architecture, courtesy (arxiv) 'Retrieval-Augmented Generation for AI-Generated Content: A Survey'.</a></em></p>
 
 <h2 class="wp-block-heading">Crafting Interactive Narratives 🏰</h2>
 
 <p>Imagine a scenario where readers can interact with a virtual "Book Buddy," a character powered by Gemma-based RAG. This AI companion can dynamically respond to queries from the storylines and provide detailed explanations on demand. Whether guiding readers through complex plotlines or explaining background lore, Gemma excels in delivering coherent, engaging content tailored to user interactions.</p>
 
-<h2 class="wp-block-heading"><strong>Let's Build "Book Buddy" 🛠️</strong></h2>
+<h2 class="wp-block-heading">Let's Build "Book Buddy" 🛠️</h2>
 
 <p>To build a working Gemma RAG pipeline from scratch, let's walk through a hands-on implementation that answers multi-turn questions over <a href="https://www.gutenberg.org/files/11/11-0.txt">"Alice's Adventures in Wonderland" by Lewis Carroll</a> from Project Gutenberg.</p>
 
@@ -401,7 +401,7 @@ class BookBuddy:
         return response["answer"], chat_history
 ```
 
-<h2 class="wp-block-heading"><strong>Testing BookBuddy</strong> 🧪</h2>
+<h2 class="wp-block-heading">Testing BookBuddy 🧪</h2>
 
 ```
 my_book_buddy = BookBuddy()
@@ -542,5 +542,4 @@ Current Chat History:  [('Who has written Alice’s Adventures in Wonderland?', 
 <p>Hope you enjoyed this piece, check out the entire code on <a href="https://github.com/jigyasa-grover/Book-Buddy-Interactive-Storytelling-using-a-Gemma-based-RAG">github.com/jigyasa-grover/Book-Buddy-Interactive-Storytelling-using-a-Gemma-based-RAG</a> 🐈‍⬛</p>
 
 
-<br><br>
 <pre class="wp-block-preformatted">#BuildWithAI  #BuildWithGemini  #GeminiSprint  #GemmaSprint</pre>

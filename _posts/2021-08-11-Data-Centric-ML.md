@@ -27,11 +27,6 @@ mathjax: false
  <p><strong>PRO TIP</strong> 📖 <a href="https://twitter.com/hashtag/DataCentric">#DataCentric</a> paradigm warrants learning how to build quality datasets to effectively solve <a href="https://twitter.com/hashtag/MachineLearning">#MachineLearning</a> problems. Grab a copy of <a href="https://twitter.com/DataForML">@DataForML</a> today and learn how to sculpt data the right way using <a href="https://twitter.com/hashtag/Python">#Python</a> and other <a href="https://twitter.com/hashtag/OpenSource">#OpenSource</a> tools!</p>
  
  
- <center>
-  <iframe type="text/html" width="336" height="550" frameborder="0" allowfullscreen style="max-width:100%" src="https://read.amazon.com/kp/card?asin=B08RN47C5T&preview=inline&linkCode=kpe&ref_=cm_sw_r_kb_dp_SM5Z75YRJTFFDKF860QN&tag=mobile0a1329f-20" ></iframe>
- </center>
- 
- 
-<p>To listen to the whole talk by <a href="https://twitter.com/AndrewYNg">@AndrewYNg</a> and other experts, check out <a href="https://www.youtube.com/watch?v=Yqj7Kyjznh4" data-type="URL" data-id="https://www.youtube.com/watch?v=Yqj7Kyjznh4">www.youtube.com/watch?v=Yqj7Kyjznh4</a>  ⏯</p>
- 
-<hr>
+<figure class="wp-block-image"><a href="https://www.amazon.com/Sculpting-Data-ML-Machine-Learning-ebook/dp/B08RN47C5T/" target="_blank" rel="noreferrer noopener"><img src="/assets/images/opt/book_cover.jpg" alt="Sculpting Data for ML: The First Act of Machine Learning book cover by Jigyasa Grover and Rishabh Misra" loading="lazy" /></a><figcaption class="wp-element-caption"><em>Sculpting Data for ML: The First Act of Machine Learning — available in Paperback, Kindle, and Audible on <a href="https://www.amazon.com/Sculpting-Data-ML-Machine-Learning-ebook/dp/B08RN47C5T/" target="_blank" rel="noreferrer noopener">Amazon</a> and <a href="https://www.goodreads.com/book/show/56698788-sculpting-data-for-ml" target="_blank" rel="noreferrer noopener">Goodreads</a>.</em></figcaption></figure>
+
+<p>To listen to the whole talk by <a href="https://twitter.com/AndrewYNg">@AndrewYNg</a> and other experts, check out <a href="https://www.youtube.com/watch?v=Yqj7Kyjznh4" data-type="URL" data-id="https://www.youtube.com/watch?v=Yqj7Kyjznh4">www.youtube.com/watch?v=Yqj7Kyjznh4</a> ⏯</p>

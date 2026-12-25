@@ -239,7 +239,9 @@ def render_inline(md_text: str, slug: str) -> str:
 
 
 def render_inline_no_links(text: str, code_slots: list[str]) -> str:
-    s = html.escape(text, quote=False)
+    # Unescape standard Markdown backslash escapes before HTML-escaping
+    s = re.sub(r"\\([*_`\[\]()#+\-.!])", r"\1", text)
+    s = html.escape(s, quote=False)
     # Bold + Italic
     s = re.sub(r"\*\*\*([^*]+)\*\*\*", r"<strong><em>\1</em></strong>", s)
     # Bold
@@ -503,9 +505,10 @@ def gfm_to_gutenberg(
             i += 1
             continue
 
-        # Horizontal rule
+        # Horizontal rule (avoid adjacent double separators)
         if re.match(r"^-{3,}$|^\*{3,}$", stripped):
-            blocks.append(wp_separator())
+            if not blocks or blocks[-1] != wp_separator():
+                blocks.append(wp_separator())
             i += 1
             continue
 
@@ -526,6 +529,8 @@ def gfm_to_gutenberg(
         if hm:
             lvl = len(hm.group(1))
             htxt = hm.group(2).strip()
+            # Unwrap redundant full-heading **...** bolding for cohesive typography
+            htxt = re.sub(r"^\*\*([^*]+)\*\*$", r"\1", htxt)
             blocks.append(wp_heading(lvl, render_inline(htxt, slug)))
             if has_deck and not deck_note_inserted and "Original 2019 Reading-Group Slide Deck" in htxt:
                 deck_note_inserted = True
@@ -728,6 +733,10 @@ def gfm_to_gutenberg(
             blocks.append(wp_paragraph(render_inline(" ".join(p_lines), slug)))
         else:
             i += 1
+
+    # Avoid double separator when the source post ended with a trailing rule
+    while blocks and blocks[-1] == wp_separator():
+        blocks.pop()
 
     blocks.append(wp_separator())
     blocks.append(

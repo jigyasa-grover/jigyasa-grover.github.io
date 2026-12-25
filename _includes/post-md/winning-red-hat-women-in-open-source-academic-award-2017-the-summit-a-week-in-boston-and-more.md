@@ -73,7 +73,7 @@ It was elating and humbling to be up on that humongous stage getting felicitated
 
 - [SiliconANGLE: Life imitates tech – Red Hat awards women’s open-source social and education efforts](https://siliconangle.com/blog/2017/05/05/life-imitates-tech-red-hat-awards-womens-open-source-social-education-efforts-rhsummit-womenintech/)
 
-- [Corporate Canaltech Brazil: Entrevistamos as vencedoras do Women in Open Source Awards](https://corporate.canaltech.com.br/materia/software/entrevistamos-as-vencedoras-do-women-in-open-source-awards-94418/#)
+- [Corporate Canaltech Brazil: Entrevistamos as vencedoras do Women in Open Source Awards](https://corporate.canaltech.com.br/materia/software/entrevistamos-as-vencedoras-do-women-in-open-source-awards-94418/)
 
 - [Life at Red Hat – Facebook: We’re proud to introduce our 2017 Women in Open Source Award winners, Avni Khatri and Jigyasa Grover !](https://www.facebook.com/redhatjobs/posts/1370265613028220)
 

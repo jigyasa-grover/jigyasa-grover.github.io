@@ -17,9 +17,9 @@ Despite all checks, quality issues might still creep in. This is where **DATA RE
 
 If you are interested in reading more about QUALITY DATA and how to build your own dataset from scratch, grab a copy of [Sculpting DataForML](https://www.amazon.com/dp/B08RN47C5T) today and learn how to sculpt data the right way using [#Python](https://twitter.com/hashtag/Python) and other [#OpenSource](https://twitter.com/hashtag/OpenSource) tools!
 
-[Preview *Sculpting Data for ML* on Amazon →](https://www.amazon.com/dp/B08RN47C5T)
+[![Sculpting Data for ML: The First Act of Machine Learning book cover by Jigyasa Grover and Rishabh Misra](https://jigyasa-grover.github.io/assets/images/opt/book_cover.jpg)](https://www.amazon.com/Sculpting-Data-ML-Machine-Learning-ebook/dp/B08RN47C5T/)
 
-We found the following article very insightful, it talks about the concept of DATA QUALITY and ways to combat it. Do read it if you get a chance! gradientflow.com/data-quality-unpacked
+*Sculpting Data for ML: The First Act of Machine Learning — available in Paperback, Kindle, and Audible on [Amazon](https://www.amazon.com/Sculpting-Data-ML-Machine-Learning-ebook/dp/B08RN47C5T/) and [Goodreads](https://www.goodreads.com/book/show/56698788-sculpting-data-for-ml).*
 
----
+We found the following article very insightful, it talks about the concept of DATA QUALITY and ways to combat it. Do read it if you get a chance: [gradientflow.com/data-quality-unpacked](https://gradientflow.com/data-quality-unpacked/).
 {% endraw %}

@@ -16,7 +16,6 @@ redirect_from:
 
 <p>He was staring at our app. Just a few days ago, it was an idea. Now, it was a digital race coach capable of whispering physics-driven mentorship through a driver's headset, spotting errors with the sharp, predictive eyes of a seasoned veteran.</p>
 
-<br>
 <hr>
 
 <p><i>Before we dive in, want a quick sneak peek behind the scenes? 👀</i></p>
@@ -33,7 +32,6 @@ redirect_from:
 
 <hr>
 
-<br>
 <p>The spark came from <strong>Ajeet Mirwani</strong>, a passionate race enthusiast who brought his two worlds together. As our lead for the Google Developer Experts program, he challenged us with something that sounded impossible: <strong>The High-Velocity AI Field Test</strong>. </p>
 
 <p>The prompt wasn't to <em>"build a chatbot."</em> It was to build a verifiable, real-time intelligence system that could survive in a high-stakes environment where cloud latency could be a safety risk. To make it happen, he turned his <a href="https://www.instagram.com/p/DSbGqKgDa2u/">BMW E46 M3</a> into a rolling <em>"Data Capture Unit"</em>. We picked the race track as our lab. And, we called it the <em>"Data Crucible."</em></p>
@@ -78,7 +76,7 @@ redirect_from:
 <li><strong>Predictive Geofencing</strong>. Best coaching comes <em>before</em> you need it. We defined geofences around every corner using Haversine distance. This allowed the AI to trigger "Feed Forward" advice, <em>"APPROACHING Turn 4: Smooth release"</em>, exactly 200 meters before the braking zone.</li>
 </ul>
 
-<figure class="wp-block-image size-large"><a href="https://jigyasa-grover.github.io/assets/images/wp-archive/2025/image-68f4e07f.png"><img src="/assets/images/wp-archive/2025/image-68f4e07f.png" alt="Split-brain Gemini Nano edge reflex and Cloud Run telemetry reasoning architecture for the AI Racing Coach" class="wp-image-3661"/></a><figcaption class="wp-element-caption"><sub><em>Credits: Vikram Tiwari</em></sub></figcaption></figure>
+<figure class="wp-block-image size-large"><a href="https://jigyasa-grover.github.io/assets/images/wp-archive/2025/image-68f4e07f.png"><img src="/assets/images/wp-archive/2025/image-68f4e07f.png" alt="Split-brain Gemini Nano edge reflex and Cloud Run telemetry reasoning architecture for the AI Racing Coach" class="wp-image-3661"/></a><figcaption class="wp-element-caption"><em>Credits: Vikram Tiwari</em></figcaption></figure>
 
 <h2 class="wp-block-heading"><strong>The Workflow: From Noob to Pro</strong> ⚡️</h2>
 
@@ -131,14 +129,10 @@ redirect_from:
 
 <p>The data is in, the laps are logged, and we’ve only just glimpsed the future of augmented intelligence. Hammer time!</p>
 
-<br>
 <figure class="wp-block-image size-large"><a href="https://jigyasa-grover.github.io/assets/images/wp-archive/2025/screenshot-2025-12-18-at-9-35-58-pm-441a0a1e.jpg"><img src="/assets/images/wp-archive/2025/screenshot-2025-12-18-at-9-35-58-pm-441a0a1e.jpg" alt="Thunderhill Raceway Park field test team with the BMW E46 M3 AI Racing Coach telemetry car" class="wp-image-3653"/></a></figure>
-
-<br><br>
 
 <hr>
 
-<br><br>
 <pre class="wp-block-preformatted">A huge shoutout to the GDEs and Google teams who made this possible:
 Ajeet Mirwani, Austin Bennett, Hemanth HM, Jesse Nowlin, Lynn Langit, Margaret Maynard-Reid, Rabimba Karanjai,
 Sebastian Gomez, Vikram Tiwari, Karen Acosta Parra, Alvaro H., and the entire Developer Ecosystem team ✨

@@ -3,11 +3,11 @@
 
 [![Smart suitcase packing agent architecture combining Gemini 2.0, Imagen 3, and OpenWeather API](https://jigyasa-grover.github.io/assets/images/wp-archive/2025/image-3-eb95a8b8.jpg)](https://jigyasa-grover.github.io/assets/images/wp-archive/2025/image-3-eb95a8b8.jpg)
 
-*Are you tired of staring blankly at your closet before a trip, unsure of what to pack? Do you end up with a suitcase overflowing with clothes you never wear, or worse, realize you've forgotten essential items like that specific adapter or your favorite sunscreen? *
+Are you tired of staring blankly at your closet before a trip, unsure of what to pack? Do you end up with a suitcase overflowing with clothes you never wear, or worse, realize you've forgotten essential items like that specific adapter or your favorite sunscreen?
 
 We’ve all been there! The pre-trip packing process can be a significant source of stress and time consumption. This project aims to alleviate this common travel dilemma by harnessing the latest advancements in AI to generate smart, personalized packing lists that take the guesswork out of travel wardrobe planning. Instead of relying on generic checklists or outdated packing strategies, imagine having a perfectly curated list, complete with detailed outfit suggestions and realistic visual representations, tailored specifically to your trip’s unique requirements, from the climate and planned activities to your personal fashion preferences and cultural sensitivities.
 
-## **The Tech Behind the Magic: A Deep Dive**
+## The Tech Behind the Magic: A Deep Dive
 
 This project isn’t just about generating random clothing lists; it's about intelligently understanding and responding to your travel needs. This is achieved through a synergistic combination of cutting-edge technologies, each playing a crucial role:
 
@@ -365,7 +365,7 @@ Enter your destination city: Miami
 
 [![Structured packing checklist output synthesized by Gemini 2.0](https://jigyasa-grover.github.io/assets/images/wp-archive/2025/image-1-3797244a.jpg)](https://jigyasa-grover.github.io/assets/images/wp-archive/2025/image-1-3797244a.jpg)
 
-## **A Step-by-Step Journey to the Perfectly Packed Suitcase: From Input to Outfit Visualization**
+## A Step-by-Step Journey to the Perfectly Packed Suitcase: From Input to Outfit Visualization
 
 The process is designed to be intuitive and efficient. Here’s a more detailed breakdown of the steps involved:
 
@@ -439,7 +439,7 @@ The process is designed to be intuitive and efficient. Here’s a more detailed 
 
   - The user can also save the generated images individually or as a collage.
 
-## **What's Next? The Future of Smart Packing: Beyond the Basics**
+## What's Next? The Future of Smart Packing: Beyond the Basics
 
 This project is a solid foundation, but the possibilities for future development are vast. We envision a future where AI seamlessly integrates with all aspects of travel planning, making the entire experience more efficient, enjoyable, and stylish. Here are some exciting possibilities:
 

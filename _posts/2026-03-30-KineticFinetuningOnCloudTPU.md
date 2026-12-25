@@ -222,13 +222,10 @@ Cleaned up 3 artifacts from gs://PROJECT-kr-kinetic-cluster-jobs/job-5c7cbd62/
 <li><strong>Know the graduation line.</strong> Use Kinetic to validate data, hyperparameters, and model behavior quickly on real TPU silicon; graduate to managed training pipelines with checkpointing and observability once jobs run for hours or span multi-host pods.</li>
 </ul>
 
-<br><br>
-
 <hr>
 
 <p>Hope you enjoyed this piece; check out the entire code on <a href="https://github.com/jigyasa-grover/kinetic-finetuning-on-cloud-tpu">GitHub</a> 🎓</p>
 
-<br><br>
 <pre class="wp-block-preformatted">
 Huge thanks to the Google ML Developer team for organizing #TPUSprint ✨
 Google Cloud credits were provided for this project.

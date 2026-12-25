@@ -31,8 +31,4 @@ mathjax: false
 <p><strong>PRO TIP ✨📖👩🏻‍💻</strong> Lastly, you are in no way restricted by the availability of public dataset repositories. Sky's the limit. Grab a copy of <a href="https://twitter.com/DataForML">@DataForML</a> today and learn how to create your very own quality dataset using <a href="https://twitter.com/hashtag/Python">#Python</a> and other <a href="https://twitter.com/hashtag/OpenSource">#OpenSource</a> tools!</p>
 
 
-<center>
- <iframe type="text/html" width="336" height="550" frameborder="0" allowfullscreen style="max-width:100%" src="https://read.amazon.com/kp/card?asin=B08RN47C5T&preview=inline&linkCode=kpe&ref_=cm_sw_r_kb_dp_TQ172033Z0X777T8FD8R&tag=mobile0a1329f-20" ></iframe>
-</center>
-
-<hr>
+<figure class="wp-block-image"><a href="https://www.amazon.com/Sculpting-Data-ML-Machine-Learning-ebook/dp/B08RN47C5T/" target="_blank" rel="noreferrer noopener"><img src="/assets/images/opt/book_cover.jpg" alt="Sculpting Data for ML: The First Act of Machine Learning book cover by Jigyasa Grover and Rishabh Misra" loading="lazy" /></a><figcaption class="wp-element-caption"><em>Sculpting Data for ML: The First Act of Machine Learning — available in Paperback, Kindle, and Audible on <a href="https://www.amazon.com/Sculpting-Data-ML-Machine-Learning-ebook/dp/B08RN47C5T/" target="_blank" rel="noreferrer noopener">Amazon</a> and <a href="https://www.goodreads.com/book/show/56698788-sculpting-data-for-ml" target="_blank" rel="noreferrer noopener">Goodreads</a>.</em></figcaption></figure>

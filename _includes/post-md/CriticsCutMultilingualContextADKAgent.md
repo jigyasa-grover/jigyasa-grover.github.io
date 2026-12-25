@@ -35,11 +35,11 @@ The goal of this project is to demonstrate a simple agent that:
 
   - Language, formatting, and content quality checks
 
-## **The Blueprint: Google's Agent Development Kit (ADK)**
+## The Blueprint: Google's Agent Development Kit (ADK)
 
 The ADK serves as the backbone, providing a structured approach to agent development:
 
-### **Defining the Persona** = `google.adk.agents.Agent`
+### Defining the Persona = `google.adk.agents.Agent`
 
 - The **[tool-augmented LLM agent](https://google.github.io/adk-docs/agents/llm-agents/)**'s core behavior, persona, and capabilities are defined while initiating an instance.
 
@@ -73,7 +73,7 @@ Supported functionalities include:
 
 - **Safety enforcement** inline during response generation
 
-### **Extending Capabilities with Tools** = `google.adk.tools.google_search`
+### Extending Capabilities with Tools = `google.adk.tools.google_search`
 
 - To provide fresh and relevant movie reviews, Critic's Cut integrates the ADK's pre-built `[Google Search Tool](https://google.github.io/adk-docs/tools/built-in-tools/)`.
 
@@ -81,7 +81,7 @@ Supported functionalities include:
 
 - This makes the agent dynamic and not limited by a knowledge cutoff. It fetches the latest web content and synthesizes informative answers in the user's preferred language.
 
-### **Memory & Context** = `google.adk.sessions.InMemorySessionService`
+### Memory & Context = `google.adk.sessions.InMemorySessionService`
 
 - True conversation requires memory. ADK's `SessionService`, particularly `InMemorySessionService` for this project, is essential for context-awareness.
 
@@ -109,7 +109,7 @@ The cognitive power behind Critic's Cut comes from Google's Gemini 2.0 Flash mod
 
 - **Intelligent Tool Invocation:** Based on the prompt and its instruction set, Gemini autonomously decides when to call the `google_search` tool to gather the necessary information for a review.
 
-## **The Guardian: Automated Evaluation & Safety Pipeline**
+## The Guardian: Automated Evaluation & Safety Pipeline
 
 To ensure responsible and high-quality interactions, and inspired by [ADK safety guidelines](https://google.github.io/adk-docs/safety/), *Critic's Cut *incorporates a strict pre-response evaluation pipeline. Before any generated content is surfaced to the user, it's vetted through a series of automated checks:
 
@@ -147,7 +147,7 @@ To ensure responsible and high-quality interactions, and inspired by [ADK safety
 
   - **Source Faithfulness:** `check_faithfulness(...)` verifies that cited sources, when a review is provided, include names from a predefined list of reputable (currently English-centric) domains (e.g., IMDb, Rotten Tomatoes, BBC). This might flag valid foreign-language sources if they are not on this list.
 
-## **Some Insights & The Path Forward**
+## Some Insights & The Path Forward
 
 The development of Critic's Cut highlighted several key engineering considerations:
 
