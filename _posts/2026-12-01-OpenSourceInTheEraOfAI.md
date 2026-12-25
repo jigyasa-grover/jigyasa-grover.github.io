@@ -22,7 +22,7 @@ In November 2026, I clicked *Create pull request* on [`huggingface/transformers`
 
 Eleven years earlier, at 1:00 AM in late April 2015, I had refreshed [Google Melange](https://www.google-melange.com/archive/gsoc/2015) (Google's retired open-source web portal that ran student mentorship programs from 2009 to 2015), seen my name accepted into [**Google Summer of Code (GSoC)**](https://summerofcode.withgoogle.com/) (Google's global stipend-backed program pairing newcomers with open-source organizations, in my case **FOSSASIA**; [my 2015 acceptance night](/google-summer-of-code-2015-dreams-do-come-true/)), and called my family to celebrate. Back then, maintainers *hunted* for newcomers willing to wrestle with a broken build. Today, maintainers erect barricades just to find the *humans* inside their queues.
 
-I have spent **more than a decade** since on both sides of the merge button, shipping upstream code, hardware traces, and billion-scale production ML systems while mentoring newcomers, chairing global programs, and stewarding open-source communities. Frontier coding agents already emit cleaner boilerplate than a tired engineer at midnight. What is straining open source is **Throughput Asymmetry**: generating a plausible diff now costs pennies, while reviewing, testing, and maintaining it for *five years* still demands scarce human judgment. Opening a PR and reviewing one have always pulled in opposite directions. AI turned that quiet tension into an open merge conflict.
+I have spent more than a decade since on both sides of the merge button, shipping upstream code, hardware traces, and billion-scale production ML systems while mentoring newcomers, chairing global programs, and stewarding open-source communities. Frontier coding agents already emit cleaner boilerplate than a tired engineer at midnight. What is straining open source is **throughput asymmetry**: generating a plausible diff now costs pennies, while reviewing, testing, and maintaining it for *five years* still demands scarce human judgment. Opening a PR and reviewing one have always pulled in opposite directions. AI turned that quiet tension into an open merge conflict.
 
 <figure class="ed-figure">
   <div class="ed-card">
@@ -60,7 +60,7 @@ I have spent **more than a decade** since on both sides of the merge button, shi
       <ul class="ed-roadmap__grid">
         <li class="ed-roadmap__item"><span class="ed-roadmap__role">01 · Contributors</span> <strong>Opening pull requests</strong> <span class="ed-roadmap__desc">Why traces, benchmarks, and knowing when <em>not</em> to merge outweigh diff volume.</span> <a href="#3-high-signal-open-source-in-practice-profiling-pytorch-on-cloud-tpus">Cloud TPU case study&nbsp;↓</a></li>
         <li class="ed-roadmap__item"><span class="ed-roadmap__role">02 · Maintainers &amp; Mentors</span> <strong>Stewarding repos</strong> <span class="ed-roadmap__desc">2027 mentorship readiness, 3-tier repro funnel, hermetic CI YAML, <code>AGENTS.md</code>, and 2×2 matrix.</span> <a href="#5-architecture-for-the-verification-era">Governance playbooks&nbsp;↓</a></li>
-        <li class="ed-roadmap__item"><span class="ed-roadmap__role">03 · AI Leaders &amp; Labs</span> <strong>Leading AI teams</strong> <span class="ed-roadmap__desc">Private forks, the Tailwind Paradox, and funding upstream verification.</span> <a href="#what-enterprise-ai-leaders-and-frontier-labs-owe-upstream">Enterprise playbook&nbsp;↓</a></li>
+        <li class="ed-roadmap__item"><span class="ed-roadmap__role">03 · AI Leaders &amp; Labs</span> <strong>Leading AI teams</strong> <span class="ed-roadmap__desc">Private forks, Tailwind's docs squeeze, and funding upstream verification.</span> <a href="#what-enterprise-ai-leaders-and-frontier-labs-owe-upstream">Enterprise playbook&nbsp;↓</a></li>
       </ul>
     </div>
   </div>
@@ -79,9 +79,9 @@ In late 2014, as an undergrad at Delhi Technological University, I [self-taught 
 >
 > — Sean P. DeNigris, [March 2015](/starting-with-smalltalk-pharo-spec/)
 
-Every step required *mechanical grit*. Getting started practically began with dual-booting **Ubuntu** on a student laptop; even the dark Unity Chrome titlebar and orange back arrow in my archived screenshots give away the era. Building sQuick during [my first Google Summer of Code in 2015](/adios-google-summer-of-code-2015-wrap-up-fossasia/) meant waiting a day or two for email approval on **CI Inria** just to [hand-edit Jenkins shell scripts](/ci-automated-build-for-your-pharo-application/) and watch console logs crawl line by line.
+Every step required *mechanical grit*. Getting started practically began with dual-booting Ubuntu on a student laptop; even the dark Unity Chrome titlebar and orange back arrow in my archived screenshots give away the era. Building sQuick during [my first Google Summer of Code in 2015](/adios-google-summer-of-code-2015-wrap-up-fossasia/) meant waiting a day or two for email approval on CI Inria just to [hand-edit Jenkins shell scripts](/ci-automated-build-for-your-pharo-application/) and watch console logs crawl line by line.
 
-That friction did two essential jobs. Wrestling with Linux dual-boots, CI logs, and live object images forced real apprenticeship, while also serving as an **implicit spam filter**: nobody survived three weeks of mailing lists and broken builds without *genuine intent*. Because maintainers could trust that intent, they invested back generously, and newcomers paid it forward. Months after that summer, [mentoring teenage newcomers for **Google Code-In**](/mentoring-google-code-in-2015-providing-support-guidance/) and reviewing a student's hand-written patch on [`fossasia/gci15.fossasia.org#340`](https://github.com/fossasia/gci15.fossasia.org/pull/340), I could see *exactly* where their mental model slipped. Their effort was legible, turning review time into an investment in a person rather than a tax on my evening.
+That friction did two jobs at once. Wrestling with Linux dual-boots, CI logs, and live object images forced real apprenticeship while acting as an implicit spam filter: nobody survived three weeks of mailing lists and broken builds without *genuine intent*. Because maintainers could trust that intent, they invested back generously, and newcomers paid it forward. Months after that summer, [mentoring teenage newcomers for Google Code-In](/mentoring-google-code-in-2015-providing-support-guidance/) and reviewing a student's hand-written patch on [`fossasia/gci15.fossasia.org#340`](https://github.com/fossasia/gci15.fossasia.org/pull/340), I could see *exactly* where their mental model slipped. Their effort was legible, turning review time into an investment in a person rather than a tax on my evening.
 
 <figure class="ed-figure">
   <div class="ed-card">
@@ -175,33 +175,33 @@ Within four years, that same public trail carried me from student contributor to
   <figcaption class="ed-caption">From a GSoC session in New Delhi to LinuxCon North America, IRD Paris, Red Hat Summit, Google Mentor Summit, and PyCon US: the apprenticeship arc made possible when effort produced legible signal.</figcaption>
 </figure>
 
-That whole cycle ran on Linus Torvalds' August 25, 2000 Linux kernel mailing-list rule: **"Talk is cheap. Show me the code."** For a full quarter-century, right up until agentic coding went mainstream in 2025, that bargain held because producing working code was *not* cheap: **effort created signal, and signal earned mentorship**. Once coding agents entered everyday workflows across 2025 and 2026, that bargain snapped in half.
+That whole cycle ran on Linus Torvalds' August 25, 2000 Linux kernel mailing-list rule: *"Talk is cheap. Show me the code."* For a full quarter-century, right up until agentic coding went mainstream in 2025, that bargain held because producing working code was *not* cheap: effort created signal, and signal earned mentorship. Once coding agents entered everyday workflows across 2025 and 2026, that bargain broke.
 
 ---
 
 ## 2. The 2025–2026 Rupture: Throughput Asymmetry
 
-Now code is cheap. **Throughput Asymmetry** is the structural mismatch created when generating a plausible 300-line pull request takes twenty seconds while human review, invariant checking, and five-year maintenance bandwidth remain fixed. It flips open source's oldest rule on its head: **code is cheap; show me the proof**.
+Now code is cheap. Throughput asymmetry is the structural mismatch created when generating a plausible 300-line pull request takes twenty seconds while human review, invariant checking, and five-year maintenance bandwidth remain fixed. It flips open source's oldest rule on its head: **code is cheap; show me the proof**.
 
-Independent 2026 telemetry confirms the squeeze. [GitHub Octoverse 2026](https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/) logged **34.3 billion commits** and **1.3 billion merged PRs** across public and private repositories in the 12 months ending September 2026. Private enterprise repos drive much of that volume, yet public open-source queues absorbed the spillover directly. In parallel, [Linux Foundation Research (October 2026)](https://www.linuxfoundation.org/research/oss-development-gen-ai-era-2026) documented **19% to 52% development time savings** (up to 52% on code authoring) colliding directly with slower reviews and sparse governance: only **45%** of surveyed projects have a formal AI policy (35% permitting AI under rules, 10% banning it), while 32% have neither a policy nor plans to create one.
+2026 telemetry shows how sharply that split plays out between internal teams and public maintainers. [GitHub Octoverse 2026](https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/) logged 34.3 billion commits and 1.3 billion merged PRs across public and private repositories in the 12 months ending September 2026, with over 40% of pull requests starting as an agent draft (up from 17% in March) and 90% of agent-assisted PRs merging within two weeks versus ~86% for non-agent PRs. Inside private team repositories where engineers share codebase context and scope tickets tightly, agents genuinely speed delivery. Public open-source queues absorb the context-free side of that curve: [Linux Foundation Research (October 2026)](https://www.linuxfoundation.org/research/oss-development-gen-ai-era-2026) found 19% to 52% authoring time savings colliding with slower public reviews and sparse governance, as only 45% of surveyed projects had a formal AI policy (35% permitting AI under rules, 10% banning it) while 32% had neither a policy nor plans to write one.
 
 <figure class="ed-figure">
   <div class="ed-card">
     <div class="ed-header">
       <div class="ed-eyebrow">Verified 2026 Telemetry</div>
       <div class="ed-title">Open Source Under Throughput Asymmetry</div>
-      <p class="ed-sub">Zero-cost authoring supply colliding with fixed human review bandwidth across repositories and security queues.</p>
+      <p class="ed-sub">Fast merges inside high-context teams colliding with review bottlenecks across public repositories and security trackers.</p>
     </div>
     <ul class="ed-kpi-grid">
       <li class="ed-kpi-cell">
         <div class="ed-kpi-val">&gt;40%</div>
-        <div class="ed-kpi-label">GitHub PRs initiated by agents</div>
-        <div class="ed-kpi-scope">Sept 2026, public + private repos (up from 17% in Mar).</div>
+        <div class="ed-kpi-label">GitHub PRs started with an agent</div>
+        <div class="ed-kpi-scope">Sept 2026 across public + private repos (up from 17% in Mar; 90% merge in 2 wks).</div>
       </li>
       <li class="ed-kpi-cell">
         <div class="ed-kpi-val">25–31%</div>
         <div class="ed-kpi-label">Incoming OSS PRs estimated as slop</div>
-        <div class="ed-kpi-scope">LF Research: 25% across all repos, 31% on large (50+ dev) repos.</div>
+        <div class="ed-kpi-scope">LF Research: 25% across all OSS repos, 31% on large (50+ dev) repos.</div>
       </li>
       <li class="ed-kpi-cell">
         <div class="ed-kpi-val">64%</div>
@@ -209,13 +209,13 @@ Independent 2026 telemetry confirms the squeeze. [GitHub Octoverse 2026](https:/
         <div class="ed-kpi-scope">50+ contributor projects; 55% of projects lack a formal AI policy.</div>
       </li>
       <li class="ed-kpi-cell">
-        <div class="ed-kpi-val">&lt;5%</div>
-        <div class="ed-kpi-label">curl security bug-bounty reports valid</div>
-        <div class="ed-kpi-scope">Down from ~15% before ending its 7-yr HackerOne bounty.</div>
+        <div class="ed-kpi-val">&lt;5% → 16%</div>
+        <div class="ed-kpi-label">curl valid bug rate after dropping cash bounties</div>
+        <div class="ed-kpi-scope">Fell &lt;5% under paid HackerOne spam; hit 15–16% by Apr 2026 sans cash, before volume forced a July pause.</div>
       </li>
     </ul>
   </div>
-  <figcaption class="ed-caption">Sources: <a href="https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/">GitHub Octoverse 2026</a>, <a href="https://www.linuxfoundation.org/research/oss-development-gen-ai-era-2026">Linux Foundation Research</a> (Oct 2026), and <a href="https://daniel.haxx.se/blog/2026/01/26/the-end-of-the-curl-bug-bounty/">Daniel Stenberg on curl</a> (Jan 2026).</figcaption>
+  <figcaption class="ed-caption">Sources: <a href="https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/">GitHub Octoverse 2026</a>, <a href="https://www.linuxfoundation.org/research/oss-development-gen-ai-era-2026">Linux Foundation Research</a> (Oct 2026), <a href="https://daniel.haxx.se/blog/2026/01/26/the-end-of-the-curl-bug-bounty/">Daniel Stenberg on curl</a> (Jan 2026), and April–July 2026 post-bounty follow-ups (<a href="https://www.cloudspress.com/curl-ended-its-hackerone-bug-bounty-over-ai-generated-reports-but-kept-security-reporting/">Cloudspress</a>, <a href="https://www.heise.de/en/news/Due-to-AI-Bug-bounty-programs-without-rewards-now-also-at-Nextcloud-11271443.html">Heise</a>).</figcaption>
 </figure>
 
 If this wave of low-context pull requests feels familiar, we survived a smaller dress rehearsal during **Hacktoberfest 2020**, when free t-shirt incentives triggered a global flood of trivial README PRs until DigitalOcean switched from default opt-out to opt-in (`hacktoberfest` topic or `hacktoberfest-accepted` label). Coding agents industrialized that misaligned dynamic 100× year-round, powered by a mix of autonomous bounty hunters, resume-driven PR farming, and well-meaning juniors misled by confident agent output.
@@ -249,8 +249,8 @@ Across 2026, prominent projects across every layer of the stack retreated from d
     </div>
     <ul class="ed-resp-grid">
       <li class="ed-resp-card">
-        <div class="ed-resp-head"><strong><a href="https://daniel.haxx.se/blog/2026/01/26/the-end-of-the-curl-bug-bounty/">curl</a></strong><span class="ed-resp-date">Q1 · Jan 2026</span></div>
-        <div>Retired its 7-yr HackerOne bounty (&gt;$100K paid, 87 real flaws) after valid security reports fell under 5%.</div>
+        <div class="ed-resp-head"><strong><a href="https://daniel.haxx.se/blog/2026/01/26/the-end-of-the-curl-bug-bounty/">curl</a></strong><span class="ed-resp-date">Jan–Jul 2026</span></div>
+        <div>Ended paid HackerOne bounties in Jan (&lt;5% valid); dropping cash restored a 15–16% confirmation rate by Apr, though doubled report volume still forced a July intake pause.</div>
       </li>
       <li class="ed-resp-card">
         <div class="ed-resp-head"><strong><a href="https://tldraw.dev/blog/stay-away-from-my-trash">tldraw</a></strong><span class="ed-resp-date">Q1 · Jan 2026</span></div>
@@ -281,20 +281,20 @@ Across 2026, prominent projects across every layer of the stack retreated from d
   <figcaption class="ed-caption">From curl and tldraw in Q1 through Ghostty's shift from prose policy to Vouch code, maintainers converged on explicit trust gates.</figcaption>
 </figure>
 
-Maintainers reached for blunt language out of genuine exhaustion after thousands of unvetted submissions. That fatigue opened a sharp divide: seasoned technical leads know well-steered AI code already matches human quality, yet broader community sentiment is hardening into reflexive anti-AI rules. At the October 2026 Linux Kernel Maintainer Summit, kernel leadership [dropped mandatory `Assisted-by:` AI disclosure tags](https://docs.kernel.org/process/submitting-patches.html) after voluntary compliance hovered near 10%. Linus Torvalds compared coding assistants to compilers: policing the tool is pointless because **only a human can legally certify `Signed-off-by:` under the Developer Certificate of Origin and own 100% of every regression**. Permanent cynicism toward strangers burns the exact apprenticeship ladder that built our own careers.
+Maintainers reached for blunt language out of exhaustion after thousands of unvetted submissions. Seasoned technical leads know well-steered AI code already matches human quality, yet broader community sentiment is hardening into reflexive anti-AI bans. At the October 2026 Linux Kernel Maintainers Summit in Prague, kernel leadership [moved to drop mandatory `Assisted-by:` AI disclosure tags](https://lwn.net/Articles/1099594/) after tracking showed roughly 10% of non-merge changesets carried the tag while unlabelled LLM code kept arriving anyway. Linus Torvalds compared coding assistants to compilers: policing the tool misses the point when only a human can certify [`Signed-off-by:` under the Developer Certificate of Origin](https://docs.kernel.org/process/submitting-patches.html) and answer for every regression.
 
-### The Positive Ledger (and Why “Synthetic Ping-Pong” Fails)
+### Where AI Actually Helps Maintainers
 
 Focusing only on defense misses half the story. Pointed at deterministic verification rather than prose theater, models already lift real weight off maintainers:
 
-- **Earlier bug catches vs. silent API churn:** Veteran review leads across computer-vision and scientific stacks report higher baseline code quality and earlier security catches after a year of agent-assisted queues. Their sharpest new hazard is **silent public-API churn**: agents optimize internals in ways that subtly break backwards compatibility and must be rejected or held for major releases.
-- **Triage appetite vs. burnout reality:** In the [October 2026 Linux Foundation survey](https://www.linuxfoundation.org/research/oss-development-gen-ai-era-2026), **78%** of respondents welcomed GenAI for review assistance and issue triage, even as maintainer burnout overtook code quality as the #1 concern on large repositories.
-- **Autonomous defense finding real zero-days:** Countering `curl`'s wave of hallucinated bug reports, Google Project Zero and DeepMind's [Big Sleep](https://projectzero.google/2024/10/from-naptime-to-big-sleep.html) agent uncovered an exploitable stack buffer underflow in an unreleased SQLite branch that continuous [OSS-Fuzz](https://github.com/google/oss-fuzz) runs had missed, letting maintainers patch it before release.
-- **Why “Synthetic Ping-Pong” fails:** When a contributor's bot opens a 400-line diff, a repo's review bot posts 12 surface nitpicks, and the contributor's bot auto-patches them in ten seconds, compute burns while *zero* human understanding transfers. Upstream AI pays off only when anchored to deterministic truth: `git bisect`, CVE backport tests, and fuzz-harness synthesis.
+- **Earlier bug catches vs. silent API churn:** Veteran review leads across computer-vision and scientific stacks report higher baseline code quality and earlier security catches after a year of agent-assisted queues. Their sharpest new hazard is silent public-API churn: agents optimize internals in ways that subtly break backwards compatibility and must be rejected or held for major releases.
+- **Triage appetite vs. burnout reality:** In the [October 2026 Linux Foundation survey](https://www.linuxfoundation.org/research/oss-development-gen-ai-era-2026), 78% of respondents welcomed GenAI for review assistance and issue triage, even as maintainer burnout overtook code quality as the #1 concern on large repositories.
+- **Harness-backed vulnerability discovery:** Security tooling shows the gap between ungrounded guesswork and verified fuzzing: in late 2024, Google Project Zero and DeepMind's [Big Sleep](https://projectzero.google/2024/10/from-naptime-to-big-sleep.html) agent uncovered an exploitable stack buffer underflow in an unreleased SQLite branch that continuous [OSS-Fuzz](https://github.com/google/oss-fuzz) runs had missed, letting maintainers patch it before release.
+- **Why bot-on-bot review loops fail:** When a contributor's agent opens a 400-line diff, a repository's review bot posts 12 surface nitpicks, and the contributor's agent auto-patches them in ten seconds, compute burns while *zero* human understanding transfers. Upstream AI pays off when anchored to deterministic truth: `git bisect`, CVE backport tests, and fuzz-harness synthesis.
 
 ### The GSoC Mirror: 2015–2026
 
-Automated verifiers still cannot solve open source's hardest long-term job: growing the next generation of human maintainers. Nowhere is that stake more personal to me than in **Google Summer of Code**, a program that has welcomed **21,000+ newcomers across 123+ countries** (with 2026 applicants spanning **131 countries**) and carried my own work from a student desk in Delhi to research labs in Canada and France, global mentorship, and **200+ technical stages across 21 countries**.
+Automated verifiers still cannot solve open source's hardest long-term job: growing the next generation of human maintainers. Nowhere is that stake more personal to me than in Google Summer of Code, a program that has welcomed 21,000+ newcomers across 123+ countries (with 2026 applicants spanning 131 countries) and carried my own work from a student desk in Delhi to research labs in Canada and France, global mentorship, and 200+ technical stages across 21 countries.
 
 <figure class="ed-figure">
   <div class="ed-photo-frame ed-photo-frame--portrait">
@@ -303,11 +303,11 @@ Automated verifiers still cannot solve open source's hardest long-term job: grow
   <figcaption class="ed-caption">Nov 2024 on the All Things Open main stage during Google Open Source's 20 Years of GSoC keynote: the decade-long apprenticeship arc now strained by AI-generated proposal floods.</figcaption>
 </figure>
 
-Comparing only 2015 to 2026 leaves an obvious objection: in **2022**, Google expanded GSoC beyond university students to **all open-source newcomers aged 18+**. Did eligibility growth cause the flood?
+Comparing only 2015 to 2026 leaves an obvious question: in 2022, Google expanded GSoC beyond university students to all open-source newcomers aged 18+. Did eligibility growth drive the flood?
 
-Official [Google Open Source Blog](https://opensource.googleblog.com/) statistics settle the question. Proposals actually *fell* in 2022 after eligibility opened up, climbed modestly through 2024, and then hit a **2.59× vertical cliff in a single year** in 2025 right as volunteer mentor floors contracted by nearly a third:
+Twelve consecutive years of [Google Open Source Blog](https://opensource.googleblog.com/) statistics show why eligibility expansion alone does not explain the jump. Proposals dipped to 5,155 in 2022 right after eligibility widened, stayed near their 2020 remote-work peak (8,902) through 2024 (9,107), and then surged 2.59× in a single year to 23,559 in 2025 as agentic drafting went mainstream, pushing competition from 7.5 to 20.5 proposals per accepted slot by 2026 while published mentor lower bounds shifted from 2,800+ to 2,000+:
 
-{% include figure-svg.html file="oss-gsoc-cliff-2015-2026.svg" title="GSoC proposals jumped 2.6× in 2025–2026 while mentor floors fell 29%" sub="Expanding eligibility to 18+ newcomers in 2022 did not trigger the surge; agentic drafting drove review load to 11.7 proposals per mentor." alt="Two-panel B1 chart of Google Summer of Code statistics from 2015 to 2026 showing proposals jumping 2.6x from 9,107 in 2024 to 23,559 in 2025 and 23,371 in 2026 while proposals per mentor climbed from 3.3 to 11.7 as volunteer mentor floors fell 29 percent." caption="Source: <a href='https://opensource.googleblog.com/'>Google Open Source Blog</a> GSoC annual statistics (2015–2026). Note 2017–2021 omitted across the axis break; 2023–2026 mentor counts are published lower-bound floor estimates." %}
+{% include figure-svg.html file="oss-gsoc-cliff-2015-2026.svg" title="GSoC proposals jumped 2.59× in 2025–2026 to 20.5 proposals per accepted slot" sub="Across all twelve seasons from 2015 to 2026, proposals stayed between 5,155 and 9,107 through the 2020 remote peak and 2022 18+ expansion before tripling competition in 2025–2026." alt="Two-panel 12-year B1 chart of official Google Summer of Code statistics from 2015 through 2026 with zero omitted years. Left panel plots proposals submitted every season: 6,409 (2015), 7,543 (2016), 7,089 (2017), 7,209 (2018), 7,555 (2019), 8,902 (2020), 6,991 (2021), 5,155 (2022), 7,723 (2023), 9,107 (2024), jumping 2.59x to 23,559 (2025) and 23,371 (2026). Right panel plots exact proposals per accepted contributor slot, holding between 4.3 and 8.0 from 2015 to 2024 before surging to 18.4 in 2025 and 20.5 in 2026 while published mentor lower bounds shifted from 2,800+ in 2024 to 2,000+ in 2026." caption="Source: <a href='https://opensource.googleblog.com/'>Google Open Source Blog</a> annual GSoC statistics across all twelve seasons (2015–2026). Ratios in the right panel divide exact submitted proposals by exact accepted projects; published mentor counts are rounded lower bounds (2,800+ in 2024 vs. 2,000+ in 2026, or &gt;11 proposals per mentor)." %}
 
 In October 2026, researchers from Oregon State University, VCU, and Google published [*"Mentorship, Interrupted"*](https://arxiv.org/abs/2610.38167) (arXiv:2610.38167), analyzing every GSoC mentor mailing-list thread from November 2022 through March 2026 alongside 15 mentor interviews. Glossy proposals stopped proving readiness, and even disclosed GenAI patches triggered extra verification (one interviewed mentor estimated **20% to 30% extra review time**).
 
@@ -328,7 +328,7 @@ Scientific ecosystems are landing in the same place independently. On December 2
 
 In 2026, a high-signal open-source contribution is defined by reproducible hardware traces, narrow scope, and restraint rather than diff volume. I saw that shift firsthand after native PyTorch TPU support ([`torch_tpu`](https://github.com/google-pytorch/torch_tpu)) was open-sourced at PyTorch Conference 2026, when I ported a standard Hugging Face `transformers` + `peft` LoRA loop ([`Qwen/Qwen2.5-0.5B-Instruct`](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct)) onto a Cloud TPU `v6e-1` VM.
 
-Most coding agents immediately tripped over training-cutoff drift, emitting legacy `torch_xla` boilerplate instead of native `torch_tpu`. Even after fixing imports, a clean-looking `torch.compile(backend="tpu", dynamic=False)` run threw zero exceptions while running **2,537× slower than steady state** (`47.3 s/step` across six steps versus `18.6 ms/step` once statically bucketed to 128-tile shapes). Isolating the bottlenecks with `TorchDispatchMode` produced three upstream threads, only one of which needed to be merged:
+Even with `torch_tpu` documentation pasted into context, coding agents reverted to legacy `torch_xla` habits from pretraining and missed runtime hardware traps that docstrings rarely spell out. Feeding variable-length batches into `torch.compile(backend="tpu", dynamic=False)` threw zero exceptions while triggering XLA recompilation thrashing at `47.3 s/step`; even after static 128-tile shape bucketing (`456.5 ms/step` in eager mode), reaching `18.6 ms/step` compiled (`24.5×` faster than bucketed eager) required isolating hidden host syncs and device-routing bugs with `TorchDispatchMode`. That profiling run produced three upstream threads, only one of which needed to merge:
 
 | Upstream Thread | Verified Signal | Outcome | Lesson for 2026 Open Source |
 | :--- | :--- | :--- | :--- |
@@ -336,7 +336,7 @@ Most coding agents immediately tripped over training-cutoff drift, emitting lega
 | [`google-pytorch/torch_tpu#6127`](https://github.com/google-pytorch/torch_tpu/issues/6127) | `TorchDispatchMode` stack traces caught two TPU-to-CPU boolean syncs (`aten::_local_scalar_dense`) per eager forward pass inside `transformers`. | **Closed as not planned** | Reproducible traces gave maintainers a fast boundary call: eager syncs are expected, `torch.compile` is the zero-sync path. |
 | [`huggingface/transformers#50267`](https://github.com/huggingface/transformers/pull/50267) | `+3 / -1` eager patch cut uncompiled step latency **2.06×** (`456.5 ms` → `221.5 ms/step`, dropping 12 host syncs to 0). | **Closed by choice** | Kept the eager workaround and drop-in `SKILL.md` outside `transformers` core rather than adding special-case maintenance debt. |
 
-In 2015, success meant stacking merged pull requests. In 2026, **a thoughtfully closed PR backed by profiler traces is just as healthy as a merged one**, because it clarifies library boundaries without inflating maintenance debt. For the full latency waterfall, `TorchDispatchMode` profiler, AST scanner, and `SKILL.md` agent guide, see [TorchTPU Doctor](/TorchTPUDoctor/) alongside my earlier [Cloud TPU LoRA fine-tuning benchmarks](/KineticFinetuningOnCloudTPU/).
+In 2015, success meant stacking merged pull requests. In 2026, a thoughtfully closed PR backed by profiler traces can be just as valuable as a merged one, because it documents runtime boundaries without adding maintenance debt. For the full latency waterfall, `TorchDispatchMode` profiler, AST scanner, and `SKILL.md` agent guide, see [TorchTPU Doctor](/TorchTPUDoctor/) alongside my earlier [Cloud TPU LoRA fine-tuning benchmarks](/KineticFinetuningOnCloudTPU/).
 
 <figure class="ed-figure">
   <div class="ed-card">
@@ -401,7 +401,7 @@ In 2015, success meant stacking merged pull requests. In 2026, **a thoughtfully 
 
 ---
 
-## 4. Open Weights, Supply Chains, and the Pretraining Ouroboros
+## 4. Open Weights, Supply Chains, and the Pretraining Feedback Loop
 
 The same provenance gap straining GitHub pull requests now runs straight through AI model releases. Just as a plausible diff without a reproduction trace hides broken invariants, a downloadable checkpoint without training code, data provenance, or evals hides what the system actually guarantees. Hugging Face crossed [3 million public models](https://huggingface.co/models) in August 2026, and enterprise teams routinely self-host non-OSI open-weight models for privacy, latency, and fine-tuning economics, yet calling every downloadable checkpoint "open source" blurs three distinct legal tiers:
 
@@ -426,7 +426,7 @@ The same provenance gap straining GitHub pull requests now runs straight through
       <li class="ed-tier-card ed-tier-card--mid">
         <span class="ed-tier-num">Tier 2 · Permissive</span>
         <div class="ed-tier-title">OSI-Licensed Weights</div>
-        <div class="ed-tier-ex"><strong>Gemma 4</strong> (Apache 2.0), <strong>DeepSeek-R1/V3</strong> (MIT) &amp; most <strong>Qwen 2.5/3</strong> models (Apache 2.0). Commercial freedom without raw training corpora.</div>
+        <div class="ed-tier-ex"><strong>Gemma 4</strong> (Apache 2.0), <strong>DeepSeek-R1 &amp; V3-0324</strong> (MIT; initial V3 used a custom license) &amp; most <strong>Qwen 2.5/3</strong> models (Apache 2.0). Commercial freedom without raw training corpora.</div>
         <div class="ed-tier-chips">
           <span class="ed-chip ed-chip--open">✓ Weights</span>
           <span class="ed-chip ed-chip--open">✓ OSI License</span>
@@ -445,7 +445,7 @@ The same provenance gap straining GitHub pull requests now runs straight through
       </li>
     </ol>
   </div>
-  <figcaption class="ed-caption">Distinguishing source-available weights (Llama, Gemma 1–3) and permissive weights (Gemma 4's April 2026 move to Apache 2.0, DeepSeek, Qwen) from end-to-end open-source AI.</figcaption>
+  <figcaption class="ed-caption">Distinguishing source-available weights (Llama, Gemma 1–3) and permissive weights (Gemma 4's April 2026 move to Apache 2.0, MIT-licensed DeepSeek-R1/V3-0324, Qwen) from end-to-end open-source AI.</figcaption>
 </figure>
 
 Weights alone rarely expose a model's real invariants: [data-centric curation](/Data-Centric-ML/), [dataset quality filtering](/Data-Quality/), [human annotation lineage](/HumanDataAnnotators/), and [privacy-preserving training bounds](/DifferentialPrivacy/) all live inside pretraining and post-training recipes that Tier 1 and Tier 2 releases routinely withhold. Even the Open Source Initiative's [OSAID 1.0](https://opensource.org/ai/) sparked debate by requiring *"Data Information"* rather than downloadable raw training data, drawing pushback from Debian and FSF contributors alongside warnings from Signal president Meredith Whittaker that loose labels invite corporate "openwashing."
@@ -469,42 +469,42 @@ Ten years later, in March 2026, [`chardet`](https://github.com/chardet/chardet/r
 
 That ambiguity lands straight inside a regulatory squeeze. Purely AI-generated code lacks human copyrightability under [U.S. Copyright Office guidance](https://www.copyright.gov/ai/), clouding what a `Signed-off-by` DCO or Apache CLA warrants when a model authored 80% of a PR. Meanwhile, Europe's [**Cyber Resilience Act (EU 2024/2847)**](https://eur-lex.europa.eu/eli/reg/2024/2847/oj) activated Article 14 vulnerability reporting for commercial manufacturers on September 11, 2026, ahead of full enforcement and Article 24(3) steward duties on December 11, 2027. Non-commercial maintainers stay outside manufacturer scope and stewards are fine-exempt (Article 64(10)), yet enterprise adopters push SBOM and provenance demands upstream right as authorship becomes hardest to warrant.
 
-### The Pretraining Ouroboros
+### The Pretraining Feedback Loop
 
-Put [our Cloud TPU profiling study](#3-high-signal-open-source-in-practice-profiling-pytorch-on-cloud-tpus) beside [2026's closed pull-request queues](#2-the-20252026-rupture-throughput-asymmetry), and a hidden feedback loop snaps into focus. Why did every frontier coding agent hallucinate obsolete `torch_xla` code when asked to target native `torch_tpu`? Because LLMs cannot guess undocumented silicon semantics; they only generalize across libraries where **humans have publicly debugged failures, filed profiler traces, and debated idiomatic PRs**. If exhausted maintainers lock their gates while over 40% of remaining public diffs turn synthetic, where will *next* year's models learn how new compilers, kernels, and hardware actually work?
+Put [that post-cutoff `torch_tpu` profiling run](#3-high-signal-open-source-in-practice-profiling-pytorch-on-cloud-tpus) beside [2026's closed pull-request queues](#2-the-20252026-rupture-throughput-asymmetry), and a longer-term corpus risk emerges. Every new compiler, kernel, or silicon runtime begins *after* current pretraining cutoffs, where API docs are thin and subtle performance traps live outside reference manuals. Historically, open issue trackers and human-reviewed pull requests (like `peft#4099` and `torch_tpu#6127`) generated the public debugging record that taught *the next wave* of engineers and models how those new stacks actually behave.
 
 <figure class="ed-figure">
   <div class="ed-art-frame">
     <img src="/assets/images/opt/oss-ai-pretraining-ouroboros.jpg" width="1376" height="768" loading="lazy" alt="Hand-drawn editorial illustration of a clockwork ouroboros consuming human blueprints and exhaling fainter duplicate pages along a closing git-branch loop" />
   </div>
-  <figcaption class="ed-caption">The Pretraining Ouroboros: when synthetic diffs outrun human debugging traces and maintainers close their gates, future models end up training on progressively fainter copies of their own output.</figcaption>
+  <figcaption class="ed-caption">A pretraining ouroboros: when maintainers close public trackers and unvetted synthetic patches dilute open queues, future training runs lose verified human debugging signal on new systems.</figcaption>
 </figure>
 
-The **Pretraining Ouroboros** is an ecosystem-scale [data cascade](/Data-Cascades/): when high-craft Stadium maintainers lock external contributions while >40% of remaining public diffs turn synthetic, **future pretraining corpora are starved and poisoned of original human systems engineering**. For frontier AI labs, funding upstream verification is simple self-preservation against model collapse.
+When overwhelmed maintainers lock external trackers while unvetted AI submissions dilute the repositories that stay open (already estimated by Linux Foundation respondents at 25% to 31% of incoming OSS pull requests), that feedback loop turns into an ecosystem-scale [data cascade](/Data-Cascades/), starving future training corpora of ground-truth systems debugging right where new hardware and software evolve fastest.
 
 ---
 
 ## 5. Architecture for the Verification Era
 
-If default-open queues are gone and mechanical friction no longer filters intent, open source needs an operating architecture built on **automated verification, explicit trust, and funded maintenance**.
+If default-open queues are gone and mechanical friction no longer filters intent, open source needs an operating architecture built on automated verification, explicit trust, and funded maintenance.
 
 ### The Barbell Bifurcation and the Private-Fork Threat
 
-Once an agent can synthesize a tailored 200-line helper inside your repository in thirty seconds, software dependencies split into a **bimodal barbell**: bespoke repo-local helpers surge on the left (cutting transitive `pip`/`npm` and slopsquatting exposure), mid-tier convenience packages and thin SDK wrappers hollow out in the center, and invariant-heavy systems infrastructure (`LLVM`, `XLA`, `torch_tpu`, `SQLite`, `BoringSSL`, `OSS-Fuzz`) compounds in importance on the right.
+Once an agent can synthesize a tailored 200-line helper inside your repository in thirty seconds, software dependencies split into a bimodal barbell: bespoke repo-local helpers surge on the left (cutting transitive `pip`/`npm` and slopsquatting exposure), mid-tier convenience packages and thin SDK wrappers hollow out in the center, and invariant-heavy systems infrastructure (`LLVM`, `XLA`, `torch_tpu`, `SQLite`, `BoringSSL`, `OSS-Fuzz`) compounds in importance on the right.
 
 {% include figure-svg.html file="oss-value-barbell-2026.svg" title="The Open-Source Value Barbell: Inline Synthesis vs. Invariant-Heavy Core" sub="Agents absorb 20–200 line helpers in-repo and hollow out mid-tier wrappers, while compounding reliance on compilers, kernels, crypto, and silicon runtimes." alt="Bimodal B1 diagram and three-column technical ledger of the Open-Source Value Barbell. Comparing the 2015-2023 convenience-package bell curve against the 2026+ AI barbell shows value surging at two extremes: bespoke inline repo synthesis on the left (under 30 seconds, zero external pip/npm or slopsquatting surface) and invariant-heavy core open source on the right (LLVM, XLA, torch_tpu, SQLite, BoringSSL, OSS-Fuzz, and Lean), while mid-tier wrappers and docs-funded packages hollow out in the center." caption="Open source's value barbell: inline agent synthesis eliminates micro-dependency risk on the left and squeezes mid-tier glue in the center, while concentrating ecosystem leverage in hard-to-verify systems infrastructure on the right." %}
 
-There is a sharper threat hiding inside Steve Ruiz's question (*"If writing code is easy, why take outside PRs?"*). Coding agents make it effortless for enterprises to maintain **private AI-rebased forks** instead of waiting weeks for upstream review, eroding the *incentive to upstream fixes at all*. Unless upstream verification stays fast and predictable, shared infrastructure fractures into silent private copies.
+There is a quieter threat hiding inside Steve Ruiz's question (*"If writing code is easy, why take outside PRs?"*). Coding agents also make it cheap for enterprises to maintain private AI-rebased forks instead of waiting weeks for upstream review, eroding the *incentive to upstream fixes at all*. Unless upstream verification stays fast and predictable, shared infrastructure fractures into silent private copies.
 
 ### Proof of Verification Replaces Diff Volume
 
 Keeping review fast requires retiring green commit grids and raw PR counts as proxies for engineering depth. Building [Proof of Work](/ProofOfWork/) to evaluate coding sessions from debugging process rather than final output showed why: two candidates can pass 10/10 unit tests while one isolates invariants methodically and the other loops blind prompts until CI turns green.
 
-Trust now follows **verification artifacts** attached *before* review: minimal reproductions, profiler traces, [side-by-side evaluation harnesses](/SmarterThanA5thGrader-LLMComparatorOnGoogleVertexAI/), and [**Pass<sup>k</sup>**](/TechnicalAdvisoryBoardsDevToolsGTM/) consistency checks (requiring a bug-repro test to fail 5/5 times pre-patch and pass 5/5 times post-patch so flaky fixes cannot slip through). Throughput asymmetry only hurts when a *human* is the verifier; wherever deterministic checks run first (strict types, differential tests, fuzzers, proof assistants like [Lean](https://lean-lang.org/)), generating ten candidate patches is cheap and discarding nine costs pennies.
+Trust now follows verification artifacts attached *before* review: minimal reproductions, profiler traces, [side-by-side evaluation harnesses](/SmarterThanA5thGrader-LLMComparatorOnGoogleVertexAI/), and [Pass<sup>k</sup>](/TechnicalAdvisoryBoardsDevToolsGTM/) consistency checks (requiring a bug-repro test to fail 5/5 times pre-patch and pass 5/5 times post-patch so flaky fixes cannot slip through). Throughput asymmetry only hurts when a *human* is the verifier; wherever deterministic checks run first (strict types, differential tests, fuzzers, proof assistants like [Lean](https://lean-lang.org/)), generating ten candidate patches is cheap and discarding nine costs pennies.
 
-### Explicit Trust, the Global English Paradox, and the 2030 Maintainer Cliff
+### Explicit Trust, Non-Native English, and the Junior Pipeline
 
-Default-open pull request queues are not returning. Yet representation in open source was already fragile long before AI contribution rules existed: across years of helping grow **Women Who Code** chapters in India, organizing with global communities like **FOSSASIA**, and keynoting [Open Source 101](/keynotin-at-open-source-101/) in 2018, highlighting [GitHub's 2017 Open Source Survey](https://opensourcesurvey.org/2017/) showing just 3% women and 1% non-binary contributors stunned the room.
+Default-open pull request queues are not returning, yet representation in open source was already fragile long before AI contribution rules arrived. I felt that gap firsthand across years of helping grow Women Who Code chapters in India and organizing with FOSSASIA; when I shared [GitHub's 2017 Open Source Survey](https://opensourcesurvey.org/2017/) during my 2018 [Open Source 101 keynote](/keynotin-at-open-source-101/), the numbers (just 3% women and 1% non-binary contributors) still stunned the room.
 
 <figure class="ed-figure">
   <div class="ed-card">
@@ -533,7 +533,7 @@ Default-open pull request queues are not returning. Yet representation in open s
   <figcaption class="ed-caption">Representation was already razor-thin before AI policies existed; careless prose bans risk locking out the exact global contributors growing open source next.</figcaption>
 </figure>
 
-Tightening gates carelessly exposes three structural blind spots that most policy essays miss:
+Tightening gates carelessly exposes three blind spots:
 
 <figure class="ed-figure">
   <div class="ed-card">
@@ -544,38 +544,38 @@ Tightening gates carelessly exposes three structural blind spots that most polic
     <ul class="ed-trio-grid">
       <li class="ed-trio-card">
         <span class="ed-trio-num">01 · Inclusion Filter</span>
-        <div class="ed-trio-title">The Global English Paradox</div>
-        <div>Even across broader ecosystem roles beyond code commits, representation skewed heavily male (14% women, 4% non-binary in the <a href="https://www.linuxfoundation.org/research/the-2021-linux-foundation-report-on-diversity-equity-and-inclusion-in-open-source">2021 LF DEI survey</a>) while India, Brazil, and Nigeria drive massive growth. Banning “AI-polished prose” flags non-native engineers editing grammar. <strong>Gate on reproducible evidence, not prose policing.</strong></div>
+        <div class="ed-trio-title">Policing Non-Native English</div>
+        <div>Even across broader ecosystem roles beyond code commits, representation skewed heavily male (14% women, 4% non-binary in the <a href="https://www.linuxfoundation.org/research/the-2021-linux-foundation-report-on-diversity-equity-and-inclusion-in-open-source">2021 LF DEI survey</a>) while India, Brazil, and Nigeria drive new contributor growth. Banning “AI-polished prose” flags non-native engineers editing grammar. <strong>Gate on reproducible evidence, not prose style.</strong></div>
       </li>
       <li class="ed-trio-card">
         <span class="ed-trio-num">02 · Security Illusion</span>
-        <div class="ed-trio-title">Vouch’s XZ-Scale Persona Gap</div>
-        <div>Explicit vouching (<a href="https://github.com/mitchellh/vouch"><code>mitchellh/vouch</code></a>) stops drive-by slop cold, yet cannot block autonomous personas landing months of helpful test PRs across 50 repos before slipping in a backdoor. <strong>Pair social trust with deterministic supply-chain checks.</strong></div>
+        <div class="ed-trio-title">Long-Horizon Sleeper Personas</div>
+        <div>Explicit vouching (<a href="https://github.com/mitchellh/vouch"><code>mitchellh/vouch</code></a>) stops drive-by slop, yet cannot block patient XZ-style personas landing months of helpful test PRs across dozens of repos before slipping in a backdoor. <strong>Pair social trust with deterministic supply-chain checks.</strong></div>
       </li>
       <li class="ed-trio-card">
         <span class="ed-trio-num">03 · Pipeline Collapse</span>
-        <div class="ed-trio-title">The 2030 Senior Maintainer Cliff</div>
-        <div>AI is depleting <code>good first issue</code> tickets and junior engineering work simultaneously, threatening bridges like GSoC and <a href="https://www.outreachy.org/">Outreachy</a>. <strong>Swap trivial coding ramps for verification-first onboarding.</strong></div>
+        <div class="ed-trio-title">Hollowing Out Junior Onboarding</div>
+        <div>AI is depleting <code>good first issue</code> tickets and entry-level tasks simultaneously, straining mentorship bridges like GSoC and <a href="https://www.outreachy.org/">Outreachy</a>. <strong>Swap trivial coding ramps for verification-first onboarding.</strong></div>
       </li>
     </ul>
   </div>
   <figcaption class="ed-caption">Why effective open-source governance pairs inclusive technical evidence with hardened supply chains and deliberate mentorship ramps.</figcaption>
 </figure>
 
-To resolve all three blind spots without burning out maintainers, projects can adopt a **3-Tier Repro-First Contribution Funnel** centered on verification starter labels (`needs-repro`, `needs-trace`, `needs-bisect`, `needs-doc-test`, expanding [how newcomers contribute beyond raw code](/dive-into-open-source-go-beyond-coding/)):
+To address all three without burning out maintainers, projects can run a three-tier repro-first funnel built around verification starter labels (`needs-repro`, `needs-trace`, `needs-bisect`, `needs-doc-test`, expanding [how newcomers contribute beyond raw code](/dive-into-open-source-go-beyond-coding/)):
 
 <figure class="ed-figure">
   <div class="ed-card">
     <div class="ed-header">
-      <div class="ed-eyebrow">Stealable Maintainer Operating Model</div>
+      <div class="ed-eyebrow">Maintainer Operating Model</div>
       <div class="ed-title">The 3-Tier Repro-First Contribution Funnel</div>
     </div>
     <ol class="ed-funnel-grid">
       <li class="ed-funnel-step">
         <div class="ed-funnel-tier">Tier 0 · Machine Gate</div>
         <div class="ed-funnel-title">Automated Repro CI</div>
-        <div class="ed-funnel-body">Every submission must attach a containerized failing test, profiler trace, or schema check before entering a human inbox.</div>
-        <div class="ed-funnel-gate">Gate: Hermetic zero-secret sandbox</div>
+        <div class="ed-funnel-body">Every bug-fix PR attaches a repro test verified to fail on base and pass on HEAD before entering a human review queue.</div>
+        <div class="ed-funnel-gate">Gate: Read-only token, zero secrets</div>
       </li>
       <li class="ed-funnel-step ed-funnel-step--t1">
         <div class="ed-funnel-tier">Tier 1 · Open Entry Ramp</div>
@@ -594,29 +594,43 @@ To resolve all three blind spots without burning out maintainers, projects can a
   <figcaption class="ed-caption">Keep the entry ramp wide open on verification while protecting core architectural review time.</figcaption>
 </figure>
 
-**Closing the Tier 0 CI loophole:** Never execute untrusted fork code under `pull_request_target` (which exposes secrets to *"pwn requests"*), and never burn paid GPU/TPU minutes on unvetted PRs. Keep Tier 0 strictly a fast, read-only, zero-secret structural check that verifies a linked issue and a `tests/` or `repro/` diff before maintainer approval triggers heavy CI:
+**Hardening the Tier 0 workflow:** Never execute untrusted fork code under `pull_request_target` (which exposes repository secrets and write tokens to *"pwn requests"*), and never burn paid GPU/TPU runners before triage. Enforce `repro-contract` via a base-branch **GitHub Repository Ruleset** (so a fork PR cannot bypass the check by editing or deleting `.github/workflows/`), keep `GITHUB_TOKEN` strictly read-only, and verify that any repro test under `tests/repro/` passes on `HEAD` while failing against the unpatched base branch:
 
 <figure class="ed-figure">
   <div class="ed-code-card">
     <div class="ed-code-card__bar">
       <span>.github/workflows/tier0-repro-gate.yml</span>
-      <span>Read-Only Pre-Gate</span>
+      <span>Block-Style YAML · Verified Repro Gate</span>
     </div>
-    <pre><code class="language-yaml">{% raw %}on: { pull_request: { types: [opened, synchronize, reopened, edited] } } # Never pull_request_target
-permissions: { contents: read } # Zero write scopes or secrets
+    <pre><code class="language-yaml">{% raw %}name: tier0-repro-gate
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited] # Never pull_request_target
+permissions:
+  contents: read # Zero write scopes; fork PRs receive no secrets
 jobs:
   repro-contract:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
+    env:
+      PR_BODY: ${{ github.event.pull_request.body }}
     steps:
       - uses: actions/checkout@v4
-        with: { fetch-depth: 0 }
-      - env: { PR_BODY: ${{ github.event.pull_request.body }} }
+        with:
+          fetch-depth: 0
+      - name: Verify linked issue, untouched workflows, and failing-on-base repro
         run: |
+          BASE="origin/${GITHUB_BASE_REF}"
           printf '%s\n' "$PR_BODY" | grep -Eiq '(fix|clos|resolv|ref)[a-z]*\s+(#[0-9]+|https://github\.com/.*/issues/[0-9]+)'
-          git diff --name-only "origin/${GITHUB_BASE_REF}...HEAD" | grep -Eq '^(tests/|repro/|benchmarks/)'{% endraw %}</code></pre>
+          ! git diff --name-only "$BASE...HEAD" | grep -Eq '^\.github/(workflows|actions)/'
+          mapfile -t TESTS < <(git diff --name-only --diff-filter=AMR "$BASE...HEAD" -- 'tests/repro/test_*.py')
+          [ "${#TESTS[@]}" -gt 0 ]
+          PYTHONPATH=. pytest -- "${TESTS[@]}"
+          git worktree add --detach /tmp/base-tree "$BASE"
+          tar -cf - "${TESTS[@]}" | tar -xf - -C /tmp/base-tree
+          (cd /tmp/base-tree && ! PYTHONPATH=. pytest -- "${TESTS[@]}"){% endraw %}</code></pre>
   </div>
-  <figcaption class="ed-caption">Minimal safe Tier 0 pre-gate: read-only checkout, zero secrets, and a 5-minute structural check before human review or paid hardware CI.</figcaption>
+  <figcaption class="ed-caption">Tier 0 pre-gate: valid block-style YAML, read-only permissions, workflow-tamper guard (pair with a base-branch Repository Ruleset), and a detached worktree check proving the repro test fails before the fix. Note that <code>pull_request</code> still runs fork tests on ephemeral hosted runners (gated by manual approval for first-time contributors).</figcaption>
 </figure>
 
 ### `AGENTS.md` Is `robots.txt`, Not a Firewall
@@ -658,19 +672,19 @@ Put team capacity, threat model, and onboarding goals together, and no single AI
         <div class="ed-matrix-cell">
           <div class="ed-matrix-axis-mobile">Lean Team · High Defense</div>
           <div class="ed-matrix-top"><strong>Stadiums (1–3 Maintainers)</strong><span class="ed-matrix-pill">Vouch / Issue-First</span></div>
-          <div class="ed-matrix-ex">curl, Hono, Ghostty</div>
+          <div class="ed-matrix-ex">Ghostty, Hono</div>
           <div class="ed-matrix-body">
             <p class="ed-matrix-row"><strong>Risk:</strong> Burnout from drive-by diffs.</p>
-            <p class="ed-matrix-row"><strong>Playbook:</strong> Require approved issue before PRs; adopt <code>VOUCHED.td</code>; auto-close unlinked diffs.</p>
+            <p class="ed-matrix-row"><strong>Playbook:</strong> Require approved issue before PRs; adopt <code>VOUCHED.td</code> or collaborator gates; auto-close unlinked diffs.</p>
           </div>
         </div>
         <div class="ed-matrix-cell">
           <div class="ed-matrix-axis-mobile">Funded Org · High Defense</div>
-          <div class="ed-matrix-top"><strong>High-Assurance &amp; Commercial OSS</strong><span class="ed-matrix-pill">Maintainer-Only + Fuzz</span></div>
-          <div class="ed-matrix-ex">Ladybird, tldraw, crypto, kernels</div>
+          <div class="ed-matrix-top"><strong>Closed-Queue &amp; Commercial OSS</strong><span class="ed-matrix-pill">Closed Queue + Fuzz</span></div>
+          <div class="ed-matrix-ex">SQLite, Ladybird, tldraw</div>
           <div class="ed-matrix-body">
-            <p class="ed-matrix-row"><strong>Risk:</strong> Subtle backdoors, XZ-scale personas, or roadmap drag.</p>
-            <p class="ed-matrix-row"><strong>Playbook:</strong> Restrict external PRs; pair human review with OSS-Fuzz/Big Sleep &amp; signed provenance.</p>
+            <p class="ed-matrix-row"><strong>Risk:</strong> Subtle backdoors, sleeper personas, or product-roadmap drag.</p>
+            <p class="ed-matrix-row"><strong>Playbook:</strong> Keep source open while restricting external PRs; pair core review with OSS-Fuzz/Big Sleep &amp; signed provenance.</p>
           </div>
         </div>
       </div>
@@ -687,11 +701,11 @@ Put team capacity, threat model, and onboarding goals together, and no single AI
         </div>
         <div class="ed-matrix-cell">
           <div class="ed-matrix-axis-mobile">Funded Org · Scale &amp; Velocity</div>
-          <div class="ed-matrix-top"><strong>Corporate Federations</strong><span class="ed-matrix-pill ed-matrix-pill--teal">Machine-Verifier CI</span></div>
-          <div class="ed-matrix-ex">PyTorch, Hugging Face, Kubernetes</div>
+          <div class="ed-matrix-top"><strong>Open Federations</strong><span class="ed-matrix-pill ed-matrix-pill--teal">DCO + Verifier CI</span></div>
+          <div class="ed-matrix-ex">Linux kernel, PyTorch, Hugging Face, Kubernetes</div>
           <div class="ed-matrix-body">
-            <p class="ed-matrix-row"><strong>Risk:</strong> Plausible diffs hiding perf/HW cliffs.</p>
-            <p class="ed-matrix-row"><strong>Playbook:</strong> Enforce benchmark CI, agent-policy PR templates, and <code>SKILL.md</code> contracts.</p>
+            <p class="ed-matrix-row"><strong>Risk:</strong> Plausible external patches hiding regressions or hardware cliffs.</p>
+            <p class="ed-matrix-row"><strong>Playbook:</strong> Enforce human <code>Signed-off-by:</code> DCO ownership, subsystem review, benchmark CI, and <code>SKILL.md</code> contracts.</p>
           </div>
         </div>
       </div>
@@ -700,19 +714,17 @@ Put team capacity, threat model, and onboarding goals together, and no single AI
   <figcaption class="ed-caption">Match contribution gates to maintainer bandwidth and primary objective rather than copying another repo's policy wholesale.</figcaption>
 </figure>
 
-### The Tailwind Paradox and Maintainer-First Economics
+### Tailwind’s Documentation Squeeze and OSS Economics
 
-Even well-designed contribution gates cannot keep a project alive if AI breaks its economic engine. In January 2026, Adam Wathan disclosed in [`tailwindlabs/tailwindcss.com#2388`](https://github.com/tailwindlabs/tailwindcss.com/pull/2388) that Tailwind Labs had laid off **75% of its engineering team (three of its four engineers)**: despite record npm downloads, documentation traffic had fallen ~40% from early 2023 levels and commercial revenue nearly 80% as developers queried LLMs instead of visiting Tailwind's site.
+Even well-designed contribution gates cannot keep a project solvent if AI breaks its revenue model. In January 2026, Adam Wathan disclosed in [`tailwindlabs/tailwindcss.com#2388`](https://github.com/tailwindlabs/tailwindcss.com/pull/2388) that Tailwind Labs had laid off 75% of its engineering team (three of its four engineers): despite record npm downloads, documentation traffic had fallen ~40% from early 2023 levels and commercial revenue nearly 80% as developers queried LLMs instead of visiting Tailwind's site. The irony sat inside the PR itself: `#2388` asked Tailwind to add `/llms.txt`, and Wathan declined because making docs easier for models to ingest accelerated the exact discovery collapse hurting the business.
 
-The irony sits in the PR itself: #2388 asked Tailwind to add **`/llms.txt`**, and Wathan **rejected** it because making docs easier for LLMs to scrape accelerates the exact funnel collapse threatening the company.
-
-That defines the **Tailwind Paradox**: making documentation machine-readable reduces hallucinated APIs for volunteer projects, yet severs the customer-acquisition funnel for commercial open-source companies funded through documentation traffic. For **volunteer and foundation projects**, publishing `AGENTS.md`, `SKILL.md`, and `llms.txt` is pure upside. For **commercial OSS teams** (especially founders [building lean AI startups on open stacks](/StartupOnAShoestring/)), monetization has to move into hosted MCP endpoints, enterprise governance, cloud control planes, or usage-linked tiers.
+Machine-readable documentation cuts hallucinated APIs for volunteer projects, yet severs the customer-acquisition funnel for commercial open-source companies funded through documentation traffic. For volunteer and foundation projects, publishing `AGENTS.md`, `SKILL.md`, and `llms.txt` is pure upside. For commercial OSS teams (especially founders [building lean AI startups on open stacks](/StartupOnAShoestring/)), monetization has to move into hosted MCP endpoints, enterprise governance, cloud control planes, or usage-linked tiers.
 
 ### What Enterprise AI Leaders and Frontier Labs Owe Upstream
 
-Most policy debates lecture individual contributors and unpaid maintainers while letting the largest beneficiaries off the hook: **enterprises and frontier AI labs**.
+Most policy debates lecture individual contributors and unpaid maintainers while letting the largest beneficiaries off the hook: enterprises and frontier AI labs.
 
-Leading large-scale production ML teams ([shipping agentic workflows with strict reliability guardrails](/TrustAtTopSpeed/)) and speaking on stages like **Google I/O**, the asymmetry is unmistakable: internal coding agents compound engineering velocity against open-source libraries every hour, while volunteer maintainers absorb the security and provenance load unpaid. Treating upstream maintenance as a free externality leaves your own production stack exposed.
+Leading large-scale production ML teams ([shipping agentic workflows with strict reliability guardrails](/TrustAtTopSpeed/)) and speaking on stages like Google I/O, I see both halves of that equation up close: internal coding agents compound engineering velocity against open-source libraries every hour, while volunteer maintainers absorb the security and provenance load unpaid.
 
 <figure class="ed-figure">
   <div class="ed-photo-frame">
@@ -775,7 +787,7 @@ My mentors across those early communities did not give up their evenings to answ
 
 What they really gave a college student halfway across the world is something no benchmark measures: **permission to belong to the craft**. The quiet certainty that if you read the docs, broke the build, fixed your own mistakes, and showed up honestly, someone across an ocean would take your mind seriously.
 
-We talk about this AI rupture in telemetry: pull-request curves, review latency, maintainer hours, funding cliffs. Those numbers are real, and we have to engineer around them. Yet the deepest loss will never show up on an Octoverse chart: a generation growing up where every stranger looks indistinguishable from a bot, and **suspicion replaces generosity as the default posture of the internet**.
+We talk about this AI rupture in telemetry: pull-request curves, review latency, maintainer hours, funding cliffs. Those numbers are real, and we have to engineer around them. Yet the deepest loss will never show up on an Octoverse chart: a generation growing up where every stranger looks indistinguishable from a bot, and suspicion replaces generosity as the default posture of the internet.
 
 Code will keep getting cheaper. Agents will write cleaner loops and catch shallower bugs than any of us ever could. Far from making open source obsolete, cheap code strips away the illusion that typing was ever the point. What stays precious is what machines cannot manufacture: taste, care for the maintainer five years from now, and the grace to leave the ladder down behind you.
 
