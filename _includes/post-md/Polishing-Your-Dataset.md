@@ -1,8 +1,6 @@
 {% raw %}
 I have been professionally working as a Machine Learning Engineer since more than 2 years now and also, recently co-authored a book titled **[“Sculpting Data for ML: The first act of Machine Learning”](https://www.amazon.com/dp/B08RN47C5T)**. My past few experience have taught me that data does not get its due limelight in [#MachineLearning](https://twitter.com/hashtag/MachineLearning) as compared to complex model architecture. Keeping up with 'more data beats clever algorithms, but better data beats more data', here are top 5 tips for polishing the dataset to effectively solve [#ML](https://twitter.com/hashtag/ML) problems 🤖👇🏻
 
->
-
 > Honestly, data does not get its due limelight in [#MachineLearning](https://twitter.com/hashtag/MachineLearning?src=hash&ref_src=twsrc%5Etfw) as compared to complex model architecture. Keeping up with 'more data beats clever algorithms, but better data beats more data', here are top 5 tips for polishing the dataset to effectively solve [#ML](https://twitter.com/hashtag/ML?src=hash&ref_src=twsrc%5Etfw) problems 🤖👇🏻
   — Sculpting Data for ML 📖 (@DataForML)
   [July 19, 2021](https://twitter.com/DataForML/status/1416975965209522186?ref_src=twsrc%5Etfw)

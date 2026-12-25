@@ -1,10 +1,9 @@
 {% raw %}
 Compact open-weights language models frequently hallucinate plot specifics when asked about long texts outside their parametric memory. Pairing Retrieval-Augmented Generation (RAG) with Google's Gemma turns the model into an "open-book" reader that retrieves exact passages first and synthesizes grounded answers on demand.
 
->
 > Book Buddy implements an end-to-end open-weights RAG pipeline in Python: it chunks a full book with overlapping windows (1,000 characters, 200 overlap), embeds passages with `all-MiniLM-L6-v2` into ChromaDB, fetches diverse context using Maximal Marginal Relevance (`k=2`), and grounds `google/gemma-1.1-2b-it` at `temperature=0.1` for multi-turn Q&A.
 
-*Quick update from December 2026:* Overlapping chunking, MMR diversity retrieval, low-temperature grounding, and chat-history rephrasing still form the backbone of clean document Q&A. If you rebuild this today, swap `google/gemma-1.1-2b-it` for Gemma 3, migrate the deprecated `ConversationalRetrievalChain` and `langchain_community` imports to LCEL or `langchain-huggingface`, or lean on managed File Search and hybrid vector stores to skip most of the ingestion glue.
+> *Quick update from December 2026:* Overlapping chunking, MMR diversity retrieval, low-temperature grounding, and chat-history rephrasing still form the backbone of clean document Q&A. If you rebuild this today, swap `google/gemma-1.1-2b-it` for Gemma 3, migrate the deprecated `ConversationalRetrievalChain` and `langchain_community` imports to LCEL or `langchain-huggingface`, or lean on managed File Search and hybrid vector stores to skip most of the ingestion glue.
 
 ## RAG and Gemma 🤝🏻
 

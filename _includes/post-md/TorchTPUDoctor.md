@@ -431,9 +431,9 @@ torchtpu-doctor demo
 
 Hope you enjoyed this deep dive; check out the complete toolkit, Agent Skill, and benchmark notebook on [GitHub](https://github.com/jigyasa-grover/TorchTPU-Doctor) 🩺
 
-<pre class="wp-block-preformatted">
-Huge thanks to Google, Google Cloud, and the Google ML Developer Programs &amp; Cloud TPU teams for organizing #TorchTPUSprint and generously providing the Cloud TPU compute resources for these benchmarks.
-Google Cloud credits are provided for this project✨
-#BuildWithAI #BuildWithTPU #TorchTPU #TorchTPUSprint #PyTorch #GoogleCloud
-</pre>
+> Huge thanks to Google, Google Cloud, and the Google ML Developer Programs & Cloud TPU teams for organizing #TorchTPUSprint and generously providing the Cloud TPU compute resources for these benchmarks.
+>
+> Google Cloud credits are provided for this project✨
+>
+> #BuildWithAI #BuildWithTPU #TorchTPU #TorchTPUSprint #PyTorch #GoogleCloud
 {% endraw %}

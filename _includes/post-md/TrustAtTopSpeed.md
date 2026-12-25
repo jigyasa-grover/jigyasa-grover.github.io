@@ -17,10 +17,9 @@ The prompt wasn't to *"build a chatbot."* It was to build a verifiable, real-tim
 
 I’ll be honest: I’m an ML engineer, and I've never worked with hardware before. My day job is training recommendation models for personalization and monetization, a world far removed from the physical constraints of a racecar. I’m far more at home with stochastic gradient descent in a loss landscape than I am optimizing a friction circle at the limit of traction. But taking AI out of the sterile cloud & notebooks and into a vibrating, 150 mph + 100-degree cockpit was exactly why this challenge mattered!
 
->
 > At 150 mph, cloud LLM latency and probabilistic hallucinations become physical hazards. Our Thunderhill Raceway field test solved this with a Split-Brain architecture: schema-constrained on-device Gemini Nano reflexes (~15 ms) gated by deterministic physics heuristics and a pro driver's 1:57 Golden Lap, paired with asynchronous Gemini 3.0 Flash lap strategy on Cloud Run.
 
-*Looking back a year later (December 2026):* Splitting sub-20 ms on-device reflexes from asynchronous cloud strategy behind deterministic physics gates still feels like the right blueprint whenever AI meets real-world motion. Browser-native local model APIs and quantized edge runtimes matured nicely through 2026, making schema-constrained offline fallbacks much easier to run without babysitting fragile cables or cellular links.
+> *Looking back a year later (December 2026):* Splitting sub-20 ms on-device reflexes from asynchronous cloud strategy behind deterministic physics gates still feels like the right blueprint whenever AI meets real-world motion. Browser-native local model APIs and quantized edge runtimes matured nicely through 2026, making schema-constrained offline fallbacks much easier to run without babysitting fragile cables or cellular links.
 
 ## Trust is Built on Ground Truth 🏎️
 

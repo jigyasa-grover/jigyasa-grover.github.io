@@ -1,10 +1,9 @@
 {% raw %}
 I recently came across a research publication titled [The Shift from Models to Compound AI Systems](https://bair.berkeley.edu/blog/2024/02/18/compound-ai-systems/) on the [Berkeley Artificial Intelligence Research (BAIR)](https://bair.berkeley.edu/) Lab's website. Being on a time crunch I wanted a quick gist of the blog post without getting into the nitty-gritties. To make my work easier, I leveraged the capabilities of [Google's Gemini 1.5 Pro](https://blog.google/technology/ai/google-gemini-next-generation-model-february-2024/) to help me in this process of summarization. Once I got a rudimentary idea of the topic, I dived deep into it, and BAIR makes a sharp systems argument here 👏🏻
 
->
 > Berkeley BAIR's core thesis is that state-of-the-art AI quality increasingly comes from Compound AI Systems (orchestrating models, retrievers, external tools, routers, and verifiers) rather than scaling a single monolithic model alone. Below, we unpack that systems architecture and compare two Gemini 1.5 Pro synthesis levels side by side: an executive primer (V1) and a practitioner systems breakdown (V2).
 
-*Revisiting this in December 2026:* Berkeley BAIR's early-2024 bet aged remarkably well: live grounding, latency budgets, and real-world reliability still come from system design (retrieval, routing, and verification) rather than weights alone. Gemini 1.5 Pro has since given way to Gemini 2.5 and 3.x models, and those hand-wired chains evolved into tool-calling agents wired over MCP servers and tested with multi-turn `Pass^k` reliability evals.
+> *Revisiting this in December 2026:* Berkeley BAIR's early-2024 bet aged remarkably well: live grounding, latency budgets, and real-world reliability still come from system design (retrieval, routing, and verification) rather than weights alone. Gemini 1.5 Pro has since given way to Gemini 2.5 and 3.x models, and those hand-wired chains evolved into tool-calling agents wired over MCP servers and tested with multi-turn `Pass^k` reliability evals.
 
 ## Why use Google's Gemini 1.5 Pro for summarizing a research publication as opposed to Gemini 1.0 Pro?
 

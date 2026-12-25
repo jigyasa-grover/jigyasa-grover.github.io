@@ -1,7 +1,6 @@
 {% raw %}
 Hey folks 👋🏻 For those who missed the talk by [@AndrewYNg](https://twitter.com/AndrewYNg) on [#DataCentric](https://twitter.com/hashtag/DataCentric) approach to [#MachineLearning](https://twitter.com/hashtag/MachineLearning), which aligns with our mission [@DataForML](https://twitter.com/DataForML), here is a quick recap 🧵👇🏻
 
->
 > Hey folks 👋🏻 For those who missed the talk by [@AndrewYNg](https://twitter.com/AndrewYNg?ref_src=twsrc%5Etfw) on [#DataCentric](https://twitter.com/hashtag/DataCentric?src=hash&ref_src=twsrc%5Etfw) approach to [#MachineLearning](https://twitter.com/hashtag/MachineLearning?src=hash&ref_src=twsrc%5Etfw), which aligns with our mission [@DataForML](https://twitter.com/DataForML?ref_src=twsrc%5Etfw), here is a quick recap 🧵👇🏻— Sculpting Data: First Act of Machine Learning 📖 (@DataForML) [August 12, 2021](https://twitter.com/DataForML/status/1425685470730547206?ref_src=twsrc%5Etfw)
 
 **AI = CODE + DATA** 🧠 So far, we have always focused on improving the code (i.e. making the model architecture more sophisticated) so much so that for most of the [#MachineLearning](https://twitter.com/hashtag/MachineLearning) problems today, we have easy access to open-source code.

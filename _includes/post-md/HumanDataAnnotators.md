@@ -7,7 +7,6 @@ Also, the article set me thinking: *“Data work has a racial and class dynamic.
 
 Reading this engaging article here: [https://fiftytwo.in/story/human-touch](https://fiftytwo.in/story/human-touch) 🤓
 
->
 > Just read this article - it talks about the life of human (esp women) data annotators in rural parts of India 🤓
 
 Oblivious to the global impact of their work, they are doing a fab job curating quality training data for ML models! [#DataForML](https://twitter.com/hashtag/DataForML?src=hash&ref_src=twsrc%5Etfw) [#HumansOfAI](https://twitter.com/hashtag/HumansOfAI?src=hash&ref_src=twsrc%5Etfw)[https://t.co/LDbQRjh6ow](https://t.co/LDbQRjh6ow)— Jigyasa Grover ✨ (@jigyasa_grover) [August 3, 2022](https://twitter.com/jigyasa_grover/status/1554709163111919616?ref_src=twsrc%5Etfw)

@@ -27,8 +27,6 @@ Very happy yet tired from so many celebrations, I spent the rest of the week exp
 
 All in all, it was an exciting week and too memorable a trip 😊 Cheers to the time that was, and the time to come !
 
->
-
 > *I am thrilled, encouraged, and humbled to be presented with the prestigious Women in Open Source Academic Award. As a proud member of the open source community, I aspire to continue my work and exploration of new open source technologies, and to keep connecting people with the range of opportunities open source offers. Thank you, Red Hat, for this recognition and honor.*
 
 Here are a few videos from the Summit, do check them out 🙂

@@ -9,10 +9,9 @@ The landscape of conversational AI is rapidly evolving. Conversational AI is no 
 
 - Safety libraries like [Microsoft's Presidio Analyzer](https://microsoft.github.io/presidio/analyzer/) and [Better Profanity](https://pypi.org/project/better-profanity/)
 
->
 > Critic's Cut demonstrates evaluation-driven agent design in Google ADK: pairing a Gemini 2.0 Flash `Agent`, live `google_search` grounding, and `InMemorySessionService` memory with a deterministic wrapper that screens every response for PII (Microsoft Presidio), profanity, prompt injection, language match, and citation formatting before display.
 
-*Revisiting this in December 2026:* Keeping deterministic safety, formatting, and citation checks outside the LLM loop still prevents the quietest agent failures, and implicit follow-up turns still trip up single-turn graders. Post-generation Presidio filtering works comfortably for consumer demos like movie reviews, whereas regulated enterprise deployments now scrub PII *pre-model* before user inputs leave the VPC and run ADK trajectory assertions in CI.
+> *Revisiting this in December 2026:* Keeping deterministic safety, formatting, and citation checks outside the LLM loop still prevents the quietest agent failures, and implicit follow-up turns still trip up single-turn graders. Post-generation Presidio filtering works comfortably for consumer demos like movie reviews, whereas regulated enterprise deployments now scrub PII *pre-model* before user inputs leave the VPC and run ADK trajectory assertions in CI.
 
 [![Critic's Cut multilingual movie review multi-agent architecture built with Google ADK and Gemini 2.0](https://jigyasa-grover.github.io/assets/images/wp-archive/2025/image-7b993ce9.jpg)](https://jigyasa-grover.github.io/assets/images/wp-archive/2025/image-7b993ce9.jpg)
 
@@ -184,7 +183,6 @@ Since publishing this initial Gemini 2.0 + Google ADK prototype, the exact same 
 
 - **Multi-Agent Production Patterns:** See how bounded state machines and structured evaluation loops extend this blueprint in [Startup on a Shoestring (Multi-Agent Google ADK)](https://jigyasa-grover.github.io/StartupOnAShoestring/) and [Evaluating LLMs with Vertex AI LLM Comparator](https://jigyasa-grover.github.io/SmarterThanA5thGrader-LLMComparatorOnGoogleVertexAI/).
 
->
 > Hope you enjoyed this piece, check out the entire code on [github](https://github.com/jigyasa-grover/critics-cut) 🎓
 
 ```

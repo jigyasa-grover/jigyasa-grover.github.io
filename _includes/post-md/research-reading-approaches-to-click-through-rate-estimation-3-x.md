@@ -1,10 +1,9 @@
 {% raw %}
 Following [Part 1 (Microsoft Bing's GBDT + DNN ensembles)](https://jigyasa-grover.github.io/research-reading-approaches-to-click-through-rate-estimation-1-x/) and [Part 2 (Yahoo! Research's Deeply Supervised Semantic Model)](https://jigyasa-grover.github.io/research-reading-approaches-to-click-through-rate-estimation-2-x/), this third installment breaks down [Deep Interest Evolution Network for Click-Through Rate Prediction (DIEN)](https://www.aaai.org/ojs/index.php/AAAI/article/view/4545) by *Alibaba Group* (AAAI 2019).
 
->
 > Alibaba's Deep Interest Evolution Network (DIEN) upgrades static behavior-attention rankers like DIN with two sequential layers: a GRU Interest Extractor supervised at every step by next-click auxiliary loss (`L_aux`), and a target-ad Attentional Update Gate GRU (`AUGRU`) that tracks evolving intent while suppressing unrelated drift, lifting Taobao online CTR by +20.7% and eCPM by +17.1%.
 
-*Seven years on (December 2026):* Treating raw clicks as noisy clues to an evolving user intent, and gating that sequence against the candidate ad, still anchors production ads and feed ranking. What changed is the sequence engine underneath: recurrent GRU and AUGRU cells have largely given way to two-stage long-sequence retrieval and Transformer target-attention stacks (like SIM, TWIN, and generative rankers such as HSTU) that attend across thousands of past interactions inside strict serving budgets.
+> *Seven years on (December 2026):* Treating raw clicks as noisy clues to an evolving user intent, and gating that sequence against the candidate ad, still anchors production ads and feed ranking. What changed is the sequence engine underneath: recurrent GRU and AUGRU cells have largely given way to two-stage long-sequence retrieval and Transformer target-attention stacks (like SIM, TWIN, and generative rankers such as HSTU) that attend across thousands of past interactions inside strict serving budgets.
 
 ![Alibaba Deep Interest Evolution Network (DIEN, AAAI 2019) architecture flowing from chronological user behavior embeddings through a GRU Interest Extractor with auxiliary next-click loss and a target-ad AUGRU Interest Evolving layer to final MLP CTR prediction, paired with offline AUC and Taobao online A/B test gains.](https://jigyasa-grover.github.io/assets/images/opt/ctr-alibaba-dien.svg)
 

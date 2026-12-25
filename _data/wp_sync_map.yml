@@ -1,0 +1,99 @@
+# Single source of truth mapping indexed jigyasa-grover.github.io posts to
+# live WordPress.com mirror post IDs on https://jigyasagrover.wordpress.com.
+# Used by scripts/build_wp_payloads.py and .github/workflows/sync-wordpress.yml.
+# Brand-new posts pushed to _posts/ not yet listed here are auto-created on WordPress
+# (with duplicate detection by title/slug) by scripts/sync_wordpress.py.
+
+site_id: "85353613"
+site_url: "https://jigyasagrover.wordpress.com"
+canonical_site_url: "https://jigyasa-grover.github.io"
+
+posts:
+  # --- 2026 Flagship Posts ---
+  - slug: OpenSourceInTheEraOfAI
+    wp_id: 3847
+    date: "2026-12-01T12:00:00"
+  - slug: TechnicalAdvisoryBoardsDevToolsGTM
+    wp_id: 3846
+    date: "2026-11-27T12:00:00"
+  - slug: TorchTPUDoctor
+    wp_id: 3820
+  - slug: ProofOfWork
+    wp_id: 3790
+  - slug: StartupOnAShoestring
+    wp_id: 3749
+  - slug: KineticFinetuningOnCloudTPU
+    wp_id: 3708
+
+  # --- 2025 Posts ---
+  - slug: TrustAtTopSpeed
+    wp_id: 3633
+  - slug: ColabVSCodeExtension
+    wp_id: 3576
+  - slug: CriticsCutMultilingualContextADKAgent
+    wp_id: 3540
+  - slug: SmartSuitcasePackingUsingGeminiImagenOpenWeather
+    wp_id: 3464
+
+  # --- 2024 Posts ---
+  - slug: SmarterThanA5thGrader-LLMComparatorOnGoogleVertexAI
+    wp_id: 3427
+  - slug: BookBuddyInteractiveStorytellingUsingAGemmaBasedRAG
+    wp_id: 3369
+  - slug: GoodbyeToNewsCopyWriterBlock-SupervisedFineTunedGeminiPro
+    wp_id: 3333
+  - slug: BifocalPerspectiveOfCAS
+    wp_id: 3269
+  - slug: HyperPersonalizedAdsGenAI
+    wp_id: 3203
+
+  # --- 2022–2023 Posts ---
+  - slug: ExploringDeepfakes
+    wp_id: 3196
+  - slug: top-5-trends-in-artificial-intelligence-for-2023
+    wp_id: 3190
+  - slug: Top3MLPapers
+    wp_id: 3166
+  - slug: DataCleaning-Cleanlab
+    wp_id: 3156
+  - slug: HumanDataAnnotators
+    wp_id: 3148
+  - slug: DifferentialPrivacy
+    wp_id: 3142
+  - slug: PrivacyPreservingML1
+    wp_id: 3134
+  - slug: DataLakes
+    wp_id: 3127
+
+  # --- 2021 Posts ---
+  - slug: Data-Quality
+    wp_id: 3121
+  - slug: Data-Centric-ML
+    wp_id: 3111
+  - slug: Data-Cascades
+    wp_id: 3099
+  - slug: Polishing-Your-Dataset
+    wp_id: 3080
+  - slug: BOOK-LAUNCH-Sculpting-Data-for-ML
+    wp_id: 3049
+
+  # --- 2017–2019 Evergreen Posts ---
+  - slug: research-reading-approaches-to-click-through-rate-estimation-3-x
+    wp_id: 2996
+    has_deck: true
+  - slug: research-reading-approaches-to-click-through-rate-estimation-2-x
+    wp_id: 2968
+    has_deck: true
+  - slug: research-reading-approaches-to-click-through-rate-estimation-1-x
+    wp_id: 2942
+    has_deck: true
+  - slug: perceiving-python-programming-paradigms
+    wp_id: 2900
+  - slug: dive-into-open-source-go-beyond-coding
+    wp_id: 2891
+  - slug: keynotin-at-open-source-101
+    wp_id: 2875
+  - slug: paris-france-to-maribor-slovenia-and-beyond-chronicles-of-cormas-pharo
+    wp_id: 2585
+  - slug: winning-red-hat-women-in-open-source-academic-award-2017-the-summit-a-week-in-boston-and-more
+    wp_id: 1894

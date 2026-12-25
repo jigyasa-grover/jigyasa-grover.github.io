@@ -7,6 +7,5 @@ It was fascinating to know that what started as a graduate school project from a
 
 Also, [cleanlab.ai](http://cleanlab.ai/) is [#OpenSource](https://www.linkedin.com/feed/hashtag/?keywords=opensource&highlightedUpdateUrns=urn%3Ali%3Aactivity%3A6961212413765439488), no-code, and an automated solution!
 
->
 > Did you know that the ML benchmark datasets we heavily rely on like MNIST, ImageNet, CIFAR, etc., can have thousands of errors in their labels? 😱 Check out [https://t.co/Ok0aa7JZWX](https://t.co/Ok0aa7JZWX) for a few examples.[https://t.co/KvOlEtbnGk](https://t.co/KvOlEtbnGk)— Jigyasa Grover ✨ (@jigyasa_grover) [August 5, 2022](https://twitter.com/jigyasa_grover/status/1555587915492708352?ref_src=twsrc%5Etfw)
 {% endraw %}

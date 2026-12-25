@@ -1,0 +1,49 @@
+---
+layout: null
+permalink: /feed-wp.xml
+sitemap: false
+---
+{%- assign wp_pngs = site.static_files | where_exp: "f", "f.path contains '/assets/images/opt/wp-png/'" -%}
+{%- assign indexed_posts = site.posts | where_exp: "p", "p.archival != true" | where_exp: "p", "p.noindex != true" -%}
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"
+     xmlns:atom="http://www.w3.org/2005/Atom"
+     xmlns:content="http://purl.org/rss/1.0/modules/content/"
+     xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>{{ site.name | xml_escape }} — Technical Essays (Syndication Feed)</title>
+    <link>{{ site.url }}/blog/</link>
+    <atom:link href="{{ site.url }}/feed-wp.xml" rel="self" type="application/rss+xml"/>
+    <description>{{ site.description | xml_escape }}</description>
+    <language>en-us</language>
+    <lastBuildDate>{{ site.time | date_to_rfc822 }}</lastBuildDate>
+    <generator>Jekyll (PNG-backed syndication feed for RSS readers, Medium, Dev.to, and newsletters)</generator>
+{% for post in indexed_posts %}
+{% assign pslug = post.url | remove: "/" %}
+{% assign pmeta = site.data.posts_meta[post.url] %}
+{% assign pdesc = pmeta.summary | default: post.description | default: post.excerpt | strip_html | strip_newlines | truncate: 280 %}
+{% assign twin_rel = "post-md/" | append: pslug | append: ".md" %}
+{% capture twin_md %}{% include {{ twin_rel }} %}{% endcapture %}
+{% assign html_body = twin_md | markdownify %}
+{% for png in wp_pngs %}
+  {% assign png_stem = png.basename %}
+  {% assign svg_needle = "/assets/images/opt/" | append: png_stem | append: ".svg" %}
+  {% assign png_repl = "/assets/images/opt/wp-png/" | append: png_stem | append: ".png" %}
+  {% assign html_body = html_body | replace: svg_needle, png_repl %}
+{% endfor %}
+{% assign canonical_link = site.url | append: post.url %}
+{% assign safe_html = html_body | replace: "]]>", "]]]]><![CDATA[>" %}
+    <item>
+      <title>{{ post.title | xml_escape }}</title>
+      <link>{{ canonical_link }}</link>
+      <guid isPermaLink="true">{{ canonical_link }}</guid>
+      <pubDate>{{ post.date | date_to_rfc822 }}</pubDate>
+      <dc:creator><![CDATA[Jigyasa Grover]]></dc:creator>
+{% if pmeta and pmeta.category %}      <category><![CDATA[{{ pmeta.category }}]]></category>
+{% endif %}{% if pmeta and pmeta.tags %}{% for t in pmeta.tags %}      <category><![CDATA[{{ t }}]]></category>
+{% endfor %}{% endif %}      <description><![CDATA[{{ pdesc }}]]></description>
+      <content:encoded><![CDATA[{{ safe_html }}<hr/><p><em>Originally published at <a href="{{ canonical_link }}">{{ canonical_link }}</a>.</em></p>]]></content:encoded>
+    </item>
+{% endfor %}
+  </channel>
+</rss>

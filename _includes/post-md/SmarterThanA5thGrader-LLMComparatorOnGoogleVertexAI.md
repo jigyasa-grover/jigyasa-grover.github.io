@@ -3,10 +3,9 @@ Ever wondered which *Large Language Model (LLM)* stands out not just for providi
 
 Here, we walk through a side-by-side evaluation using the **[LLM Comparator](https://github.com/PAIR-code/llm-comparator)**, an open-source interactive tool from Google's PAIR team and Responsible Generative AI Toolkit. This tool compares how two models handle identical prompts with clarity and thoroughness. By testing models against fifth-grade questions (inspired by the quiz show ["*Are You Smarter than a 5th Grader?*"](https://www.imdb.com/title/tt9845152/)), we examine which responses are accurate, clear, and well-reasoned.
 
->
 > Single-number LLM leaderboards hide why one model beats another on real user slices. Google PAIR's open-source LLM Comparator pairs automated Vertex AI LLM-as-a-Judge verdicts with bulletized rationales and embedding-clustered themes, letting engineers audit exact per-prompt accuracy, clarity, and safety regressions side by side.
 
-*Note from December 2026:* Pairwise LLM-as-a-Judge verdicts paired with clustered rationales and slice-level human review still catch subtle regressions that single aggregate leaderboards blur right over. Just swap the retired 2024 defaults (`gemini-pro` and `textembedding-gecko@003`) for Gemini 2.5/3.x and `gemini-embedding-001`, and layer in multi-turn `Pass^k` trajectory checks whenever you evaluate tool-using agents.
+> *Note from December 2026:* Pairwise LLM-as-a-Judge verdicts paired with clustered rationales and slice-level human review still catch subtle regressions that single aggregate leaderboards blur right over. Just swap the retired 2024 defaults (`gemini-pro` and `textembedding-gecko@003`) for Gemini 2.5/3.x and `gemini-embedding-001`, and layer in multi-turn `Pass^k` trajectory checks whenever you evaluate tool-using agents.
 
 [![Smarter than a 5th Grader LLM benchmarking study on Google Vertex AI](https://jigyasa-grover.github.io/assets/images/wp-archive/2024/1-1-9c14fb5a.png)](https://jigyasa-grover.github.io/assets/images/wp-archive/2024/1-1-9c14fb5a.png)
 
@@ -292,7 +291,6 @@ comparison.show_in_colab(file_path)
 ```
 ![LLM Comparator interactive side-by-side dashboard showing model win rates and clustered rationales on fifth-grade questions](https://github.com/user-attachments/assets/e3e6a20f-71b8-467b-bed2-1d62e0132582)
 
->
 > Hope you enjoyed this piece, check out the entire code on [github](https://github.com/jigyasa-grover/Smarter-than-a-5th-Grader-Using-LLM-Comparator-on-Google-Vertex-AI) 🎓
 
 ```

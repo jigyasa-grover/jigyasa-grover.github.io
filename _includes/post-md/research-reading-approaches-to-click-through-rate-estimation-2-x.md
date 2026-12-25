@@ -1,10 +1,9 @@
 {% raw %}
 Continuing [Part 1 (Microsoft Bing's GBDT + DNN ensembles)](https://jigyasa-grover.github.io/research-reading-approaches-to-click-through-rate-estimation-1-x/), this second installment examines [Deeply Supervised Semantic Model for Click-Through Rate Prediction in Sponsored Search](https://arxiv.org/pdf/1803.10739.pdf) by *Yahoo! Research* and *Temple University* (2018).
 
->
 > Traditional feature-engineered CTR models break on unseen queries and cold-start ads because ID counts carry no textual semantics. Yahoo! Research's Deeply Supervised Semantic Model (DSM) fixes this with dual bi-LSTM and attention towers jointly trained on cohort-negative matching loss `Q(W)` and logistic CTR loss `P(W)`, reaching 0.775 AUC and 0.991 calibration bias across ~1 billion query-ad pairs.
 
-*Looking back from December 2026:* Supervising semantic query-ad similarity alongside calibrated click probability, while mining implicit negatives from real shown-but-unclicked cohorts, still saves sponsored search on cold-start tail queries. The main swap since 2018 is the encoder tower itself: word-level bi-LSTMs have largely been replaced by pretrained Transformer and multimodal LLM embeddings distilled into fast dual-tower vector retrieval and cross-encoder rankers.
+> *Looking back from December 2026:* Supervising semantic query-ad similarity alongside calibrated click probability, while mining implicit negatives from real shown-but-unclicked cohorts, still saves sponsored search on cold-start tail queries. The main swap since 2018 is the encoder tower itself: word-level bi-LSTMs have largely been replaced by pretrained Transformer and multimodal LLM embeddings distilled into fast dual-tower vector retrieval and cross-encoder rankers.
 
 According to [Google Ads Help](https://support.google.com/google-ads/answer/2615875?hl=en), ***CTR is a ratio showing how often people who see your ad end up clicking it**. It can be used to gauge how well your keywords and ads are performing.*
 

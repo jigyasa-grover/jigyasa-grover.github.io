@@ -1,7 +1,6 @@
 {% raw %}
 Volumes of crude data are available at our fingertips today, and the latest concept of a [#DataLake](https://twitter.com/hashtag/DataLake) helps store any type or volume of data as-is, process it in real-time or batch mode, and analyze it at scale 🤽🧵👇
 
->
 > Volumes of crude data are available at our fingertips today, and the latest concept of a [#DataLake](https://twitter.com/hashtag/DataLake?src=hash&ref_src=twsrc%5Etfw) helps store any type or volume of data as-is, process it in real-time or batch mode, and analyze it at scale 🤽🧵👇— Sculpting Data: First Act of Machine Learning 📖 (@DataForML) [January 26, 2022](https://twitter.com/DataForML/status/1486197404713951233?ref_src=twsrc%5Etfw)
 
 **DATA VARIETY** 🍏🍌🍇 There is no schema definition or a structure in a [#DataLake](https://twitter.com/hashtag/DataLake) during the capturing stage and therefore raw data from multiple sources can be streamed in real-time into this centralized repository without a need for any [#DataTransformation](https://twitter.com/hashtag/DataTransformation).

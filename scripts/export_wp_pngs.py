@@ -8,10 +8,12 @@ under assets/images/opt/wp-png/<name>.png for zero-drift cross-posting.
 
 from __future__ import annotations
 
-import glob
-import html
+import argparse
+import os
 import re
+import shutil
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
@@ -19,7 +21,24 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 POSTS_DIR = REPO_ROOT / "_posts"
 SVG_DIR = REPO_ROOT / "assets" / "images" / "opt"
 OUT_DIR = SVG_DIR / "wp-png"
-CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+
+
+def find_chrome() -> str:
+    env_bin = os.environ.get("CHROME_BIN")
+    if env_bin and Path(env_bin).exists():
+        return env_bin
+    for candidate in (
+        "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        shutil.which("google-chrome"),
+        shutil.which("google-chrome-stable"),
+        shutil.which("chromium"),
+        shutil.which("chromium-browser"),
+    ):
+        if candidate and Path(candidate).exists():
+            return str(candidate)
+    raise RuntimeError(
+        "Headless Chrome/Chromium not found. Set CHROME_BIN or install google-chrome/chromium."
+    )
 
 CSS = """
 @import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
@@ -167,7 +186,7 @@ def parse_svg_height(svg_text: str) -> int:
     return int(round(float(m2.group(1)))) if m2 else 320
 
 
-def render_plate(fname: str, title: str, subtitle: str, tmpdir: Path) -> Path:
+def render_plate(fname: str, title: str, subtitle: str, tmpdir: Path, chrome_bin: str) -> Path:
     svg_path = SVG_DIR / fname
     svg_text = svg_path.read_text(encoding="utf-8")
     svg_h = parse_svg_height(svg_text)
@@ -193,35 +212,57 @@ def render_plate(fname: str, title: str, subtitle: str, tmpdir: Path) -> Path:
     png_file = OUT_DIR / f"{Path(fname).stem}.png"
     html_file.write_text(doc, encoding="utf-8")
 
-    subprocess.run(
-        [
-            CHROME,
-            "--headless=new",
-            "--disable-gpu",
-            "--hide-scrollbars",
-            "--force-device-scale-factor=2",
-            f"--window-size=798,{win_h}",
-            "--virtual-time-budget=4000",
-            f"--screenshot={png_file}",
-            f"file://{html_file}",
-        ],
-        check=True,
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
-    )
+    cmd = [
+        chrome_bin,
+        "--headless=new",
+        "--disable-gpu",
+        "--hide-scrollbars",
+        "--force-device-scale-factor=2",
+        f"--window-size=798,{win_h}",
+        "--virtual-time-budget=4000",
+        f"--screenshot={png_file}",
+    ]
+    if sys.platform.startswith("linux"):
+        cmd.extend(["--no-sandbox", "--disable-dev-shm-usage"])
+    cmd.append(f"file://{html_file}")
+
+    subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     return png_file
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Export B1 inline SVGs to 2x Retina PNGs for WordPress/RSS.")
+    parser.add_argument(
+        "--only-missing",
+        action="store_true",
+        help="Only render SVGs that do not yet have a PNG (or whose SVG is newer than the PNG).",
+    )
+    args = parser.parse_args()
+
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     plates = collect_plates()
+    to_render: list[tuple[str, str, str]] = []
+    for fname, title, subtitle in plates:
+        svg_path = SVG_DIR / fname
+        png_path = OUT_DIR / f"{Path(fname).stem}.png"
+        if not svg_path.exists():
+            continue
+        if args.only_missing and png_path.exists() and png_path.stat().st_mtime >= svg_path.stat().st_mtime:
+            continue
+        to_render.append((fname, title, subtitle))
+
+    if not to_render:
+        print(f"All {len(plates)} B1 PNG plates in {OUT_DIR} are already up to date.")
+        return
+
+    chrome_bin = find_chrome()
     with tempfile.TemporaryDirectory() as td:
         tmp = Path(td)
-        for fname, title, subtitle in plates:
-            out = render_plate(fname, title, subtitle, tmp)
+        for fname, title, subtitle in to_render:
+            out = render_plate(fname, title, subtitle, tmp, chrome_bin)
             kb = out.stat().st_size / 1024
             print(f"  {out.name:42} ({kb:5.1f} KB)")
-    print(f"Exported {len(plates)} B1 PNG plates to {OUT_DIR}")
+    print(f"Exported {len(to_render)} B1 PNG plates to {OUT_DIR}")
 
 
 if __name__ == "__main__":

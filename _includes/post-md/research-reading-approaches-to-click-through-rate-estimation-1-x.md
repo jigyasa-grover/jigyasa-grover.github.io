@@ -3,14 +3,12 @@ As a Machine Learning Engineer, I got to read and present a couple of research p
 
 In this first part of the series, I dissect click-through rate (CTR) estimation through [Model Ensemble for Click Prediction in Bing Search Ads](https://www.microsoft.com/en-us/research/wp-content/uploads/2017/04/main-1.pdf) by *Microsoft Bing* and *Microsoft Research* (WWW 2017).
 
->
 > In Microsoft Bing's sponsored search ranking pipeline (`bid × pClick`), combining a parametric neural network with non-parametric Gradient Boosted Decision Trees via residual boosting (`NN+GBDT`) outperforms standalone models, Facebook-style leaf cascading (`GBDT2LR`), and score averaging, lifting Position `ML1` AUC by +0.40% and Relative Information Gain (RIG) by +2.81%.
 
-*Revisiting this in December 2026:* Combining smooth dense representations with non-linear feature interactions, and watching calibration through Relative Information Gain (RIG) next to AUC, remains everyday ranking discipline. Most hyperscale search and feed stacks have since moved past shallow 30-unit MLPs and offline tree cascades to end-to-end multi-task interaction networks (DCNv2, DLRM, and sequence transformers), though residual boosted trees still punch above their weight in tabular and cold-start verticals.
+> *Revisiting this in December 2026:* Combining smooth dense representations with non-linear feature interactions, and watching calibration through Relative Information Gain (RIG) next to AUC, remains everyday ranking discipline. Most hyperscale search and feed stacks have since moved past shallow 30-unit MLPs and offline tree cascades to end-to-end multi-task interaction networks (DCNv2, DLRM, and sequence transformers), though residual boosted trees still punch above their weight in tabular and cold-start verticals.
 
 According to [Google Ads Help](https://support.google.com/google-ads/answer/2615875?hl=en), ***CTR is a ratio showing how often people who see your ad end up clicking it**. It can be used to gauge how well your keywords and ads are performing.*
 
->
 > By definition: CTR is the number of clicks that your ad receives divided by the number of times your ad is shown: CTR = clicks ÷ impressions. For example, if you had 5 clicks and 100 impressions, then your CTR would be 5%. Each of your ads and keywords have their own CTRs that you can see listed in your account. A high CTR is a good indication that users find your ads helpful and relevant. CTR also contributes to your keyword’s expected CTR, which is a component of Ad Rank. Note that a good CTR is relative to what you’re advertising and on which networks.
 
 > Reference: [Google Ads Help](https://support.google.com/google-ads/answer/2615875?hl=en)

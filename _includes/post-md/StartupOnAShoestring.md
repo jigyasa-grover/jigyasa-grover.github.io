@@ -446,9 +446,9 @@ Cost engineering is not a post-launch billing dashboard. It is a runtime archite
 
 Hope you enjoyed this piece; check out the entire code on [GitHub](https://github.com/jigyasa-grover/startup-on-a-shoestring) 🎓
 
-<pre class="wp-block-preformatted">
-Huge thanks to the Google ML Developer team for organizing #AgenticArchitectSprint. 
-Google Cloud credits are provided for this project ✨ 
-#BuildWithAI #BuildWithGemini #BuildWithGoogleAntigravity #BuildWithAntigravity #AISprint #GeminiSprint #AgenticArchitect #GoogleAntigravity
-</pre>
+> Huge thanks to the Google ML Developer team for organizing #AgenticArchitectSprint.
+>
+> Google Cloud credits are provided for this project ✨
+>
+> #BuildWithAI #BuildWithGemini #BuildWithGoogleAntigravity #BuildWithAntigravity #AISprint #GeminiSprint #AgenticArchitect #GoogleAntigravity
 {% endraw %}

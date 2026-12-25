@@ -471,7 +471,6 @@ This project is a solid foundation, but the possibilities for future development
 
 By pushing the boundaries of AI and travel technology, we can create a future where packing is no longer a chore, but a seamless and even enjoyable part of the travel experience. With the power and scalability of Vertex AI, we can continue to refine and improve this system, making it an indispensable tool for travelers around the world! This project is just the beginning, and we’re excited to see where it leads!
 
->
 > Hope you enjoyed this piece, check out the entire code on [github](https://github.com/jigyasa-grover/smart-suitcase-packing) 🎓
 
 ```

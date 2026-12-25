@@ -107,6 +107,7 @@ EXPECTED_ROUTES = [
     "/schemamap.xml",
     "/feeds/schema-items.jsonl",
     "/feed.xml",
+    "/feed-wp.xml",
     "/llms.txt",
     "/llms.md",
     "/agents.md",
@@ -309,7 +310,7 @@ def main() -> None:
             errors.append(f"FORBIDDEN REPO FILE LEAKED INTO _site/: {item}")
 
     # 3. Validate XML feeds
-    for xml_file in ("sitemap.xml", "sitemap_index.xml", "video-sitemap.xml", "schemamap.xml", "feed.xml"):
+    for xml_file in ("sitemap.xml", "sitemap_index.xml", "video-sitemap.xml", "schemamap.xml", "feed.xml", "feed-wp.xml"):
         xml_path = SITE_DIR / xml_file
         if xml_path.is_file():
             raw_bytes = xml_path.read_bytes()

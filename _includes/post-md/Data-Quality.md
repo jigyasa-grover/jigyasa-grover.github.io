@@ -1,7 +1,6 @@
 {% raw %}
 ***DATA is the new oil***🛢️ As [#DataCentric](https://twitter.com/hashtag/DataCentric) approaches to [#ML](https://twitter.com/hashtag/ML) gather traction, access to diverse, comprehensive, and more importantly quality data has been the talk of the town. Along these lines, it's important to understand what does QUALITY really means in the context of DATA 🔢🧵👇🏻
 
->
 > DATA is the new oil🛢️ As [#DataCentric](https://twitter.com/hashtag/DataCentric?src=hash&ref_src=twsrc%5Etfw) approaches to [#ML](https://twitter.com/hashtag/ML?src=hash&ref_src=twsrc%5Etfw) gather traction, access to diverse, comprehensive, and more importantly quality data has been the talk of the town. Along these lines, it's important to understand what does QUALITY really means in the context of DATA 🔢🧵👇🏻— Sculpting Data: First Act of Machine Learning 📖 (@DataForML) [September 10, 2021](https://twitter.com/DataForML/status/1436215505782673421?ref_src=twsrc%5Etfw)
 
 **DATA QUALITY** refers to the qualitative/quantitative state of information we possess. Factors like accuracy, completeness, consistency, reliability, and whether data is up to date can help us measure it ⚖️ Check out this cool illustration by [@GradientFlowR](https://twitter.com/GradientFlowR)!

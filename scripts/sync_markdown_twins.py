@@ -456,10 +456,12 @@ class HTMLToGFM(HTMLParser):
             self._emit("\n\n---\n\n")
         elif tag == "p":
             if self.in_blockquote:
-                self._emit("\n> ")
+                tail = "".join(self.out[-2:]) if self.out else ""
+                if not tail.rstrip(" ").endswith(">"):
+                    self._emit("\n> ")
             else:
                 self._emit("\n\n")
-        elif tag == "blockquote":
+        elif tag == "blockquote" or (tag == "aside" and "ed-revisit" in (ad.get("class") or "")):
             self.in_blockquote = True
             self._emit("\n\n> ")
         elif tag == "ul":
@@ -542,7 +544,7 @@ class HTMLToGFM(HTMLParser):
             self._emit("**")
         elif tag in ("em", "i"):
             self._emit("*")
-        elif tag == "blockquote":
+        elif tag == "blockquote" or (tag == "aside" and self.in_blockquote):
             self.in_blockquote = False
             self._emit("\n\n")
         elif tag in ("ul", "ol"):
@@ -591,6 +593,7 @@ class HTMLToGFM(HTMLParser):
         text = "".join(self.out)
         text = re.sub(r"\*\*\s*\*\*", "", text)
         text = re.sub(r"[ \t]+\n", "\n", text)
+        text = re.sub(r"(?m)^>\s*\n(?=>\s*\S)", "", text)
         text = re.sub(r"(?m)^([ \t]*(?:-|\d+\.))[ \t]*\n+(?=\S)", r"\1 ", text)
         text = re.sub(r"(?m)^\s*-\s*$", "", text)
         text = re.sub(r"\n{3,}", "\n\n", text)
@@ -680,6 +683,19 @@ def _replace_figure_svg_includes(raw_body: str, sync_files: bool = True) -> str:
     return FIGURE_SVG_RE.sub(_repl, raw_body)
 
 
+def _preformatted_to_quote(match: re.Match[str]) -> str:
+    raw = unescape(re.sub(r"<[^>]+>", "", match.group(1))).strip()
+    if not raw:
+        return "\n\n"
+    lines = [ln.strip() for ln in raw.splitlines() if ln.strip()]
+    return "\n\n" + "\n>\n".join(f"> {ln}" for ln in lines) + "\n\n"
+
+
+def _aside_revisit_to_quote(match: re.Match[str]) -> str:
+    body_md = _inline_html_to_md(match.group(1))
+    return f"\n\n> {body_md}\n\n" if body_md else "\n\n"
+
+
 def convert_post_body(raw_body: str) -> str:
     body = _replace_figure_svg_includes(raw_body.strip(), sync_files=True)
     body_stripped = re.sub(r"<figure\b[^>]*>.*?</figure>", "", body, flags=re.S | re.I)
@@ -693,6 +709,8 @@ def convert_post_body(raw_body: str) -> str:
         clean = re.sub(r"<!--.*?-->", "", body, flags=re.S)
         clean = _replace_media_splits(clean)
         clean = re.sub(r"<figure\b[^>]*>.*?</figure>", _convert_html_fragment_to_gfm, clean, flags=re.S | re.I)
+        clean = re.sub(r'<aside\b[^>]*class="[^"]*ed-revisit[^"]*"[^>]*>(.*?)</aside>', _aside_revisit_to_quote, clean, flags=re.S | re.I)
+        clean = re.sub(r'<pre\b[^>]*class="[^"]*wp-block-preformatted[^"]*"[^>]*>(.*?)</pre>', _preformatted_to_quote, clean, flags=re.S | re.I)
         clean = re.sub(r"\{:[^}\n]+\}", "", clean)
         clean = re.sub(r"<sup>(.*?)</sup>", r"^\1", clean, flags=re.I)
         clean = re.sub(r"\n{3,}", "\n\n", clean).strip()

@@ -1,0 +1,111 @@
+name: Sync Blog Posts to WordPress.com
+
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - "_posts/**"
+      - "assets/images/opt/*.svg"
+      - "assets/images/opt/wp-png/*.png"
+      - "_data/wp_sync_map.yml"
+      - "scripts/build_wp_payloads.py"
+      - "scripts/sync_markdown_twins.py"
+      - "scripts/sync_wordpress.py"
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "Single post slug to sync (leave empty to sync all if sync_all=true, or latest commit diff)"
+        required: false
+        default: ""
+      sync_all:
+        description: "Sync all 36 mapped posts in _data/wp_sync_map.yml"
+        type: boolean
+        default: false
+      dry_run:
+        description: "Validate Gutenberg blocks and preview actions without writing to WordPress"
+        type: boolean
+        default: false
+      new_post_status:
+        description: "Status for newly created WordPress posts"
+        type: choice
+        options:
+          - publish
+          - draft
+        default: publish
+      email_subscribers:
+        description: "Email WordPress.com subscribers when creating a brand-new post"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wordpress-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Sync Changed Posts to jigyasagrover.wordpress.com
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Verify synced Markdown twins and PNG plates
+        run: |
+          python3 scripts/sync_markdown_twins.py > /dev/null
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+
+          svg_dir = Path("assets/images/opt")
+          png_dir = svg_dir / "wp-png"
+          missing = []
+          for p in sorted(Path("_posts").glob("*.md")):
+              txt = p.read_text(encoding="utf-8", errors="replace")
+              for m in re.finditer(r'\{%\s*include\s+figure-svg\.html\s+.*?file="([^"]+)"', txt, re.S):
+                  fname = m.group(1).strip()
+                  if not (png_dir / f"{Path(fname).stem}.png").exists():
+                      missing.append((p.name, fname))
+          if missing:
+              print("ERROR: Missing exported 2x PNG plate(s) in assets/images/opt/wp-png/:")
+              for post_name, svg_name in missing:
+                  print(f"  - {post_name}: {svg_name}")
+              print("Run `python3 scripts/export_wp_pngs.py --only-missing` and commit the PNG(s) so GitHub Pages serves them.")
+              raise SystemExit(1)
+          print("All B1 SVG plates have matching committed 2x Retina PNGs.")
+          PY
+
+      - name: Sync posts to WordPress.com
+        env:
+          WPCOM_ACCESS_TOKEN: ${{ secrets.WPCOM_ACCESS_TOKEN }}
+        run: |
+          ARGS=()
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            if [ -n "${{ inputs.slug }}" ]; then
+              ARGS+=(--slug "${{ inputs.slug }}")
+            elif [ "${{ inputs.sync_all }}" = "true" ]; then
+              ARGS+=(--all)
+            else
+              ARGS+=(--changed-since HEAD~1)
+            fi
+            if [ "${{ inputs.dry_run }}" = "true" ]; then
+              ARGS+=(--dry-run)
+            fi
+            ARGS+=(--new-post-status "${{ inputs.new_post_status }}")
+            if [ "${{ inputs.email_subscribers }}" = "true" ]; then
+              ARGS+=(--email-subscribers)
+            fi
+          else
+            ARGS+=(--changed-since HEAD~1 --wait-for-deploy)
+          fi
+          python3 scripts/sync_wordpress.py "${ARGS[@]}"

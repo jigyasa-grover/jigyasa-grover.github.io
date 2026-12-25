@@ -3,7 +3,11 @@
 
 Guarantees:
 - Uses only registered WordPress core blocks (paragraph, heading, list/list-item,
-  quote, code, table, image, separator) so posts remain fully editable in Block Editor.
+  quote, code, table, image, gallery, separator) so posts remain cleanly editable in Block Editor.
+- Emits auto-sizing striped tables (no cramped `has-fixed-layout` column squishing).
+- Pairs photo-plate labels and italic captions into native `<figcaption class="wp-element-caption">`.
+- Groups consecutive photo-plate tiles and reading-group slide decks into uncropped
+  multi-column `core/gallery` grids (`imageCrop: false`).
 - Rewrites all relative URLs, #fragment links, and legacy jigyasagrover.wordpress.com
   post links to canonical https://jigyasa-grover.github.io/... URLs.
 - Replaces inline B1 SVGs with 2x Retina PNGs hosted under
@@ -18,39 +22,14 @@ import html
 import json
 import re
 from pathlib import Path
+from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 POSTS_DIR = REPO_ROOT / "_posts"
 TWIN_DIR = REPO_ROOT / "_includes" / "post-md"
 WP_PNG_DIR = REPO_ROOT / "assets" / "images" / "opt" / "wp-png"
+WP_SYNC_MAP_FILE = REPO_ROOT / "_data" / "wp_sync_map.yml"
 SITE_URL = "https://jigyasa-grover.github.io"
-
-# Canonical map of the 19 upgraded posts -> WordPress.com post ID (None = create new)
-WP_SYNC_MAP: list[dict] = [
-    # 2026 Flagship Posts (all 6 synced with live WP IDs)
-    {"slug": "OpenSourceInTheEraOfAI", "wp_id": 3847, "date": "2026-12-01T12:00:00"},
-    {"slug": "TechnicalAdvisoryBoardsDevToolsGTM", "wp_id": 3846, "date": "2026-11-27T12:00:00"},
-    {"slug": "TorchTPUDoctor", "wp_id": 3820},
-    {"slug": "ProofOfWork", "wp_id": 3790},
-    {"slug": "StartupOnAShoestring", "wp_id": 3749},
-    {"slug": "KineticFinetuningOnCloudTPU", "wp_id": 3708},
-    # Wave 1 Evergreen Pillars
-    {"slug": "DifferentialPrivacy", "wp_id": 3142},
-    {"slug": "PrivacyPreservingML1", "wp_id": 3134},
-    {"slug": "Data-Cascades", "wp_id": 3099},
-    # Wave 2 High-Ceiling + Active
-    {"slug": "TrustAtTopSpeed", "wp_id": 3633},
-    {"slug": "ColabVSCodeExtension", "wp_id": 3576},
-    {"slug": "CriticsCutMultilingualContextADKAgent", "wp_id": 3540},
-    {"slug": "SmarterThanA5thGrader-LLMComparatorOnGoogleVertexAI", "wp_id": 3427},
-    {"slug": "BookBuddyInteractiveStorytellingUsingAGemmaBasedRAG", "wp_id": 3369},
-    {"slug": "BifocalPerspectiveOfCAS", "wp_id": 3269},
-    {"slug": "perceiving-python-programming-paradigms", "wp_id": 2900},
-    # Wave 3 CTR & DIEN Series
-    {"slug": "research-reading-approaches-to-click-through-rate-estimation-1-x", "wp_id": 2942, "has_deck": True},
-    {"slug": "research-reading-approaches-to-click-through-rate-estimation-2-x", "wp_id": 2968, "has_deck": True},
-    {"slug": "research-reading-approaches-to-click-through-rate-estimation-3-x", "wp_id": 2996, "has_deck": True},
-]
 
 # Legacy WordPress URL -> canonical GitHub Pages URL fallback map
 WP_LEGACY_URL_MAP = {
@@ -61,23 +40,88 @@ WP_LEGACY_URL_MAP = {
 }
 
 
+def load_wp_sync_config() -> dict[str, Any]:
+    """Parse _data/wp_sync_map.yml using pure Python stdlib (zero third-party deps)."""
+    cfg: dict[str, Any] = {
+        "site_id": "85353613",
+        "site_url": "https://jigyasagrover.wordpress.com",
+        "canonical_site_url": SITE_URL,
+        "posts": [],
+    }
+    if not WP_SYNC_MAP_FILE.exists():
+        return cfg
+
+    current: dict[str, Any] | None = None
+    for raw_line in WP_SYNC_MAP_FILE.read_text(encoding="utf-8").splitlines():
+        line = raw_line.split("#", 1)[0].rstrip()
+        if not line.strip():
+            continue
+        if not raw_line.startswith(" "):
+            m = re.match(r"^([a-zA-Z0-9_]+):\s*(.*)$", line)
+            if m and m.group(1) != "posts":
+                cfg[m.group(1)] = m.group(2).strip().strip('"\'')
+            continue
+        m_item = re.match(r"^\s*-\s+([a-zA-Z0-9_]+):\s*(.*)$", line)
+        if m_item:
+            if current:
+                cfg["posts"].append(current)
+            current = {m_item.group(1): _parse_scalar(m_item.group(2))}
+            continue
+        m_kv = re.match(r"^\s+([a-zA-Z0-9_]+):\s*(.*)$", line)
+        if m_kv and current is not None:
+            current[m_kv.group(1)] = _parse_scalar(m_kv.group(2))
+    if current:
+        cfg["posts"].append(current)
+    return cfg
+
+
+def _parse_scalar(val: str) -> Any:
+    v = val.strip().strip('"\'')
+    if v.lower() == "true":
+        return True
+    if v.lower() == "false":
+        return False
+    if v.lower() in ("null", "none", "~", ""):
+        return None
+    if re.fullmatch(r"\d+", v):
+        return int(v)
+    return v
+
+
+WP_SYNC_MAP: list[dict[str, Any]] = load_wp_sync_config()["posts"]
+
+
 def find_post_file(slug: str) -> Path:
-    matches = list(POSTS_DIR.glob(f"*-{slug}.md"))
+    matches = sorted(POSTS_DIR.glob(f"*-{slug}.md"))
     if not matches:
         raise FileNotFoundError(f"No post file found in _posts/ for slug {slug}")
     return matches[0]
 
 
-def read_post_title(post_path: Path) -> str:
+def read_post_frontmatter(post_path: Path) -> dict[str, str]:
     txt = post_path.read_text(encoding="utf-8")
     fm = txt.split("---", 2)[1] if txt.startswith("---") else ""
-    m = re.search(r'^title:\s*(.+)$', fm, re.M)
-    if not m:
-        return post_path.stem
-    raw = m.group(1).strip()
-    if (raw.startswith('"') and raw.endswith('"')) or (raw.startswith("'") and raw.endswith("'")):
-        raw = raw[1:-1]
-    return raw.strip()
+    out: dict[str, str] = {}
+    for key in ("title", "date", "last_modified_at", "archival", "noindex"):
+        m = re.search(rf"^{key}:\s*(.+)$", fm, re.M)
+        if m:
+            raw = m.group(1).strip()
+            if (raw.startswith('"') and raw.endswith('"')) or (raw.startswith("'") and raw.endswith("'")):
+                raw = raw[1:-1]
+            out[key] = raw.strip()
+    if "title" not in out:
+        out["title"] = post_path.stem
+    if "date" not in out:
+        dm = re.match(r"^(\d{4}-\d{2}-\d{2})-", post_path.name)
+        if dm:
+            out["date"] = f"{dm.group(1)}T12:00:00"
+    elif re.fullmatch(r"\d{4}-\d{2}-\d{2}", out["date"]):
+        out["date"] = f"{out['date']}T12:00:00"
+    return out
+
+
+def read_post_title(post_path: Path) -> str:
+    return read_post_frontmatter(post_path)["title"]
 
 
 def rewrite_url(url: str, slug: str) -> str:
@@ -144,7 +188,6 @@ def render_inline(md_text: str, slug: str) -> str:
 
 def render_inline_no_links(text: str, code_slots: list[str]) -> str:
     s = html.escape(text, quote=False)
-    # Restore temporary markers untouched (they have no HTML special chars)
     # Bold + Italic
     s = re.sub(r"\*\*\*([^*]+)\*\*\*", r"<strong><em>\1</em></strong>", s)
     # Bold
@@ -181,14 +224,38 @@ def wp_separator() -> str:
     return '<!-- wp:separator -->\n<hr class="wp-block-separator has-alpha-channel-opacity"/>\n<!-- /wp:separator -->'
 
 
-def wp_image(url: str, alt: str, caption_html: str = "") -> str:
+def wp_image(url: str, alt: str, caption_html: str = "", href: str = "") -> str:
     u = html.escape(url, quote=True)
     a = html.escape(alt, quote=True)
+    img_tag = f'<img src="{u}" alt="{a}"/>'
+    if href:
+        h = html.escape(href, quote=True)
+        img_tag = f'<a href="{h}">{img_tag}</a>'
     cap = f'<figcaption class="wp-element-caption">{caption_html}</figcaption>' if caption_html else ""
     return (
         '<!-- wp:image {"sizeSlug":"large"} -->\n'
-        f'<figure class="wp-block-image size-large"><img src="{u}" alt="{a}"/>{cap}</figure>\n'
+        f'<figure class="wp-block-image size-large">{img_tag}{cap}</figure>\n'
         "<!-- /wp:image -->"
+    )
+
+
+def wp_gallery(
+    items: list[tuple[str, str, str, str]],
+    columns: int = 2,
+    gallery_caption_html: str = "",
+) -> str:
+    """Emit a valid WordPress 6.x core/gallery with uncropped nested core/image blocks."""
+    cols = max(2, min(3, columns))
+    inner = "\n\n".join(wp_image(u, a, cap, href) for (u, a, cap, href) in items)
+    gcap = (
+        f'<figcaption class="blocks-gallery-caption wp-element-caption">{gallery_caption_html}</figcaption>'
+        if gallery_caption_html
+        else ""
+    )
+    return (
+        f'<!-- wp:gallery {{"columns":{cols},"linkTo":"none","imageCrop":false}} -->\n'
+        f'<figure class="wp-block-gallery has-nested-images columns-{cols}">{inner}{gcap}</figure>\n'
+        "<!-- /wp:gallery -->"
     )
 
 
@@ -204,8 +271,8 @@ def wp_table(header: list[str], rows: list[list[str]]) -> str:
     ths = "".join(f"<th>{c}</th>" for c in header)
     trs = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows)
     return (
-        '<!-- wp:table -->\n'
-        f'<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr>{ths}</tr></thead><tbody>{trs}</tbody></table></figure>\n'
+        '<!-- wp:table {"hasFixedLayout":false,"className":"is-style-stripes"} -->\n'
+        f'<figure class="wp-block-table is-style-stripes"><table><thead><tr>{ths}</tr></thead><tbody>{trs}</tbody></table></figure>\n'
         "<!-- /wp:table -->"
     )
 
@@ -216,9 +283,45 @@ def parse_table_row(line: str) -> list[str]:
         s = s[1:]
     if s.endswith("|"):
         s = s[:-1]
-    # Split on unescaped |
     cells = re.split(r"(?<!\\)\|", s)
     return [c.replace("\\|", "|").strip() for c in cells]
+
+
+def _match_standalone_image(stripped: str) -> tuple[str, str, str] | None:
+    """Return (alt, img_url, link_href) if line is a standalone image or linked image."""
+    im_linked = re.match(r"^\[!\[([^\]]*)\]\(([^)\s]+)\)\]\(([^)\s]+)\)\s*$", stripped)
+    if im_linked:
+        return im_linked.group(1).strip(), im_linked.group(2).strip(), im_linked.group(3).strip()
+    im_plain = re.match(r"^!\[([^\]]*)\]\(([^)\s]+)\)\s*$", stripped)
+    if im_plain:
+        return im_plain.group(1).strip(), im_plain.group(2).strip(), ""
+    return None
+
+
+def _is_short_bold_plate_caption(line: str, next_non_empty: str) -> bool:
+    """Detect concise photo-plate caption lines like '**Apr 2016 · New Delhi** WTM Delhi GSoC session'."""
+    s = line.strip()
+    if not s.startswith("**") or s.startswith("***"):
+        return False
+    if len(s) > 220:
+        return False
+    # Must close bold lead cleanly and have caption text after it
+    m = re.match(r"^\*\*([^*\n]{2,64})\*\*\s+\S", s)
+    if not m:
+        return False
+    # Avoid swallowing a bold-led prose paragraph followed by a continuation line on the next line
+    # (caller guarantees single-line paragraph). Also avoid swallowing figure header lines like
+    # "**Title** *(Eyebrow)*" that introduce a table or next figure.
+    if re.search(r"\*\([^)]+\)\*$", s):
+        return False
+    # Strong plate signal: followed by another image, an italic figure caption, or date/bullet token
+    if _match_standalone_image(next_non_empty) is not None:
+        return True
+    if next_non_empty.startswith("*") and next_non_empty.endswith("*") and not next_non_empty.startswith("**"):
+        return True
+    if "·" in m.group(1) or re.search(r"\b20\d{2}\b", m.group(1)):
+        return True
+    return False
 
 
 def gfm_to_gutenberg(md: str, slug: str, has_deck: bool = False) -> str:
@@ -238,6 +341,12 @@ def gfm_to_gutenberg(md: str, slug: str, has_deck: bool = False) -> str:
     i = 0
     n = len(lines)
     deck_note_inserted = False
+
+    def _peek_non_empty(start: int) -> tuple[int, str]:
+        k = start
+        while k < n and not lines[k].strip():
+            k += 1
+        return k, (lines[k].strip() if k < n else "")
 
     while i < n:
         line = lines[i]
@@ -275,34 +384,78 @@ def gfm_to_gutenberg(md: str, slug: str, has_deck: bool = False) -> str:
                 deck_note_inserted = True
                 blocks.append(
                     wp_quote([
-                        f'<em>Tip: Prefer an interactive 16:9 slide player with keyboard arrows and a contact sheet? '
+                        f'<em>Tip: Prefer an interactive 16:9 slide player with keyboard arrows and zoom? '
                         f'<a href="{canonical_url}#original-2019-reading-group-slide-deck">Open the interactive slide deck on jigyasa-grover.github.io →</a></em>'
                     ])
                 )
             i += 1
             continue
 
-    # Standalone Image or Linked Image (with optional *Caption* line right below)
-        im_linked = re.match(r"^\[!\[([^\]]*)\]\(([^)\s]+)\)\]\(([^)\s]+)\)\s*$", stripped)
-        im_plain = re.match(r"^!\[([^\]]*)\]\(([^)\s]+)\)\s*$", stripped)
-        if im_linked or im_plain:
-            m_im = im_linked or im_plain
-            alt = m_im.group(1).strip()
-            url = rewrite_url(m_im.group(2).strip(), slug)
-            cap_html = ""
-            j = i + 1
-            while j < n and not lines[j].strip():
-                j += 1
-            if j < n:
-                nxt = lines[j].strip()
-                if nxt.startswith("*") and nxt.endswith("*") and not nxt.startswith("**") and len(nxt) > 2:
-                    cap_html = render_inline(nxt[1:-1].strip(), slug)
-                    i = j + 1
+        # Standalone Image (or consecutive run of photo-plate tiles / slide deck images -> core/gallery)
+        im_first = _match_standalone_image(stripped)
+        if im_first:
+            run: list[tuple[str, str, str, str, bool]] = []  # (url, alt, cap_html, href, is_plate_bold_cap)
+            while i < n:
+                cur_im = _match_standalone_image(lines[i].strip())
+                if not cur_im:
+                    break
+                alt, raw_url, raw_href = cur_im
+                url = rewrite_url(raw_url, slug)
+                href = rewrite_url(raw_href, slug) if raw_href else ""
+                cap_html = ""
+                is_plate_bold = False
+                j, nxt = _peek_non_empty(i + 1)
+                # Ensure nxt is a single-line paragraph (next line after j is blank or EOF)
+                nxt_is_single = j < n and (j + 1 >= n or not lines[j + 1].strip())
+                if j < n and nxt_is_single:
+                    if nxt.startswith("*") and nxt.endswith("*") and not nxt.startswith("**") and len(nxt) > 2:
+                        # Italic caption: attach to this image ONLY if not a gallery-wide caption after >=2 plate tiles
+                        if not (len(run) >= 1 and run[-1][4]):
+                            cap_html = render_inline(nxt[1:-1].strip(), slug)
+                            i = j + 1
+                        else:
+                            i += 1
+                    else:
+                        _, after_nxt = _peek_non_empty(j + 1)
+                        if _is_short_bold_plate_caption(nxt, after_nxt):
+                            cap_html = render_inline(nxt, slug)
+                            is_plate_bold = True
+                            i = j + 1
+                        else:
+                            i += 1
                 else:
                     i += 1
+                run.append((url, alt, cap_html, href, is_plate_bold))
+                # Continue collecting run only if next non-empty line is another standalone image
+                k, peek_next = _peek_non_empty(i)
+                if k < n and _match_standalone_image(peek_next):
+                    i = k
+                else:
+                    break
+
+            all_plate_tiles = len(run) >= 2 and all(item[4] for item in run)
+            all_uncaptioned_slides = len(run) >= 3 and all(not item[2] for item in run)
+
+            if all_plate_tiles or all_uncaptioned_slides:
+                gallery_cap = ""
+                k, peek_cap = _peek_non_empty(i)
+                cap_is_single = k < n and (k + 1 >= n or not lines[k + 1].strip())
+                if (
+                    all_plate_tiles
+                    and cap_is_single
+                    and peek_cap.startswith("*")
+                    and peek_cap.endswith("*")
+                    and not peek_cap.startswith("**")
+                    and len(peek_cap) > 2
+                ):
+                    gallery_cap = render_inline(peek_cap[1:-1].strip(), slug)
+                    i = k + 1
+                cols = 3 if (all_plate_tiles and len(run) in (3, 6, 9)) else 2
+                gallery_items = [(u, a, c, h) for (u, a, c, h, _) in run]
+                blocks.append(wp_gallery(gallery_items, columns=cols, gallery_caption_html=gallery_cap))
             else:
-                i += 1
-            blocks.append(wp_image(url, alt, cap_html))
+                for (u, a, c, h, _) in run:
+                    blocks.append(wp_image(u, a, c, h))
             continue
 
         # GFM Table
@@ -338,26 +491,42 @@ def gfm_to_gutenberg(md: str, slug: str, has_deck: bool = False) -> str:
                 blocks.append(wp_quote(q_paras))
             continue
 
-        # Unordered or Ordered List
+        # Unordered or Ordered List (handles both tight and loose Markdown lists + nested sub-bullets cleanly)
         ul_m = re.match(r"^[-*+]\s+(.*)$", stripped)
         ol_m = re.match(r"^\d+\.\s+(.*)$", stripped)
         if ul_m or ol_m:
             ordered = bool(ol_m)
+            base_indent = len(line) - len(line.lstrip(" "))
             pat = re.compile(r"^\s*\d+\.\s+(.*)$") if ordered else re.compile(r"^\s*[-*+]\s+(.*)$")
             items: list[str] = []
             while i < n:
-                lm = pat.match(lines[i])
-                if lm:
+                cur_raw = lines[i]
+                cur_s = cur_raw.strip()
+                cur_indent = len(cur_raw) - len(cur_raw.lstrip(" "))
+                if not cur_s:
+                    k, _ = _peek_non_empty(i + 1)
+                    if k < n and pat.match(lines[k]) and (len(lines[k]) - len(lines[k].lstrip(" "))) <= base_indent:
+                        i = k
+                        continue
+                    break
+                sub_m = re.match(r"^\s+(?:[-*+]|\d+\.)\s+(.*)$", cur_raw)
+                if sub_m and items and cur_indent > base_indent:
+                    items[-1] += "<br/>• " + render_inline(sub_m.group(1).strip(), slug)
+                    i += 1
+                    continue
+                lm = pat.match(cur_raw)
+                if lm and (not items or cur_indent <= base_indent):
                     items.append(render_inline(lm.group(1).strip(), slug))
                     i += 1
-                elif lines[i].strip() and lines[i].startswith("  ") and items:
-                    # Continuation or sub-bullet folded neatly
-                    sub = re.sub(r"^\s*[-*+]\s+", " — ", lines[i].strip())
-                    items[-1] += " " + render_inline(sub, slug)
+                elif cur_indent > base_indent and items:
+                    items[-1] += " " + render_inline(cur_s, slug)
                     i += 1
                 else:
                     break
-            blocks.append(wp_list(items, ordered))
+            if items:
+                blocks.append(wp_list(items, ordered))
+            else:
+                i += 1
             continue
 
         # Regular Paragraph
@@ -371,7 +540,7 @@ def gfm_to_gutenberg(md: str, slug: str, has_deck: bool = False) -> str:
                 or re.match(r"^#{1,6}\s+", cur)
                 or cur.startswith(">")
                 or re.match(r"^-{3,}$|^\*{3,}$", cur)
-                or re.match(r"^\[?!\[([^\]]*)\]\(([^)\s]+)\)", cur)
+                or _match_standalone_image(cur) is not None
                 or re.match(r"^[-*+]\s+", cur)
                 or re.match(r"^\d+\.\s+", cur)
             ):
@@ -394,54 +563,88 @@ def gfm_to_gutenberg(md: str, slug: str, has_deck: bool = False) -> str:
     return "\n\n".join(blocks)
 
 
+def validate_gutenberg(content: str, slug: str) -> None:
+    """Assert zero broken links, unswapped SVGs, raw Markdown images, or escaped HTML leaks."""
+    rel_links = re.findall(r'href="(?:/|#)[^"]*"', content)
+    wp_links = re.findall(r'href="https?://jigyasagrover\.wordpress\.com[^"]*"', content)
+    svg_refs = re.findall(r'assets/images/opt/[^"]+\.svg', content)
+    no_code = re.sub(r"<pre\b.*?</pre>|<code>.*?</code>", "", content, flags=re.S)
+    raw_md_imgs = re.findall(r"!\[[^\]]*\]\(", no_code)
+    escaped_html = re.findall(
+        r"&lt;/?(?:pre|div|span|aside|figure|figcaption|table|blockquote|section|script|style)\b[^&\n]*&gt;",
+        no_code,
+        re.I,
+    )
+    assert not rel_links, f"{slug}: relative links remained: {rel_links[:3]}"
+    assert not wp_links, f"{slug}: wordpress.com links remained: {wp_links[:3]}"
+    assert not svg_refs, f"{slug}: unswapped SVG refs remained: {svg_refs[:3]}"
+    assert not raw_md_imgs, f"{slug}: unparsed markdown images remained: {raw_md_imgs[:3]}"
+    assert not escaped_html, f"{slug}: escaped raw HTML leaked: {escaped_html[:3]}"
+
+
+def build_payload_for_slug(
+    slug: str,
+    wp_id: int | None = None,
+    date_override: str | None = None,
+    has_deck: bool = False,
+) -> dict[str, Any]:
+    post_path = find_post_file(slug)
+    twin_path = TWIN_DIR / f"{slug}.md"
+    if not twin_path.exists():
+        raise FileNotFoundError(
+            f"Missing Markdown twin {twin_path}. Run `python3 scripts/sync_markdown_twins.py` first."
+        )
+    fm = read_post_frontmatter(post_path)
+    md = twin_path.read_text(encoding="utf-8")
+    content = gfm_to_gutenberg(md, slug, has_deck=has_deck)
+    validate_gutenberg(content, slug)
+    return {
+        "slug": slug,
+        "wp_id": wp_id,
+        "date": date_override or fm.get("date"),
+        "title": fm["title"],
+        "canonical_url": f"{SITE_URL}/{slug}/",
+        "content": content,
+        "chars": len(content),
+        "img_count": content.count("<!-- wp:image"),
+        "gallery_count": content.count("<!-- wp:gallery"),
+        "table_count": content.count("<!-- wp:table"),
+        "github_io_links": content.count(SITE_URL),
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Build WordPress Gutenberg sync payloads from _includes/post-md/*.md")
     parser.add_argument("-o", "--output", required=True, help="Output JSON file path")
-    parser.add_argument("--slug", help="Optional single slug to build")
+    parser.add_argument("--slug", help="Optional single slug to build (supports unmapped new slugs too)")
     args = parser.parse_args()
 
-    payloads = []
-    for entry in WP_SYNC_MAP:
-        slug = entry["slug"]
-        if args.slug and args.slug != slug:
-            continue
-        post_path = find_post_file(slug)
-        twin_path = TWIN_DIR / f"{slug}.md"
-        title = read_post_title(post_path)
-        md = twin_path.read_text(encoding="utf-8")
-        content = gfm_to_gutenberg(md, slug, has_deck=bool(entry.get("has_deck")))
+    by_slug = {entry["slug"]: entry for entry in load_wp_sync_config()["posts"]}
+    if args.slug:
+        entry = by_slug.get(args.slug, {"slug": args.slug, "wp_id": None})
+        targets = [entry]
+    else:
+        targets = list(by_slug.values())
 
-        # Sanity verification: zero relative hrefs, zero inline <svg>, zero wordpress.com internal links, zero raw markdown imgs
-        rel_links = re.findall(r'href="(?:/|#)[^"]*"', content)
-        wp_links = re.findall(r'href="https?://jigyasagrover\.wordpress\.com[^"]*"', content)
-        svg_refs = re.findall(r'assets/images/opt/[^"]+\.svg', content)
-        no_code = re.sub(r"<pre\b.*?</pre>|<code>.*?</code>", "", content, flags=re.S)
-        raw_md_imgs = re.findall(r"!\[[^\]]*\]\(", no_code)
-        assert not rel_links, f"{slug}: relative links remained: {rel_links[:3]}"
-        assert not wp_links, f"{slug}: wordpress.com links remained: {wp_links[:3]}"
-        assert not svg_refs, f"{slug}: unswapped SVG refs remained: {svg_refs[:3]}"
-        assert not raw_md_imgs, f"{slug}: unparsed markdown images remained: {raw_md_imgs[:3]}"
-
-        payloads.append(
-            {
-                "slug": slug,
-                "wp_id": entry["wp_id"],
-                "date": entry.get("date"),
-                "title": title,
-                "canonical_url": f"{SITE_URL}/{slug}/",
-                "content": content,
-                "chars": len(content),
-                "img_count": content.count("<!-- wp:image"),
-                "github_io_links": content.count("https://jigyasa-grover.github.io"),
-            }
+    payloads = [
+        build_payload_for_slug(
+            entry["slug"],
+            wp_id=entry.get("wp_id"),
+            date_override=entry.get("date"),
+            has_deck=bool(entry.get("has_deck")),
         )
+        for entry in targets
+    ]
 
     out_path = Path(args.output)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(payloads, indent=2, ensure_ascii=False), encoding="utf-8")
     for p in payloads:
         mode = f"UPDATE #{p['wp_id']}" if p["wp_id"] else "CREATE NEW"
-        print(f"  {mode:12} | {p['slug'][:44]:44} | {p['chars']:6d} chars | {p['img_count']:2d} imgs | {p['github_io_links']:2d} github.io links")
+        print(
+            f"  {mode:12} | {p['slug'][:42]:42} | {p['chars']:6d} ch | "
+            f"{p['img_count']:2d} img | {p['gallery_count']} gal | {p['table_count']:2d} tbl"
+        )
     print(f"Wrote {len(payloads)} verified WordPress payloads to {out_path}")
 
 
