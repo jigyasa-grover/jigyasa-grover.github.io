@@ -50,8 +50,6 @@ posts:
   # --- 2022–2023 Posts ---
   - slug: ExploringDeepfakes
     wp_id: 3196
-  - slug: top-5-trends-in-artificial-intelligence-for-2023
-    wp_id: 3190
   - slug: Top3MLPapers
     wp_id: 3166
   - slug: DataCleaning-Cleanlab

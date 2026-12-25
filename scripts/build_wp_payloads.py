@@ -1,18 +1,15 @@
 #!/usr/bin/env python3
 """Convert synced GFM blog posts (_includes/post-md/*.md) into WordPress Gutenberg block payloads.
 
-Guarantees:
-- Uses only registered WordPress core blocks (paragraph, heading, list/list-item,
-  quote, code, table, image, gallery, separator) so posts remain cleanly editable in Block Editor.
-- Emits auto-sizing striped tables (no cramped `has-fixed-layout` column squishing).
-- Pairs photo-plate labels and italic captions into native `<figcaption class="wp-element-caption">`.
-- Groups consecutive photo-plate tiles and reading-group slide decks into uncropped
-  multi-column `core/gallery` grids (`imageCrop: false`).
-- Rewrites all relative URLs, #fragment links, and legacy jigyasagrover.wordpress.com
-  post links to canonical https://jigyasa-grover.github.io/... URLs.
-- Replaces inline B1 SVGs with 2x Retina PNGs hosted under
-  https://jigyasa-grover.github.io/assets/images/opt/wp-png/<name>.png.
-- Prepends and appends clean canonical attribution notices pointing to jigyasa-grover.github.io.
+Modes:
+- `summary` (DEFAULT — canonical-safe for WordPress.com): emits a concise ~160-280 word
+  executive brief (attribution banner, hero figure linked to canonical URL, summary + lead
+  thesis quote, scannable "Inside the Full Essay" outline, core CTA button, and repo/demo links)
+  so jigyasagrover.wordpress.com drives referral traffic without duplicating full text under
+  WordPress.com's self-referencing `<link rel="canonical">`.
+- `full` (opt-in via `--mode full`): converts the entire GFM twin into registered core Gutenberg
+  blocks (striped auto-width tables, uncropped core/gallery grids, 2x Retina PNG figures,
+  native figcaptions, and canonical https://jigyasa-grover.github.io/... links).
 """
 
 from __future__ import annotations
@@ -30,6 +27,7 @@ POSTS_DIR = REPO_ROOT / "_posts"
 TWIN_DIR = REPO_ROOT / "_includes" / "post-md"
 WP_PNG_DIR = REPO_ROOT / "assets" / "images" / "opt" / "wp-png"
 WP_SYNC_MAP_FILE = REPO_ROOT / "_data" / "wp_sync_map.yml"
+POSTS_META_FILE = REPO_ROOT / "_data" / "posts_meta.yml"
 SITE_URL = "https://jigyasa-grover.github.io"
 
 # Legacy WordPress URL -> canonical GitHub Pages URL fallback map
@@ -347,6 +345,201 @@ def wp_code(code_text: str) -> str:
 
 def wp_separator() -> str:
     return '<!-- wp:separator -->\n<hr class="wp-block-separator has-alpha-channel-opacity"/>\n<!-- /wp:separator -->'
+
+
+def wp_cta_button(label: str, url: str) -> str:
+    lbl = html.escape(label, quote=False)
+    href = html.escape(url, quote=True)
+    return (
+        "<!-- wp:buttons -->\n"
+        '<div class="wp-block-buttons"><!-- wp:button -->\n'
+        f'<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="{href}">{lbl}</a></div>\n'
+        "<!-- /wp:button --></div>\n"
+        "<!-- /wp:buttons -->"
+    )
+
+
+def load_post_meta(slug: str) -> dict[str, str]:
+    """Read key string fields for /<slug>/ from _data/posts_meta.yml using pure stdlib."""
+    out: dict[str, str] = {}
+    if not POSTS_META_FILE.exists():
+        return out
+    target_hdr = f'"/{slug}/":'
+    in_block = False
+    wanted = ("summary", "og_image", "og_image_alt", "repo_url", "live_url", "skill_url", "category")
+    for raw_line in POSTS_META_FILE.read_text(encoding="utf-8").splitlines():
+        if not raw_line.startswith(" "):
+            if raw_line.strip() == target_hdr:
+                in_block = True
+                continue
+            if in_block and raw_line.strip():
+                break
+            continue
+        if not in_block:
+            continue
+        m = re.match(r"^  ([a-z_]+):\s*(.+)$", raw_line)
+        if m and m.group(1) in wanted:
+            val = m.group(2).strip()
+            if (val.startswith('"') and val.endswith('"')) or (val.startswith("'") and val.endswith("'")):
+                val = val[1:-1]
+            out[m.group(1)] = val.replace('\\"', '"').strip()
+    return out
+
+
+def _heading_anchor(text: str) -> str:
+    clean = re.sub(r"`([^`]+)`", r"\1", text)
+    clean = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", clean)
+    clean = re.sub(r"[*_]", "", clean)
+    slug = re.sub(r"[^\w\s-]", "", clean.lower()).strip()
+    return re.sub(r"[\s_]+", "-", slug).strip("-")
+
+
+def gfm_to_summary_gutenberg(md: str, slug: str) -> str:
+    """Build a canonical-safe executive summary teaser linking readers to jigyasa-grover.github.io."""
+    md = md.strip()
+    md = re.sub(r"^\{%\s*raw\s*%\}\s*", "", md)
+    md = re.sub(r"\s*\{%\s*endraw\s*%\}$", "", md)
+    md = swap_ed_plates_to_pngs(md)
+    lines = md.splitlines()
+
+    canonical_url = f"{SITE_URL}/{slug}/"
+    meta = load_post_meta(slug)
+
+    # Extract lead thesis quote, opening narrative paragraphs, first visual, and H2 section titles
+    first_quote: str = ""
+    lead_paras: list[str] = []
+    headings: list[str] = []
+    first_img: tuple[str, str] | None = None  # (url, alt)
+
+    in_code = False
+    i = 0
+    n = len(lines)
+    while i < n:
+        s = lines[i].strip()
+        if s.startswith("```"):
+            in_code = not in_code
+            i += 1
+            continue
+        if in_code or not s:
+            i += 1
+            continue
+
+        hm = re.match(r"^##\s+(.*)$", s)
+        if hm:
+            htxt = re.sub(r"^\*\*([^*]+)\*\*$", r"\1", hm.group(1).strip())
+            if not re.match(r"^(?:Continue Reading|References|Further Reading)", htxt, re.I):
+                headings.append(htxt)
+            i += 1
+            continue
+
+        im = _match_standalone_image(s)
+        if im:
+            alt, raw_url, _ = im
+            if first_img is None and not _is_external_badge_img(raw_url):
+                resolved = rewrite_url(raw_url, slug)
+                if not resolved.lower().endswith(".svg"):
+                    first_img = (resolved, alt or meta.get("og_image_alt") or slug)
+            i += 1
+            continue
+
+        if s.startswith(">"):
+            q_lines: list[str] = []
+            while i < n and lines[i].strip().startswith(">"):
+                ql = re.sub(r"^>\s?", "", lines[i].strip())
+                if ql:
+                    q_lines.append(ql)
+                i += 1
+            q_text = " ".join(q_lines).strip()
+            if not first_quote and q_text and not q_text.startswith("*Looking back") and not q_text.startswith("*Note from"):
+                first_quote = q_text
+            continue
+
+        # Collect up to 2 concise opening paragraphs before the first major heading
+        if (
+            not headings
+            and len(lead_paras) < 2
+            and not re.match(r"^(?:#{1,6}\s+|[-*+]\s+|\d+\.\s+|\||-{3,}|\*{3,}|\[Watch )", s)
+            and not (s.startswith("*") and s.endswith("*") and not s.startswith("**"))
+        ):
+            p_lines = [s]
+            i += 1
+            while i < n:
+                cur = lines[i].strip()
+                if not cur or re.match(r"^(?:```|#{1,6}\s+|>|[-*+]\s+|\d+\.\s+|\||-{3,}|\*{3,}|!\[|\[!\[)", cur):
+                    break
+                p_lines.append(cur)
+                i += 1
+            para = " ".join(p_lines).strip()
+            if len(para.split()) >= 12:
+                lead_paras.append(para)
+            continue
+
+        i += 1
+
+    # Prefer curated og_image (if raster or mapped wp-png) over inline body image
+    hero_img: tuple[str, str] | None = None
+    og_img = meta.get("og_image", "")
+    if og_img:
+        og_resolved = rewrite_url(og_img, slug)
+        if not og_resolved.lower().endswith(".svg"):
+            hero_img = (og_resolved, meta.get("og_image_alt") or slug)
+    if hero_img is None:
+        hero_img = first_img
+
+    blocks: list[str] = [
+        wp_paragraph(
+            f'<em>Canonical edition (full article, interactive figures, runnable code &amp; FAQs) lives at '
+            f'<a href="{canonical_url}">jigyasa-grover.github.io/{slug}/</a>.</em>',
+            font_size="small",
+        ),
+    ]
+
+    if hero_img:
+        blocks.append(wp_image(hero_img[0], hero_img[1], href=canonical_url))
+        blocks.append(wp_spacer(18))
+
+    if meta.get("summary"):
+        blocks.append(wp_paragraph(f'<strong>Executive Summary:</strong> {render_inline(meta["summary"], slug)}'))
+
+    if first_quote:
+        blocks.append(wp_quote([render_inline(first_quote, slug)]))
+
+    # Include at most ~160 words of opening context so WordPress never duplicates the body
+    added_words = 0
+    for p in lead_paras:
+        p_words = len(p.split())
+        if added_words > 0 and added_words + p_words > 180:
+            break
+        blocks.append(wp_paragraph(render_inline(p, slug)))
+        added_words += p_words
+        if added_words >= 120:
+            break
+
+    if headings:
+        blocks.append(wp_heading(2, "Inside the Full Technical Deep Dive"))
+        outline_items: list[str] = []
+        for htxt in headings[:6]:
+            anc = _heading_anchor(htxt)
+            href = f"{canonical_url}#{anc}" if anc else canonical_url
+            label = render_inline(htxt, slug)
+            outline_items.append(f'<a href="{html.escape(href, quote=True)}">{label}</a>')
+        blocks.append(wp_list(outline_items, ordered=False))
+
+    blocks.append(wp_spacer(14))
+    blocks.append(wp_cta_button("Read the Full Essay on jigyasa-grover.github.io →", canonical_url))
+
+    extras: list[str] = []
+    if meta.get("repo_url"):
+        extras.append(f'<a href="{html.escape(meta["repo_url"], quote=True)}">GitHub Repository ↗</a>')
+    if meta.get("live_url"):
+        extras.append(f'<a href="{html.escape(meta["live_url"], quote=True)}">Interactive Demo ↗</a>')
+    if meta.get("skill_url"):
+        extras.append(f'<a href="{html.escape(meta["skill_url"], quote=True)}">Agent Skill (SKILL.md) ↗</a>')
+    extras.append(f'<a href="{SITE_URL}/blog/">All Technical Essays →</a>')
+
+    blocks.append(wp_separator())
+    blocks.append(wp_paragraph(" · ".join(extras), font_size="small"))
+    return "\n\n".join(blocks)
 
 
 def wp_image(url: str, alt: str, caption_html: str = "", href: str = "") -> str:
@@ -782,6 +975,7 @@ def build_payload_for_slug(
     wp_id: int | None = None,
     date_override: str | None = None,
     has_deck: bool = False,
+    mode: str = "summary",
 ) -> dict[str, Any]:
     post_path = find_post_file(slug)
     twin_path = TWIN_DIR / f"{slug}.md"
@@ -791,12 +985,16 @@ def build_payload_for_slug(
         )
     fm = read_post_frontmatter(post_path)
     md = twin_path.read_text(encoding="utf-8")
-    gallery_urls = _extract_gallery_grid_urls(post_path)
-    content = gfm_to_gutenberg(md, slug, has_deck=has_deck, gallery_urls=gallery_urls)
+    if mode == "full":
+        gallery_urls = _extract_gallery_grid_urls(post_path)
+        content = gfm_to_gutenberg(md, slug, has_deck=has_deck, gallery_urls=gallery_urls)
+    else:
+        content = gfm_to_summary_gutenberg(md, slug)
     validate_gutenberg(content, slug)
     return {
         "slug": slug,
         "wp_id": wp_id,
+        "mode": mode,
         "date": date_override or fm.get("date"),
         "title": fm["title"],
         "canonical_url": f"{SITE_URL}/{slug}/",
@@ -813,6 +1011,12 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Build WordPress Gutenberg sync payloads from _includes/post-md/*.md")
     parser.add_argument("-o", "--output", required=True, help="Output JSON file path")
     parser.add_argument("--slug", help="Optional single slug to build (supports unmapped new slugs too)")
+    parser.add_argument(
+        "--mode",
+        choices=("summary", "full"),
+        default="summary",
+        help="Payload mode: 'summary' (canonical-safe executive brief, default) or 'full' (verbatim mirror).",
+    )
     args = parser.parse_args()
 
     by_slug = {entry["slug"]: entry for entry in load_wp_sync_config()["posts"]}
@@ -828,6 +1032,7 @@ def main() -> None:
             wp_id=entry.get("wp_id"),
             date_override=entry.get("date"),
             has_deck=bool(entry.get("has_deck")),
+            mode=args.mode,
         )
         for entry in targets
     ]

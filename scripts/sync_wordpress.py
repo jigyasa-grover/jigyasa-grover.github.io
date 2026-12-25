@@ -214,6 +214,12 @@ def main() -> None:
         action="store_true",
         help="Allow Jetpack to email WordPress subscribers on brand-new posts (default: off).",
     )
+    parser.add_argument(
+        "--mode",
+        choices=("summary", "full"),
+        default="summary",
+        help="Sync mode: 'summary' (canonical-safe executive brief, default) or 'full' (verbatim mirror).",
+    )
     args = parser.parse_args()
 
     cfg = bwp.load_wp_sync_config()
@@ -245,6 +251,7 @@ def main() -> None:
             wp_id=entry.get("wp_id"),
             date_override=entry.get("date"),
             has_deck=bool(entry.get("has_deck")),
+            mode=args.mode,
         )
         payloads.append(payload)
 

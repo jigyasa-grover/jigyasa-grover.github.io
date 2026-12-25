@@ -74,7 +74,7 @@
   tags: ["DevTools GTM", "Technical Advisory Board", "Developer Marketing", "Responsible AI", "AI Startups"]
   featured: true
   home_spotlight: true
-  seo_title: "Technical Advisory Boards (TABs) for AI & DevTools GTM"
+  seo_title: "Technical Advisory Boards as a GTM Channel for DevTools & AI"
   summary: "How AI and DevTools startups run Builder TABs vs. Buyer CABs as a GTM channel: pre-GA SDK triage, Pass^k evals, FAST equity (0.25%–0.50%), FTC & PIIA rules."
   md_url: "/TechnicalAdvisoryBoardsDevToolsGTM/index.md"
   entities:
@@ -115,16 +115,18 @@
       a: "Under the FTC Endorsement Guides (16 CFR § 255.5), advisor equity and retainers are material connections that must be disclosed clearly on every public post or talk (e.g., 'Advisor / equity holder in [Company]' rather than a generic #ad tag). Founders must also verify employer Outside Activity Approval (OAA), PIIA/IP boundaries, and NDA conflict walls before sharing proprietary code."
     - q: "Why should AI DevTools teams report Pass^k alongside Pass@k for enterprise adoption?"
       a: "Pass@k measures capability ceiling (at least one success in k tries) and rises toward 100% as k increases, masking flakiness. At an 85% per-trial success rate (p = 0.85), Pass@5 reaches 100.0% while Pass^5 drops to 44.4% (a 55.6 percentage-point gap). Production enterprise teams evaluate consistency with Pass^k paired with deterministic tool-schema assertions, pre-model PII controls, and KV-cache-safe token budget caps."
+    - q: "What makes an effective GTM advisor for developer tools and AI infrastructure startups?"
+      a: "The highest-leverage DevTools GTM advisors are active Staff+ engineers, ML tech leads, or engineering VPs who stress-test SDK ergonomics, onboarding friction, and benchmark claims directly in a terminal before GA, then pair authentic technical artifacts (runnable repos, profiler traces, and transparent trade-offs) with peer introductions rather than agency hype."
 
 "/TorchTPUDoctor/":
   category: "Fine-Tuning & Compute"
   tags: ["TorchTPU", "PyTorch", "Cloud TPU", "Agent Skills"]
   featured: true
   home_spotlight: true
-  seo_title: "TorchTPU Doctor: torch_tpu Profiler (2,537× LoRA Speedup)"
+  seo_title: "TorchTPU (torch_tpu) Profiler: 2,537× Cloud TPU v6e Speedup"
   og_image: "/assets/images/opt/torchtpu-doctor-cover.jpg"
   og_image_alt: "TorchTPU Doctor — 7-rule AST linter and Cloud TPU v6e PyTorch profiler by Jigyasa Grover"
-  summary: "Open-source PyTorch torch_tpu profiler (GitHub + Agent Skill): fix silent CPU fallbacks, host syncs & XLA recompiles for a 2,537× Cloud TPU v6e LoRA speedup."
+  summary: "Open-source torch_tpu profiler on GitHub: use TorchDispatchMode & AST linting to fix Cloud TPU v6e-1 host syncs & XLA recompiles for a 2,537× LoRA speedup."
   repo_url: "https://github.com/jigyasa-grover/TorchTPU-Doctor"
   live_url: "https://colab.research.google.com/github/jigyasa-grover/TorchTPU-Doctor/blob/main/notebooks/torchtpu_doctor_demo.ipynb"
   skill_url: "https://raw.githubusercontent.com/jigyasa-grover/TorchTPU-Doctor/main/.agents/skills/torchtpu-doctor/SKILL.md"
@@ -171,6 +173,8 @@
       a: "Its live warmup guard wraps 2 to 6 training steps in a Python TorchDispatchMode context manager (with tpu_doctor():) that intercepts ops like aten::_local_scalar_dense and captures exact call stacks, catching hidden boolean syncs inside Hugging Face transformers.masking_utils that static AST linting alone cannot see."
     - q: "What upstream fixes and runtime boundaries came out of profiling TorchTPU on v6e-1?"
       a: "The traces produced a merged upstream fix in huggingface/peft#4099 adding torch.accelerator PrivateUse1 TPU routing, while google-pytorch/torch_tpu#6127 confirmed eager-mode control-flow syncs are expected behavior and torch.compile(backend='tpu') is the intended zero-sync path, leading to a clean close of huggingface/transformers#50267."
+    - q: "How do you profile torch_tpu sync stalls with TorchDispatchMode from GitHub?"
+      a: "Install github.com/jigyasa-grover/TorchTPU-Doctor, run the zero-dependency AST linter over your training script, and wrap 2 to 6 warmup steps in 'with tpu_doctor():' to log every aten::_local_scalar_dense host sync and unaligned matmul stack trace before compiling with torch.compile(backend='tpu', dynamic=False)."
 
 "/ProofOfWork/":
   category: "Agentic AI & Evaluation"
@@ -443,6 +447,10 @@
   summary: "Combining Gemini 2.0 structured reasoning, Imagen 3 visual generation, and real-time OpenWeather API data for weather-aware travel planning."
   repo_url: "https://github.com/jigyasa-grover/smart-suitcase-packing"
   md_url: "/SmartSuitcasePackingUsingGeminiImagenOpenWeather/index.md"
+  related:
+    - "/CriticsCutMultilingualContextADKAgent/"
+    - "/TrustAtTopSpeed/"
+    - "/StartupOnAShoestring/"
   faqs:
     - q: "How does Smart Suitcase Packing ground Gemini 2.0 outputs in live weather data?"
       a: "Gemini 2.0 invokes a typed OpenWeather API tool function for the traveler's destination and dates, then synthesizes structured packing checklists constrained by real forecast temperatures and precipitation."
@@ -537,6 +545,10 @@
   og_image: "/assets/images/wp-archive/2024/huge-d46b5d35.jpg"
   og_image_alt: "Supervised fine-tuning workflow for Google Gemini Pro in Google AI Studio"
   summary: "Step-by-step supervised fine-tuning of Gemini Pro in Google AI Studio for domain adaptation and news headline generation (historical 2024 walkthrough)."
+  related:
+    - "/KineticFinetuningOnCloudTPU/"
+    - "/TorchTPUDoctor/"
+    - "/BookBuddyInteractiveStorytellingUsingAGemmaBasedRAG/"
 
 "/BifocalPerspectiveOfCAS/":
   category: "Agentic AI & Evaluation"
@@ -605,6 +617,10 @@
   og_image: "/images/bookreview.jpg"
   og_image_alt: "Technical review of deepfake synthesis architectures, detection limits, and provenance defenses"
   summary: "Technical breakdown of generative synthetic media, deepfake synthesis architectures, detection limits, and organizational provenance defenses."
+  related:
+    - "/PrivacyPreservingML1/"
+    - "/DifferentialPrivacy/"
+    - "/CriticsCutMultilingualContextADKAgent/"
   faqs:
     - q: "Why do standalone deepfake detectors struggle in real-world deployment?"
       a: "Detectors trained on known generator artifacts degrade quickly under video compression, re-encoding, and newer diffusion or audio-synthesis models, creating high false-positive or false-negative rates outside benchmark sets."
@@ -622,22 +638,71 @@
   category: "Data-Centric AI"
   tags: ["Data-Centric AI", "Confident Learning", "Cleanlab", "Label Noise"]
   featured: false
-  seo_title: "Detecting Label Noise in ML with Cleanlab — Jigyasa Grover"
-  summary: "Automatically detecting and fixing mislabeled training examples in real-world datasets using confident learning and Cleanlab."
+  seo_title: "Detecting Label Noise in ML With Cleanlab & Confident Learning"
+  summary: "How Confident Learning and Cleanlab detect mislabeled training and eval records using out-of-sample probabilities, with a runnable Python workflow and caveats."
+  md_url: "/DataCleaning-Cleanlab.md"
+  entities:
+    - name: "Cleanlab"
+      type: "SoftwareApplication"
+      sameAs: "https://cleanlab.ai/"
+    - name: "Confident Learning"
+      type: "Thing"
+      sameAs: "https://arxiv.org/abs/1911.00068"
+    - name: "Data-Centric AI"
+      type: "Thing"
+  citations:
+    - "https://arxiv.org/abs/1911.00068"
+    - "https://labelerrors.com/"
+    - "https://cleanlab.ai/"
+  related:
+    - "/Data-Cascades/"
+    - "/HumanDataAnnotators/"
+    - "/Data-Quality/"
+  faqs:
+    - q: "How does Cleanlab detect mislabeled examples in an ML dataset?"
+      a: "Cleanlab implements Confident Learning: it takes out-of-sample predicted probabilities from k-fold cross-validation, estimates per-class confidence thresholds and the confident joint noise matrix, and ranks rows by label quality so teams can inspect and fix the worst mislabeled records first."
+    - q: "Why must you pass out-of-sample predicted probabilities to Cleanlab?"
+      a: "Passing in-sample training predictions allows an overfit model to assign high confidence to memorized label errors, hiding them from the detector. Cross-validated out-of-fold probabilities ensure every record is scored by a model that did not memorize its noisy label."
+    - q: "Should ML teams automatically drop every row Cleanlab flags as a label issue?"
+      a: "No. Inspect the top flagged rows manually first so rare classes and legitimate hard edge cases are not silently pruned, and trace clustered label errors back to upstream ingestion bugs or ambiguous annotation guidelines."
 
 "/HumanDataAnnotators/":
   category: "Data-Centric AI"
-  tags: ["Data Curation", "Human-in-the-Loop", "Annotation Quality"]
+  tags: ["Data Curation", "Human-in-the-Loop", "Annotation Quality", "RLHF"]
   featured: false
-  seo_title: "Human Data Annotators & ML Label Quality — Jigyasa Grover"
-  summary: "Designing fair, high-signal human annotation rubrics, inter-annotator agreement workflows, and quality feedback loops for ML datasets."
+  seo_title: "Human Data Annotators & ML Label Quality: Rubrics & Metrics"
+  summary: "Designing fair, high-signal human annotation workflows for ML and RLHF: 4 labeling failure modes, Cohen's kappa vs. Krippendorff's alpha, and a 5-step rubric."
+  md_url: "/HumanDataAnnotators.md"
+  entities:
+    - name: "Data annotation"
+      type: "Thing"
+    - name: "Inter-rater reliability"
+      type: "Thing"
+      sameAs: "https://en.wikipedia.org/wiki/Inter-rater_reliability"
+    - name: "Reinforcement learning from human feedback"
+      type: "Thing"
+      sameAs: "https://en.wikipedia.org/wiki/Reinforcement_learning_from_human_feedback"
+  citations:
+    - "https://fiftytwo.in/story/human-touch"
+    - "https://research.google/pubs/everyone-wants-to-do-the-model-work-not-the-data-work-data-cascades-in-high-stakes-ai/"
+  related:
+    - "/Data-Cascades/"
+    - "/DataCleaning-Cleanlab/"
+    - "/Data-Quality/"
+  faqs:
+    - q: "Why is percent agreement misleading when measuring ML annotation quality?"
+      a: "On imbalanced datasets (such as fraud or toxicity where one class is 90% of examples), raters can exceed 85% raw agreement purely by chance. Chance-corrected metrics like Cohen's kappa, Fleiss' kappa, or Krippendorff's alpha isolate genuine rubric alignment."
+    - q: "When should ML teams use Krippendorff's alpha instead of Cohen's kappa?"
+      a: "Use Cohen's kappa when exactly two fixed raters score the same categorical pilot set, and switch to Krippendorff's alpha when scaling to distributed rater pools with missing ratings, multiple annotators per item, or ordinal preference rubrics (such as 1-to-5 RLHF grading)."
+    - q: "What is the fastest way to improve human annotation quality before scaling a vendor queue?"
+      a: "Have ML engineers personally label the first 100 pilot examples, turn narrative policies into concrete decision trees with edge-case tie-breakers, add an explicit Ambiguous/Escalate option instead of forcing guesses, and mix expert gold-set anchors into live queues."
 
 "/DifferentialPrivacy/":
   category: "Responsible AI & Privacy"
   tags: ["Differential Privacy", "Privacy-Preserving ML", "DP-SGD", "Security"]
   featured: false
-  seo_title: "Differential Privacy in ML: (ε, δ), DP-SGD & Python Guide"
-  summary: "Understand (ε, δ)-differential privacy in ML with clear intuition, Local vs. Central DP trade-offs, DP-SGD gradient clipping, and a runnable Python Laplace demo."
+  seo_title: "Differential Privacy in ML: (ε, δ), DP-SGD & Composition"
+  summary: "Understand (ε, δ)-differential privacy in ML: Local vs. Central DP, DP-SGD clipping, Rényi DP & shifted-interpolation accounting, plus a Python Laplace demo."
   md_url: "/DifferentialPrivacy.md"
   entities:
     - name: "Differential Privacy"
@@ -670,13 +735,15 @@
       a: "DP-SGD clips each individual example's gradient L2 norm to bound sensitivity, injects calibrated Gaussian noise into minibatch updates, and uses a privacy accountant to track cumulative (ε, δ) loss across training epochs."
     - q: "Which technique prevents individual re-identification when training ML models?"
       a: "Differential privacy (via DP-SGD with user-level contribution bounds and calibrated noise) mathematically bounds individual re-identification risk even against linkage attacks with auxiliary side information, whereas ad-hoc anonymization routinely breaks. For live LLM agents, pair training-time protections with pre-model PII redaction."
+    - q: "How do Rényi DP, Privacy Loss Distributions, and shifted interpolation tighten DP-SGD privacy accounting?"
+      a: "Basic composition sums epsilon linearly across steps and wastes privacy budget. Modern DP-SGD accountants combine Poisson subsampling amplification with Rényi DP moments, numerical Privacy Loss Distributions (PLDs), and shifted-interpolation iteration bounds (Feldman et al.) so cumulative (ε, δ) grows sublinearly and models retain practical accuracy."
 
 "/PrivacyPreservingML1/":
   category: "Responsible AI & Privacy"
   tags: ["Privacy-Preserving ML", "Federated Learning", "Inference Attacks", "PII Guardrails"]
   featured: false
-  seo_title: "Privacy-Preserving Machine Learning: Attacks & Defenses"
-  summary: "Complete practitioner guide to privacy-preserving ML: Data vs. Model Privacy, membership inference, memorization attacks, DP-SGD, federated learning & PII gates."
+  seo_title: "What Is Privacy-Preserving ML (PPML)? Attacks & Defenses"
+  summary: "What privacy-preserving machine learning (PPML) is: Data vs. Model Privacy, membership inference, federated learning, DP-SGD, deepfake provenance & PII gates."
   md_url: "/PrivacyPreservingML1.md"
   entities:
     - name: "Privacy-Preserving Machine Learning"
@@ -700,9 +767,11 @@
     - "https://microsoft.github.io/presidio/analyzer/"
   related:
     - "/DifferentialPrivacy/"
+    - "/ExploringDeepfakes/"
     - "/CriticsCutMultilingualContextADKAgent/"
-    - "/TechnicalAdvisoryBoardsDevToolsGTM/"
   faqs:
+    - q: "What is privacy-preserving machine learning (PPML)?"
+      a: "Privacy-preserving machine learning (PPML) is the engineering discipline of training, evaluating, and serving ML models without exposing sensitive user records, proprietary weights, or private inference inputs, combining Data Privacy (consent-scoped inputs, DP-SGD, federated learning, PII redaction) with Model Privacy (defenses against extraction and inversion)."
     - q: "What is the difference between Data Privacy and Model Privacy in machine learning?"
       a: "Data Privacy ensures models only train and serve on consent-scoped data without exposing raw training records or sensitive inputs/outputs, while Model Privacy protects weights, gradients, and prediction APIs from intellectual property theft and model-inversion attacks."
     - q: "Which privacy attacks affect production ML models and LLMs most?"

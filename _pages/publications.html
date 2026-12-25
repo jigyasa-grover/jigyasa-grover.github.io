@@ -10,7 +10,7 @@ seo_title: "Books & Research Publications — Jigyasa Grover"
 description: "Books and peer-reviewed research by Jigyasa Grover: Sculpting Data for ML, Enterprise LLM Deployment Readiness (SSRN 2026), Springer & ACM papers."
 og_image: "/assets/images/opt/book_cover.jpg"
 faq_key: "publications"
-last_modified_at: 2026-12-24
+last_modified_at: 2026-12-25
 permalink: /publications/
 ---
 {% assign pub = site.data.publications %}
@@ -50,6 +50,7 @@ permalink: /publications/
         <a class="btn btn--secondary" href="{{ pub.featured_book.goodreads_url }}" target="_blank"
           rel="noopener">Goodreads ({{ pub.featured_book.rating_value }}★) ↗</a>
         <a class="btn btn--secondary" href="{{ pub.featured_book.launch_post_url }}">Launch Essay →</a>
+        <a class="btn btn--secondary" href="/Data-Cascades/">Data Cascades Guide →</a>
         <button type="button" class="btn btn--secondary" data-copy-target="bibtex-sculpting-data">Copy BibTeX</button>
       </div>
       <pre id="bibtex-sculpting-data" class="sr-only">@book{grover2021sculpting,
@@ -72,6 +73,13 @@ permalink: /publications/
       </span>
       {% endfor %}
     </div>
+  </div>
+
+  <div class="callout-strip mt-lg">
+    <div class="eyebrow">Companion Technical Guides &amp; Background</div>
+    <p class="mb-0">
+      Pair these publications with practitioner deep dives on <a href="/Data-Cascades/">Data Cascades in ML</a>, <a href="/DataCleaning-Cleanlab/">Label Noise Detection with Cleanlab</a>, <a href="/HumanDataAnnotators/">Human Annotation Quality</a>, <a href="/PrivacyPreservingML1/">Privacy-Preserving Machine Learning</a>, and <a href="/DifferentialPrivacy/">Differential Privacy &amp; DP-SGD</a>, or view the full <a href="/experience/">research &amp; engineering career timeline →</a>
+    </p>
   </div>
 
   <div class="mt-lg">

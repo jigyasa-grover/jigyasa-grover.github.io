@@ -6,6 +6,8 @@ date: "2023-02-13T21:07:49+00:00"
 description: "In the last week of 2022, I was having a conversation with Irene Lyakovetsky from SaugaTalks about how incredible of a year it was with some really…"
 original_url: "https://jigyasagrover.wordpress.com/2023/02/13/top-5-trends-in-artificial-intelligence-for-2023-%f0%9f%93%88/"
 archival: false
+noindex: true
+sitemap: false
 ---
 
 <p class="wp-block-paragraph">In the last week of 2022, I was having a conversation with <a href="https://www.linkedin.com/in/irenelyakovetsky/">Irene Lyakovetsky</a> from <a href="https://www.linkedin.com/company/saugatuckworldwide/">SaugaTalks</a> about how incredible of a year it was with some really cool AI applications like ChatGPT, DALL-E 2, PaLM, and so many more.</p>

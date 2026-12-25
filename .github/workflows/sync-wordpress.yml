@@ -37,6 +37,13 @@ on:
         description: "Email WordPress.com subscribers when creating a brand-new post"
         type: boolean
         default: false
+      mode:
+        description: "Sync format ('summary' prevents SEO duplicate-canonical competition with jigyasa-grover.github.io)"
+        type: choice
+        options:
+          - summary
+          - full
+        default: summary
 
 permissions:
   contents: read
@@ -105,7 +112,8 @@ jobs:
             if [ "${{ inputs.email_subscribers }}" = "true" ]; then
               ARGS+=(--email-subscribers)
             fi
+            ARGS+=(--mode "${{ inputs.mode }}")
           else
-            ARGS+=(--changed-since HEAD~1 --wait-for-deploy)
+            ARGS+=(--changed-since HEAD~1 --wait-for-deploy --mode summary)
           fi
           python3 scripts/sync_wordpress.py "${ARGS[@]}"

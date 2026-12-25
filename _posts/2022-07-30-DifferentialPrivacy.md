@@ -4,7 +4,7 @@ type: blog
 title: Differential Privacy for Privacy-Preserving Machine Learning 🔐
 comments: true
 mathjax: false
-last_modified_at: 2026-12-24
+last_modified_at: 2026-12-25
 ---
 
 In [Part 1 of this Privacy-Preserving ML guide](/PrivacyPreservingML1/), we broke privacy-preserving machine learning into **Data Privacy + Model Privacy** and mapped out the core inference and memorization threats facing production systems. This follow-up dives into the gold standard for mathematically bounding individual data leakage in analytics and machine learning: **Differential Privacy (DP)**.
@@ -102,6 +102,26 @@ Training neural networks with differential privacy uses **Differentially Private
 1. **Per-Sample Gradient Clipping:** Before averaging a minibatch, compute each individual example's gradient and clip its `L2` norm to a fixed threshold `C` (`max_grad_norm`). This bounds how much any single training record can pull the model weights, capping sensitivity even for extreme outliers.
 2. **Calibrated Gaussian Noise Injection:** Add zero-mean Gaussian noise proportional to `noise_multiplier * C` to the summed clipped gradients, then average and take the optimizer step.
 3. **Privacy Accounting Across Epochs:** Every pass over the data consumes privacy budget (**composition**). Modern privacy accountants (such as Rényi Differential Privacy, or RDP) track cumulative `(ε, δ)` tightly across thousands of minibatch steps and halt training once the target privacy budget is reached.
+
+---
+
+## Privacy Accounting, Composition & Privacy Amplification
+
+Choosing a single-step noise scale `σ` is only half the math. Every training step and every analytics query reveals a small amount of information, so total privacy loss grows across repeated accesses (**composition**). Naive basic composition simply sums per-step epsilons (`k * ε`), which vastly overstates real leakage and forces teams to inject far more noise than necessary.
+
+Modern differentially private machine learning stays usable because of two tighter analytical tools:
+
+1. **Privacy Amplification by Subsampling & Iteration:** Training on a random Poisson subsample of rate `q = batch_size / N` instead of the full dataset shrinks per-step privacy loss roughly proportionally to `q`. In iterative convex and smooth optimization, **privacy amplification by iteration** (and **shifted-interpolation** analyses introduced by Feldman et al. and refined for DP-SGD) shows that intermediate gradient updates that are never released publicly contract divergence even further, tightening the effective `(ε, δ)` bound compared to assuming every intermediate weight snapshot is exposed.
+2. **Rényi Differential Privacy (RDP) & Privacy Loss Distributions (PLD):** Instead of loose generic composition formulas, production libraries (PyTorch Opacus, Google's `dp-accounting`, and TensorFlow Privacy) track moments via **Rényi DP** or numerically convolve exact **Privacy Loss Distributions (PLDs)** across all `T` steps, then convert back to a tight final `(ε, δ)` guarantee.
+
+| Accounting Method | How Total Privacy Loss Scales Over `T` Steps | When to Use It |
+| :--- | :--- | :--- |
+| **Basic Composition** | Linear (`O(T · ε)`). | Quick back-of-the-envelope sanity checks for 2 to 5 standalone SQL queries. |
+| **Advanced Composition** | Sublinear (`O(√T · ε)` with small `δ`). | Analytical upper bounds when exact mechanism distributions are unavailable. |
+| **Rényi DP (RDP) & Moments Accountant** | Tight sublinear accounting with Poisson subsampling amplification. | Default choice for DP-SGD neural training in Opacus and TensorFlow Privacy. |
+| **Privacy Loss Distribution (PLD) / Shifted Interpolation** | Tightest numerical convolution (PLD) or hidden-state contraction bounds (shifted interpolation). | High-utility enterprise releases and large-epoch DP-SGD where every fraction of `ε` affects model accuracy. |
+
+Using tight accounting instead of naive summation is often the difference between a model that converges cleanly at `ε ≤ 3` and one drowned in noise.
 
 ---
 
