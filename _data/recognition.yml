@@ -1437,7 +1437,7 @@ advisory_client_logos:
     height: 36
 
 home_ecosystem_tiers:
-  - label: "Stages, Ecosystem & Press"
+  - label: "Stages & Press"
     cta_label: "Press & Speaking →"
     cta_url: "/press/"
     logos:
@@ -1473,7 +1473,7 @@ home_ecosystem_tiers:
         logo: "/assets/images/brands/venturebeat.svg"
         width: 156
         height: 36
-  - label: "Corporate Training & Publishing"
+  - label: "Training & Books"
     cta_label: "Workshops & Courses →"
     cta_url: "/teaching/"
     logos:
@@ -1509,8 +1509,8 @@ home_ecosystem_tiers:
         logo: "/assets/images/brands/springer.svg"
         width: 220
         height: 36
-  - label: "AI Labs, DevTools & Launch Partners"
-    cta_label: "Advisory & Brand Roster →"
+  - label: "AI Labs & DevTools"
+    cta_label: "Advisory & Brands →"
     cta_url: "/partnerships/"
     logos:
       - name: "Google DeepMind"

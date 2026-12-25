@@ -21,38 +21,43 @@ last_modified_at: 2026-12-25
 </div>
 {% endif %}
 
-<!-- 1. Editorial Hero + Proof Ledger -->
+<!-- 1. Editorial Hero + Inline Proof Metrics -->
 <section class="hero" aria-labelledby="hero-heading">
   <div class="container hero__grid">
-    <div>
-      <div class="hero__kicker">
-        <span class="hero__dot" aria-hidden="true"></span>
-        <span>{{ id.award_badge }}</span>
-        <span aria-hidden="true">·</span>
-        <span>Google Developer Advisory Board</span>
+    <div class="hero__copy">
+      <div>
+        <div class="hero__kicker">
+          <span class="hero__dot" aria-hidden="true"></span>
+          <span>{{ id.award_badge }}</span>
+          <span aria-hidden="true">·</span>
+          <span>Google Developer Advisory Board</span>
+        </div>
+
+        <h1 id="hero-heading" class="hero__title">
+          Architecting <em>production AI</em>, and teaching teams how to build, evaluate, and trust it.
+        </h1>
+
+        <p class="hero__lead">
+          I'm <strong>Jigyasa Grover</strong>, a <strong>San Francisco Bay Area</strong> Machine Learning Tech Lead at <strong>Uber</strong>, technical AI/ML creator, educator, author, and advisor helping teams ship reliable AI.
+        </p>
+
+        <div class="btn-group">
+          <a id="hero-cta-collaborate" class="btn btn--primary" href="/work-with-me/">Work With Me →</a>
+          <a id="hero-cta-speaking" class="btn btn--secondary" href="/speaking/">Invite Me to Speak</a>
+        </div>
       </div>
 
-      <h1 id="hero-heading" class="hero__title">
-        Architecting <em>production AI</em>, and teaching teams how to build, evaluate, and trust it.
-      </h1>
-
-      <p class="hero__lead">
-        I'm <strong>Jigyasa Grover</strong>, a <strong>San Francisco Bay Area</strong> Machine Learning Tech Lead at <strong>Uber</strong>, technical AI/ML creator, educator, author, and advisor helping teams ship reliable AI.
-      </p>
-
-      <div class="btn-group">
-        <a id="hero-cta-collaborate" class="btn btn--primary" href="/work-with-me/">Work With Me →</a>
-        <a id="hero-cta-speaking" class="btn btn--secondary" href="/speaking/">Invite Me to Speak</a>
-      </div>
-
-      <div class="hero__affiliations" aria-label="Selected affiliations and prior engineering teams">
-        <span><strong>Uber</strong> ML Tech Lead</span>
-        <span><strong>Prev:</strong> X · Meta · Faire · Bordo AI</span>
-        <span><strong>M.S. CS (AI):</strong> UC San Diego</span>
+      <div class="hero-metrics" aria-label="Verified career impact highlights">
+        {% for m in id.metrics %}
+        <div class="hero-metric" title="{{ m.detail }}">
+          <strong class="hero-metric__value">{{ m.value }}</strong>
+          <span class="hero-metric__label">{{ m.compact_label | default: m.label }}</span>
+        </div>
+        {% endfor %}
       </div>
     </div>
 
-    <div>
+    <div class="hero__media">
       <figure class="hero__portrait-frame">
         <img
           class="hero__portrait"
@@ -64,27 +69,15 @@ last_modified_at: 2026-12-25
         />
         <figcaption class="hero__caption">
           <span class="hero__caption-name">Jigyasa Grover</span>
-          <span class="hero__caption-role">SF Bay Area · Production ML &amp; Technical AI Creator</span>
+          <span class="hero__caption-role">SF Bay Area · Production ML</span>
         </figcaption>
       </figure>
     </div>
   </div>
 </section>
 
-<section class="proof-ledger" aria-label="Verified career impact highlights">
-  <div class="container proof-ledger__grid">
-    {% for m in id.metrics %}
-    <div class="proof-item">
-      <div class="proof-item__value">{{ m.value }}</div>
-      <div class="proof-item__label">{{ m.label }}</div>
-      <p class="proof-item__detail">{{ m.short_detail | default: m.detail }}</p>
-    </div>
-    {% endfor %}
-  </div>
-</section>
-
 <!-- 2. Categorized High-Signal Ecosystem Collaborations -->
-<section class="section section--compact section--subtle" aria-label="Selected ecosystem, training, media, and launch collaborations">
+<section class="section section--compact section--subtle section--ecosystem-fold" aria-label="Selected ecosystem, training, media, and launch collaborations">
   <div class="container">
     <div class="eyebrow mb-xs">Selected Ecosystem, Training, Media &amp; Launch Collaborations</div>
     <div class="ecosystem-tiers" aria-label="Categorized collaborations across stages, training, and developer launches">
@@ -124,7 +117,7 @@ last_modified_at: 2026-12-25
 </section>
 
 <!-- 3. Keynote & Stage Authority (Visual Anchor) -->
-<section class="section" aria-labelledby="speaking-spotlight-heading">
+<section class="section section--speaking-fold" aria-labelledby="speaking-spotlight-heading">
   <div class="container">
     <div class="feature-split">
       <div class="media-frame">
