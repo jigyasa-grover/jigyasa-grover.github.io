@@ -27,9 +27,9 @@ SITE_URL = "https://jigyasa-grover.github.io"
 
 # Canonical map of the 19 upgraded posts -> WordPress.com post ID (None = create new)
 WP_SYNC_MAP: list[dict] = [
-    # 2026 Flagship Posts (4 existing + 2 new)
-    {"slug": "OpenSourceInTheEraOfAI", "wp_id": None, "date": "2026-12-01T12:00:00"},
-    {"slug": "TechnicalAdvisoryBoardsDevToolsGTM", "wp_id": None, "date": "2026-11-27T12:00:00"},
+    # 2026 Flagship Posts (all 6 synced with live WP IDs)
+    {"slug": "OpenSourceInTheEraOfAI", "wp_id": 3847, "date": "2026-12-01T12:00:00"},
+    {"slug": "TechnicalAdvisoryBoardsDevToolsGTM", "wp_id": 3846, "date": "2026-11-27T12:00:00"},
     {"slug": "TorchTPUDoctor", "wp_id": 3820},
     {"slug": "ProofOfWork", "wp_id": 3790},
     {"slug": "StartupOnAShoestring", "wp_id": 3749},
