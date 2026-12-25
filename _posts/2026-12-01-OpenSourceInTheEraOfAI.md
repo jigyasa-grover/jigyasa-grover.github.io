@@ -133,15 +133,15 @@ Within four years, that same trail carried me from student contributor to meetin
       <div class="ed-contact-row ed-contact-row--3">
         <div class="ed-contact-tile">
           <div class="ed-tile-media">
-            <img src="/assets/images/wp-archive/2016/25722178140_9c863ff564_o-6f9d0399.jpg" width="1200" height="800" class="ed-throwback" loading="lazy" alt="Jigyasa Grover wearing a FOSSASIA Speaker badge leading a hands-on TechKids workshop in front of a whiteboard and lab laptops at FOSSASIA OpenTech Summit 2016 in Singapore" />
-          </div>
-          <div class="ed-tile-cap"><strong>Mar 2016 · Singapore</strong> FOSSASIA TechKids workshop</div>
-        </div>
-        <div class="ed-contact-tile">
-          <div class="ed-tile-media">
             <img src="/assets/images/wp-archive/2016/12512418_812798195491360_8658665743264942446_n-33e93de8.jpg" width="960" height="640" class="ed-throwback" loading="lazy" alt="Jigyasa Grover wearing a red FOSSASIA t-shirt addressing a packed room in front of a Google Summer of Code 2016 slide at Women Techmakers Delhi Open Source and Women in April 2016" />
           </div>
           <div class="ed-tile-cap"><strong>Apr 2016 · New Delhi</strong> WTM Delhi GSoC session</div>
+        </div>
+        <div class="ed-contact-tile">
+          <div class="ed-tile-media">
+            <img src="/assets/images/opt/oss-ai-linus-torvalds-linuxcon-2016.png" width="400" height="300" class="ed-throwback" style="object-position: center 20%" loading="lazy" alt="Jigyasa Grover with Linus Torvalds, creator of Linux and Git, at LinuxCon North America in Toronto celebrating the 25th anniversary of Linux in August 2016" />
+          </div>
+          <div class="ed-tile-cap"><strong>Aug 2016 · Toronto</strong> With Linus Torvalds</div>
         </div>
         <div class="ed-contact-tile">
           <div class="ed-tile-media">
@@ -150,13 +150,7 @@ Within four years, that same trail carried me from student contributor to meetin
           <div class="ed-tile-cap"><strong>Early 2017 · Paris</strong> IRD CORMAS Pharo research</div>
         </div>
       </div>
-      <div class="ed-contact-row ed-contact-row--4">
-        <div class="ed-contact-tile">
-          <div class="ed-tile-media">
-            <img src="/assets/images/opt/oss-ai-linus-torvalds-linuxcon-2016.png" width="400" height="300" class="ed-throwback" style="object-position: center 20%" loading="lazy" alt="Jigyasa Grover with Linus Torvalds, creator of Linux and Git, at LinuxCon North America in Toronto celebrating the 25th anniversary of Linux in August 2016" />
-          </div>
-          <div class="ed-tile-cap"><strong>Aug 2016 · Toronto</strong> With Linus Torvalds</div>
-        </div>
+      <div class="ed-contact-row ed-contact-row--3-tall">
         <div class="ed-contact-tile">
           <div class="ed-tile-media">
             <img src="/assets/images/wp-archive/2017/18341720_1338373192975886_9037540316727938953_n-cae680e6.jpg" width="530" height="663" class="ed-throwback" style="object-position: center 22%" loading="lazy" alt="Jigyasa Grover on stage at Red Hat Summit 2017 in Boston receiving the Red Hat Women in Open Source Academic Award" />
@@ -178,7 +172,7 @@ Within four years, that same trail carried me from student contributor to meetin
       </div>
     </div>
   </div>
-  <figcaption class="ed-caption">From workshops in Singapore and Delhi to IRD Paris, LinuxCon North America, Red Hat Summit, Google Mentor Summit, and PyCon US: the apprenticeship arc made possible when effort produced legible signal.</figcaption>
+  <figcaption class="ed-caption">From a GSoC session in New Delhi to LinuxCon North America, IRD Paris, Red Hat Summit, Google Mentor Summit, and PyCon US: the apprenticeship arc made possible when effort produced legible signal.</figcaption>
 </figure>
 
 That whole flywheel ran on Linus Torvalds' famous August 2000 Linux kernel mailing-list rule: **"Talk is cheap. Show me the code."** For a quarter-century, that maxim worked because producing working code was *not* cheap: **effort created signal, and signal earned mentorship**. Over the last two years, generative AI snapped that bargain in half.

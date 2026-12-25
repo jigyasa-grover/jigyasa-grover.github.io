@@ -4024,7 +4024,7 @@
   }
 }
 
-// Plate 1B: 2016-2019 Community & Stewardship Contact Sheet (3-up + 4-up)
+// Plate 1B: 2016-2019 Community & Stewardship Contact Sheet (3-up landscape + 3-up portrait/square; keeps --4 for legacy 4-up rows)
 .post-prose .ed-contact-stack {
   display: flex;
   flex-direction: column;
@@ -4044,6 +4044,18 @@
 
     .ed-tile-media {
       aspect-ratio: 3 / 2;
+    }
+  }
+
+  &--3-tall {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    @include mobile {
+      grid-template-columns: 1fr;
+    }
+
+    .ed-tile-media {
+      aspect-ratio: 4 / 4.2;
     }
   }
 

@@ -62,21 +62,17 @@ Within four years, that same trail carried me from student contributor to meetin
 
 **How Legible Commits Compounded Into Research & Stewardship** *(From the Archives · 2016–2019)*
 
-![Jigyasa Grover wearing a FOSSASIA Speaker badge leading a hands-on TechKids workshop in front of a whiteboard and lab laptops at FOSSASIA OpenTech Summit 2016 in Singapore](https://jigyasa-grover.github.io/assets/images/wp-archive/2016/25722178140_9c863ff564_o-6f9d0399.jpg)
-
-**Mar 2016 · Singapore** FOSSASIA TechKids workshop
-
 ![Jigyasa Grover wearing a red FOSSASIA t-shirt addressing a packed room in front of a Google Summer of Code 2016 slide at Women Techmakers Delhi Open Source and Women in April 2016](https://jigyasa-grover.github.io/assets/images/wp-archive/2016/12512418_812798195491360_8658665743264942446_n-33e93de8.jpg)
 
 **Apr 2016 · New Delhi** WTM Delhi GSoC session
 
-![Jigyasa Grover sitting outdoors on a sunny winter lunch break at the Institut de Recherche pour le Développement (IRD) campus in Paris with the frozen pond behind her during her 2017 CORMAS Pharo research internship](https://jigyasa-grover.github.io/assets/images/wp-archive/2017/photogrid_1486052550585-0e97d0b5.jpg)
-
-**Early 2017 · Paris** IRD CORMAS Pharo research
-
 ![Jigyasa Grover with Linus Torvalds, creator of Linux and Git, at LinuxCon North America in Toronto celebrating the 25th anniversary of Linux in August 2016](https://jigyasa-grover.github.io/assets/images/opt/oss-ai-linus-torvalds-linuxcon-2016.png)
 
 **Aug 2016 · Toronto** With Linus Torvalds
+
+![Jigyasa Grover sitting outdoors on a sunny winter lunch break at the Institut de Recherche pour le Développement (IRD) campus in Paris with the frozen pond behind her during her 2017 CORMAS Pharo research internship](https://jigyasa-grover.github.io/assets/images/wp-archive/2017/photogrid_1486052550585-0e97d0b5.jpg)
+
+**Early 2017 · Paris** IRD CORMAS Pharo research
 
 ![Jigyasa Grover on stage at Red Hat Summit 2017 in Boston receiving the Red Hat Women in Open Source Academic Award](https://jigyasa-grover.github.io/assets/images/wp-archive/2017/18341720_1338373192975886_9037540316727938953_n-cae680e6.jpg)
 
@@ -90,7 +86,7 @@ Within four years, that same trail carried me from student contributor to meetin
 
 **May 2019 · Cleveland** PyCon US Co-Chair
 
-*From workshops in Singapore and Delhi to IRD Paris, LinuxCon North America, Red Hat Summit, Google Mentor Summit, and PyCon US: the apprenticeship arc made possible when effort produced legible signal.*
+*From a GSoC session in New Delhi to LinuxCon North America, IRD Paris, Red Hat Summit, Google Mentor Summit, and PyCon US: the apprenticeship arc made possible when effort produced legible signal.*
 
 That whole flywheel ran on Linus Torvalds' famous August 2000 Linux kernel mailing-list rule: **"Talk is cheap. Show me the code."** For a quarter-century, that maxim worked because producing working code was *not* cheap: **effort created signal, and signal earned mentorship**. Over the last two years, generative AI snapped that bargain in half.
 
