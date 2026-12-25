@@ -76,7 +76,7 @@
 
 // Flagship Homepage Hero (Compact Swiss-Grid C4 Above-the-Fold)
 .hero {
-  padding: 2rem 0;
+  padding: 2.25rem 0;
   border-bottom: 1px solid var(--rule-light);
 
   @include mobile {
@@ -225,7 +225,7 @@
 .hero__portrait-frame {
   margin: 0;
   width: 100%;
-  max-width: 300px;
+  max-width: 294px;
   background-color: var(--bg-surface);
   border: 1px solid var(--rule-light);
   padding: 0.48rem;
@@ -246,7 +246,7 @@
   display: block;
   width: 100%;
   flex: 1;
-  aspect-ratio: 4 / 3.9;
+  aspect-ratio: 4 / 3.7;
   object-fit: cover;
   object-position: center 14%;
   background-color: var(--bg-subtle);
@@ -272,7 +272,7 @@
 
 .hero__caption-role {
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.63rem;
   color: var(--ink-muted);
   text-align: right;
   white-space: nowrap;
@@ -480,6 +480,19 @@
 
   @include tablet {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.feature-split--top {
+  align-items: start;
+
+  .btn-group {
+    gap: 0.6rem;
+  }
+
+  .btn {
+    padding: 0.62rem 1rem;
+    font-size: 0.85rem;
   }
 }
 
@@ -4114,7 +4127,11 @@
 // Categorized High-Signal Ecosystem Tiers & Streamlined Booking Hierarchy
 // ============================================================================
 .section--ecosystem-fold {
-  padding: 2rem 0;
+  padding: 2.25rem 0;
+
+  @include mobile {
+    padding: 1.75rem 0;
+  }
 
   .eyebrow {
     margin-bottom: 0.75rem;
@@ -4126,18 +4143,34 @@
 }
 
 .section--home {
-  padding: 3rem 0;
+  padding: 2.25rem 0;
 
   @include mobile {
-    padding: 2.5rem 0;
+    padding: 1.75rem 0;
   }
 
   .section-header {
-    margin-bottom: 2rem;
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    margin-bottom: 1.75rem;
 
     @include tablet {
-      margin-bottom: 1.5rem;
+      grid-template-columns: minmax(0, 1fr);
+      margin-bottom: 1.4rem;
     }
+  }
+
+  .gallery-grid.mt-lg {
+    margin-top: 1.75rem;
+  }
+
+  .cinema-mini-strip.mt-lg {
+    margin-top: 1.75rem;
+    padding-top: 1.75rem;
+  }
+
+  .project-dossier .dossier-links {
+    gap: 0.45rem 0.85rem;
+    font-size: 0.81rem;
   }
 }
 

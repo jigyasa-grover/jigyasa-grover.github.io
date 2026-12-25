@@ -119,7 +119,7 @@ last_modified_at: 2026-12-25
 <!-- 3. Keynote & Stage Authority (Visual Anchor) -->
 <section class="section section--home" aria-labelledby="speaking-spotlight-heading">
   <div class="container">
-    <div class="feature-split">
+    <div class="feature-split feature-split--top">
       <div class="media-frame">
         <a
           id="home-io-video-link"
@@ -353,7 +353,7 @@ last_modified_at: 2026-12-25
         {% assign post_count = 0 %}
         {% for post in site.posts %}
           {% assign pmeta = site.data.posts_meta[post.url] %}
-          {% if post.url != "/archive/" and post.archival != true and pmeta and pmeta.home_spotlight and post_count < 5 %}
+          {% if post.url != "/archive/" and post.archival != true and pmeta and pmeta.home_spotlight and post_count < 4 %}
             {% assign post_count = post_count | plus: 1 %}
             <div class="ledger-row">
               <div class="ledger-row__date">{{ post.date | date: "%b %Y" }}</div>
