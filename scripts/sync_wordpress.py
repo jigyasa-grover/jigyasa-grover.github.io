@@ -75,6 +75,8 @@ def discover_changed_slugs(base_ref: str) -> list[str]:
             changed_svgs.add(Path(rel).name)
         elif rel.startswith("assets/images/opt/wp-png/") and rel.endswith(".png"):
             changed_svgs.add(Path(rel).stem + ".svg")
+            if Path(rel).stem.startswith("oss-ed-"):
+                slugs.add("OpenSourceInTheEraOfAI")
 
     if changed_svgs:
         for post_path in sorted(POSTS_DIR.glob("*.md")):
