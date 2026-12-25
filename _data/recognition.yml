@@ -106,6 +106,7 @@ press_mastheads:
   - label: "Communications of the ACM"
     query: "Communications of the ACM"
     style: "serif"
+    logo: "/assets/images/brands/acm.svg"
   - label: "Google Cloud"
     query: "Google Cloud"
     style: "sans"
@@ -117,10 +118,19 @@ press_mastheads:
   - label: "Observer"
     query: "Observer"
     style: "serif"
+    logo: "/assets/images/brands/observer.svg"
   - label: "MIT Sloan × BCG"
     query: "MIT Sloan"
     style: "serif"
     logo: "/assets/images/brands/mit-bcg.svg"
+  - label: "LeadDev"
+    query: "LeadDev"
+    style: "sans"
+    logo: "/assets/images/brands/leaddev.svg"
+  - label: "Routledge"
+    query: "Routledge"
+    style: "serif"
+    logo: "/assets/images/brands/routledge.svg"
   - label: "Grazia UK"
     query: "Grazia"
     style: "serif"
@@ -128,9 +138,19 @@ press_mastheads:
   - label: "NTD Live TV"
     query: "NTD"
     style: "sans"
-  - label: "theCUBE · UN ITU"
-    query: "theCUBE"
+    logo: "/assets/images/brands/ntd.svg"
+  - label: "UN ITU"
+    query: "UN ITU"
     style: "mono"
+    logo: "/assets/images/brands/un-itu.svg"
+  - label: "DEV Community"
+    query: "DEV"
+    style: "mono"
+    logo: "/assets/images/brands/devto.svg"
+  - label: "Remitly"
+    query: "Remitly"
+    style: "sans"
+    logo: "/assets/images/brands/remitly.svg"
 
 media_features:
   - id: "codemotion-magazine-agents-2026"
@@ -1009,26 +1029,32 @@ brand_partners:
   - "VentureBeat"
   - "Grazia UK"
   - "Ticker News"
+  - "Nuanu AI Lab"
+  - "Lenovo"
+  - "Codemotion"
+  - "LeadDev"
+  - "DEV Community"
+  - "Communications of the ACM"
 
 brand_partner_logos:
   - name: "Google"
     category: "Hyperscaler & Launch"
     logo: "/assets/images/brands/google.svg"
-    width: 118
+    width: 106
     height: 36
     proof_label: "Launch Video ↗"
     url: "https://www.youtube.com/watch?v=3iZzf_NRxDQ"
   - name: "Google DeepMind"
     category: "Frontier AI Lab"
     logo: "/assets/images/brands/google-deepmind.svg"
-    width: 198
+    width: 218
     height: 36
     proof_label: "Early Access ↗"
     url: "https://x.com/jigyasa_grover/status/2105464156656939298"
   - name: "Google Cloud"
     category: "Cloud & Agentic AI"
     logo: "/assets/images/brands/google-cloud.svg"
-    width: 162
+    width: 220
     height: 36
     proof_label: "Creator Collab ↗"
     url: "https://www.youtube.com/watch?v=W54cRxp-bSA"
@@ -1042,56 +1068,70 @@ brand_partner_logos:
   - name: "Meta"
     category: "AI & Ecosystem"
     logo: "/assets/images/brands/meta.svg"
-    width: 104
+    width: 179
     height: 36
     proof_label: "Ecosystem ↗"
     url: "https://ai.meta.com/"
   - name: "Udacity × FedEx"
     category: "Enterprise AI Curriculum"
     logo: "/assets/images/brands/udacity-fedex.svg"
-    width: 184
+    width: 278
     height: 36
     proof_label: "Curriculum →"
     url: "/teaching/#courses-catalog-heading"
   - name: "Adobe"
     category: "Creative & Enterprise AI"
     logo: "/assets/images/brands/adobe.svg"
-    width: 112
+    width: 143
     height: 36
     proof_label: "Partner ↗"
     url: "https://www.adobe.com/"
   - name: "Fireflies.ai"
     category: "AI Meeting & Voice Stack"
     logo: "/assets/images/brands/fireflies.svg"
-    width: 146
+    width: 176
     height: 36
     proof_label: "Read Post ↗"
     url: "https://x.com/jigyasa_grover/status/2120834106783306142"
   - name: "Qodo"
     category: "Agentic Code Governance"
     logo: "/assets/images/brands/qodo.svg"
-    width: 104
+    width: 108
     height: 36
     proof_label: "Campaign ↗"
     url: "https://www.linkedin.com/posts/jigyasa-grover_ad-codegovernance-aicodereview-share-7503200004652576768-1r_a"
   - name: "Parallel Web Systems"
     category: "Web-Grounded AI APIs"
     logo: "/assets/images/brands/parallel.svg"
-    width: 124
+    width: 132
     height: 36
     proof_label: "Read Thread ↗"
     url: "https://x.com/jigyasa_grover/status/2115293448869753316"
+  - name: "Nuanu AI Lab"
+    category: "AI Summit & Ecosystem"
+    logo: "/assets/images/brands/nuanu.svg"
+    width: 190
+    height: 36
+    proof_label: "Read Post ↗"
+    url: "https://x.com/jigyasa_grover/status/2132505803496255762"
+  - name: "Lenovo"
+    category: "Lenovo Creator Community"
+    logo: "/assets/images/brands/lenovo.svg"
+    width: 171
+    height: 36
+    proof_label: "Creator Profile ↗"
+    url: "https://www.lenovo.com/creator/member/KOVKBMEnx6"
   - name: "ChatAndBuild"
     category: "Agentic Memory Series"
     logo: "/assets/images/brands/chatandbuild.svg"
-    width: 164
+    width: 263
     height: 36
     proof_label: "4-Part Series ↗"
     url: "https://lnkd.in/p/gU5dYmyx"
   - name: "AI Aspire"
     category: "Afterdays Training Partner"
-    logo: "/assets/images/brands/ai-aspire.svg"
-    width: 128
+    logo: "/assets/images/brands/ai-aspire.png"
+    width: 87
     height: 36
     proof_label: "NYC Bootcamp ↗"
     url: "https://www.linkedin.com/feed/update/urn:li:activity:7523121887259029504/"
@@ -1105,7 +1145,7 @@ brand_partner_logos:
   - name: "Opaque Systems"
     category: "Confidential AI & Privacy"
     logo: "/assets/images/brands/opaque.svg"
-    width: 128
+    width: 195
     height: 36
     proof_label: "Partner ↗"
     url: "https://www.opaque.co/"
@@ -1119,21 +1159,21 @@ brand_partner_logos:
   - name: "Guidde"
     category: "AI Video & MCP Docs"
     logo: "/assets/images/brands/guidde.svg"
-    width: 116
+    width: 110
     height: 36
     proof_label: "Campaign ↗"
     url: "https://www.linkedin.com/posts/jigyasa-grover_ad-guidde-aieducation-activity-7513332803313430528-8qYl"
   - name: "Appsmith"
     category: "Open-Source AI Apps"
     logo: "/assets/images/brands/appsmith.svg"
-    width: 138
+    width: 166
     height: 36
     proof_label: "Watch Reel ↗"
     url: "https://www.youtube.com/shorts/kqYCl5uCxLI"
   - name: "Simplilearn"
     category: "Technical Education"
     logo: "/assets/images/brands/simplilearn.svg"
-    width: 148
+    width: 117
     height: 36
     proof_label: "Partner ↗"
     url: "https://www.simplilearn.com/"
@@ -1161,28 +1201,56 @@ brand_partner_logos:
   - name: "Jobright AI"
     category: "AI Career Platform"
     logo: "/assets/images/brands/jobright.svg"
-    width: 134
+    width: 144
     height: 36
     proof_label: "Watch Reel ↗"
     url: "https://www.youtube.com/shorts/9cWdw6Y2_Gw"
+  - name: "Codemotion"
+    category: "Editorial & Top 5 Speaker"
+    logo: "/assets/images/brands/codemotion.svg"
+    width: 174
+    height: 36
+    proof_label: "Read Feature ↗"
+    url: "https://www.codemotion.com/magazine/ai-ml/the-ai-you-didnt-know-you-were-using-wrong/"
+  - name: "LeadDev"
+    category: "Engineering Leadership"
+    logo: "/assets/images/brands/leaddev.svg"
+    width: 92
+    height: 36
+    proof_label: "Read Feature ↗"
+    url: "https://leaddev.com/software-quality/using-open-source-safely-and-effectively"
+  - name: "DEV Community"
+    category: "Authored Column · Google GDE"
+    logo: "/assets/images/brands/devto.svg"
+    width: 58
+    height: 36
+    proof_label: "Read Series ↗"
+    url: "https://dev.to/jigyasagrover/ces-2026-my-top-5-picks-lf4"
+  - name: "Communications of the ACM"
+    category: "ACM News Feature"
+    logo: "/assets/images/brands/acm.svg"
+    width: 92
+    height: 36
+    proof_label: "Read Feature ↗"
+    url: "https://cacm.acm.org/news/rethinking-the-stack-ai-native-operating-systems-and-tools/"
   - name: "Routledge"
     category: "Taylor & Francis Endorsement"
     logo: "/assets/images/brands/routledge.svg"
-    width: 132
+    width: 129
     height: 36
     proof_label: "Spotlight ↗"
     url: "https://blog.routledge.com/social-sciences/ai-culture-how-can-ai-preserve-heritage-empower-communities/"
   - name: "O'Reilly Media"
     category: "Technical Book Review"
     logo: "/assets/images/brands/oreilly.svg"
-    width: 124
+    width: 198
     height: 36
     proof_label: "Editorial ↗"
     url: "https://www.oreilly.com/library/view/scalable-ai-systems/0642572342883/"
   - name: "Packt"
     category: "AI Book Reviewer"
     logo: "/assets/images/brands/packt.svg"
-    width: 102
+    width: 108
     height: 36
     proof_label: "Review ↗"
     url: "/ExploringDeepfakes/"
@@ -1297,15 +1365,15 @@ advisory_client_logos:
     height: 36
   - name: "Neutrogena"
     logo: "/assets/images/brands/neutrogena.svg"
-    width: 132
+    width: 163
     height: 36
   - name: "Eero"
     logo: "/assets/images/brands/eero.svg"
-    width: 76
+    width: 132
     height: 36
   - name: "CommonSpirit Health"
     logo: "/assets/images/brands/commonspirit.svg"
-    width: 198
+    width: 150
     height: 36
   - name: "Innodata"
     logo: "/assets/images/brands/innodata.svg"
@@ -1313,7 +1381,7 @@ advisory_client_logos:
     height: 36
   - name: "Base44"
     logo: "/assets/images/brands/base44.svg"
-    width: 120
+    width: 154
     height: 36
   - name: "Diem AI"
     logo: "/assets/images/brands/diem.svg"
@@ -1375,15 +1443,23 @@ home_ecosystem_tiers:
     logos:
       - name: "Google"
         logo: "/assets/images/brands/google.svg"
-        width: 118
+        width: 106
         height: 36
       - name: "Google Cloud"
         logo: "/assets/images/brands/google-cloud.svg"
-        width: 162
+        width: 220
+        height: 36
+      - name: "Google I/O"
+        logo: "/assets/images/brands/google-io.svg"
+        width: 165
         height: 36
       - name: "The Linux Foundation"
         logo: "/assets/images/brands/linux-foundation.svg"
-        width: 186
+        width: 107
+        height: 36
+      - name: "Red Hat"
+        logo: "/assets/images/brands/red-hat.svg"
+        width: 47
         height: 36
       - name: "Forbes"
         logo: "/assets/images/brands/forbes.svg"
@@ -1410,12 +1486,12 @@ home_ecosystem_tiers:
         width: 156
         height: 36
       - name: "AI Aspire"
-        logo: "/assets/images/brands/ai-aspire.svg"
-        width: 128
+        logo: "/assets/images/brands/ai-aspire.png"
+        width: 87
         height: 36
       - name: "FedEx"
         logo: "/assets/images/brands/fedex.svg"
-        width: 82
+        width: 79
         height: 36
       - name: "Accenture"
         logo: "/assets/images/brands/accenture.svg"
@@ -1427,7 +1503,11 @@ home_ecosystem_tiers:
         height: 36
       - name: "O'Reilly Media"
         logo: "/assets/images/brands/oreilly.svg"
-        width: 124
+        width: 198
+        height: 36
+      - name: "Springer"
+        logo: "/assets/images/brands/springer.svg"
+        width: 220
         height: 36
   - label: "AI Labs, DevTools & Launch Partners"
     cta_label: "Advisory & Brand Roster →"
@@ -1435,25 +1515,255 @@ home_ecosystem_tiers:
     logos:
       - name: "Google DeepMind"
         logo: "/assets/images/brands/google-deepmind.svg"
-        width: 198
+        width: 218
         height: 36
       - name: "Anthropic"
         logo: "/assets/images/brands/anthropic.svg"
         width: 158
         height: 36
+      - name: "Meta"
+        logo: "/assets/images/brands/meta.svg"
+        width: 179
+        height: 36
+      - name: "Hugging Face"
+        logo: "/assets/images/brands/huggingface.svg"
+        width: 162
+        height: 36
       - name: "Windsurf"
         logo: "/assets/images/brands/windsurf.svg"
-        width: 134
+        width: 144
         height: 36
       - name: "Qodo"
         logo: "/assets/images/brands/qodo.svg"
-        width: 104
+        width: 108
         height: 36
       - name: "Parallel Web Systems"
         logo: "/assets/images/brands/parallel.svg"
-        width: 124
+        width: 132
         height: 36
       - name: "Fireflies.ai"
         logo: "/assets/images/brands/fireflies.svg"
-        width: 146
+        width: 176
         height: 36
+
+career_education_logos:
+  - name: "Uber"
+    logo: "/assets/images/brands/uber.svg"
+    width: 104
+    height: 36
+  - name: "Bordo AI"
+    logo: "/assets/images/brands/bordo-ai.svg"
+    width: 112
+    height: 36
+  - name: "Faire"
+    logo: "/assets/images/brands/faire.svg"
+    width: 288
+    height: 36
+  - name: "X (formerly Twitter)"
+    logo: "/assets/images/brands/x.svg"
+    width: 40
+    height: 36
+  - name: "Meta"
+    logo: "/assets/images/brands/meta.svg"
+    width: 179
+    height: 36
+  - name: "UC San Diego"
+    logo: "/assets/images/brands/ucsd.svg"
+    width: 184
+    height: 36
+  - name: "Max Planck Society (CMMRS)"
+    logo: "/assets/images/brands/max-planck.svg"
+    width: 184
+    height: 36
+  - name: "Delhi Technological University (DTU)"
+    logo: "/assets/images/brands/dtu.svg"
+    width: 116
+    height: 36
+
+oss_ecosystem_logos:
+  - name: "GitHub"
+    logo: "/assets/images/brands/github.svg"
+    width: 132
+    height: 36
+  - name: "Hugging Face"
+    logo: "/assets/images/brands/huggingface.svg"
+    width: 162
+    height: 36
+  - name: "PyTorch"
+    logo: "/assets/images/brands/pytorch.svg"
+    width: 145
+    height: 36
+  - name: "Google Cloud"
+    logo: "/assets/images/brands/google-cloud.svg"
+    width: 220
+    height: 36
+  - name: "Python Software Foundation"
+    logo: "/assets/images/brands/python.svg"
+    width: 122
+    height: 36
+  - name: "Apache Software Foundation"
+    logo: "/assets/images/brands/apache.svg"
+    width: 86
+    height: 36
+  - name: "The Linux Foundation"
+    logo: "/assets/images/brands/linux-foundation.svg"
+    width: 107
+    height: 36
+  - name: "Red Hat"
+    logo: "/assets/images/brands/red-hat.svg"
+    width: 47
+    height: 36
+  - name: "Kaggle"
+    logo: "/assets/images/brands/kaggle.svg"
+    width: 93
+    height: 36
+  - name: "Gradle"
+    logo: "/assets/images/brands/gradle.svg"
+    width: 112
+    height: 36
+
+speaking_stage_logos:
+  - name: "Google I/O"
+    logo: "/assets/images/brands/google-io.svg"
+    width: 165
+    height: 36
+  - name: "Google Cloud"
+    logo: "/assets/images/brands/google-cloud.svg"
+    width: 220
+    height: 36
+  - name: "The Linux Foundation"
+    logo: "/assets/images/brands/linux-foundation.svg"
+    width: 107
+    height: 36
+  - name: "Codemotion"
+    logo: "/assets/images/brands/codemotion.svg"
+    width: 174
+    height: 36
+  - name: "Red Hat"
+    logo: "/assets/images/brands/red-hat.svg"
+    width: 47
+    height: 36
+  - name: "Python (PyCon)"
+    logo: "/assets/images/brands/python.svg"
+    width: 122
+    height: 36
+  - name: "LeadDev"
+    logo: "/assets/images/brands/leaddev.svg"
+    width: 92
+    height: 36
+  - name: "JFrog (swampUP)"
+    logo: "/assets/images/brands/jfrog.svg"
+    width: 54
+    height: 36
+  - name: "dbt Labs (Coalesce)"
+    logo: "/assets/images/brands/dbt.svg"
+    width: 156
+    height: 36
+  - name: "World Economic Forum"
+    logo: "/assets/images/brands/wef.svg"
+    width: 58
+    height: 36
+  - name: "United Nations ITU"
+    logo: "/assets/images/brands/un-itu.svg"
+    width: 116
+    height: 36
+  - name: "Harvard University"
+    logo: "/assets/images/brands/harvard.svg"
+    width: 131
+    height: 36
+  - name: "TED (TED AI SF)"
+    logo: "/assets/images/brands/ted.svg"
+    width: 98
+    height: 36
+  - name: "IEEE"
+    logo: "/assets/images/brands/ieee.svg"
+    width: 100
+    height: 36
+
+publication_venue_logos:
+  - name: "Springer"
+    logo: "/assets/images/brands/springer.svg"
+    width: 220
+    height: 36
+  - name: "ACM"
+    logo: "/assets/images/brands/acm.svg"
+    width: 92
+    height: 36
+  - name: "O'Reilly Media"
+    logo: "/assets/images/brands/oreilly.svg"
+    width: 198
+    height: 36
+  - name: "Routledge"
+    logo: "/assets/images/brands/routledge.svg"
+    width: 129
+    height: 36
+  - name: "Packt"
+    logo: "/assets/images/brands/packt.svg"
+    width: 108
+    height: 36
+  - name: "SSRN"
+    logo: "/assets/images/brands/ssrn.svg"
+    width: 90
+    height: 36
+  - name: "Kaggle"
+    logo: "/assets/images/brands/kaggle.svg"
+    width: 93
+    height: 36
+  - name: "Cornell Tech"
+    logo: "/assets/images/brands/cornell-tech.svg"
+    width: 160
+    height: 36
+  - name: "Stanford University"
+    logo: "/assets/images/brands/stanford.svg"
+    width: 172
+    height: 36
+  - name: "Amazon"
+    logo: "/assets/images/brands/amazon.svg"
+    width: 119
+    height: 36
+
+creator_event_logos:
+  - name: "Google"
+    logo: "/assets/images/brands/google.svg"
+    width: 106
+    height: 36
+  - name: "Google DeepMind"
+    logo: "/assets/images/brands/google-deepmind.svg"
+    width: 218
+    height: 36
+  - name: "Google Cloud"
+    logo: "/assets/images/brands/google-cloud.svg"
+    width: 220
+    height: 36
+  - name: "Lenovo"
+    logo: "/assets/images/brands/lenovo.svg"
+    width: 171
+    height: 36
+  - name: "Codemotion"
+    logo: "/assets/images/brands/codemotion.svg"
+    width: 174
+    height: 36
+  - name: "Meta"
+    logo: "/assets/images/brands/meta.svg"
+    width: 179
+    height: 36
+  - name: "Adobe"
+    logo: "/assets/images/brands/adobe.svg"
+    width: 143
+    height: 36
+  - name: "Qodo"
+    logo: "/assets/images/brands/qodo.svg"
+    width: 108
+    height: 36
+  - name: "Fireflies.ai"
+    logo: "/assets/images/brands/fireflies.svg"
+    width: 176
+    height: 36
+  - name: "Parallel Web Systems"
+    logo: "/assets/images/brands/parallel.svg"
+    width: 132
+    height: 36
+  - name: "Nuanu AI Lab"
+    logo: "/assets/images/brands/nuanu.svg"
+    width: 190
+    height: 36

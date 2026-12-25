@@ -10,7 +10,7 @@ seo_title: "AI Keynote Speaker: Jigyasa Grover (Google I/O · 200+ Talks)"
 description: "Book Jigyasa Grover for AI & agentic engineering keynotes, panels & executive summits: Uber ML Tech Lead, Google I/O stage, Sessionize Top 3%, 200+ talks."
 og_image: "/assets/images/opt/google_io_feature.jpg"
 faq_key: "speaking"
-last_modified_at: 2026-12-22
+last_modified_at: 2026-12-24
 permalink: /speaking/
 ---
 
@@ -193,6 +193,18 @@ permalink: /speaking/
 <section class="content-section--bordered" aria-labelledby="speaking-ledger-heading">
   <div class="eyebrow">Selected Global Stages</div>
   <h2 id="speaking-ledger-heading">Upcoming &amp; recent conferences</h2>
+
+  <div class="callout-strip mt-md mb-md">
+    <div class="eyebrow">Selected Summits, Foundations &amp; Academic Stages (200+ Talks · 21 Countries)</div>
+    <div class="brand-logo-strip brand-logo-strip--compact" aria-label="Selected global conference and academic speaking stages">
+      {% for item in site.data.recognition.speaking_stage_logos %}
+      <span class="brand-logo-strip__item">
+        <img src="{{ item.logo }}" width="{{ item.width }}" height="{{ item.height }}" loading="lazy"
+          alt="{{ item.name }}" />
+      </span>
+      {% endfor %}
+    </div>
+  </div>
 
   <div class="ledger mt-md">
     {% for a in site.data.speaking.appearances limit:10 %}

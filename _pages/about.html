@@ -9,7 +9,7 @@ hero_cta_url: "/work-with-me/"
 seo_title: "About Jigyasa Grover: Uber ML Tech Lead, Author & AI Advisor"
 description: "Biography of Jigyasa Grover: San Francisco ML Tech Lead at Uber, Google gDAB member, AI/DevTools GTM advisor (Afterdays), 14× award winner & book author."
 faq_key: "about"
-last_modified_at: 2026-12-22
+last_modified_at: 2026-12-24
 permalink: /about
 ---
 {% assign id = site.data.identity %}
@@ -67,6 +67,18 @@ permalink: /about
 
 <!-- Ecosystem & Governance Roles -->
 <section class="content-section--bordered" aria-labelledby="boards-heading">
+  <div class="callout-strip mb-lg">
+    <div class="eyebrow">Engineering Teams &amp; Academic Institutions</div>
+    <div class="brand-logo-strip brand-logo-strip--compact" aria-label="Career teams and academic institutions">
+      {% for item in site.data.recognition.career_education_logos %}
+      <span class="brand-logo-strip__item">
+        <img src="{{ item.logo }}" width="{{ item.width }}" height="{{ item.height }}" loading="lazy"
+          alt="{{ item.name }}" />
+      </span>
+      {% endfor %}
+    </div>
+  </div>
+
   <div class="eyebrow">Ecosystem &amp; Governance</div>
   <h2 id="boards-heading">Advisory boards &amp; community leadership</h2>
 

@@ -9,7 +9,7 @@ hero_cta_url: "https://github.com/jigyasa-grover"
 seo_title: "Open-Source & AI Engineering Projects — Jigyasa Grover"
 description: "Open-source AI systems & 76+ GitHub repos by Jigyasa Grover: Hugging Face peft TPU fix, TorchTPU Doctor, Google ADK agents, Gemma 3 & AI Racing Coach."
 faq_key: "projects"
-last_modified_at: 2026-11-22
+last_modified_at: 2026-12-24
 permalink: /projects/
 redirect_from:
 - /projectsDepricated/
@@ -34,6 +34,18 @@ redirect_from:
         <div class="proof-item__label">{{ m.label }}</div>
         <p class="proof-item__detail">{{ m.detail }}</p>
       </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="callout-strip mb-md">
+    <div class="eyebrow">Open-Source Ecosystems, Foundations &amp; Tooling</div>
+    <div class="brand-logo-strip brand-logo-strip--compact" aria-label="Open-source foundations and technical ecosystems">
+      {% for item in site.data.recognition.oss_ecosystem_logos %}
+      <span class="brand-logo-strip__item">
+        <img src="{{ item.logo }}" width="{{ item.width }}" height="{{ item.height }}" loading="lazy"
+          alt="{{ item.name }}" />
+      </span>
       {% endfor %}
     </div>
   </div>

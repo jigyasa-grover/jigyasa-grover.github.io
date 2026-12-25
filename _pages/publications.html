@@ -10,7 +10,7 @@ seo_title: "Books & Research Publications — Jigyasa Grover"
 description: "Books and peer-reviewed research by Jigyasa Grover: Sculpting Data for ML, Enterprise LLM Deployment Readiness (SSRN 2026), Springer & ACM papers."
 og_image: "/assets/images/opt/book_cover.jpg"
 faq_key: "publications"
-last_modified_at: 2026-11-22
+last_modified_at: 2026-12-24
 permalink: /publications/
 ---
 {% assign pub = site.data.publications %}
@@ -59,6 +59,18 @@ permalink: /publications/
   isbn      = {979-8585463570},
   url       = {https://www.amazon.com/Sculpting-Data-ML-Machine-Learning-ebook/dp/B08RN47C5T/}
 }</pre>
+    </div>
+  </div>
+
+  <div class="callout-strip mt-lg">
+    <div class="eyebrow">Publishers, Academic Syllabi &amp; Research Citations</div>
+    <div class="brand-logo-strip brand-logo-strip--compact" aria-label="Publishers, universities, and research platforms">
+      {% for item in site.data.recognition.publication_venue_logos %}
+      <span class="brand-logo-strip__item">
+        <img src="{{ item.logo }}" width="{{ item.width }}" height="{{ item.height }}" loading="lazy"
+          alt="{{ item.name }}" />
+      </span>
+      {% endfor %}
     </div>
   </div>
 

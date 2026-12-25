@@ -16,6 +16,7 @@ training_clients:
   - "CommonSpirit Health"
   - "Udacity"
   - "Interview Kickstart"
+  - "Simplilearn"
   - "CreativePro"
   - "Silicon Valley Security Group"
 
@@ -29,12 +30,12 @@ training_client_logos:
     width: 156
     height: 36
   - name: "AI Aspire"
-    logo: "/assets/images/brands/ai-aspire.svg"
-    width: 128
+    logo: "/assets/images/brands/ai-aspire.png"
+    width: 87
     height: 36
   - name: "FedEx"
     logo: "/assets/images/brands/fedex.svg"
-    width: 82
+    width: 79
     height: 36
   - name: "Accenture"
     logo: "/assets/images/brands/accenture.svg"
@@ -46,15 +47,19 @@ training_client_logos:
     height: 36
   - name: "CommonSpirit Health"
     logo: "/assets/images/brands/commonspirit.svg"
-    width: 198
+    width: 150
     height: 36
   - name: "Udacity"
     logo: "/assets/images/brands/udacity.svg"
-    width: 112
+    width: 216
     height: 36
   - name: "Interview Kickstart"
     logo: "/assets/images/brands/interview-kickstart.svg"
     width: 186
+    height: 36
+  - name: "Simplilearn"
+    logo: "/assets/images/brands/simplilearn.svg"
+    width: 117
     height: 36
   - name: "CreativePro"
     logo: "/assets/images/brands/creativepro.svg"

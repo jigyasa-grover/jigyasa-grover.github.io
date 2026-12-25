@@ -9,7 +9,7 @@ hero_cta_url: "/work-with-me/?topic=Creator%20Events%20%26%20Hardware%20PR#conta
 seo_title: "AI Creator Media Kit, Hardware PR & Events — Jigyasa Grover"
 description: "Official SF Bay Area AI creator media kit for Jigyasa Grover (15.1K+ LinkedIn, 325K+ impr.): hardware reviews, VIP launch events, FTC/NDA & travel terms."
 faq_key: "media_kit"
-last_modified_at: 2026-12-22
+last_modified_at: 2026-12-24
 permalink: /media-kit/
 redirect_from:
   - /creator/
@@ -97,6 +97,18 @@ redirect_from:
       <h2 id="vip-events-heading">On-site summit, launch &amp; documentary highlights (click to play inline)</h2>
     </div>
     <a class="section-header__link" href="/work-with-me/?topic=Creator%20Events%20%26%20Hardware%20PR#contact">Extend an Event or Travel Invite →</a>
+  </div>
+
+  <div class="callout-strip mb-lg">
+    <div class="eyebrow">Verified Launch Films, Hardware &amp; Summit Collaborators</div>
+    <div class="brand-logo-strip brand-logo-strip--compact" aria-label="Verified creator, hardware, and event collaborators">
+      {% for item in site.data.recognition.creator_event_logos %}
+      <span class="brand-logo-strip__item">
+        <img src="{{ item.logo }}" width="{{ item.width }}" height="{{ item.height }}" loading="lazy"
+          alt="{{ item.name }}" />
+      </span>
+      {% endfor %}
+    </div>
   </div>
 
   <div class="gallery-grid mb-lg">

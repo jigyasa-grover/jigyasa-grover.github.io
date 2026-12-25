@@ -9,7 +9,7 @@ hero_cta_url: "/work-with-me/"
 seo_title: "Career & Experience — Jigyasa Grover (Uber, X, Meta)"
 description: "Engineering & advisory career across Uber, Afterdays, Bordo AI, Faire, X, and Meta, plus research and 2014–2026 milestones of Jigyasa Grover."
 faq_key: "experience"
-last_modified_at: 2026-11-25
+last_modified_at: 2026-12-24
 permalink: /experience/
 ---
 {% assign id = site.data.identity %}
@@ -17,6 +17,18 @@ permalink: /experience/
 <section class="content-section" aria-labelledby="career-history-heading">
   <div class="eyebrow">Industry &amp; Research Roles</div>
   <h2 id="career-history-heading">Engineering &amp; technical leadership</h2>
+
+  <div class="callout-strip mb-lg">
+    <div class="eyebrow">Engineering Teams &amp; Academic Institutions</div>
+    <div class="brand-logo-strip brand-logo-strip--compact" aria-label="Career organizations and academic institutions">
+      {% for item in site.data.recognition.career_education_logos %}
+      <span class="brand-logo-strip__item">
+        <img src="{{ item.logo }}" width="{{ item.width }}" height="{{ item.height }}" loading="lazy"
+          alt="{{ item.name }}" />
+      </span>
+      {% endfor %}
+    </div>
+  </div>
 
   <div class="career-list">
     {% for job in id.career %}
