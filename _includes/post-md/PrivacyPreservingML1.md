@@ -82,5 +82,5 @@ Before promoting a new ML model, feature pipeline, or AI agent to production, ve
 - **Hands-On Agent PII Guardrails:** [Critic's Cut: Multilingual, Safety-Gated Agent in Google ADK](https://jigyasa-grover.github.io/CriticsCutMultilingualContextADKAgent/): live Python code wiring Microsoft Presidio PII shielding and toxicity gates into a Gemini agent.
 - **Synthetic Media & Provenance:** [Exploring Deepfakes & AI Provenance](https://jigyasa-grover.github.io/ExploringDeepfakes/): deepfake synthesis limits, detection pitfalls, and C2PA provenance defenses.
 - **Course Curriculum:** Take my LinkedIn Learning Professional Certificate course, [*Building AI Products: Implementing Responsible AI*](https://jigyasa-grover.github.io/teaching/), covering privacy-preserving ML, PII redaction, bias auditing, and red-teaming.
-- **Dataset Engineering Monograph:** Dive deeper into data curation, governance, and quality foundations in [*Sculpting Data for ML*](https://jigyasa-grover.github.io/publications/).
+- **Dataset Engineering Monograph:** Dive deeper into data curation, [upstream data cascades](https://jigyasa-grover.github.io/Data-Cascades/), [human annotation quality](https://jigyasa-grover.github.io/HumanDataAnnotators/), and governance foundations in [*Sculpting Data for ML*](https://jigyasa-grover.github.io/publications/).
 {% endraw %}

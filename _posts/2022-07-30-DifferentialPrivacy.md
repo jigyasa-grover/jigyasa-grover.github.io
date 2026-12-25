@@ -140,5 +140,5 @@ Differential privacy is a continuous engineering trade-off between **privacy pro
 
 - **Part 1 of This Series:** [Privacy-Preserving Machine Learning Guide](/PrivacyPreservingML1/) covering Data Privacy vs. Model Privacy, membership inference, model inversion, and production defense architectures.
 - **Runtime PII Guardrails for LLM Agents:** [Critic's Cut: Multilingual, Safety-Gated Agent in Google ADK](/CriticsCutMultilingualContextADKAgent/) with live Python safety gates using Microsoft Presidio and Gemini.
-- **Data Quality & Bias Foundations:** [Data Quality Dimensions in Production ML](/Data-Quality/) and [*Sculpting Data for ML*](/publications/).
+- **Data Quality & Label Hygiene:** [Data Cascades in ML & AI](/Data-Cascades/), [Label Noise Detection with Cleanlab](/DataCleaning-Cleanlab/), [Data Quality Dimensions in Production ML](/Data-Quality/), and [*Sculpting Data for ML*](/publications/).
 - **Hands-On Course:** Explore [*Building AI Products: Implementing Responsible AI*](/teaching/) on LinkedIn Learning for practical red-teaming, privacy governance, and bias auditing workflows.

@@ -2,14 +2,11 @@
 """Convert synced GFM blog posts (_includes/post-md/*.md) into WordPress Gutenberg block payloads.
 
 Modes:
-- `summary` (DEFAULT — canonical-safe for WordPress.com): emits a concise ~160-280 word
-  executive brief (attribution banner, hero figure linked to canonical URL, summary + lead
-  thesis quote, scannable "Inside the Full Essay" outline, core CTA button, and repo/demo links)
-  so jigyasagrover.wordpress.com drives referral traffic without duplicating full text under
-  WordPress.com's self-referencing `<link rel="canonical">`.
-- `full` (opt-in via `--mode full`): converts the entire GFM twin into registered core Gutenberg
-  blocks (striped auto-width tables, uncropped core/gallery grids, 2x Retina PNG figures,
-  native figcaptions, and canonical https://jigyasa-grover.github.io/... links).
+- `full` (DEFAULT): converts the entire GFM twin into registered core Gutenberg blocks
+  (striped auto-width tables, uncropped core/gallery grids, 2x Retina PNG figures, native
+  figcaptions, and canonical https://jigyasa-grover.github.io/... links).
+- `summary` (opt-in via `--mode summary`): emits a concise ~160-280 word executive brief
+  with hero figure, outline, and CTA linking to jigyasa-grover.github.io.
 """
 
 from __future__ import annotations
@@ -975,7 +972,7 @@ def build_payload_for_slug(
     wp_id: int | None = None,
     date_override: str | None = None,
     has_deck: bool = False,
-    mode: str = "summary",
+    mode: str = "full",
 ) -> dict[str, Any]:
     post_path = find_post_file(slug)
     twin_path = TWIN_DIR / f"{slug}.md"
@@ -1013,9 +1010,9 @@ def main() -> None:
     parser.add_argument("--slug", help="Optional single slug to build (supports unmapped new slugs too)")
     parser.add_argument(
         "--mode",
-        choices=("summary", "full"),
-        default="summary",
-        help="Payload mode: 'summary' (canonical-safe executive brief, default) or 'full' (verbatim mirror).",
+        choices=("full", "summary"),
+        default="full",
+        help="Payload mode: 'full' (complete Gutenberg article, default) or 'summary' (opt-in executive brief).",
     )
     args = parser.parse_args()
 

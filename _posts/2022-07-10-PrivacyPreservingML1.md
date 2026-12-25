@@ -90,4 +90,4 @@ Before promoting a new ML model, feature pipeline, or AI agent to production, ve
 - **Hands-On Agent PII Guardrails:** [Critic's Cut: Multilingual, Safety-Gated Agent in Google ADK](/CriticsCutMultilingualContextADKAgent/): live Python code wiring Microsoft Presidio PII shielding and toxicity gates into a Gemini agent.
 - **Synthetic Media & Provenance:** [Exploring Deepfakes & AI Provenance](/ExploringDeepfakes/): deepfake synthesis limits, detection pitfalls, and C2PA provenance defenses.
 - **Course Curriculum:** Take my LinkedIn Learning Professional Certificate course, [*Building AI Products: Implementing Responsible AI*](/teaching/), covering privacy-preserving ML, PII redaction, bias auditing, and red-teaming.
-- **Dataset Engineering Monograph:** Dive deeper into data curation, governance, and quality foundations in [*Sculpting Data for ML*](/publications/).
+- **Dataset Engineering Monograph:** Dive deeper into data curation, [upstream data cascades](/Data-Cascades/), [human annotation quality](/HumanDataAnnotators/), and governance foundations in [*Sculpting Data for ML*](/publications/).

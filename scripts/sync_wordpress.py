@@ -216,9 +216,9 @@ def main() -> None:
     )
     parser.add_argument(
         "--mode",
-        choices=("summary", "full"),
-        default="summary",
-        help="Sync mode: 'summary' (canonical-safe executive brief, default) or 'full' (verbatim mirror).",
+        choices=("full", "summary"),
+        default="full",
+        help="Sync mode: 'full' (complete Gutenberg article, default) or 'summary' (opt-in executive brief).",
     )
     args = parser.parse_args()
 

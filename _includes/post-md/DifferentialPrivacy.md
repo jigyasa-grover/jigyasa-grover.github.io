@@ -129,6 +129,6 @@ Differential privacy is a continuous engineering trade-off between **privacy pro
 
 - **Part 1 of This Series:** [Privacy-Preserving Machine Learning Guide](https://jigyasa-grover.github.io/PrivacyPreservingML1/) covering Data Privacy vs. Model Privacy, membership inference, model inversion, and production defense architectures.
 - **Runtime PII Guardrails for LLM Agents:** [Critic's Cut: Multilingual, Safety-Gated Agent in Google ADK](https://jigyasa-grover.github.io/CriticsCutMultilingualContextADKAgent/) with live Python safety gates using Microsoft Presidio and Gemini.
-- **Data Quality & Bias Foundations:** [Data Quality Dimensions in Production ML](https://jigyasa-grover.github.io/Data-Quality/) and [*Sculpting Data for ML*](https://jigyasa-grover.github.io/publications/).
+- **Data Quality & Label Hygiene:** [Data Cascades in ML & AI](https://jigyasa-grover.github.io/Data-Cascades/), [Label Noise Detection with Cleanlab](https://jigyasa-grover.github.io/DataCleaning-Cleanlab/), [Data Quality Dimensions in Production ML](https://jigyasa-grover.github.io/Data-Quality/), and [*Sculpting Data for ML*](https://jigyasa-grover.github.io/publications/).
 - **Hands-On Course:** Explore [*Building AI Products: Implementing Responsible AI*](https://jigyasa-grover.github.io/teaching/) on LinkedIn Learning for practical red-teaming, privacy governance, and bias auditing workflows.
 {% endraw %}

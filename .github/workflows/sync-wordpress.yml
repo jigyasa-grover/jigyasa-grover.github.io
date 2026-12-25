@@ -38,12 +38,12 @@ on:
         type: boolean
         default: false
       mode:
-        description: "Sync format ('summary' prevents SEO duplicate-canonical competition with jigyasa-grover.github.io)"
+        description: "Sync format ('full' preserves complete articles on WordPress.com; 'summary' is opt-in)"
         type: choice
         options:
-          - summary
           - full
-        default: summary
+          - summary
+        default: full
 
 permissions:
   contents: read
@@ -114,6 +114,6 @@ jobs:
             fi
             ARGS+=(--mode "${{ inputs.mode }}")
           else
-            ARGS+=(--changed-since HEAD~1 --wait-for-deploy --mode summary)
+            ARGS+=(--changed-since HEAD~1 --wait-for-deploy --mode full)
           fi
           python3 scripts/sync_wordpress.py "${ARGS[@]}"
