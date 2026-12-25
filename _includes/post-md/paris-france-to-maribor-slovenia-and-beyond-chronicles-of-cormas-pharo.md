@@ -9,7 +9,7 @@ Starting this year, I got an assignment to work on the applied modelling of rel
 
 ![Illustration 8 — Paris, France to Maribor, Slovenia .. and beyond  Chronicles of CORMAS Pharo](https://jigyasa-grover.github.io/assets/images/wp-archive/2017/photogrid_1486052550585-0e97d0b5.jpg)
 
-**After lunch break, on a sunny day in the beautiful campus of ‘*Institut de Recherche pour le Développement’* featuring frozen pond in the background in Paris**
+*After lunch break, on a sunny day in the beautiful campus of ‘Institut de Recherche pour le Développement’ featuring frozen pond in the background in Paris*
 
 A good time was spent elbowing on the lines of object-oriented programming which has had a long-standing history with simulation systems in terms of human-computer interaction dating back to *Simula* and early versions of *Smalltalk-72* and *Smalltalk-76* (which form the heart of Pharo environment). It was observed that these frameworks were based on discrete, event-based simulations as revealed by the classic simulation examples of [Smalltalk-80 Blue-book](http://stephane.ducasse.free.fr/FreeBooks/BlueBook/Bluebook.pdf) (for me & many, it’s like the Bible of Smalltalk).
 

@@ -3,7 +3,7 @@ So the day I am to fly within California itself, taking an hour long flight cost
 
 ![Illustration 9 — Keynotin at Open Source 101](https://jigyasa-grover.github.io/assets/images/wp-archive/2018/whatsapp-image-2018-03-04-at-1-24-51-pm-071946ff.jpeg)
 
-***Rain Rain Go Away, Little Jig wants to Fly !***
+*Rain Rain Go Away, Little Jig wants to Fly !*
 
 It was no less than a prestigious occasion, and the first for me when I was invited to present the opening keynote at **Open Source 101**, held at *The McKimmon Center* in the cozy town of *Raleigh* 🎉 I instantly accepted the kind invitation especially since the conference aimed to cover the very basics of open technology targeting existing professionals and students before it jumped onto the much advanced themes in the upcoming **All Things Open** being held later this year.
 

@@ -404,11 +404,16 @@ class HTMLToGFM(HTMLParser):
         self.curr_cell: list[str] | None = None
         self.heading_level = 0
         self.heading_buf: list[str] = []
+        self.in_video = False
+        self.in_wp_caption = False
+        self.wp_caption_buf: list[str] = []
 
     def _emit(self, text: str) -> None:
         if self.skip_depth > 0:
             return
-        if self.in_pre:
+        if self.in_wp_caption:
+            self.wp_caption_buf.append(text)
+        elif self.in_pre:
             self.pre_buf.append(text)
         elif self.curr_cell is not None:
             self.curr_cell.append(text)
@@ -419,8 +424,44 @@ class HTMLToGFM(HTMLParser):
         else:
             self.out.append(text)
 
+    def _emit_iframe_embed(self, raw_src: str) -> None:
+        src = unescape((raw_src or "").strip())
+        if not src:
+            return
+        yt = re.search(r"youtube\.com/embed/([A-Za-z0-9_-]{11})", src)
+        if yt:
+            self._emit(f"\n\n[Watch on YouTube](https://www.youtube.com/watch?v={yt.group(1)})\n\n")
+            return
+        ig = re.search(r"instagram\.com/p/([A-Za-z0-9_-]+)", src)
+        if ig:
+            self._emit(f"\n\n[Watch the Instagram Reel →](https://www.instagram.com/p/{ig.group(1)}/)\n\n")
+            return
+        li = re.search(r"linkedin\.com/embed/feed/update/([^/?&\"']+)", src)
+        if li:
+            self._emit(f"\n\n[View embedded LinkedIn post →](https://www.linkedin.com/feed/update/{li.group(1)}/)\n\n")
+            return
+        amz = re.search(r"read\.amazon\.com/kp/card\?[^\"']*asin=([A-Z0-9]{10})", src, re.I)
+        if amz:
+            self._emit(f"\n\n[Preview *Sculpting Data for ML* on Amazon →](https://www.amazon.com/dp/{amz.group(1)})\n\n")
+            return
+
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         ad = dict(attrs)
+        if tag == "iframe" and self.skip_depth == 0:
+            self._emit_iframe_embed(ad.get("src") or "")
+            self.skip_depth += 1
+            return
+        if tag == "video" and self.skip_depth == 0:
+            self.in_video = True
+            vsrc = (ad.get("src") or "").strip()
+            if vsrc:
+                self._emit(f"\n\n[Watch demo video]({abs_url(vsrc)})\n\n")
+            return
+        if tag == "source" and self.in_video and self.skip_depth == 0:
+            ssrc = (ad.get("src") or "").strip()
+            if ssrc:
+                self._emit(f"\n\n[Watch demo video]({abs_url(ssrc)})\n\n")
+            return
         if tag in ("script", "style", "iframe", "noscript", "svg"):
             if tag == "svg" and self.skip_depth == 0:
                 aria_label = " ".join((ad.get("aria-label") or "").split())
@@ -455,7 +496,11 @@ class HTMLToGFM(HTMLParser):
         elif tag == "hr":
             self._emit("\n\n---\n\n")
         elif tag == "p":
-            if self.in_blockquote:
+            cls = ad.get("class") or ""
+            if "wp-caption-text" in cls:
+                self.in_wp_caption = True
+                self.wp_caption_buf = []
+            elif self.in_blockquote:
                 tail = "".join(self.out[-2:]) if self.out else ""
                 if not tail.rstrip(" ").endswith(">"):
                     self._emit("\n> ")
@@ -514,6 +559,9 @@ class HTMLToGFM(HTMLParser):
             self.curr_cell = []
 
     def handle_endtag(self, tag: str) -> None:
+        if tag == "video" and self.in_video:
+            self.in_video = False
+            return
         if tag in ("script", "style", "iframe", "noscript", "svg"):
             self.skip_depth = max(0, self.skip_depth - 1)
             return
@@ -522,6 +570,14 @@ class HTMLToGFM(HTMLParser):
                 self.skip_depth = max(0, self.skip_depth - 1)
             return
 
+        if tag == "p" and self.in_wp_caption:
+            self.in_wp_caption = False
+            raw_cap = " ".join("".join(self.wp_caption_buf).split())
+            raw_cap = re.sub(r"\*+", "", raw_cap).strip()
+            self.wp_caption_buf = []
+            if raw_cap:
+                self.out.append(f"\n\n*{raw_cap}*\n\n")
+            return
         if tag in ("h1", "h2", "h3", "h4", "h5", "h6") and self.heading_level:
             text = " ".join("".join(self.heading_buf).split())
             if text:

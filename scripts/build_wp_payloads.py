@@ -21,6 +21,7 @@ import argparse
 import html
 import json
 import re
+import struct
 from pathlib import Path
 from typing import Any
 
@@ -269,6 +270,63 @@ def wp_spacer(height_px: int = 18) -> str:
     )
 
 
+def wp_youtube_embed(url: str) -> str:
+    u = html.escape(url, quote=True)
+    return (
+        f'<!-- wp:embed {{"url":"{url}","type":"video","providerNameSlug":"youtube","responsive":true,"className":"wp-embed-aspect-16-9 wp-has-aspect-ratio"}} -->\n'
+        '<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio">'
+        f'<div class="wp-block-embed__wrapper">\n{u}\n</div></figure>\n'
+        "<!-- /wp:embed -->"
+    )
+
+
+def wp_video(url: str) -> str:
+    u = html.escape(url, quote=True)
+    return (
+        '<!-- wp:video -->\n'
+        f'<figure class="wp-block-video"><video controls src="{u}"></video></figure>\n'
+        "<!-- /wp:video -->"
+    )
+
+
+def _local_image_aspect_ratio(url: str) -> float | None:
+    """Return width/height for a repo-local image URL, or None if external/unreadable."""
+    prefix = f"{SITE_URL}/"
+    if not url.startswith(prefix):
+        return None
+    lp = REPO_ROOT / url[len(prefix):]
+    if not lp.is_file():
+        return None
+    b = lp.read_bytes()
+    if b[:8] == b"\x89PNG\r\n\x1a\n" and len(b) >= 24:
+        w, h = struct.unpack(">II", b[16:24])
+        return w / h if h else None
+    if b[:6] in (b"GIF87a", b"GIF89a") and len(b) >= 10:
+        w, h = struct.unpack("<HH", b[6:10])
+        return w / h if h else None
+    if b[:2] == b"\xff\xd8":
+        i = 2
+        while i < len(b) - 9:
+            if b[i] != 0xFF:
+                i += 1
+                continue
+            marker = b[i + 1]
+            if marker in (0xC0, 0xC1, 0xC2, 0xC3):
+                h, w = struct.unpack(">HH", b[i + 5 : i + 9])
+                return w / h if h else None
+            if marker in (0xD8, 0xD9, 0x01) or (0xD0 <= marker <= 0xD7):
+                i += 2
+            else:
+                ln = struct.unpack(">H", b[i + 2 : i + 4])[0]
+                i += 2 + ln
+    return None
+
+
+def _is_external_badge_img(url: str) -> bool:
+    low = url.lower()
+    return ("colab-badge" in low or "shields.io" in low or low.endswith(".svg")) and not url.startswith(SITE_URL)
+
+
 def wp_heading(level: int, inner_html: str) -> str:
     lvl = max(2, min(4, level))
     attr = "" if lvl == 2 else f' {{"level":{lvl}}}'
@@ -465,13 +523,35 @@ def gfm_to_gutenberg(md: str, slug: str, has_deck: bool = False) -> str:
             i += 1
             continue
 
-        # Standalone Image (or consecutive run of photo-plate tiles / slide deck images -> core/gallery)
+        # Standalone YouTube embed or MP4 demo video link -> native WordPress core/embed or core/video
+        yt_m = re.match(r"^\[Watch on YouTube\]\((https://www\.youtube\.com/watch\?v=[A-Za-z0-9_-]{11})\)\s*$", stripped)
+        if yt_m:
+            blocks.append(wp_youtube_embed(yt_m.group(1)))
+            blocks.append(wp_spacer(22))
+            i += 1
+            continue
+
+        vid_m = re.match(r"^\[Watch demo video\]\((https?://[^)\s]+\.(?:mp4|webm|mov))\)\s*$", stripped, re.I)
+        if vid_m:
+            blocks.append(wp_video(vid_m.group(1)))
+            blocks.append(wp_spacer(22))
+            i += 1
+            continue
+
+        # Standalone Image (or consecutive run of uncaptioned compatible-AR images -> core/gallery)
         im_first = _match_standalone_image(stripped)
         if im_first:
+            # Render linked SVG/Colab badges cleanly as bold CTA links rather than stretched full-width images
+            if _is_external_badge_img(im_first[1]) and im_first[2]:
+                label = html.escape(im_first[0] or "Open resource", quote=False)
+                href = html.escape(rewrite_url(im_first[2], slug), quote=True)
+                blocks.append(wp_paragraph(f'<a href="{href}"><strong>{label} →</strong></a>'))
+                i += 1
+                continue
             run: list[tuple[str, str, str, str, bool]] = []  # (url, alt, cap_html, href, is_plate_bold_cap)
             while i < n:
                 cur_im = _match_standalone_image(lines[i].strip())
-                if not cur_im:
+                if not cur_im or _is_external_badge_img(cur_im[1]):
                     break
                 alt, raw_url, raw_href = cur_im
                 url = rewrite_url(raw_url, slug)
@@ -483,7 +563,6 @@ def gfm_to_gutenberg(md: str, slug: str, has_deck: bool = False) -> str:
                 nxt_is_single = j < n and (j + 1 >= n or not lines[j + 1].strip())
                 if j < n and nxt_is_single:
                     if nxt.startswith("*") and nxt.endswith("*") and not nxt.startswith("**") and len(nxt) > 2:
-                        # Italic caption: attach to this image ONLY if not a gallery-wide caption after >=2 plate tiles
                         if not (len(run) >= 1 and run[-1][4]):
                             cap_html = render_inline(nxt[1:-1].strip(), slug)
                             i = j + 1
@@ -502,17 +581,20 @@ def gfm_to_gutenberg(md: str, slug: str, has_deck: bool = False) -> str:
                 run.append((url, alt, cap_html, href, is_plate_bold))
                 # Continue collecting run only if next non-empty line is another standalone image
                 k, peek_next = _peek_non_empty(i)
-                if k < n and _match_standalone_image(peek_next):
+                nxt_im = _match_standalone_image(peek_next) if k < n else None
+                if k < n and nxt_im and not _is_external_badge_img(nxt_im[1]):
                     i = k
                 else:
                     break
 
-            # Use core/gallery ONLY for uncaptioned multi-image grids (e.g., reading-group slide decks).
-            # Never put per-image <figcaption> inside core/gallery because WordPress overlays gallery
-            # captions in white text directly on top of the images.
-            all_uncaptioned_slides = len(run) >= 3 and all(not item[2] for item in run)
+            # Use core/gallery ONLY for uncaptioned multi-image grids where either it's a slide deck
+            # (has_deck=True) OR every image has compatible aspect ratios (<=1.55x spread) so there
+            # are no lopsided empty white gaps under short images. Never put captions inside core/gallery.
+            all_uncaptioned = len(run) >= 3 and all(not item[2] for item in run)
+            ars = [ar for ar in (_local_image_aspect_ratio(item[0]) for item in run) if ar is not None]
+            compatible_ar = bool(ars) and (max(ars) / max(0.01, min(ars)) <= 1.55)
 
-            if all_uncaptioned_slides:
+            if all_uncaptioned and (has_deck or compatible_ar):
                 cols = 2
                 gallery_items = [(u, a, "", h) for (u, a, _, h, _) in run]
                 blocks.append(wp_gallery(gallery_items, columns=cols))

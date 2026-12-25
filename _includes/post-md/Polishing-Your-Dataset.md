@@ -17,5 +17,7 @@ I have been professionally working as a Machine Learning Engineer since more tha
 
 **PRO TIP ✨📖👩🏻‍💻** Lastly, you are in no way restricted by the availability of public dataset repositories. Sky's the limit. Grab a copy of [@DataForML](https://twitter.com/DataForML) today and learn how to create your very own quality dataset using [#Python](https://twitter.com/hashtag/Python) and other [#OpenSource](https://twitter.com/hashtag/OpenSource) tools!
 
+[Preview *Sculpting Data for ML* on Amazon →](https://www.amazon.com/dp/B08RN47C5T)
+
 ---
 {% endraw %}

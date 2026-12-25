@@ -14,4 +14,6 @@ As we discussed if AI can be sentient and would AI-powered movies be that enjoya
 📌 More sophistication in **Low-Code/No-Code Solutions** to boost the adoption of AI in multifarious domains and help build an MVP quickly.
 
 [SaugaTalks](https://www.linkedin.com/company/saugatuckworldwide/) also released a video with additional details/context, check that out 🎬
+
+[Watch on YouTube](https://www.youtube.com/watch?v=lN6zQeaNxqA)
 {% endraw %}

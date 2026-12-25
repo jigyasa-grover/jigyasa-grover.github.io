@@ -61,6 +61,8 @@ This setup turns notebooks into maintainable, production-ready projects without 
 
 - **For subsequent sessions**, you can often just select kernel → “Colab Auto‑Connect” (or reconnect via your tunnel) to resume quickly.
 
+[Watch demo video](https://storage.googleapis.com/gweb-developer-goog-blog-assets/original_videos/Copy_of_Colab_VS_Code_Extension_Demo_compressed.mp4)
+
 ## Real Advantages - and what this DOES for you!
 
 Here’s what you gain from using **VS Code + Colab extension + Gemini Code Assist**, beyond just faster compute:

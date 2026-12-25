@@ -7,6 +7,8 @@ Excited to share that our book **["Sculpting Data for ML: The first act of Mach
 
 The book puts forward practical tips to identify valuable information from the extensive amount of crude data available at our fingertips. The **step-by-step guide** accompanies code examples in **Python** from the extraction of real-world datasets created by the authors themselves. It also illustrates ways to hone the skills of extracting meaningful datasets. In addition, the book dives deep into how data fits into the Machine Learning ecosystem and tries to highlight the impact good quality data can have on the Machine Learning system's performance.
 
+[Preview *Sculpting Data for ML* on Amazon →](https://www.amazon.com/dp/B08RN47C5T)
+
 The book is endorsed by leading ML experts from both academia and industry. It has forewords by:
 
 - **[Julian McAuley](https://cseweb.ucsd.edu/~jmcauley/)**, Associate Professor at **University of California San Diego**

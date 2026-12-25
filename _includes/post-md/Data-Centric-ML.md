@@ -15,6 +15,8 @@ Hey folks 👋🏻 For those who missed the talk by [@AndrewYNg](https://twitter
 
 **PRO TIP** 📖 [#DataCentric](https://twitter.com/hashtag/DataCentric) paradigm warrants learning how to build quality datasets to effectively solve [#MachineLearning](https://twitter.com/hashtag/MachineLearning) problems. Grab a copy of [@DataForML](https://twitter.com/DataForML) today and learn how to sculpt data the right way using [#Python](https://twitter.com/hashtag/Python) and other [#OpenSource](https://twitter.com/hashtag/OpenSource) tools!
 
+[Preview *Sculpting Data for ML* on Amazon →](https://www.amazon.com/dp/B08RN47C5T)
+
 To listen to the whole talk by [@AndrewYNg](https://twitter.com/AndrewYNg) and other experts, check out [www.youtube.com/watch?v=Yqj7Kyjznh4](https://www.youtube.com/watch?v=Yqj7Kyjznh4)  ⏯
 
 ---

@@ -9,6 +9,8 @@ He was staring at our app. Just a few days ago, it was an idea. Now, it was a di
 
 *Before we dive in, want a quick sneak peek behind the scenes? 👀*
 
+[Watch the Instagram Reel →](https://www.instagram.com/p/DSeGmDekfT8/)
+
 ---
 
 The spark came from **Ajeet Mirwani**, a passionate race enthusiast who brought his two worlds together. As our lead for the Google Developer Experts program, he challenged us with something that sounded impossible: **The High-Velocity AI Field Test**.

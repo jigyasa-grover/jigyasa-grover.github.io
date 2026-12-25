@@ -33,9 +33,15 @@ Here are a few videos from the Summit, do check them out 🙂
 
 ***Life at Red Hat:** At Red Hat, we believe that open source is the future of technology. We’re proud to recognise the contributions women are making and inspire a new generation to join the open source movement. Meet our 2017 Women in Open Source Award winners, Avni Khatri and Jigyasa Grover.*
 
+[Watch on YouTube](https://www.youtube.com/watch?v=BvhhHWvRz_0)
+
 ***SiliconANGLE: **DeLisa Alexander, EVP & Chief People Officer at Red Hat, Avni Khatri, Women in Open Source Academic Award Winner, & Jigyasa Grover Women in Open Source Community Winner sit down with theCUBE at Red Hat Summit 2017 in Boston, MA*
 
+[Watch on YouTube](https://www.youtube.com/watch?v=z1917Xsz-Hs)
+
 ***Red Hat Summit 2017:** DeLisa Alexander, executive vice president and chief people officer at Red Hat, introduces the two Women in Open Source Award winners. Learn how these women use open source to break down barriers and open doors – in academia and in the community. *
+
+[Watch on YouTube](https://www.youtube.com/watch?v=3HZqAcAr_1k)
 
 ---
 
