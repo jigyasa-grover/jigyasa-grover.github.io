@@ -257,6 +257,10 @@ Across 2026, prominent projects across every layer of the stack retreated from d
         <div>Shipped strict <a href="https://github.com/ghostty-org/ghostty/blob/main/AI_POLICY.md"><code>AI_POLICY.md</code></a> in Jan, then launched deterministic <code>VOUCHED.td</code> gating in Feb.</div>
       </li>
       <li class="ed-resp-card">
+        <div class="ed-resp-head"><strong><a href="https://github.com/huggingface/transformers/pull/44890">Transformers</a></strong><span class="ed-resp-date">Mar–Nov 2026</span></div>
+        <div>Added <code>Code Agent Policy</code> in Mar (<code>#44890</code>), barred first-time agent PRs in Jul (<a href="https://github.com/huggingface/transformers/pull/45790"><code>#45790</code></a>), and required triaged issues or failing-on-<code>main</code> repros in Nov (<a href="https://github.com/huggingface/transformers/pull/49783"><code>#49783</code></a>).</div>
+      </li>
+      <li class="ed-resp-card">
         <div class="ed-resp-head"><strong><a href="https://ladybird.org/posts/changing-how-we-develop-ladybird/">Ladybird</a></strong><span class="ed-resp-date">Q2 · Jun 2026</span></div>
         <div>Closed public pull requests to safeguard browser security review capacity ahead of alpha.</div>
       </li>
@@ -268,17 +272,13 @@ Across 2026, prominent projects across every layer of the stack retreated from d
         <div class="ed-resp-head"><strong><a href="https://github.com/honojs/hono">Hono</a></strong><span class="ed-resp-date">Q4 · Oct 2026</span></div>
         <div>Restricted PR creation to project collaborators after exploding PR volume swamped maintainer triage.</div>
       </li>
-      <li class="ed-resp-card">
-        <div class="ed-resp-head"><strong><a href="https://github.com/huggingface/transformers/pull/50267">Transformers</a></strong><span class="ed-resp-date">Q4 · Nov 2026</span></div>
-        <div>Barred first-time contributors from submitting code-agent PRs and asked autonomous agents not to open PRs or issues.</div>
-      </li>
     </ul>
     <div class="ed-resp-banner">
       <blockquote>“This is not an anti-AI stance. This is an anti-idiot stance.”</blockquote>
       <div class="ed-resp-cite"><strong>Mitchell Hashimoto</strong>, creator of Ghostty and <a href="https://github.com/mitchellh/vouch"><code>mitchellh/vouch</code></a>. Ghostty's maintainers use AI daily; what broke was drive-by diffs shipped with zero human accountability.</div>
     </div>
   </div>
-  <figcaption class="ed-caption">From tldraw and Ghostty in Q1 through Hono and Hugging Face Transformers in Q4, maintainers converged on explicit pull-request gates.</figcaption>
+  <figcaption class="ed-caption">From tldraw, Ghostty, and Hugging Face Transformers in Q1 through Ladybird, Godot, and Hono later in 2026, maintainers converged on explicit pull-request gates.</figcaption>
 </figure>
 
 Maintainers reached for blunt language out of exhaustion after thousands of unvetted submissions. Seasoned technical leads know well-steered AI code already matches human quality, yet broader community sentiment is hardening into reflexive anti-AI bans. At the October 2026 Linux Kernel Maintainers Summit in Prague, kernel leadership [moved to drop mandatory `Assisted-by:` AI disclosure tags](https://lwn.net/Articles/1099594/) after tracking showed roughly 10% of non-merge changesets carried the tag while unlabelled LLM code kept arriving anyway. Linus Torvalds compared coding assistants to compilers: policing the tool misses the point when only a human can certify [`Signed-off-by:` under the Developer Certificate of Origin](https://docs.kernel.org/process/submitting-patches.html) and answer for every regression.
@@ -574,7 +574,7 @@ To address all three without burning out maintainers, projects can run a three-t
       <li class="ed-funnel-step">
         <div class="ed-funnel-tier">Tier 0 · Machine Gate</div>
         <div class="ed-funnel-title">Automated Repro CI</div>
-        <div class="ed-funnel-body">Every bug-fix PR attaches a repro test verified to fail on base and pass on HEAD before entering a human review queue.</div>
+        <div class="ed-funnel-body">Every code PR attaches a repro test verified to fail on base and pass on HEAD unless a maintainer applies an exemption label.</div>
         <div class="ed-funnel-gate">Gate: Read-only token, zero secrets</div>
       </li>
       <li class="ed-funnel-step ed-funnel-step--t1">
@@ -594,13 +594,13 @@ To address all three without burning out maintainers, projects can run a three-t
   <figcaption class="ed-caption">Keep the entry ramp wide open on verification while protecting core architectural review time.</figcaption>
 </figure>
 
-**Hardening the Tier 0 workflow:** Never execute untrusted fork code under `pull_request_target` (which exposes repository secrets and write tokens to *"pwn requests"*), and never burn paid GPU/TPU runners before triage. On any public repository (including **GitHub Free**), mark `repro-contract` as a **Required Status Check** in Branch Protection or a Repository Ruleset and protect `.github/` via `CODEOWNERS` so a fork PR cannot bypass the check by editing or deleting the workflow. Skip docs-only and non-bug PRs cleanly with `exit 0` (so the required check never hangs in `"Pending"`), install each revision's own dependencies in isolated virtualenvs, and require `pytest` exit code `1` (an actual test failure, not a collection error) against the unpatched base branch:
+**Hardening the Tier 0 workflow:** Never execute untrusted fork code under `pull_request_target` (which exposes repository secrets and write tokens to *"pwn requests"*), and never burn paid GPU/TPU runners before triage. On any public repository (including **GitHub Free**), mark `repro-contract` as a **Required Status Check** in Branch Protection or a Repository Ruleset and enable **Require review from Code Owners** with `.github/` owned by maintainers in `CODEOWNERS`. Because `pull_request` executes the workflow file from the PR branch, a fork that rewrites `.github/workflows/tier0-repro-gate.yml` (including deleting the guard below) can still report a green check and reach a reviewer's inbox, but `CODEOWNERS` blocks it from merging without maintainer approval. Assuming an installable Python package (`pyproject.toml`) with a `[test]` extra that includes `pytest`, require a failing-on-base repro test for *every* non-docs code PR unless a maintainer applies `enhancement` or `repro-exempt` (labels external contributors cannot set themselves):
 
 <figure class="ed-figure">
   <div class="ed-code-card">
     <div class="ed-code-card__bar">
       <span>.github/workflows/tier0-repro-gate.yml</span>
-      <span>Block-Style YAML · Verified Bug-Repro Gate</span>
+      <span>Block-Style YAML · Verified Repro Gate</span>
     </div>
     <pre><code class="language-yaml">{% raw %}name: tier0-repro-gate
 on:
@@ -622,7 +622,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Enforce untouched workflows and failing-on-base bug repro
+      - name: Enforce untouched workflows and failing-on-base repro test
         run: |
           BASE="origin/${GITHUB_BASE_REF}"
           if git diff --name-only "$BASE...HEAD" | grep -Eq '^\.github/(workflows|actions)/|^\.github/CODEOWNERS$'; then
@@ -630,15 +630,15 @@ jobs:
             exit 1
           fi
           if ! git diff --name-only "$BASE...HEAD" | grep -Evq '^(docs/|.*\.md$)'; then
-            echo "Docs-only diff; skipping bug-repro check."
+            echo "Docs-only diff; skipping repro check."
             exit 0
           fi
-          if [[ ",${PR_LABELS}," != *",bug,"* ]] && ! printf '%s\n' "$PR_BODY" | grep -Eiq '(fix|bug|repro)'; then
-            echo "Non-bug PR; skipping bug-repro check."
+          if printf ',%s,\n' "$PR_LABELS" | grep -Eq ',(enhancement|repro-exempt),'; then
+            echo "Maintainer exemption label present; skipping repro check."
             exit 0
           fi
           if ! printf '%s\n' "$PR_BODY" | grep -Eiq '(fix|clos|resolv|ref)[a-z]*[[:space:]]+(#[0-9]+|https://github\.com/.*/issues/[0-9]+)'; then
-            echo "Bug-fix PRs must reference an open issue." >&2
+            echo "Code PRs must reference an open issue (or carry a maintainer exemption label)." >&2
             exit 1
           fi
           TESTS=()
@@ -646,7 +646,7 @@ jobs:
             [ -n "$f" ] && TESTS+=("$f")
           done < <(git diff --name-only --diff-filter=AMR "$BASE...HEAD" -- 'tests/repro/test_*.py')
           if [ "${#TESTS[@]}" -eq 0 ]; then
-            echo "Bug-fix PRs must add or update tests/repro/test_*.py." >&2
+            echo "Code PRs must add or update tests/repro/test_*.py." >&2
             exit 1
           fi
           python -m venv /tmp/head-venv
@@ -667,7 +667,7 @@ jobs:
             fi
           ){% endraw %}</code></pre>
   </div>
-  <figcaption class="ed-caption">Tier 0 bug-repro gate tested under <code>bash -eo pipefail</code>: explicit <code>if ... exit 1</code> workflow-tamper guard (pair with a GitHub Free Required Status Check on <code>repro-contract</code>), docs/feature early exit, per-tree editable installs preserving base fixtures, and <code>--collect-only</code> plus strict <code>pytest</code> exit code <code>1</code> on base. Write repro tests against existing public entrypoints (a lazy import of a brand-new symbol inside a test body would also exit <code>1</code>), and note that <code>pull_request</code> still runs fork tests on ephemeral hosted runners (gated by manual approval for first-time contributors).</figcaption>
+  <figcaption class="ed-caption">Tier 0 gate for an installable Python package with a <code>[test]</code> extra (including <code>pytest</code>), tested under <code>bash -eo pipefail</code>: applies to all non-docs code PRs regardless of PR wording unless a maintainer sets <code>enhancement</code> or <code>repro-exempt</code>, installs each tree's dependencies in its own virtualenv, and requires <code>--collect-only</code> plus <code>pytest</code> exit code <code>1</code> on base. Write repro tests against existing public entrypoints (a lazy import of a brand-new symbol inside a test body also exits <code>1</code>), and remember that <code>pull_request</code> runs fork tests on ephemeral hosted runners (manual approval gates first-time contributors).</figcaption>
 </figure>
 
 ### `AGENTS.md` Is `robots.txt`, Not a Firewall
