@@ -601,17 +601,22 @@
   var postRows = document.querySelectorAll("[data-post-item]");
   var emptyState = document.getElementById("blog-empty-state");
   var blogStatus = document.getElementById("blog-results-status");
+  var blogExpandWrap = document.getElementById("blog-expand-wrap");
+  var blogExpandBtn = document.getElementById("blog-expand-btn");
+  var blogExpanded = false;
   var activeCategory = "all";
 
   function applyBlogFilter() {
     if (!postRows.length) return 0;
     var query = searchInput ? searchInput.value.trim().toLowerCase() : "";
+    var isDefaultCollapsed = activeCategory === "all" && !query && !blogExpanded;
     var visibleCount = 0;
 
     postRows.forEach(function (row) {
       var cat = (row.getAttribute("data-category") || "").toLowerCase();
       var hay = (row.getAttribute("data-search") || "").toLowerCase();
       var isArchival = row.getAttribute("data-archival") === "true";
+      var isInitial = row.getAttribute("data-initial") === "true";
       var catMatch;
       if (activeCategory === "all") {
         // Keep default All Articles focused on the 36 primary essays unless user types a search query
@@ -620,12 +625,26 @@
         catMatch = cat === activeCategory;
       }
       var queryMatch = !query || hay.indexOf(query) !== -1;
-      var show = catMatch && queryMatch;
-      row.hidden = !show;
-      row.style.display = show ? "" : "none";
-      if (show) visibleCount++;
+      var match = catMatch && queryMatch;
+
+      if (isDefaultCollapsed && !isArchival && !isInitial) {
+        row.classList.add("is-collapsed-initial");
+        row.hidden = false;
+        row.style.display = "";
+      } else {
+        row.classList.remove("is-collapsed-initial");
+        row.hidden = !match;
+        row.style.display = match ? "" : "none";
+        if (match) visibleCount++;
+      }
+      if (isDefaultCollapsed && !isArchival && isInitial) {
+        visibleCount++;
+      }
     });
 
+    if (blogExpandWrap) {
+      blogExpandWrap.style.display = isDefaultCollapsed ? "" : "none";
+    }
     if (emptyState) {
       emptyState.style.display = visibleCount === 0 ? "block" : "none";
     }
@@ -635,7 +654,33 @@
     return visibleCount;
   }
 
-  function setBlogCategory(catValue) {
+  function syncBlogUrl() {
+    if (!postRows.length || !window.history || !window.history.replaceState) return;
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var q = searchInput ? searchInput.value.trim() : "";
+      if (q) {
+        params.set("q", q);
+      } else {
+        params.delete("q");
+      }
+      if (activeCategory && activeCategory !== "all") {
+        params.set("category", activeCategory);
+      } else {
+        params.delete("category");
+      }
+      if (blogExpanded && activeCategory === "all" && !q) {
+        params.set("all", "1");
+      } else {
+        params.delete("all");
+      }
+      var qs = params.toString();
+      var nextUrl = window.location.pathname + (qs ? "?" + qs : "") + window.location.hash;
+      window.history.replaceState(null, "", nextUrl);
+    } catch (e) { }
+  }
+
+  function setBlogCategory(catValue, skipUrlSync) {
     var normalized = (catValue || "all").toLowerCase().trim();
     activeCategory = normalized;
     filterBtns.forEach(function (b) {
@@ -643,6 +688,7 @@
       b.classList.toggle("is-active", isMatch);
       b.setAttribute("aria-pressed", String(isMatch));
     });
+    if (!skipUrlSync) syncBlogUrl();
     return applyBlogFilter();
   }
 
@@ -654,19 +700,41 @@
     });
   }
 
-  if (searchInput) {
+  if (blogExpandBtn) {
+    blogExpandBtn.addEventListener("click", function () {
+      blogExpanded = true;
+      syncBlogUrl();
+      applyBlogFilter();
+    });
+  }
+
+  if (searchInput || filterBtns.length) {
     try {
       var blogParams = new URLSearchParams(window.location.search);
       var initialQuery = blogParams.get("q");
-      if (initialQuery) {
+      var initialCategory = blogParams.get("category");
+      if (blogParams.get("all") === "1") {
+        blogExpanded = true;
+      }
+      if (initialQuery && searchInput) {
         searchInput.value = initialQuery;
       }
+      if (initialCategory && filterBtns.length) {
+        setBlogCategory(initialCategory, true);
+      }
     } catch (e) { }
-    searchInput.addEventListener("input", applyBlogFilter);
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener("input", function () {
+      syncBlogUrl();
+      applyBlogFilter();
+    });
     var blogSearchForm = document.getElementById("blog-search-form");
     if (blogSearchForm) {
       blogSearchForm.addEventListener("submit", function (e) {
         e.preventDefault();
+        syncBlogUrl();
         var count = applyBlogFilter();
         if (typeof e.respondWith === "function") {
           e.respondWith(Promise.resolve({ ok: true, visible_articles: count, query: searchInput.value }));
@@ -676,58 +744,27 @@
   }
   applyBlogFilter();
 
-  // 6. Contact Form Pre-Selection, Topic Scoping Prompts, Validation & Anti-Spam Submission
+  // 6. Contact Form Pre-Selection, Topic Placeholders, Validation & Anti-Spam Submission
   var contactForm = document.getElementById("contact-form");
   if (contactForm) {
     var topicSelect = document.getElementById("contact-topic");
     var messageInput = document.getElementById("contact-message");
-    var scopingHint = document.getElementById("contact-scoping-hint");
 
-    var scopingByTopic = {
-      "Speaking & Workshops": {
-        hint: "event dates & city (or virtual), expected audience profile/size, keynote vs. panel/workshop format, and travel/honorarium details.",
-        placeholder: "Share event dates, location (SFO departure or virtual), audience profile, session format, and timeline…"
-      },
-      "Advisory & Consulting": {
-        hint: "your product & current stage, core ML/agentic architecture challenge (ranking, evals, MCP, cost SLAs), and whether you want a 1:1 review or ongoing Afterdays retainer.",
-        placeholder: "Share your product/stage, architecture or roadmap questions, target timeline, and preferred advisory cadence…"
-      },
-      "Corporate AI Training": {
-        hint: "team size & engineering roles, target capability domain (Agentic AI/ADK, Evals, Ranking, Data-Centric ML, TPUs, or AI Workflows), format (90m / half-day / full-day), and dates.",
-        placeholder: "Share your engineering team size/roles, tech stack, workshop topic or custom goals, and target dates…"
-      },
-      "Content & Brand Partnerships": {
-        hint: "product URL & target developer persona, preferred surface or Full-Stack Launch Bundle (GitHub repo, blog essay, LinkedIn/X, 9:16 video), launch window, and sandbox access.",
-        placeholder: "Share your product URL, target audience, preferred surface or bundle, launch window, and scope…"
-      },
-      "Creator Events & Hardware PR": {
-        hint: "event date & city (SF Bay Area local or hosted global travel/hotel), or hardware/gadget product details, embargo schedule, and whether you need SF shipping coordinates.",
-        placeholder: "Share VIP event details, sponsored conference travel dates, or hardware/gadget PR seeding specs & embargo timeline…"
-      },
-      "Technical Collaborations": {
-        hint: "publisher, research group, or open-source project context, proposed deliverable (curriculum, chapter, benchmark, or co-authored study), and schedule.",
-        placeholder: "Share the project, publication, or curriculum scope, timeline, and how you would like to collaborate…"
-      },
-      "Media & Interviews": {
-        hint: "outlet or podcast name, topic angle (Agentic AI, production ML, AI safety, synthetic media), recording/filing deadline, and interview format.",
-        placeholder: "Share your publication or show, story angle, deadline, and whether you need written commentary or live broadcast…"
-      },
-      "default": {
-        hint: "relevant dates or timeline, audience or engineering team profile, technical goals, and preferred scope.",
-        placeholder: "Share relevant dates, audience, technical goals, or how you would like to collaborate…"
-      }
+    var placeholderByTopic = {
+      "Speaking & Workshops": "Share event dates, location (SFO departure or virtual), audience profile, session format, and timeline…",
+      "Advisory & Consulting": "Share your product/stage, architecture or roadmap questions, target timeline, and preferred advisory cadence…",
+      "Corporate AI Training": "Share your engineering team size/roles, tech stack, workshop topic or custom goals, and target dates…",
+      "Content & Brand Partnerships": "Share your product URL, target audience, preferred surface or bundle, launch window, and scope…",
+      "Creator Events & Hardware PR": "Share VIP event details, sponsored conference travel dates, or hardware/gadget PR seeding specs & embargo timeline…",
+      "Technical Collaborations": "Share the project, publication, or curriculum scope, timeline, and how you would like to collaborate…",
+      "Media & Interviews": "Share your publication or show, story angle, deadline, and whether you need written commentary or live broadcast…",
+      "default": "Share relevant dates, audience, technical goals, or how you would like to collaborate…"
     };
 
     var syncTopicScoping = function () {
-      if (!topicSelect) return;
+      if (!topicSelect || !messageInput) return;
       var val = topicSelect.value || "";
-      var cfg = scopingByTopic[val] || scopingByTopic["default"];
-      if (scopingHint) {
-        scopingHint.innerHTML = "<strong>Helpful context to include:</strong> " + cfg.hint;
-      }
-      if (messageInput) {
-        messageInput.setAttribute("placeholder", cfg.placeholder);
-      }
+      messageInput.setAttribute("placeholder", placeholderByTopic[val] || placeholderByTopic["default"]);
     };
 
     try {
@@ -968,8 +1005,40 @@
         btn.setAttribute("aria-pressed", "true");
         activePlatform = (btn.getAttribute("data-social-filter") || "all").toLowerCase();
         applySocialFilter();
+        if (window.history && window.history.replaceState) {
+          try {
+            var sParams = new URLSearchParams(window.location.search);
+            if (activePlatform && activePlatform !== "all") {
+              sParams.set("social", activePlatform);
+            } else {
+              sParams.delete("social");
+            }
+            var sQs = sParams.toString();
+            window.history.replaceState(null, "", window.location.pathname + (sQs ? "?" + sQs : "") + window.location.hash);
+          } catch (e) { }
+        }
       });
     });
+
+    try {
+      var initSocial = (new URLSearchParams(window.location.search).get("social") || "").toLowerCase();
+      if (initSocial && initSocial !== "all" && btns.length) {
+        var matchedSBtn = null;
+        btns.forEach(function (b) {
+          if ((b.getAttribute("data-social-filter") || "").toLowerCase() === initSocial) {
+            matchedSBtn = b;
+          }
+        });
+        if (matchedSBtn) {
+          btns.forEach(function (b) {
+            b.classList.toggle("is-active", b === matchedSBtn);
+            b.setAttribute("aria-pressed", String(b === matchedSBtn));
+          });
+          activePlatform = initSocial;
+          applySocialFilter();
+        }
+      }
+    } catch (e) { }
 
     var beholdUrl = (feedRoot.getAttribute("data-behold-url") || "").trim();
     if (beholdUrl && grid && window.fetch) {
@@ -1380,6 +1449,28 @@
     // Note: draft-collaboration-inquiry is exposed declaratively on <form id="contact-form" toolname="draft-collaboration-inquiry">
     // without toolautosubmit (human-in-the-loop review) to prevent duplicate tool-name InvalidStateError collisions.
   }
+
+  // 9b. Full-Row Click Delegation on Navigable .ledger-row (preserves row actions, keyboard & selection)
+  document.addEventListener("click", function (e) {
+    if (e.defaultPrevented || e.button !== 0) return;
+    var target = e.target;
+    if (!target || typeof target.closest !== "function") return;
+    if (target.closest("a, button, input, select, textarea, summary, label")) return;
+    if (window.getSelection && String(window.getSelection()).trim().length > 0) return;
+    var row = target.closest(".ledger-row");
+    if (!row) return;
+    var primary = row.querySelector(".ledger-row__title a[href], .ledger-row__title button[data-open-clip]");
+    if (!primary) return;
+    if (primary.tagName.toLowerCase() === "a") {
+      var href = primary.getAttribute("href") || "";
+      if (!href) return;
+      if (e.metaKey || e.ctrlKey) {
+        window.open(primary.href, "_blank", "noopener");
+        return;
+      }
+    }
+    primary.click();
+  });
 
   // 10. Outbound Click, Booking Conversion, Search & Article Read Telemetry
   document.addEventListener("click", function (e) {

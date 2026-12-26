@@ -73,7 +73,7 @@ training_client_logos:
 featured_bootcamp:
   eyebrow: "Featured Enterprise Delivery · Afterdays × AI Aspire (Founded by Andrew Ng)"
   title: "Morgan Stanley 2-Week In-Person Production GenAI Engineering Bootcamp (New York City)"
-  summary: "Through Afterdays' partnership with Andrew Ng's AI Aspire, led a two-week in-person engineering bootcamp in New York City (Nov 2026) training Morgan Stanley engineering pods to automate live internal workflows (morning architectural instruction paired with post-lunch project builds) anchored on four prototype-to-production pillars: query-level data permissions (ACLs before retrieval), P99 tail latency under load, deterministic guardrails outside system prompts, and ground-truth evaluations before fine-tuning."
+  summary: "Led a 2-week in-person NYC engineering bootcamp (Nov 2026) automating live internal workflows across query-level ACLs, P99 tail latency, deterministic guardrails, and ground-truth evaluations."
   tags:
     - "Afterdays × AI Aspire"
     - "2-Week NYC Pod Bootcamp"
@@ -85,6 +85,9 @@ featured_bootcamp:
 courses:
   - title: "Evaluating AI Agents with Google ADK"
     provider: "LinkedIn Learning"
+    provider_logo: "/assets/images/brands/linkedin-learning.svg"
+    logo_width: 196
+    logo_height: 36
     year: "2026"
     updated: "2026-06-30"
     learners: "1.4K+ learners"
@@ -104,6 +107,9 @@ courses:
 
   - title: "Hands-On AI: Building Agents with Google's Agent Development Toolkit (ADK)"
     provider: "LinkedIn Learning"
+    provider_logo: "/assets/images/brands/linkedin-learning.svg"
+    logo_width: 196
+    logo_height: 36
     year: "2025"
     updated: "2025-08-19"
     learners: "28K+ learners"
@@ -123,6 +129,9 @@ courses:
 
   - title: "Integrating AI into the Product Architecture"
     provider: "LinkedIn Learning"
+    provider_logo: "/assets/images/brands/linkedin-learning.svg"
+    logo_width: 196
+    logo_height: 36
     year: "2025"
     updated: "2025-05-02"
     learners: "~11K learners"
@@ -141,6 +150,9 @@ courses:
 
   - title: "Building AI Products: Implementing Responsible AI"
     provider: "LinkedIn Learning"
+    provider_logo: "/assets/images/brands/linkedin-learning.svg"
+    logo_width: 196
+    logo_height: 36
     year: "2025"
     updated: "2025-05-21"
     learners: "4.6K+ learners"
@@ -159,6 +171,9 @@ courses:
 
   - title: "Production GenAI Engineering Pod Bootcamp (Morgan Stanley NYC)"
     provider: "Afterdays × AI Aspire (Andrew Ng)"
+    provider_logo: "/assets/images/brands/ai-aspire.png"
+    logo_width: 87
+    logo_height: 36
     year: "2026"
     updated: "2026-11-15"
     learners: "2-Week In-Person NYC Cohort"
@@ -170,12 +185,15 @@ courses:
       - "Enterprise GenAI"
       - "ACLs, Guardrails & Evals"
 
-  - title: "Cloud Platform Engineering & Production AI (Enterprise Curriculum)"
+  - title: "Google Cloud Engineer Nanodegree (Cloud Platform & Production AI)"
     provider: "Udacity × FedEx"
+    provider_logo: "/assets/images/brands/udacity-fedex.svg"
+    logo_width: 278
+    logo_height: 42
     year: "2025–2026"
     learners: "Enterprise Cohort"
     level: "Enterprise Engineering"
-    url: "https://www.udacity.com/"
+    url: "https://www.udacity.com/course/google-cloud-engineer--nd993"
     summary: "Hands-on Google Cloud infrastructure, agentic systems, and AI-ready data pipeline labs created as a Udacity Instructor & AI Content Creator."
     topics:
       - "Google Cloud"
@@ -184,6 +202,9 @@ courses:
 
   - title: "Agentic AI & Production ML Career Intensive"
     provider: "Interview Kickstart"
+    provider_logo: "/assets/images/brands/interview-kickstart.svg"
+    logo_width: 186
+    logo_height: 36
     year: "2024–2026"
     learners: "Senior Engineering Cohorts"
     level: "Senior / Staff Engineering"

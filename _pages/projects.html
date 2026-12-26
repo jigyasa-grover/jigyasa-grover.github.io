@@ -2,8 +2,7 @@
 layout: page
 title: "Selected Engineering Work & Open Source"
 heading: "Open-source Hugging Face, Cloud TPU tooling, and production AI systems."
-eyebrow: "Engineering & Open-Source Portfolio"
-lead: "Jigyasa Grover's open-source engineering portfolio: 245+ upstream pull requests & issues across 32 external repositories (merged Hugging Face peft Cloud TPU fix, transformers/torch_tpu profiling, Learn X in Y Minutes, FOSSASIA, Loklak) and 76+ runnable AI repos."
+lead: "Upstream patches across Hugging Face, Cloud TPU PyTorch, FOSSASIA, and Pharo Smalltalk, alongside open-source reference architectures and benchmarks."
 hero_cta_label: "GitHub (@jigyasa-grover) ↗"
 hero_cta_url: "https://github.com/jigyasa-grover"
 seo_title: "Open-Source & AI Engineering Projects — Jigyasa Grover"
@@ -20,10 +19,9 @@ redirect_from:
 <section class="content-section" aria-labelledby="github-snapshot-heading">
   <div class="section-header">
     <div>
-      <div class="eyebrow">GitHub Footprint · {{ gh.handle }} · Active Since {{ gh.active_since }}</div>
       <h2 id="github-snapshot-heading">Open-source &amp; engineering snapshot</h2>
     </div>
-    <a class="section-header__link" href="{{ gh.url }}" target="_blank" rel="noopener">View GitHub Profile ↗</a>
+    <a class="section-header__link inline-icon-label" href="{{ gh.url }}" target="_blank" rel="noopener"><img class="brand-glyph brand-glyph--xs" src="/assets/images/brands/icons/github.svg" width="13" height="13" loading="lazy" decoding="async" alt="" aria-hidden="true" />View GitHub Profile ↗</a>
   </div>
 
   <div class="proof-ledger proof-ledger--inline" data-github-profile="jigyasa-grover">
@@ -38,8 +36,8 @@ redirect_from:
     </div>
   </div>
 
-  <div class="callout-strip mb-md">
-    <div class="eyebrow">Open-Source Ecosystems, Foundations &amp; Tooling</div>
+  <div class="logo-showcase-strip">
+    <div class="eyebrow">Open-source ecosystems, foundations &amp; tooling</div>
     <div class="brand-logo-strip brand-logo-strip--compact" aria-label="Open-source foundations and technical ecosystems">
       {% for item in site.data.recognition.oss_ecosystem_logos %}
       <span class="brand-logo-strip__item">
@@ -50,12 +48,14 @@ redirect_from:
     </div>
   </div>
 
-  <div class="callout-strip">
-    <div class="eyebrow">GitHub Organizations &amp; Ecosystem Memberships</div>
-    <div class="partner-strip">
+  <div class="logo-showcase-strip mb-0">
+    <div class="eyebrow">GitHub organizations &amp; ecosystem memberships</div>
+    <div class="org-pill-strip">
       {% for org in gh.organizations %}
-      <span><a class="link-inherit" href="{{ org.url }}" target="_blank" rel="noopener">@{{ org.name }}</a>{% unless
-        forloop.last %} ·{% endunless %}</span>
+      <a class="social-channel-pill" href="{{ org.url }}" target="_blank" rel="noopener">
+        <img class="brand-glyph brand-glyph--xs" src="{{ org.icon | default: '/assets/images/brands/icons/github.svg' }}" width="13" height="13" loading="lazy" decoding="async" alt="" aria-hidden="true" />
+        <span class="social-channel-pill__name">@{{ org.name }}</span>
+      </a>
       {% endfor %}
     </div>
   </div>
@@ -65,7 +65,6 @@ redirect_from:
 <section class="content-section--bordered" aria-labelledby="upstream-foss-heading">
   <div class="section-header">
     <div>
-      <div class="eyebrow">Upstream Open Source · Hugging Face, PyTorch/TPU &amp; Course Labs</div>
       <h2 id="upstream-foss-heading">Upstream contributions &amp; official course repositories</h2>
     </div>
     <a class="section-header__link"
@@ -81,12 +80,11 @@ redirect_from:
         <div class="ledger-row__meta-sub">{{ item.stack }}</div>
       </div>
       <div>
-        <div class="ledger-row__title"><a href="{{ item.url }}" target="_blank" rel="noopener">{{ item.repo }} ↗</a>
+        <div class="ledger-row__title ledger-row__title--with-icon">{% if item.icon %}<img class="brand-glyph brand-glyph--md" src="{{ item.icon }}" width="18" height="18" loading="lazy" decoding="async" alt="{{ item.icon_label | default: '' }}" />{% endif %}<a href="{{ item.url }}" target="_blank" rel="noopener">{{ item.repo }} ↗</a>
         </div>
-        <p class="ledger-row__sub">{{ item.summary }}</p>
+        <p class="ledger-row__sub">{{ item.summary | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
       </div>
-      <div class="ledger-row__aside"><a class="section-header__link" href="{{ item.url }}" target="_blank"
-          rel="noopener">View ↗</a></div>
+      <div class="ledger-row__aside">{{ item.proof | default: "Upstream" }}</div>
     </div>
     {% endfor %}
   </div>
@@ -94,8 +92,7 @@ redirect_from:
 
 <!-- Original Systems & Prototypes -->
 <section class="content-section--bordered" aria-labelledby="selected-systems-heading">
-  <div class="eyebrow">Original Codebases &amp; Benchmarks</div>
-  <h2 id="selected-systems-heading" class="mb-lg">Selected AI &amp; ML systems</h2>
+  <h2 id="selected-systems-heading">Selected AI &amp; ML systems</h2>
 
   <div class="project-grid">
     {% for proj in site.data.projects %}
@@ -103,7 +100,16 @@ redirect_from:
       <div>
         <div class="project-dossier__meta">
           <span>{{ proj.category }}</span>
-          <span>{{ proj.year }}</span>
+          <span class="project-dossier__meta-group">
+            {% if proj.brand_icons %}
+            <span class="dossier-brands">
+              {% for bi in proj.brand_icons %}
+              <img src="{{ bi.icon }}" width="15" height="15" loading="lazy" decoding="async" alt="{{ bi.name }}" title="{{ bi.name }}" />
+              {% endfor %}
+            </span>
+            {% endif %}
+            <span>{{ proj.year }}</span>
+          </span>
         </div>
         <h3 class="project-dossier__title">
           {% if proj.post_url %}
@@ -114,7 +120,7 @@ redirect_from:
           <a href="{{ proj.repo_url }}" target="_blank" rel="noopener">{{ proj.title }} ↗</a>
           {% endif %}
         </h3>
-        <p class="project-dossier__summary">{{ proj.summary }}</p>
+        <p class="project-dossier__summary">{{ proj.summary | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
       </div>
 
       <div>
@@ -125,16 +131,16 @@ redirect_from:
         </div>
         <div class="dossier-links">
           {% if proj.post_url %}<a href="{{ proj.post_url }}">Write-Up →</a>{% endif %}
-          {% if proj.live_url %}<a href="{{ proj.live_url }}" target="_blank" rel="noopener">Live Demo ↗</a>{% endif %}
-          {% if proj.repo_url %}<a href="{{ proj.repo_url }}" target="_blank" rel="noopener">{{ proj.repo_label |
+          {% if proj.live_url %}<a href="{{ proj.live_url }}" target="_blank" rel="noopener">{% if proj.live_url contains 'colab' %}<img class="brand-glyph brand-glyph--xs" src="/assets/images/brands/icons/colab.svg" width="13" height="13" loading="lazy" decoding="async" alt="" aria-hidden="true" />{% endif %}Live Demo ↗</a>{% endif %}
+          {% if proj.repo_url %}<a href="{{ proj.repo_url }}" target="_blank" rel="noopener"><img class="brand-glyph brand-glyph--xs" src="{% if proj.repo_url contains 'huggingface' %}/assets/images/brands/icons/huggingface.svg{% else %}/assets/images/brands/icons/github.svg{% endif %}" width="13" height="13" loading="lazy" decoding="async" alt="" aria-hidden="true" />{{ proj.repo_label |
             default: "GitHub ↗" }}</a>{% endif %}
-          {% if proj.secondary_repo_url %}<a href="{{ proj.secondary_repo_url }}" target="_blank" rel="noopener">{{
+          {% if proj.secondary_repo_url %}<a href="{{ proj.secondary_repo_url }}" target="_blank" rel="noopener"><img class="brand-glyph brand-glyph--xs" src="{% if proj.secondary_repo_url contains 'torch_tpu' %}/assets/images/brands/icons/pytorch.svg{% else %}/assets/images/brands/icons/github.svg{% endif %}" width="13" height="13" loading="lazy" decoding="async" alt="" aria-hidden="true" />{{
             proj.secondary_repo_label | default: "PR ↗" }}</a>{% endif %}
-          {% if proj.video_url %}<a href="{{ proj.video_url }}" target="_blank" rel="noopener">▶ Watch Film</a>{% endif
+          {% if proj.video_url %}<a href="{{ proj.video_url }}" target="_blank" rel="noopener"><img class="brand-glyph brand-glyph--xs" src="/assets/images/brands/icons/youtube.svg" width="13" height="13" loading="lazy" decoding="async" alt="" aria-hidden="true" />Watch Film</a>{% endif
           %}
           {% if proj.id == "trust-at-top-speed" %}<a href="https://www.youtube.com/watch?v=SzmfH4P00vI" target="_blank"
-            rel="noopener">▶ Antigravity Film</a>{% endif %}
-          {% if proj.feature_url %}<a href="{{ proj.feature_url }}" target="_blank" rel="noopener">Google Blog ↗</a>{%
+            rel="noopener"><img class="brand-glyph brand-glyph--xs" src="/assets/images/brands/icons/youtube.svg" width="13" height="13" loading="lazy" decoding="async" alt="" aria-hidden="true" />Antigravity Film</a>{% endif %}
+          {% if proj.feature_url %}<a href="{{ proj.feature_url }}" target="_blank" rel="noopener"><img class="brand-glyph brand-glyph--xs" src="/assets/images/brands/icons/google.svg" width="13" height="13" loading="lazy" decoding="async" alt="" aria-hidden="true" />Google Blog ↗</a>{%
           endif %}
         </div>
       </div>
@@ -147,37 +153,41 @@ redirect_from:
 <section class="content-section--bordered" aria-labelledby="project-tracks-heading">
   <div class="section-header">
     <div>
-      <div class="eyebrow">Code + Essays + Courses</div>
       <h2 id="project-tracks-heading">Follow an end-to-end production track</h2>
     </div>
     <a class="section-header__link" href="/blog/">All 36 architectural deep dives →</a>
   </div>
   {% include learning-tracks.html compact=true %}
 
-  <div class="callout-strip mt-lg">
-    <div class="eyebrow">Companion Architecture Guides &amp; Production Benchmarks</div>
-    <p class="mb-0">
-      Dive into code-backed walkthroughs on <a href="/BookBuddyInteractiveStorytellingUsingAGemmaBasedRAG/">Gemma RAG with ChromaDB &amp; MMR</a>, <a href="/SmarterThanA5thGrader-LLMComparatorOnGoogleVertexAI/">Vertex AI PAIR LLM Comparator</a>, <a href="/SmartSuitcasePackingUsingGeminiImagenOpenWeather/">Gemini 2.0 + Imagen 3 Tool Calling</a>, <a href="/GoodbyeToNewsCopyWriterBlock-SupervisedFineTunedGeminiPro/">Gemini Pro Supervised Fine-Tuning</a>, <a href="/HyperPersonalizedAdsGenAI/">Hyper-Personalized Ads with Gemini Vision</a>, <a href="/research-reading-approaches-to-click-through-rate-estimation-1-x/">Bing, Yahoo! &amp; Alibaba DIEN CTR Ranking</a>, and <a href="/perceiving-python-programming-paradigms/">Python Programming Paradigms</a>, or review my <a href="/experience/">industry engineering timeline →</a>
-    </p>
+  <div class="logo-showcase-strip mt-lg mb-0">
+    <div class="crosslink-pills" aria-label="Companion architecture guides and benchmarks">
+      <span class="crosslink-pills__label">Companion guides</span>
+      <a class="social-channel-pill" href="/BookBuddyInteractiveStorytellingUsingAGemmaBasedRAG/"><span class="social-channel-pill__name">Gemma RAG + ChromaDB</span></a>
+      <a class="social-channel-pill" href="/SmarterThanA5thGrader-LLMComparatorOnGoogleVertexAI/"><span class="social-channel-pill__name">Vertex AI LLM Comparator</span></a>
+      <a class="social-channel-pill" href="/SmartSuitcasePackingUsingGeminiImagenOpenWeather/"><span class="social-channel-pill__name">Gemini + Imagen Tool Calling</span></a>
+      <a class="social-channel-pill" href="/GoodbyeToNewsCopyWriterBlock-SupervisedFineTunedGeminiPro/"><span class="social-channel-pill__name">Gemini SFT</span></a>
+      <a class="social-channel-pill" href="/HyperPersonalizedAdsGenAI/"><span class="social-channel-pill__name">Gemini Vision Ads</span></a>
+      <a class="social-channel-pill" href="/research-reading-approaches-to-click-through-rate-estimation-1-x/"><span class="social-channel-pill__name">CTR Ranking Series</span></a>
+      <a class="social-channel-pill" href="/perceiving-python-programming-paradigms/"><span class="social-channel-pill__name">Python Paradigms</span></a>
+      <a class="social-channel-pill" href="/about#experience"><span class="social-channel-pill__name">Career Timeline →</span></a>
+    </div>
   </div>
 </section>
 
-<section class="contact-panel split-panel mt-xl" aria-labelledby="github-more-heading">
+<section class="contact-panel split-panel content-section" aria-labelledby="github-more-heading">
   <div>
-    <div class="eyebrow mb-xs">Arctic Code Vault Contributor · 76+ Public Repositories</div>
     <h2 id="github-more-heading" class="split-panel__title">Explore all repositories, notebooks &amp; open-source
       commits</h2>
     <p class="split-panel__desc">Browse upstream Hugging Face patches, Python ML benchmarks, Google ADK agent workflows,
       Vertex AI evaluation notebooks, and Pharo Smalltalk packages on GitHub.</p>
   </div>
   <div class="btn-group">
-    <a class="btn btn--primary" href="{{ gh.url }}" target="_blank" rel="noopener">GitHub Profile ↗</a>
+    <a class="btn btn--secondary inline-icon-label" href="{{ gh.url }}" target="_blank" rel="noopener"><img class="brand-glyph" src="/assets/images/brands/icons/github.svg" width="15" height="15" loading="lazy" decoding="async" alt="" aria-hidden="true" />GitHub Profile ↗</a>
     <a class="btn btn--secondary" href="/work-with-me/?topic=Technical%20Collaborations#contact">Collaborate →</a>
   </div>
 </section>
 
-<section class="content-section--bordered content-section--last mt-xl" aria-labelledby="projects-faq-heading">
-  <div class="eyebrow">Engineering &amp; Open Source FAQ</div>
+<section class="content-section--bordered content-section--last" aria-labelledby="projects-faq-heading">
   <h2 id="projects-faq-heading">Common questions</h2>
   {% include faq-section.html key="projects" %}
 </section>

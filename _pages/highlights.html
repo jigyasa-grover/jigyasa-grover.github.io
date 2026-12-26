@@ -1,11 +1,11 @@
 ---
 layout: page
-title: "Watch, Reels & Visual Highlights"
-heading: "Interactive screening room, 9:16 reels, stage gallery, and community milestones."
-eyebrow: "Watch & Visual Archive"
+title: "Videos & Talks"
+heading: "Keynotes, official Google films, podcasts, and 9:16 AI reels."
 lead: "100+ talks, official Google developer films, podcasts, YouTube Shorts, and tagged Instagram Reels produced by or featuring Jigyasa Grover."
 hero_cta_label: "Full Press & Awards Kit →"
 hero_cta_url: "/press/"
+hero_cta_secondary: true
 seo_title: "Watch Jigyasa Grover Videos: Google I/O, AI Shorts & Talks"
 description: "Watch 80+ Jigyasa Grover AI videos inline: Google I/O keynote (~150K views), Google Cloud documentaries, 70+ AI Shorts, podcasts & Reels (300K+ views)."
 faq_key: "highlights"
@@ -17,17 +17,14 @@ redirect_from:
 {% assign vids = site.data.videos %}
 
 <!-- 0. Interactive Channel Strip & Instant Tuner -->
-<section id="watch-hub" class="watch-channel-bar mb-xl" aria-label="Video channels and instant screening controls">
+<section id="watch-hub" class="watch-channel-bar content-section" aria-label="Video channels and instant screening controls">
   <div class="watch-channel-bar__top">
     <div>
-      <div class="eyebrow">4 Video Channels · Featured In &amp; Produced By</div>
-      <p class="watch-channel-bar__lead">
-        Play any talk, documentary, or vertical Short inline below, or jump straight to each channel.
-      </p>
+      <span class="eyebrow mb-0">Channels &amp; instant screening</span>
     </div>
     <div class="btn-group">
-      <button type="button" class="btn btn--accent btn--compact" data-cinema-shuffle>
-        <span aria-hidden="true">🎲</span> Surprise Me
+      <button type="button" class="btn btn--secondary btn--compact" data-cinema-shuffle>
+        Play Random
       </button>
       <a class="btn btn--primary btn--compact" href="{{ vids.featured_films[0].url }}" target="_blank" rel="noopener"
         data-cinema="{{ vids.featured_films[0].video_id }}" data-cinema-start="{{ vids.featured_films[0].start }}"
@@ -43,7 +40,7 @@ redirect_from:
     <a class="watch-channel-card" href="{{ ch.url }}" target="_blank" rel="noopener">
       <div class="watch-channel-card__top">
         <span class="social-badge social-badge--{{ ch.platform }}">
-          {% if ch.platform == "youtube" %}▶{% else %}IG{% endif %}
+          <img class="brand-glyph brand-glyph--md" src="/assets/images/brands/icons/{{ ch.platform }}.svg" width="18" height="18" loading="lazy" decoding="async" alt="" aria-hidden="true" />
         </span>
         <span class="watch-channel-card__arrow" aria-hidden="true">↗</span>
       </div>
@@ -56,11 +53,10 @@ redirect_from:
 </section>
 
 <!-- 1. Interactive Screening Room: Long-Form Films, Keynotes & Podcasts -->
-<section id="screening-room" class="content-section--bordered mb-xl" aria-labelledby="screening-room-heading"
+<section id="screening-room" class="content-section--bordered" aria-labelledby="screening-room-heading"
   data-watch-hub>
   <div class="section-header">
     <div>
-      <div class="eyebrow">Interactive Screening Room · {{ vids.featured_films.size }} Curated Broadcasts</div>
       <h2 id="screening-room-heading">Keynotes, Google films, documentaries &amp; podcasts</h2>
     </div>
     <a class="section-header__link" href="https://www.youtube.com/@JigyasaGrover/playlists" target="_blank"
@@ -113,9 +109,9 @@ redirect_from:
         data-cinema-title="{{ v.title | escape }}" data-cinema-channel="{{ v.channel | escape }}"
         data-cinema-badge="{{ v.badge | escape }}" data-cinema-summary="{{ v.summary | escape }}">
         <img src="{{ thumb_src }}" width="480" height="270" loading="lazy" alt="{{ v.title }} — {{ v.channel }}" />
-        <span class="cinema-card__pill cinema-card__pill--{{ v.role_type }}">
-          {% if v.role_type == "produced" %}Produced{% else %}Featured In{% endif %}
-        </span>
+        {% if v.role_type == "produced" %}
+        <span class="cinema-card__pill cinema-card__pill--produced">Produced</span>
+        {% endif %}
         <span class="cinema-chip">
           <span class="cinema-chip__icon" aria-hidden="true">▶</span>
           <span>Play Inline</span>
@@ -163,10 +159,9 @@ redirect_from:
 </section>
 
 <!-- 2. Interactive 9:16 Vertical Studio: YouTube Shorts & Instagram Reels -->
-<section id="reels-deck" class="content-section--bordered mb-xl" aria-labelledby="reels-deck-heading" data-reels-deck>
+<section id="reels-deck" class="content-section--bordered" aria-labelledby="reels-deck-heading" data-reels-deck>
   <div class="section-header">
     <div>
-      <div class="eyebrow">9:16 Vertical Studio · Shorts &amp; Tagged Reels</div>
       <h2 id="reels-deck-heading">60-second AI teardowns, Google collabs &amp; stage reels</h2>
     </div>
     <div class="reels-nav-group">
@@ -191,7 +186,6 @@ redirect_from:
 
     <div class="reels-channel-links">
       <a href="https://www.youtube.com/@JigyasaGrover/shorts" target="_blank" rel="noopener">All 70+ Shorts ↗</a>
-      <span aria-hidden="true">·</span>
       <a href="https://www.instagram.com/jigyasagroverofficial/tagged/" target="_blank" rel="noopener">IG Tagged ↗</a>
     </div>
   </div>
@@ -210,7 +204,7 @@ redirect_from:
         alt="{{ s.title }} — vertical video by Jigyasa Grover" />
       <div class="reel-card__shade"></div>
       <div class="reel-card__top">
-        <span class="reel-card__badge">{% if s.role_type == "featured" %}Featured{% else %}Short{% endif %}</span>
+        {% if s.role_type == "featured" %}<span class="reel-card__badge">Partner</span>{% else %}<span></span>{% endif %}
         <span class="reel-card__play" aria-hidden="true">▶</span>
       </div>
       <div class="reel-card__bottom">
@@ -223,70 +217,25 @@ redirect_from:
   </div>
 
   <!-- Instagram Reels & Tagged Creator Collaborations Strip -->
-  <div class="ig-tagged-panel mt-lg">
-    <div class="ig-tagged-panel__header">
-      <div>
-        <div class="eyebrow">Instagram · @jigyasagroverofficial &amp; /tagged/</div>
-        <h3 class="ig-tagged-panel__title">Cross-posted keynote reels &amp; tagged partner features</h3>
-      </div>
-      <div class="btn-group">
-        <a class="btn btn--secondary btn--compact" href="https://www.instagram.com/jigyasagroverofficial/"
-          target="_blank" rel="noopener">
-          @jigyasagroverofficial ↗
-        </a>
-        <a class="btn btn--secondary btn--compact" href="https://www.instagram.com/jigyasagroverofficial/tagged/"
-          target="_blank" rel="noopener">
-          Tagged Videos (/tagged/) ↗
-        </a>
-      </div>
+  <div class="secondary-platforms-bar mt-lg" aria-label="Cross-posted Instagram reels and tagged partner features">
+    <span class="secondary-platforms-bar__label">Cross-posted keynote reels &amp; tagged features</span>
+    <div class="secondary-platforms-bar__links">
+      <a href="https://www.instagram.com/jigyasagroverofficial/" target="_blank" rel="noopener"><img class="brand-glyph brand-glyph--xs" src="/assets/images/brands/icons/instagram.svg" width="13" height="13" loading="lazy" decoding="async" alt="" aria-hidden="true" />@jigyasagroverofficial ↗</a>
+      <a href="https://www.instagram.com/jigyasagroverofficial/tagged/" target="_blank" rel="noopener">Tagged Videos (/tagged/) ↗</a>
     </div>
   </div>
 </section>
 
-<!-- 3. Stage, Broadcast & Recognition Photo Gallery -->
-<section id="photo-gallery" class="content-section--bordered mb-xl" aria-labelledby="photo-gallery-heading">
-  <div class="section-header">
-    <div>
-      <div class="eyebrow">Stage &amp; Honors Archive</div>
-      <h2 id="photo-gallery-heading">Visual moments from global summits, live TV &amp; 14× awards</h2>
-    </div>
-    <a class="section-header__link" href="/press/">Downloadable press photos →</a>
-  </div>
-
-  <div class="gallery-grid">
-    {% for item in site.data.recognition.visual_highlights %}
-    <a class="gallery-card" href="{{ item.url }}" {% if item.url contains 'http' %}target="_blank" rel="noopener" {%
-      endif %}>
-      <img src="{{ item.image }}" width="{{ item.width }}" height="{{ item.height }}" loading="lazy" {% if item.focal
-        %}style="object-position: {{ item.focal }};" {% endif %} alt="{{ item.title }} — {{ item.subtitle }}" />
-      <div class="gallery-card__body">
-        <h3 class="gallery-card__title">{{ item.title }}</h3>
-        <p class="gallery-card__sub">{{ item.subtitle }} {% if item.url contains 'youtube.com' %}▶ Play{% elsif item.url
-          contains 'http' %}↗{% else %}→{% endif %}</p>
-      </div>
-    </a>
-    {% endfor %}
-  </div>
-</section>
-
-<!-- 4. Multi-Platform Social Pulse -->
-<section class="content-section--bordered mb-xl" aria-labelledby="social-pulse-heading">
-  <div class="eyebrow">Social Pulse</div>
-  <h2 id="social-pulse-heading" class="mb-md">Dispatches across LinkedIn, X, Instagram &amp; YouTube</h2>
-  {% include social-feed.html context="highlights" %}
-</section>
-
-<div class="contact-panel split-panel mb-xl">
+<div class="contact-panel split-panel content-section">
   <div>
     <h2 class="split-panel__title">Looking for the full 14× awards list, press tearsheets, or speaker bios?</h2>
     <p class="split-panel__desc">Visit the Press &amp; Media Kit for complete citations and high-resolution headshots.
     </p>
   </div>
-  <a class="btn btn--primary" href="/press/">Open Press &amp; Media Kit →</a>
+  <a class="btn btn--secondary" href="/press/">Open Press &amp; Media Kit →</a>
 </div>
 
 <section class="content-section--bordered content-section--last" aria-labelledby="highlights-faq-heading">
-  <div class="eyebrow">Watch &amp; Creator FAQ</div>
   <h2 id="highlights-faq-heading">Talks, videos &amp; reels FAQ</h2>
   {% include faq-section.html key="highlights" %}
 </section>

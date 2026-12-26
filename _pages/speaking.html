@@ -2,12 +2,11 @@
 layout: page
 title: "Conference & Keynote Speaker"
 heading: "Technical keynotes, conference sessions, and executive panels."
-eyebrow: "Pillar 02 · Global Speaking"
 lead: "Jigyasa Grover has delivered 200+ AI keynotes, talks, and panels across 21 countries, translating production ML and agentic AI into clear, actionable frameworks."
 hero_cta_label: "Invite Me to Speak →"
 hero_cta_url: "/work-with-me/?topic=Speaking%20%26%20Workshops#contact"
 seo_title: "AI Keynote Speaker: Jigyasa Grover (Google I/O · 200+ Talks)"
-description: "Book Jigyasa Grover for AI & agentic engineering keynotes, panels & executive summits: Uber ML Tech Lead, Google I/O stage, Sessionize Top 3%, 200+ talks."
+description: "Book Jigyasa Grover for AI & agentic engineering keynotes, panels & executive summits: Google I/O stage, Google gDAB, Sessionize Top 3% & 200+ global talks."
 og_image: "/assets/images/opt/google_io_feature.jpg"
 faq_key: "speaking"
 last_modified_at: 2026-12-24
@@ -17,7 +16,7 @@ permalink: /speaking/
 {% assign next_stage = site.data.speaking.appearances | where: "status", "Upcoming" | first %}
 {% if next_stage %}
 <div class="callout-strip" role="region" aria-label="Next confirmed stage">
-  <div class="eyebrow">Next Confirmed Stage · {{ next_stage.date }}</div>
+  <div class="eyebrow">Next confirmed stage ({{ next_stage.date }})</div>
   <div class="split-panel">
     <p class="split-panel__desc">
       <strong>{{ next_stage.event }}</strong> ({{ next_stage.location }}) — {{ next_stage.role }}
@@ -59,14 +58,13 @@ permalink: /speaking/
   </div>
 
   <div>
-    <h2>Grounded in real architecture, not hype</h2>
+    <h2>Production postmortems and architectural trade-offs</h2>
     <p>
-      From being introduced on the <strong>Google I/O</strong> main stage by Sundar Pichai to keynoting <strong>Driving AI Copenhagen (IDA)</strong> and delivering technical sessions at <strong>Codemotion Milan</strong>, <strong>Open Source Summit Europe</strong>, <strong>AGNTCon + MCPCon</strong>, and <strong>API Days</strong>, every talk centers on real architectural trade-offs, production postmortems, and concrete mental models.
+      Keynotes, technical sessions, and moderated panels built around real latency budgets, evaluation harnesses, and production failures. Browse <a href="/highlights/#screening-room">recorded talks</a> or download bios from the <a href="/press/">press kit</a>.
     </p>
     <div class="btn-group mt-md">
-      <a class="btn btn--accent" href="/work-with-me/?topic=Speaking%20%26%20Workshops#contact">Invite Me to Speak →</a>
-      <a class="btn btn--secondary" href="/highlights/#screening-room">Watch Recorded Talks &amp; Reels →</a>
-      <a class="btn btn--secondary" href="/press/">Speaker Bios &amp; Photos →</a>
+      <a class="btn btn--secondary btn--compact" href="/highlights/#screening-room">Watch Talks &amp; Reels →</a>
+      <a class="btn btn--secondary btn--compact" href="/press/">Bios &amp; Photos →</a>
     </div>
   </div>
 </div>
@@ -131,7 +129,6 @@ permalink: /speaking/
 <!-- Event Fit & Available Formats -->
 {% if site.data.speaking.best_for %}
 <section class="content-section--bordered" aria-labelledby="speaking-fit-heading">
-  <div class="eyebrow">Best For · Event &amp; Audience Calibration</div>
   <h2 id="speaking-fit-heading">Built for executive offsites, technical flagships &amp; security forums</h2>
 
   <div class="project-grid project-grid--3col mt-md">
@@ -139,7 +136,6 @@ permalink: /speaking/
     <article class="project-dossier">
       <div>
         <div class="project-dossier__meta">
-          <span>{{ item.number }}</span>
           <span>{{ item.kicker }}</span>
         </div>
         <h3 class="project-dossier__title project-dossier__title--md">{{ item.title }}</h3>
@@ -151,8 +147,7 @@ permalink: /speaking/
 
   {% if site.data.speaking.available_formats %}
   <div class="callout-strip mt-lg">
-    <div class="eyebrow mb-xs">Available Formats</div>
-    <p class="mb-0">{{ site.data.speaking.available_formats }}</p>
+    <p class="mb-0"><strong>Formats:</strong> {{ site.data.speaking.available_formats }}</p>
   </div>
   {% endif %}
 </section>
@@ -160,10 +155,9 @@ permalink: /speaking/
 
 <!-- Signature Keynote & Talk Topics -->
 <section class="content-section--bordered" aria-labelledby="signature-talks-heading">
-  <div class="eyebrow">Current Repertoire</div>
   <h2 id="signature-talks-heading">Signature talks</h2>
 
-  <div class="project-grid mt-md">
+  <div class="project-grid">
     {% for talk in site.data.speaking.signature_talks %}
     <article class="project-dossier">
       <div>
@@ -191,11 +185,10 @@ permalink: /speaking/
 
 <!-- Confirmed Global Appearances Ledger -->
 <section class="content-section--bordered" aria-labelledby="speaking-ledger-heading">
-  <div class="eyebrow">Selected Global Stages</div>
   <h2 id="speaking-ledger-heading">Upcoming &amp; recent conferences</h2>
 
-  <div class="callout-strip mt-md mb-md">
-    <div class="eyebrow">Selected Summits, Foundations &amp; Academic Stages (200+ Talks · 21 Countries)</div>
+  <div class="logo-showcase-strip">
+    <div class="eyebrow">Selected summits, foundations &amp; academic stages (200+ talks across 21 countries)</div>
     <div class="brand-logo-strip brand-logo-strip--compact" aria-label="Selected global conference and academic speaking stages">
       {% for item in site.data.recognition.speaking_stage_logos %}
       <span class="brand-logo-strip__item">
@@ -206,14 +199,19 @@ permalink: /speaking/
     </div>
   </div>
 
-  <div class="ledger mt-md">
+  <div class="ledger">
     {% for a in site.data.speaking.appearances limit:10 %}
     <div class="ledger-row">
       <div class="ledger-row__date">
-        {{ a.date }}
-        {% if a.status == "Upcoming" %}
-          <span class="mono-tag mono-tag--upcoming">Upcoming</span>
+        {% if a.logo %}
+        <span class="ledger-brand-mark"><img src="{{ a.logo }}" width="{{ a.logo_width }}" height="{{ a.logo_height }}" loading="lazy" decoding="async" alt="" aria-hidden="true" /></span>
         {% endif %}
+        <div>
+          {{ a.date }}
+          {% if a.status == "Upcoming" %}
+            <span class="mono-tag mono-tag--upcoming">Upcoming</span>
+          {% endif %}
+        </div>
       </div>
       <div>
         <div class="ledger-row__title">
@@ -242,7 +240,12 @@ permalink: /speaking/
     <div class="ledger ledger--nested">
       {% for a in site.data.speaking.appearances offset:10 %}
       <div class="ledger-row">
-        <div class="ledger-row__date">{{ a.date }}</div>
+        <div class="ledger-row__date">
+          {% if a.logo %}
+          <span class="ledger-brand-mark"><img src="{{ a.logo }}" width="{{ a.logo_width }}" height="{{ a.logo_height }}" loading="lazy" decoding="async" alt="" aria-hidden="true" /></span>
+          {% endif %}
+          <div>{{ a.date }}</div>
+        </div>
         <div>
           <div class="ledger-row__title">
             {% if a.url %}
@@ -266,8 +269,7 @@ permalink: /speaking/
 <!-- Organizer Track Fit Matrix -->
 {% assign cmp = site.data.comparisons.speaking %}
 <section id="organizer-fit" class="content-section--bordered" aria-labelledby="speaking-compare-heading">
-  <div class="eyebrow">{{ cmp.eyebrow }}</div>
-  <h2 id="speaking-compare-heading" class="mb-md">{{ cmp.heading }}</h2>
+  <h2 id="speaking-compare-heading">{{ cmp.heading }}</h2>
   <div class="comparison-table-wrap" role="region" aria-labelledby="speaking-compare-heading" tabindex="0">
     <table class="comparison-table">
       <thead>
@@ -279,7 +281,7 @@ permalink: /speaking/
         {% for row in cmp.rows %}
         <tr>
           <th scope="row">{{ row.factor }}</th>
-          <td><strong>{{ row.jigyasa }}</strong></td>
+          <td>{{ row.jigyasa }}</td>
           <td>{{ row.alt1 }}</td>
         </tr>
         {% endfor %}
@@ -289,18 +291,17 @@ permalink: /speaking/
 </section>
 
 <!-- Organizer FAQ -->
-<div class="callout-strip split-panel mb-xl" role="region" aria-label="Creator-in-Residence and Sponsored Travel">
+<div class="callout-strip split-panel content-section" role="region" aria-label="Creator-in-Residence and Sponsored Travel">
   <div>
-    <div class="eyebrow">Keynote + Creator-in-Residence · Hosted Travel (SFO / Global)</div>
+    <div class="eyebrow">Keynote and Creator-in-Residence (hosted travel, SFO / global)</div>
     <p class="mb-0">
       Conferences and exhibiting cloud, AI, or hardware sponsors can pair an onstage talk or panel with <strong>VIP lounge C-suite interviews, 9:16 vertical event Reels, and LinkedIn recaps</strong> under a hosted travel &amp; accommodation package.
     </p>
   </div>
-  <a class="btn btn--secondary btn--compact" href="/media-kit/">Creator &amp; Travel Kit →</a>
+  <a class="btn btn--secondary btn--compact" href="/partnerships/#hardware-events">Creator &amp; Travel Kit →</a>
 </div>
 
 <section class="content-section--bordered content-section--last" aria-labelledby="speaking-faq-heading">
-  <div class="eyebrow">Organizer Info</div>
   <h2 id="speaking-faq-heading">Speaking FAQ</h2>
   {% include faq-section.html key="speaking" %}
 </section>

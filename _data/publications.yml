@@ -13,7 +13,7 @@ featured_book:
   amazon_url: "https://www.amazon.com/Sculpting-Data-ML-Machine-Learning-ebook/dp/B08RN47C5T/"
   goodreads_url: "https://www.goodreads.com/book/show/56698788-sculpting-data-for-ml"
   launch_post_url: "/BOOK-LAUNCH-Sculpting-Data-for-ML/"
-  home_summary: "Hands-on guide to Data-Centric AI assigned on Cornell Tech's CS 5781 syllabus, with 100+ citations and forewords by Prof. Julian McAuley and Laurence Moroney."
+  home_summary: "Hands-on guide to Data-Centric AI assigned on Cornell Tech's CS 5781 syllabus, with forewords by Prof. Julian McAuley and Laurence Moroney."
   summary: "Co-authored with Rishabh Misra, a hands-on Python guide to Data-Centric AI covering dataset curation, weak supervision, labeling workflows, and class imbalance. Assigned on Cornell Tech's graduate CS 5781 syllabus and cited 100+ times across NeurIPS, ICLR, EMNLP, NAACL, and ACM CHI."
   datasets:
     - name: "News Category Dataset (~210K HuffPost Headlines)"
@@ -34,6 +34,9 @@ featured_book:
 research_publications:
   - title: "Enterprise LLM Deployment Readiness: A Practitioner Framework across Six Pillars"
     venue: "SSRN · AI Assurance Council Practitioner Framework (SSRN 7477058)"
+    logo: "/assets/images/brands/ssrn.svg"
+    logo_width: 90
+    logo_height: 36
     year: "2026"
     type: "Research Paper"
     doi_url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7477058"
@@ -41,6 +44,9 @@ research_publications:
 
   - title: "Keeping it Low-Key: Modern-Day Approaches to Privacy-Preserving Machine Learning"
     venue: "Springer — Data Protection in a Post-Pandemic Society"
+    logo: "/assets/images/brands/springer.svg"
+    logo_width: 220
+    logo_height: 36
     year: "2023"
     type: "Springer Chapter"
     doi_url: "https://link.springer.com/chapter/10.1007/978-3-031-34006-2_2"
@@ -49,6 +55,9 @@ research_publications:
 
   - title: "Do Not 'Fake It Till You Make It'! — Synopsis of Fake News Detection Methodologies on Social Media"
     venue: "Springer — Deep Learning for Social Media Data Analytics"
+    logo: "/assets/images/brands/springer.svg"
+    logo_width: 220
+    logo_height: 36
     year: "2022"
     type: "Springer Chapter"
     doi_url: "https://link.springer.com/chapter/10.1007/978-3-031-10869-3_12"
@@ -58,6 +67,9 @@ research_publications:
 
   - title: "Pragmatic Insights: Live UIs for Agent-Based Modelling in Pharo"
     venue: "ACM — International Workshop on Smalltalk Technologies (IWST)"
+    logo: "/assets/images/brands/acm.svg"
+    logo_width: 92
+    logo_height: 36
     year: "2017"
     type: "ACM Paper"
     doi_url: "https://dl.acm.org/doi/10.1145/3139903.3139915"
@@ -72,6 +84,9 @@ research_publications:
 
   - title: "Learn Smalltalk in Y Minutes"
     venue: "Learn X in Y Minutes (adambard/learnxinyminutes-docs · 12.4K+ GitHub Stars)"
+    logo: "/assets/images/brands/github.svg"
+    logo_width: 132
+    logo_height: 36
     year: "2016–2021"
     type: "Language Guide"
     doi_url: "https://learnxinyminutes.com/smalltalk/"
@@ -81,16 +96,23 @@ academic_and_policy_impact:
   - year: "Graduate Syllabus"
     title: "Cornell Tech — CS 5781: Practical Applications in Machine Learning"
     venue: "Cornell University · Core Assigned Course Textbook"
+    logo: "/assets/images/brands/cornell-tech.svg"
+    logo_width: 160
+    logo_height: 36
     url: "https://pamlclass.cis.cornell.edu/"
     summary: "Assigns Sculpting Data for ML as core graduate course reading alongside Aurélien Géron's Hands-On Machine Learning."
   - year: "Sep 2024 · Policy"
     title: "Regulating Under Uncertainty: Governance Options for Generative AI"
     venue: "Stanford University Cyber Policy Center (Freeman Spogli Institute) · Prof. Florence G'sell"
+    logo: "/assets/images/brands/stanford.svg"
+    logo_width: 172
+    logo_height: 36
     url: "https://fsi9-prod.s3.us-west-1.amazonaws.com/s3fs-public/2024-09/GenAI_Report_Florence-GSELL.pdf"
     summary: "Cites Jigyasa Grover's Springer chapter 'Keeping it Low-Key' on privacy-preserving machine learning and regulatory governance."
   - year: "100+ Citations"
     title: "Peer-Reviewed Citations Across NeurIPS, ICLR, EMNLP, NAACL, COLING & ACM CHI"
     venue: "Stanford · NYU · UMD · ETH Zürich · Cambridge · UIUC · Cornell · IBM Research AI"
+    icon: "/assets/images/brands/icons/scholar.svg"
     url: "https://scholar.google.com/citations?user=CwlnmQQAAAAJ"
     summary: "Cited in Wild-Time (Pang Wei Koh & Chelsea Finn, NeurIPS), ICLR (Kyunghyun Cho, NYU), Temporal Robustness (Soheil Feizi, NeurIPS), EMNLP (Purdue, 477+ cites), ETH Zürich/Cambridge (Ryan Cotterell), UIUC (ChengXiang Zhai), and APS Physical Review."
   - year: "Industry Guide"

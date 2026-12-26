@@ -49,11 +49,6 @@ layout: default
       {% endif %}
 
       {% if meta %}
-        <div class="tag-row mb-sm">
-          {% for tag in meta.tags %}
-            <span class="mono-tag">{{ tag }}</span>
-          {% endfor %}
-        </div>
         {% if meta.live_url or meta.repo_url %}
           <div class="btn-group mt-sm">
             {% if meta.live_url %}
@@ -64,12 +59,6 @@ layout: default
             {% endif %}
           </div>
         {% endif %}
-      {% elsif page.archive_tags %}
-        <div class="tag-row mb-sm">
-          {% for tag in page.archive_tags %}
-            <span class="mono-tag">{{ tag }}</span>
-          {% endfor %}
-        </div>
       {% endif %}
     </header>
 
@@ -93,12 +82,11 @@ layout: default
 
     <footer class="post-footer">
       {% if meta and meta.faqs %}
-      <section class="content-section--bordered mb-lg" aria-labelledby="post-faq-heading">
-        <div class="eyebrow">Technical Q&amp;A</div>
+      <section class="mb-lg" aria-labelledby="post-faq-heading">
         <h2 id="post-faq-heading" class="mb-md">Key engineering takeaways</h2>
         <div class="faq-list">
           {% for item in meta.faqs %}
-          <details class="faq-item" {% if forloop.first %}open{% endif %}>
+          <details class="faq-item">
             <summary>{{ item.q }}</summary>
             <div class="faq-item__answer">
               {{ item.a | markdownify }}
@@ -123,7 +111,6 @@ layout: default
       {% assign post_cat = meta.category | default: "" %}
       <div class="reader-flywheel">
         {% if post_cat == "Agentic AI & Evaluation" %}
-          <div class="reader-flywheel__eyebrow">Production Agentic AI · Courses &amp; Advisory</div>
           <div class="reader-flywheel__title">Shipping multi-agent systems or evaluation pipelines in production?</div>
           <p class="reader-flywheel__desc">
             Join <strong>45,000+ engineers</strong> across my <strong>Google ADK &amp; Agent Evaluation</strong> courses, bring a hands-on workshop to your engineering org, or book a 1:1 architecture review.
@@ -134,7 +121,6 @@ layout: default
             <a class="btn btn--secondary btn--compact" href="{{ site.data.courses.linkedin_learning_profile }}" target="_blank" rel="noopener">LinkedIn Learning (45K+) ↗</a>
           </div>
         {% elsif post_cat == "Fine-Tuning & Compute" or post_cat == "Agentic Infrastructure" %}
-          <div class="reader-flywheel__eyebrow">AI Infrastructure, Compute &amp; Developer GTM</div>
           <div class="reader-flywheel__title">Optimizing inference latency, Cloud TPUs, or launching developer AI tools?</div>
           <p class="reader-flywheel__desc">
             Explore architecture &amp; cost-guardrail advisory, technical product launch partnerships, or browse runnable open-source benchmarks.
@@ -145,7 +131,6 @@ layout: default
             <a class="btn btn--secondary btn--compact" href="/projects/">Runnable Benchmarks →</a>
           </div>
         {% elsif post_cat == "Data-Centric AI" or post_cat == "Personalization & Ranking" %}
-          <div class="reader-flywheel__eyebrow">Data-Centric ML &amp; Billion-Scale Ranking</div>
           <div class="reader-flywheel__title">Go deeper on dataset engineering, CTR ranking &amp; production ML</div>
           <p class="reader-flywheel__desc">
             Explore <em>Sculpting Data for ML</em> (100+ academic citations, 4.8★), invite Jigyasa for an engineering keynote, or book a 1:1 ML systems consultation.
@@ -156,7 +141,6 @@ layout: default
             <a class="btn btn--secondary btn--compact" href="/speaking/">Keynotes &amp; Talks →</a>
           </div>
         {% elsif post_cat == "Open Source & Python" %}
-          <div class="reader-flywheel__eyebrow">AI Ecosystems, Keynotes &amp; Enterprise Advisory</div>
           <div class="reader-flywheel__title">Navigating AI-era engineering workflows, developer adoption, or conference keynotes?</div>
           <p class="reader-flywheel__desc">
             Invite Jigyasa for an engineering keynote, book a 1:1 architecture or DevTools GTM consultation, or bring a hands-on agentic AI workshop to your organization.
@@ -167,7 +151,6 @@ layout: default
             <a class="btn btn--secondary btn--compact" href="/teaching/">Team AI Workshops →</a>
           </div>
         {% else %}
-          <div class="reader-flywheel__eyebrow">Keep Learning &amp; Collaborate</div>
           <div class="reader-flywheel__title">Enjoyed this technical deep dive?</div>
           <p class="reader-flywheel__desc">
             Explore corporate AI training, startup advisory, and conference keynotes, or join <strong>45,000+ learners</strong> across my LinkedIn Learning courses.
@@ -186,7 +169,7 @@ layout: default
         <div>
           <div class="author-card__name"><a href="/about">Jigyasa Grover</a></div>
           <p class="author-card__bio">
-            ML Tech Lead at Uber, Google Developer Advisory Board member, LinkedIn Learning instructor, and co-author of <em>Sculpting Data for ML</em>.
+            Machine Learning Engineer at Uber, Google Developer Advisory Board member, LinkedIn Learning instructor, and co-author of <em>Sculpting Data for ML</em>.
           </p>
           <div class="dossier-links dossier-links--bare">
             <a href="/about">Full Biography →</a>
@@ -199,8 +182,7 @@ layout: default
 
     {% unless page.url == "/archive/" %}
     <section class="post-related" aria-labelledby="related-articles-heading">
-      <div class="eyebrow">Continue Reading</div>
-      <h2 id="related-articles-heading" class="mb-md">Related Technical Writing</h2>
+      <h2 id="related-articles-heading" class="mb-md">Related technical writing</h2>
       <div class="ledger">
         {% assign shown = 0 %}
         {% assign shown_urls = page.url | append: "|" %}

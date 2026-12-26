@@ -6,7 +6,7 @@ sitemap: false
 ---
 title: "Pricing, Free Resources & Engagement Modes — Jigyasa Grover"
 description: "Machine-readable summary of free public resources ($0 USD), self-serve Intro, Passionfroot, Naano, and 8x storefronts, and custom-scoped workshops and advisory."
-canonical: "https://jigyasa-grover.github.io/pricing/"
+canonical: "https://jigyasa-grover.github.io/work-with-me/"
 last-updated: "2026-12-22"
 ---
 

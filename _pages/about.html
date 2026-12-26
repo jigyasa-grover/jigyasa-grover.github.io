@@ -1,91 +1,138 @@
 ---
 layout: page
-title: "About Jigyasa Grover"
-heading: "Production AI engineering, industry education, and ecosystem leadership."
-eyebrow: "Biography & Identity"
-lead: "I'm Jigyasa Grover (pronounced jig-YAH-sah GROH-ver), a San Francisco Bay Area Machine Learning Engineer, technical AI/ML creator, Agentic AI educator, author, and advisor."
-hero_cta_label: "Work With Me →"
-hero_cta_url: "/work-with-me/"
-seo_title: "About Jigyasa Grover: Uber ML Tech Lead, Author & AI Advisor"
-description: "Biography of Jigyasa Grover: San Francisco ML Tech Lead at Uber, Google gDAB member, AI/DevTools GTM advisor (Afterdays), 14× award winner & book author."
+title: "About & Experience"
+heading: "From open-source roots to production AI at global scale."
+lead: "Pronounced jig-YAH-sah GROH-ver. Production ML leadership across Uber, X, Meta, Faire, and Bordo AI, paired with research fellowships and 200+ stages across 21+ countries."
+hero_cta_label: "Career Timeline ↓"
+hero_cta_url: "#experience"
+hero_cta_secondary: true
+seo_title: "About Jigyasa Grover: ML Engineer, Author & AI Advisor"
+description: "Biography of Jigyasa Grover: San Francisco Machine Learning Engineer at Uber, Google gDAB member, AI advisor (Afterdays), 14× award winner & book author."
 faq_key: "about"
-last_modified_at: 2026-12-25
+last_modified_at: 2026-12-26
 permalink: /about
+redirect_from:
+  - /experience/
 ---
 {% assign id = site.data.identity %}
 
-<div class="feature-split feature-split--top content-section">
-  <div>
-    <h2>Bridging production scale with practical clarity</h2>
-    <p>
-      I am a <strong>Machine Learning Engineer (Tech Lead, Product Selector Ranking &amp; Engineering Lead, Org-Wide AI Initiative) at Uber</strong> in the San Francisco Bay Area. My day-to-day work spans high-throughput Mixture-of-Experts ranking and cross-vertical T5 user representation models serving ~750M to 950M daily requests across 500+ cities, alongside 0→1 internal agentic developer tooling.
-    </p>
-    <p>
-      Before Uber, I led AI &amp; Research at <strong>Bordo AI</strong>, built a 0→1 feature store and ads bidding engine at <strong>Faire</strong>, owned sub-50ms billion-request ads ranking at <strong>Twitter (X)</strong>, and engineered ads signal monitoring at <strong>Meta</strong>. I hold an M.S. in Computer Science (AI) from <strong>UC San Diego</strong> and attended the <a href="https://cmmrs.mpi-sws.org/" target="_blank" rel="noopener"><strong>Cornell, Maryland, Max Planck Pre-doctoral Research School (CMMRS)</strong></a> on a full scholarship. (<a href="/experience/">See full career, research &amp; 13+ grants timeline →</a>)
-    </p>
-    <p>
-      In parallel since 2015, I write, teach, and advise independently through <a href="/advisory/"><strong>Afterdays</strong></a> (30+ startups, enterprises, and venture funds) and serve on the <strong>Google Developer Advisory Board (gDAB)</strong> alongside AI/ML GDE recognition. I co-authored <strong><a href="https://www.amazon.com/Sculpting-Data-ML-Machine-Learning-ebook/dp/B08RN47C5T/" target="_blank" rel="noopener">Sculpting Data for ML</a></strong> (assigned at Cornell Tech, 100+ citations), was <a href="https://www.youtube.com/live/XEzRZ35urlk?t=516" target="_blank" rel="noopener">featured on the Google I/O main stage</a> and in <a href="https://www.youtube.com/watch?v=3iZzf_NRxDQ" target="_blank" rel="noopener">Google's Gemini Omni Flash launch</a> (<a href="/highlights/">watch recorded talks, Google films &amp; AI video reels →</a>), and have trained <strong>50,000+ engineers and leaders</strong> across <a href="/teaching/"><strong>Jigyasa Grover's LinkedIn Learning AI courses &amp; corporate workshops</strong></a> (45K+ learners, including partnering with <strong>Andrew Ng's AI Aspire</strong> via Afterdays for a 2-week in-person NYC engineering bootcamp at <strong>Morgan Stanley</strong>) and 200+ stages in 21 countries.
-    </p>
-    <p>
-      For hands-on engineering deep dives, start with <a href="/TorchTPUDoctor/">TorchTPU Doctor (PyTorch torch_tpu Cloud TPU profiling)</a>, <a href="/ProofOfWork/">Proof of Work (agentic video evals with Gemini)</a>, <a href="/OpenSourceInTheEraOfAI/">Merge Conflict: Open Source in the Era of AI</a>, <a href="/TechnicalAdvisoryBoardsDevToolsGTM/">Technical Advisory Boards as a GTM Channel for DevTools</a>, <a href="/DifferentialPrivacy/">Differential Privacy in ML</a>, <a href="/Data-Cascades/">Data Cascades in Production ML</a>, <a href="/SmarterThanA5thGrader-LLMComparatorOnGoogleVertexAI/">Vertex AI PAIR LLM Comparator</a>, <a href="/BookBuddyInteractiveStorytellingUsingAGemmaBasedRAG/">Gemma RAG with ChromaDB</a>, <a href="/research-reading-approaches-to-click-through-rate-estimation-1-x/">Production CTR Estimation Series (Bing, Yahoo! &amp; Alibaba DIEN)</a>, and <a href="/perceiving-python-programming-paradigms/">Python Programming Paradigms</a>.
-    </p>
-  </div>
-
-  <div>
-    <div class="media-frame mb-md">
+<section class="content-section" aria-labelledby="about-bio-heading">
+  <div class="feature-split feature-split--bio">
+    <div class="media-frame media-frame--portrait">
       <img
         src="/assets/images/opt/portrait_outdoor.jpg"
         width="900"
         height="900"
-        loading="lazy"
+        fetchpriority="high"
         alt="Jigyasa Grover outdoors in California"
       />
       <div class="media-frame__caption">
-        San Francisco Bay Area, CA · M.S. CS (AI), UC San Diego
+        San Francisco Bay Area, CA
       </div>
     </div>
 
-    <div class="contact-panel sidebar-card">
-      <div class="eyebrow">At a Glance</div>
-      <ul class="sidebar-list">
-        <li><strong>Role:</strong> ML Tech Lead, Uber</li>
-        <li><strong>Practice:</strong> <a class="link-inherit" href="/advisory/">Afterdays — AI Advisory &amp; Education (30+ Orgs) →</a></li>
-        <li><strong>Ecosystem:</strong> Google gDAB &amp; AI/ML GDE</li>
-        <li><strong>Training:</strong> LinkedIn Learning · Morgan Stanley (Afterdays × AI Aspire) · FedEx · Accenture · Roblox</li>
-        <li><strong>Open Source:</strong> <a class="link-inherit" href="/projects/#upstream-foss-heading">Hugging Face peft (#4099 merged) &amp; Cloud TPU tooling · 76+ Repos · 245+ PRs &amp; Issues →</a></li>
-        <li><strong>Book:</strong> <em>Sculpting Data for ML</em> (ISBN 979-8585463570)</li>
-        <li><strong>Recognition:</strong> 14× AI &amp; Open Source Award Winner</li>
-        <li><strong>Education:</strong> UC San Diego (M.S. CS) · Cornell / Maryland / Max Planck <a class="link-inherit" href="https://cmmrs.mpi-sws.org/" target="_blank" rel="noopener">CMMRS ↗</a> · DTU (B.Tech. CE)</li>
-      </ul>
-      <div class="btn-group mt-sm">
-        <a class="btn btn--secondary" href="/experience/">Career Timeline →</a>
-        <a class="btn btn--secondary" href="/press/">Speaker Bios &amp; Photos →</a>
-      </div>
+    <div>
+      <h2 id="about-bio-heading">Engineering at scale, teaching in the open</h2>
+      <p>
+        I am a 14-time award-winning Machine Learning Engineer working on personalization and ML systems at Uber in San Francisco, after building large-scale machine learning systems at Twitter/X, Meta, Faire, and Bordo AI. Handpicked by Google for its I/O keynote and Gemini launch, I serve on Google's Developer Advisory Board (gDAB) while advising Silicon Valley startups, enterprises, and venture funds on production ML and AI strategy through <a href="/advisory/">Afterdays</a>.
+      </p>
+      <p>
+        As a <a href="/teaching/">LinkedIn Learning</a> instructor and corporate AI educator for engineering teams across Morgan Stanley (with AI Aspire), FedEx, Accenture, Roblox, and SVSG, I have trained tens of thousands of engineers and leaders worldwide, and my co-authored book <a href="/publications/"><em>Sculpting Data for ML</em></a> is assigned at Cornell Tech. Featured in <a href="/press/">Forbes, Business Insider, Communications of the ACM, VentureBeat, Observer, and MIT Sloan Management Review with BCG</a>, I have spoken on <a href="/speaking/">200+ stages across 21+ countries</a>, including Harvard University, the United Nations, and Linux Foundation summits.
+      </p>
+      <p class="mb-0">
+        A UC San Diego M.S. CS (AI) alumna and Cornell, Maryland, Max Planck (CMMRS) research fellow, I have earned <a href="#education-history-heading">competitive grants</a> from the Canadian, Norwegian, and French governments, the Linux Foundation, and leading technology organizations. As a GitHub Arctic Code Vault contributor across <a href="/projects/">Hugging Face, Apache, FOSSASIA, and the Python Software Foundation</a>, I mentor next-generation builders through the Google.org AI for Science Accelerator and help shape responsible AI governance across global boards.
+      </p>
     </div>
   </div>
-</div>
+
+  <div class="about-actions-bar">
+    <div class="crosslink-pills" aria-label="Flagship engineering deep dives">
+      <span class="crosslink-pills__label">Start reading</span>
+      <a class="social-channel-pill" href="/OpenSourceInTheEraOfAI/"><img class="brand-glyph brand-glyph--xs" src="/assets/images/brands/icons/huggingface.svg" width="13" height="13" loading="lazy" decoding="async" alt="" aria-hidden="true" /><span class="social-channel-pill__name">Open Source in AI</span></a>
+      <a class="social-channel-pill" href="/TorchTPUDoctor/"><img class="brand-glyph brand-glyph--xs" src="/assets/images/brands/icons/pytorch.svg" width="13" height="13" loading="lazy" decoding="async" alt="" aria-hidden="true" /><span class="social-channel-pill__name">TorchTPU Doctor</span></a>
+      <a class="social-channel-pill" href="/ProofOfWork/"><img class="brand-glyph brand-glyph--xs" src="/assets/images/brands/icons/gemini.svg" width="13" height="13" loading="lazy" decoding="async" alt="" aria-hidden="true" /><span class="social-channel-pill__name">Proof of Work</span></a>
+      <a class="social-channel-pill" href="/TechnicalAdvisoryBoardsDevToolsGTM/"><span class="social-channel-pill__name">DevTools TAB</span></a>
+      <a class="social-channel-pill" href="/blog/"><span class="social-channel-pill__name">All 36 →</span></a>
+    </div>
+
+    <a class="btn btn--secondary btn--compact" href="/press/#media-kit-section">Speaker Bios &amp; Photos →</a>
+  </div>
+</section>
+
+<!-- Career Timeline -->
+<section id="experience" class="content-section--bordered" aria-labelledby="career-history-heading">
+  <h2 id="career-history-heading">Engineering &amp; technical leadership</h2>
+
+  <div class="career-list">
+    {% for job in id.career %}
+    <article class="career-item">
+      <div>
+        <div class="career-item__period">{{ job.period }}</div>
+        {% if job.logo %}
+        <div class="career-item__logo"><img src="{{ job.logo }}" width="{{ job.logo_width }}" height="{{ job.logo_height }}" loading="lazy" decoding="async" alt="{{ job.org }}" /></div>
+        {% elsif job.icon %}
+        <div class="career-item__org career-item__org--icon"><img class="brand-glyph brand-glyph--xs" src="{{ job.icon }}" width="13" height="13" loading="lazy" decoding="async" alt="" aria-hidden="true" />{{ job.org }}</div>
+        {% else %}
+        <div class="career-item__org">{{ job.org }}</div>
+        {% endif %}
+        <div class="career-item__location">{{ job.location }}</div>
+      </div>
+      <div>
+        <h3 class="career-item__role">{{ job.role }}</h3>
+        <p class="mb-sm">{{ job.summary }}</p>
+        <ul class="career-item__bullets">
+          {% for h in job.highlights %}
+          <li>{{ h }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- Education & Scholarships -->
+<section class="content-section--bordered" aria-labelledby="education-history-heading">
+  <h2 id="education-history-heading">Education &amp; scholarships</h2>
+  <div class="ledger">
+    {% for edu in id.education %}
+    <div class="ledger-row">
+      <div class="ledger-row__date">{{ edu.period }}</div>
+      <div>
+        <div class="ledger-row__title">{{ edu.degree }}</div>
+        <p class="ledger-row__sub">{% if edu.url %}<a class="link-inherit" href="{{ edu.url }}" target="_blank" rel="noopener"><strong>{{ edu.institution }} ↗</strong></a>{% else %}<strong>{{ edu.institution }}</strong>{% endif %} · {{ edu.detail }}</p>
+      </div>
+      <div class="ledger-row__aside">
+        {% if edu.logo %}
+        <span class="ledger-brand-mark"><img src="{{ edu.logo }}" width="{{ edu.logo_width }}" height="{{ edu.logo_height }}" loading="lazy" decoding="async" alt="{{ edu.institution }}" /></span>
+        {% else %}
+        Academic
+        {% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
 
 <!-- Ecosystem & Governance Roles -->
 <section class="content-section--bordered" aria-labelledby="boards-heading">
-  <div class="callout-strip mb-lg">
-    <div class="eyebrow">Engineering Teams &amp; Academic Institutions</div>
-    <div class="brand-logo-strip brand-logo-strip--compact" aria-label="Career teams and academic institutions">
-      {% for item in site.data.recognition.career_education_logos %}
-      <span class="brand-logo-strip__item">
-        <img src="{{ item.logo }}" width="{{ item.width }}" height="{{ item.height }}" loading="lazy"
-          alt="{{ item.name }}" />
-      </span>
-      {% endfor %}
+  <div class="section-header">
+    <div>
+      <h2 id="boards-heading">Advisory boards &amp; ecosystem leadership</h2>
     </div>
+    <a class="section-header__link" href="/advisory/">Startup &amp; enterprise advisory roster →</a>
   </div>
 
-  <div class="eyebrow">Ecosystem &amp; Governance</div>
-  <h2 id="boards-heading">Advisory boards &amp; community leadership</h2>
-
-  <div class="ledger">
+  <div class="ledger ledger--2col">
     {% for item in id.ecosystem_roles %}
+    {% unless item.org contains "Afterdays" %}
     <div class="ledger-row">
-      <div class="ledger-row__date">{{ item.org }}</div>
+      <div class="ledger-row__date">
+        {% if item.logo %}
+        <span class="ledger-brand-mark"><img src="{{ item.logo }}" width="{{ item.logo_width }}" height="{{ item.logo_height }}" loading="lazy" decoding="async" alt="{{ item.org }}" /></span>
+        {% endif %}
+        <div>{{ item.org }}</div>
+      </div>
       <div>
         <div class="ledger-row__title">{{ item.role }}</div>
         <p class="ledger-row__sub">{{ item.detail }}</p>
@@ -95,15 +142,62 @@ permalink: /about
         </div>
         {% endif %}
       </div>
-      <div class="ledger-row__aside">{{ item.status | default: "Active" }}</div>
     </div>
+    {% endunless %}
     {% endfor %}
   </div>
 </section>
 
+<!-- Chronological Milestones -->
+<section id="milestones" class="content-section--bordered" aria-labelledby="milestone-archive-heading">
+  <h2 id="milestone-archive-heading">Keynotes, awards &amp; launches</h2>
+
+  <div class="ledger">
+    {% for u in site.data.updates limit:7 %}
+    <div class="ledger-row">
+      <div class="ledger-row__date">{{ u.date }}</div>
+      <div>
+        <p class="ledger-row__sub ledger-row__sub--primary">
+          {{ u.text }}
+          {% if u.url %}
+            <a class="ledger-inline-link" href="{{ u.url }}" {% if u.url contains 'http' %}target="_blank" rel="noopener"{% endif %}>View →</a>
+          {% endif %}
+        </p>
+      </div>
+      <div class="ledger-row__aside">{{ u.category }}</div>
+    </div>
+    {% endfor %}
+  </div>
+
+  {% if site.data.updates.size > 7 %}
+  <details class="ledger-more">
+    <summary class="ledger-more__summary">
+      <span class="ledger-more__label-closed">Show complete 2014–2026 milestone archive ({{ site.data.updates.size }} entries)</span>
+      <span class="ledger-more__label-open">Collapse earlier 2014–2025 milestones</span>
+      <span class="ledger-more__icon" aria-hidden="true">↓</span>
+    </summary>
+    <div class="ledger ledger--nested">
+      {% for u in site.data.updates offset:7 %}
+      <div class="ledger-row">
+        <div class="ledger-row__date">{{ u.date }}</div>
+        <div>
+          <p class="ledger-row__sub ledger-row__sub--primary">
+            {{ u.text }}
+            {% if u.url %}
+              <a class="ledger-inline-link" href="{{ u.url }}" {% if u.url contains 'http' %}target="_blank" rel="noopener"{% endif %}>View →</a>
+            {% endif %}
+          </p>
+        </div>
+        <div class="ledger-row__aside">{{ u.category }}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </details>
+  {% endif %}
+</section>
+
 <!-- Entity FAQ -->
 <section class="content-section--bordered content-section--last" aria-labelledby="about-faq-heading">
-  <div class="eyebrow">Quick Answers</div>
   <h2 id="about-faq-heading">Frequently asked questions</h2>
   {% include faq-section.html key="about" %}
 </section>

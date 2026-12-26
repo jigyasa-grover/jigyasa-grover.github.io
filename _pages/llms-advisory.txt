@@ -10,7 +10,7 @@ sitemap: false
 - [Advisory Overview (HTML)](https://jigyasa-grover.github.io/advisory/) · [Advisory (Markdown)](https://jigyasa-grover.github.io/advisory.md)
 - [Technical Advisory Boards as a GTM Channel for AI & Developer Tools](https://jigyasa-grover.github.io/TechnicalAdvisoryBoardsDevToolsGTM/) · [Full Markdown](https://jigyasa-grover.github.io/TechnicalAdvisoryBoardsDevToolsGTM/index.md)
 - [Book 1:1 on Intro (5.0★)](https://intro.co/JigyasaGrover)
-- [Engagement Modes & Pricing](https://jigyasa-grover.github.io/pricing/) · [pricing.md](https://jigyasa-grover.github.io/pricing.md)
+- [Engagement Modes & Pricing](https://jigyasa-grover.github.io/work-with-me/#pricing) · [pricing.md](https://jigyasa-grover.github.io/pricing.md)
 - [Collaboration JSON API](https://jigyasa-grover.github.io/api/v1/collaboration.json)
 - [Direct Retainer Inquiry](https://jigyasa-grover.github.io/work-with-me/?topic=Advisory%20%26%20Consulting#contact)
 - [Root llms.txt](https://jigyasa-grover.github.io/llms.txt): Full site index.

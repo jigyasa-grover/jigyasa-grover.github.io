@@ -33,11 +33,6 @@ sitemap: false
     <lastmod>{{ build_date }}</lastmod>
   </url>
   <url>
-    <loc>https://jigyasa-grover.github.io/pricing/</loc>
-    <schema>https://schema.org/OfferCatalog</schema>
-    <lastmod>{{ build_date }}</lastmod>
-  </url>
-  <url>
     <loc>https://jigyasa-grover.github.io/work-with-me/</loc>
     <schema>https://schema.org/ContactPage</schema>
     <lastmod>{{ build_date }}</lastmod>
@@ -49,11 +44,6 @@ sitemap: false
   </url>
   <url>
     <loc>https://jigyasa-grover.github.io/partnerships/</loc>
-    <schema>https://schema.org/Service</schema>
-    <lastmod>{{ build_date }}</lastmod>
-  </url>
-  <url>
-    <loc>https://jigyasa-grover.github.io/media-kit/</loc>
     <schema>https://schema.org/Service</schema>
     <lastmod>{{ build_date }}</lastmod>
   </url>

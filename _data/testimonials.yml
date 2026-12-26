@@ -5,16 +5,19 @@
 
 platform_ratings:
   - platform: "Intro"
+    icon: "/assets/images/brands/icons/intro.svg"
     score: "5.0★ / 5.0"
     detail: "6 verified 1:1 reviews"
     url: "https://intro.co/JigyasaGrover"
   - platform: "LinkedIn Learning"
+    icon: "/assets/images/brands/icons/linkedin.svg"
     score: "4.6–4.8★"
-    detail: "185+ ratings · 45K+ learners · 22K+ bookmarks"
+    detail: "185+ ratings, 45K+ learners, 22K+ bookmarks"
     url: "https://www.linkedin.com/learning/instructors/jigyasa-grover"
   - platform: "Goodreads"
+    icon: "/assets/images/brands/icons/goodreads.svg"
     score: "4.8★ / 5.0"
-    detail: "Sculpting Data for ML · 100+ citations"
+    detail: "Sculpting Data for ML, 100+ citations"
     url: "https://www.goodreads.com/book/show/56698788-sculpting-data-for-ml"
 
 home:
@@ -59,7 +62,7 @@ advisory:
     quote: "She is a true star, and yet is so down-to-earth and easy to talk to. She doesn't have any airs about her, and any question is a good question. I came out of the 30 mins meeting with lot of insights and resources that I can apply at my startup."
 
   - author: "Uugii Tsenddorj"
-    role: "Startup Founder · Pitch & Strategy"
+    role: "Startup Founder, Pitch & Strategy"
     platform: "1:1 Advisory"
     rating: "5.0★"
     quote: "Her attention and suggestions significantly enhanced my deck for presenting to judges, mentors, and other Sac ecosystem stakeholders. She provided actionable advice that was insightful. I highly recommend her to any startup or innovator seeking expert guidance."
@@ -80,28 +83,28 @@ work_with_me:
     quote: "Jigyasa is an excellent communicator, advisor and thought partner. … She guided me toward a path tailored to my needs. … I would recommend her in a heartbeat."
 
   - author: "Uugii Tsenddorj"
-    role: "Startup Founder · Pitch & Strategy"
+    role: "Startup Founder, Pitch & Strategy"
     platform: "1:1 Advisory"
     rating: "5.0★"
     quote: "Her attention and suggestions significantly enhanced my deck for presenting to judges, mentors, and other Sac ecosystem stakeholders. She provided actionable advice that was insightful."
 
 teaching:
   - author: "Carla B."
-    role: "AI Evaluation & Safety Engineer · Integrating AI into the Product Architecture"
+    role: "AI Evaluation & Safety Engineer, Integrating AI into the Product Architecture"
     platform: "LinkedIn Learning"
     rating: "5.0★"
     url: "https://www.linkedin.com/learning/integrating-ai-into-the-product-architecture"
     quote: "Clear, practical, and actually connects the pieces in a way that makes sense."
 
   - author: "Olusegun Awoyemi"
-    role: "Doctoral Researcher · Academic Mentorship"
+    role: "Doctoral Researcher, Academic Mentorship"
     platform: "1:1 Mentorship"
     rating: "5.0★"
     quote: "I appreciate your time, interest, and knowledge and acknowledge your contribution to my study. Thank you for being part of my doctoral journey!"
 
 publications:
   - author: "Michael W. Albers"
-    role: "Community Reader Review · Sculpting Data for ML"
+    role: "Community Reader Review, Sculpting Data for ML"
     platform: "Goodreads"
     rating: "4.8★ Book Avg"
     url: "https://www.goodreads.com/book/show/56698788-sculpting-data-for-ml"

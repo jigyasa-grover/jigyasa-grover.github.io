@@ -50,7 +50,7 @@ I have spent more than a decade since on both sides of the merge button, shippin
         </li>
         <li class="ed-tl-row">
           <div class="ed-tl-era">2024–26</div>
-          <div class="ed-tl-track ed-tl-track--build"><strong>Uber AI Tech Lead, HF &amp; Cloud TPUs</strong> Tech Lead driving global ranking &amp; org-wide agentic AI at Uber; merged <a href="https://github.com/huggingface/peft/pull/4099"><code>peft#4099</code></a>; profiled <a href="https://github.com/google-pytorch/torch_tpu/issues/6127"><code>torch_tpu#6127</code></a> &amp; <a href="https://github.com/huggingface/transformers/pull/50267"><code>transformers#50267</code></a>.</div>
+          <div class="ed-tl-track ed-tl-track--build"><strong>Production ML, HF &amp; Cloud TPUs</strong> Machine Learning Engineer at Uber in San Francisco; merged <a href="https://github.com/huggingface/peft/pull/4099"><code>peft#4099</code></a>; profiled <a href="https://github.com/google-pytorch/torch_tpu/issues/6127"><code>torch_tpu#6127</code></a> &amp; <a href="https://github.com/huggingface/transformers/pull/50267"><code>transformers#50267</code></a>.</div>
           <div class="ed-tl-track ed-tl-track--steward"><strong>14× Awards, Google I/O &amp; 50K+ Trained</strong> Featured on the Google I/O main keynote; Google Developer Advisory Board &amp; Google.org AI for Science mentor; 200+ talks across 21 countries; 50K+ engineers trained (<a href="/teaching/">LinkedIn Learning</a> &amp; enterprise bootcamps).</div>
         </li>
       </ul>

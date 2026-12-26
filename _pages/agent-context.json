@@ -14,7 +14,7 @@ sitemap: false
   "docs_url": "{{ site.url }}/docs/",
   "openapi_url": "{{ site.url }}/openapi.json",
   "api_v1_index": "{{ site.url }}/api/v1/index.json",
-  "pricing_url": "{{ site.url }}/pricing/",
+  "pricing_url": "{{ site.url }}/work-with-me/#pricing",
   "pricing_md": "{{ site.url }}/pricing.md",
   "privacy_url": "{{ site.url }}/privacy/",
   "ard_catalog": "{{ site.url }}/.well-known/ard.json",
@@ -63,7 +63,7 @@ sitemap: false
   },
   "collaboration": {
     "work_with_me_url": "{{ site.url }}/work-with-me/",
-    "media_kit_url": "{{ site.url }}/media-kit/",
+    "media_kit_url": "{{ site.url }}/partnerships/#hardware-events",
     "booking_platforms": {{ site.data.identity.booking | jsonify }},
     "pillars": {{ site.data.pillars | jsonify }},
     "creator_kit": {{ site.data.partnerships.creator_kit | jsonify }},

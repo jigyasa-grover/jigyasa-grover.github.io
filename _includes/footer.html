@@ -5,11 +5,11 @@
       <div>
         <div class="site-footer__title">Jigyasa Grover</div>
         <p class="site-footer__bio">
-          ML Tech Lead @ Uber · Google Developer Advisory Board · Author of <em>Sculpting Data for ML</em>.
+          Machine Learning Engineer at Uber, Google Developer Advisory Board, and co-author of <em>Sculpting Data for ML</em>.
         </p>
         <div class="btn-group">
-          <a class="btn btn--primary" href="/work-with-me/#contact">Collaborate &amp; Inquire</a>
-          <a class="btn btn--secondary" href="{{ id.booking.intro.url }}" target="_blank" rel="noopener">Book 1:1 on Intro ↗</a>
+          <a class="btn btn--secondary btn--compact" href="/work-with-me/#contact">Work With Me</a>
+          <a class="btn btn--secondary btn--compact" href="{{ id.booking.intro.url }}" target="_blank" rel="noopener">Book 1:1 on Intro ↗</a>
         </div>
       </div>
 
@@ -28,11 +28,6 @@
           {% for item in site.data.navigation.footer_collaborate %}
           <li><a href="{{ item.url }}">{{ item.label }}</a></li>
           {% endfor %}
-          <li><a href="{{ id.booking.passionfroot.url }}" target="_blank" rel="noopener">Passionfroot Storefront ↗</a></li>
-          <li><a href="{{ id.booking.naano.url }}" target="_blank" rel="noopener">Naano Creator Profile ↗</a></li>
-          <li><a href="{{ id.booking.eightx.url }}" target="_blank" rel="noopener">8x Creator Profile ↗</a></li>
-          <li><a href="{{ id.booking.intro.url }}" target="_blank" rel="noopener">Intro 1:1 Consultations ↗</a></li>
-          <li><a href="{{ id.booking.linkedin_advice.url }}" target="_blank" rel="noopener">LinkedIn Advice Sessions ↗</a></li>
         </ul>
       </div>
 
@@ -40,24 +35,29 @@
         <div class="site-footer__heading">Verified Profiles</div>
         <ul class="footer-list">
           {% for s in id.socials %}
-          <li><a href="{{ s.url }}" target="_blank" rel="noopener me">{{ s.name }} ↗</a></li>
+          <li><a href="{{ s.url }}" target="_blank" rel="noopener me">{% if s.icon %}<img class="brand-glyph brand-glyph--xs" src="{{ s.icon }}" width="13" height="13" loading="lazy" decoding="async" alt="" aria-hidden="true" />{% endif %}{{ s.name }} ↗</a></li>
           {% endfor %}
         </ul>
       </div>
     </div>
 
     <div class="site-footer__bottom">
-      <span>© {{ 'now' | date: "%Y" }} Jigyasa Grover · San Francisco Bay Area, CA · <a href="/privacy/">Privacy</a> · <a href="/pricing/">Pricing</a></span>
-      <span>
-        <a href="/docs/">API &amp; Agent Docs</a> ·
-        <a href="/openapi.json">OpenAPI</a> ·
-        <a href="/llms.txt">llms.txt</a> ·
-        <a href="/agents.md">agents.md</a> ·
-        <a href="/.well-known/ard.json">ard.json</a> ·
-        <a href="/agent-context.json">agent-context.json</a> ·
-        <a href="/feed.xml">RSS</a> ·
-        <a href="https://github.com/jigyasa-grover/jigyasa-grover.github.io" target="_blank" rel="noopener">Source Repo ↗</a>
-      </span>
+      <div class="site-footer__bottom-group">
+        <span>© {{ 'now' | date: "%Y" }} Jigyasa Grover</span>
+        <span>San Francisco Bay Area, CA</span>
+        <a href="/privacy/">Privacy</a>
+        <a href="/work-with-me/#pricing">Pricing</a>
+      </div>
+      <div class="site-footer__bottom-group">
+        <a href="/docs/">API &amp; Agent Docs</a>
+        <a href="/openapi.json">OpenAPI</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/agents.md">agents.md</a>
+        <a href="/.well-known/ard.json">ard.json</a>
+        <a href="/agent-context.json">agent-context.json</a>
+        <a href="/feed.xml">RSS</a>
+        <a href="https://github.com/jigyasa-grover/jigyasa-grover.github.io" target="_blank" rel="noopener"><img class="brand-glyph brand-glyph--xs" src="/assets/images/brands/icons/github.svg" width="13" height="13" loading="lazy" decoding="async" alt="" aria-hidden="true" />Source Repo ↗</a>
+      </div>
     </div>
   </div>
 </footer>

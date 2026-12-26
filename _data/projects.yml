@@ -5,12 +5,19 @@
   category: "PyTorch & Cloud TPUs"
   featured: true
   home_featured: true
-  home_summary: "7-rule AST linter & TorchDispatchMode profiler cutting Cloud TPU v6e LoRA step time 2,537× (47.3s → 18.6ms)."
+  home_summary: "7-rule AST linter & TorchDispatchMode profiler cutting Cloud TPU v6e LoRA step time **2,537×** (**47.3s → 18.6ms**)."
   summary: "Agent Skill, 7-rule AST linter (TPU001–TPU007, including higher-order autograd recompile checks), and TorchDispatchMode profiler for native PyTorch (torch_tpu), cutting Cloud TPU v6e LoRA step time 2,537× (47.3s → 18.6ms) and uncovering upstream bottlenecks in Hugging Face transformers & peft."
   stack:
     - "PyTorch (torch_tpu)"
     - "Cloud TPU v6e"
     - "Agent Skill & AST"
+  brand_icons:
+    - icon: "/assets/images/brands/icons/pytorch.svg"
+      name: "PyTorch"
+    - icon: "/assets/images/brands/icons/google-cloud.svg"
+      name: "Google Cloud"
+    - icon: "/assets/images/brands/icons/huggingface.svg"
+      name: "Hugging Face"
   live_url: "https://colab.research.google.com/github/jigyasa-grover/TorchTPU-Doctor/blob/main/notebooks/torchtpu_doctor_demo.ipynb"
   repo_url: "https://github.com/jigyasa-grover/TorchTPU-Doctor"
   post_url: "/TorchTPUDoctor/"
@@ -19,19 +26,26 @@
   title: "Hugging Face peft & transformers: Cloud TPU Contributions"
   short_title: "Hugging Face peft & transformers"
   year: "2026"
-  category: "Upstream Open Source · 190K+ ★"
+  category: "Upstream Open Source (190K+ ★)"
   featured: true
   home_featured: true
-  home_summary: "Merged upstream torch.accelerator TPU device routing in huggingface/peft (#4099) and profiled eager transformers SDPA host syncs (#50267 / torch_tpu#6127)."
+  home_summary: "Merged **torch.accelerator** TPU routing in **huggingface/peft (#4099)** and profiled **transformers** SDPA host syncs."
   summary: "Merged upstream PyTorch/TPU fix in huggingface/peft (#4099 / #4101, adding torch.accelerator PrivateUse1 TPU routing to infer_device() so adapters target 'tpu' instead of CPU), alongside eager-mode SDPA host-sync profiling in huggingface/transformers (#50267) and google-pytorch/torch_tpu (#6127), where maintainers confirmed eager control-flow syncs are expected and torch.compile(backend='tpu') is the zero-sync path (with patch_hf_tpu() speeding up eager debugging 2.06×)."
   stack:
     - "huggingface/peft"
     - "huggingface/transformers"
     - "PyTorch (torch_tpu)"
+  brand_icons:
+    - icon: "/assets/images/brands/icons/huggingface.svg"
+      name: "Hugging Face"
+    - icon: "/assets/images/brands/icons/pytorch.svg"
+      name: "PyTorch"
+    - icon: "/assets/images/brands/icons/github.svg"
+      name: "GitHub"
   repo_url: "https://github.com/huggingface/peft/pull/4099"
-  repo_label: "peft #4099 (Merged) ↗"
+  repo_label: "peft #4099 ↗"
   secondary_repo_url: "https://github.com/google-pytorch/torch_tpu/issues/6127"
-  secondary_repo_label: "torch_tpu #6127 ↗"
+  secondary_repo_label: "TPU #6127 ↗"
   post_url: "/TorchTPUDoctor/#7-upstream-ecosystem-contributions-peft-transformers-torch_tpu"
 
 - id: "trust-at-top-speed"
@@ -41,12 +55,19 @@
   category: "Edge + Cloud Real-Time AI"
   featured: true
   home_featured: true
-  home_summary: "Field-tested at Thunderhill Raceway: ~15ms on-device Gemini Nano voice cues paired with Cloud Run lap telemetry."
+  home_summary: "Field-tested at Thunderhill Raceway: **~15ms** on-device **Gemini Nano** voice cues with Cloud Run lap telemetry."
   summary: "Field-tested at Thunderhill Raceway: ~15ms on-device Gemini Nano voice cues and physics safety gates paired with Cloud Run lap telemetry reasoning."
   stack:
     - "Gemini Nano"
     - "Gemini 3.0 Flash"
     - "Google Cloud Run"
+  brand_icons:
+    - icon: "/assets/images/brands/icons/gemini.svg"
+      name: "Gemini"
+    - icon: "/assets/images/brands/icons/google-cloud.svg"
+      name: "Google Cloud"
+    - icon: "/assets/images/brands/icons/youtube.svg"
+      name: "YouTube"
   post_url: "/TrustAtTopSpeed/"
   video_url: "https://www.youtube.com/watch?v=VSgKWy2iRWE"
   feature_url: "https://developers.googleblog.com/en/beyond-the-chatbot-a-blueprint-for-trustable-ai/"
@@ -63,6 +84,13 @@
     - "Google Antigravity SDK"
     - "Python"
     - "FastAPI SSE"
+  brand_icons:
+    - icon: "/assets/images/brands/icons/gemini.svg"
+      name: "Gemini"
+    - icon: "/assets/images/brands/icons/python.svg"
+      name: "Python"
+    - icon: "/assets/images/brands/icons/github.svg"
+      name: "GitHub"
   repo_url: "https://github.com/jigyasa-grover/startup-on-a-shoestring"
   post_url: "/StartupOnAShoestring/"
 
@@ -76,6 +104,13 @@
     - "Google ADK"
     - "Gemini 2.0 Flash"
     - "Microsoft Presidio"
+  brand_icons:
+    - icon: "/assets/images/brands/icons/google.svg"
+      name: "Google"
+    - icon: "/assets/images/brands/icons/gemini.svg"
+      name: "Gemini"
+    - icon: "/assets/images/brands/icons/github.svg"
+      name: "GitHub"
   repo_url: "https://github.com/jigyasa-grover/critics-cut"
   post_url: "/CriticsCutMultilingualContextADKAgent/"
   video_url: "https://www.youtube.com/watch?v=W54cRxp-bSA"
@@ -90,6 +125,13 @@
     - "Gemma 3 1B"
     - "Cloud TPU v5 Lite"
     - "Keras Kinetic"
+  brand_icons:
+    - icon: "/assets/images/brands/icons/google.svg"
+      name: "Google"
+    - icon: "/assets/images/brands/icons/google-cloud.svg"
+      name: "Google Cloud"
+    - icon: "/assets/images/brands/icons/python.svg"
+      name: "Python"
   repo_url: "https://github.com/jigyasa-grover/kinetic-finetuning-on-cloud-tpu"
   post_url: "/KineticFinetuningOnCloudTPU/"
 
@@ -103,6 +145,13 @@
     - "Vertex AI"
     - "PAIR LLM Comparator"
     - "LLM-as-a-Judge"
+  brand_icons:
+    - icon: "/assets/images/brands/icons/google-cloud.svg"
+      name: "Google Cloud"
+    - icon: "/assets/images/brands/icons/google.svg"
+      name: "Google"
+    - icon: "/assets/images/brands/icons/youtube.svg"
+      name: "YouTube"
   repo_url: "https://github.com/jigyasa-grover/Smarter-than-a-5th-Grader-Using-LLM-Comparator-on-Google-Vertex-AI"
   post_url: "/SmarterThanA5thGrader-LLMComparatorOnGoogleVertexAI/"
   video_url: "https://www.youtube.com/watch?v=GAd5J257vA0"
@@ -117,6 +166,13 @@
     - "Google Gemma"
     - "RAG"
     - "Vector Embeddings"
+  brand_icons:
+    - icon: "/assets/images/brands/icons/google.svg"
+      name: "Google"
+    - icon: "/assets/images/brands/icons/python.svg"
+      name: "Python"
+    - icon: "/assets/images/brands/icons/github.svg"
+      name: "GitHub"
   repo_url: "https://github.com/jigyasa-grover/Book-Buddy-Interactive-Storytelling-using-a-Gemma-based-RAG"
   post_url: "/BookBuddyInteractiveStorytellingUsingAGemmaBasedRAG/"
 
@@ -130,6 +186,13 @@
     - "Gemini 2.0"
     - "Imagen 3"
     - "OpenWeather API"
+  brand_icons:
+    - icon: "/assets/images/brands/icons/gemini.svg"
+      name: "Gemini"
+    - icon: "/assets/images/brands/icons/google.svg"
+      name: "Google"
+    - icon: "/assets/images/brands/icons/github.svg"
+      name: "GitHub"
   repo_url: "https://github.com/jigyasa-grover/smart-suitcase-packing"
   post_url: "/SmartSuitcasePackingUsingGeminiImagenOpenWeather/"
 
@@ -145,6 +208,11 @@
     - "Gemini Multimodal Video"
     - "Agentic Evaluation"
     - "TypeScript"
+  brand_icons:
+    - icon: "/assets/images/brands/icons/gemini.svg"
+      name: "Gemini"
+    - icon: "/assets/images/brands/icons/github.svg"
+      name: "GitHub"
   live_url: "https://jigyasa-grover.github.io/proof-of-work/"
   repo_url: "https://github.com/jigyasa-grover/proof-of-work"
   post_url: "/ProofOfWork/"
@@ -159,6 +227,13 @@
     - "Gemini Pro Vision"
     - "Supervised Fine-Tuning"
     - "Personalization"
+  brand_icons:
+    - icon: "/assets/images/brands/icons/gemini.svg"
+      name: "Gemini"
+    - icon: "/assets/images/brands/icons/python.svg"
+      name: "Python"
+    - icon: "/assets/images/brands/icons/github.svg"
+      name: "GitHub"
   repo_url: "https://github.com/jigyasa-grover/Hyper-Personalized-Ad-Campaigns-using-Generative-AI-Quick-Demo-using-Gemini-Pro-Vision"
   post_url: "/HyperPersonalizedAdsGenAI/"
 
@@ -172,6 +247,11 @@
     - "Python"
     - "GANs"
     - "VGG-19 Style Transfer"
+  brand_icons:
+    - icon: "/assets/images/brands/icons/python.svg"
+      name: "Python"
+    - icon: "/assets/images/brands/icons/github.svg"
+      name: "GitHub"
   repo_url: "https://github.com/jigyasa-grover/Imitating-Artistic-Style-on-Automatically-Curated-and-Shaded-Sketches"
 
 - id: "cormas-squick-pharo"
@@ -184,6 +264,9 @@
     - "Pharo Smalltalk"
     - "Multi-Agent Simulation"
     - "CORMAS"
+  brand_icons:
+    - icon: "/assets/images/brands/icons/github.svg"
+      name: "GitHub"
   live_url: "https://jigyasa-grover.github.io/sQuick_new/"
   repo_url: "https://github.com/jigyasa-grover/CORMAS-Pharo"
   post_url: "/paris-france-to-maribor-slovenia-and-beyond-chronicles-of-cormas-pharo/"

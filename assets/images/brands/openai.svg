@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 30" width="112" height="30" role="img" aria-label="OpenAI">
+  <g transform="translate(0, 1.5) scale(1.12)" fill="none" stroke="#141413" stroke-width="1.65" stroke-linejoin="round">
+    <path d="M12 2.5a5 5 0 0 1 4.3 2.5l-4.3 2.5L7.7 5A5 5 0 0 1 12 2.5z"/>
+    <path d="M20.2 7.2a5 5 0 0 1 0 5L15.9 9.7 15.9 4.7a5 5 0 0 1 4.3 2.5z"/>
+    <path d="M20.2 16.8a5 5 0 0 1-4.3 2.5l-4.3-2.5 4.3-2.5a5 5 0 0 1 4.3 2.5z"/>
+    <path d="M12 21.5a5 5 0 0 1-4.3-2.5l4.3-2.5 4.3 2.5a5 5 0 0 1-4.3 2.5z"/>
+    <path d="M3.8 16.8a5 5 0 0 1 0-5l4.3 2.5v5a5 5 0 0 1-4.3-2.5z"/>
+    <path d="M3.8 7.2a5 5 0 0 1 4.3-2.5v5l-4.3 2.5a5 5 0 0 1 0-5z"/>
+  </g>
+  <text x="31" y="22.5" fill="#141413" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="21.5" font-weight="600" letter-spacing="-0.025em">OpenAI</text>
+</svg>

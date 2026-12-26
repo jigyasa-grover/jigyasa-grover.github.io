@@ -11,22 +11,21 @@ layout: default
       <span aria-hidden="true">/</span>
       <span>{{ page.title }}</span>
     </nav>
-    <div class="page-hero__grid">
+    <div class="page-hero__grid{% unless page.hero_cta_label and page.hero_cta_url %} page-hero__grid--full{% endunless %}">
       <div>
-        {% if page.eyebrow %}<div class="eyebrow">{{ page.eyebrow }}</div>{% endif %}
         <h1>{{ page.heading | default: page.title }}</h1>
         {% if page.lead %}<p class="page-hero__lead">{{ page.lead }}</p>{% endif %}
       </div>
       {% if page.hero_cta_label and page.hero_cta_url %}
       <div class="page-hero__cta">
-        <a class="btn btn--primary" href="{{ page.hero_cta_url }}">{{ page.hero_cta_label }}</a>
+        <a class="btn {% if page.hero_cta_secondary %}btn--secondary{% else %}btn--primary{% endif %}" href="{{ page.hero_cta_url }}">{{ page.hero_cta_label }}</a>
       </div>
       {% endif %}
     </div>
   </div>
 </section>
 
-<div class="section section--no-border">
+<div class="section section--no-border section--page-body">
   <div class="container">
     {{ content }}
   </div>

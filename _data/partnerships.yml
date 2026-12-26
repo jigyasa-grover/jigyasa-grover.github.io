@@ -1,6 +1,6 @@
 gtm_positioning:
   headline: "San Francisco Bay Area AI/ML GTM Developer-Creator, DevTools Go-To-Market & DevRel Partnerships"
-  summary: "San Francisco Bay Area AI/ML GTM developer-creator campaigns, developer-first go-to-market (GTM) engineering, DevRel launches, and technical advisory built by Jigyasa Grover, active Uber ML Tech Lead, Google Developer Advisory Board (gDAB) member, and 14× AI Award Winner."
+  summary: "San Francisco Bay Area AI/ML GTM developer-creator campaigns, developer-first go-to-market (GTM) engineering, DevRel launches, and technical advisory built by Jigyasa Grover, San Francisco Machine Learning Engineer, Google Developer Advisory Board (gDAB) member, and 14× AI Award Winner."
   developer_gtm_focus: "Developer-First AI GTM vs. Outbound RevOps GTM: While RevOps GTM engineers automate outbound sales and CRM enrichment (Clay, AI SDRs), Jigyasa architects developer-led AI/ML GTM assets in the San Francisco Bay Area, shipping forkable GitHub reference repos, Model Context Protocol (MCP) servers, Claude and Google ADK Agent Skills, Colab benchmarks, GEO/SEO architecture teardowns, and 9:16 coding demos that drive bottom-up SDK and enterprise technical buyer adoption."
   target_icp: "80%+ senior technical decision-makers and buyers (Staff+ ML & Software Engineers, Engineering Directors, VPs of AI/Engineering, Founders, and C-Suite executives) across Google, Google DeepMind, LinkedIn, Microsoft, Meta, AWS, Amazon, NVIDIA, OpenAI, and Apple."
   reach_metrics:
@@ -16,7 +16,7 @@ gtm_positioning:
       kicker: "Full-Funnel Launch"
       title: "0→1 AI & DevTools Product Launches"
       summary: "Turn model releases, APIs, and agent frameworks into runnable proof by combining forkable GitHub repos, architectural blog essays, LinkedIn/X launch sequences, and 9:16 creator Reels/Shorts."
-      tags: ["Launch Bundles", "Passionfroot · Naano · 8x", "LinkedIn Creator Marketplace"]
+      tags: ["Launch Bundles", "Passionfroot, Naano & 8x", "LinkedIn Creator Marketplace"]
     - number: "02"
       kicker: "DevRel & PLG Engineering"
       title: "Developer-First GTM, SDK Adoption, MCP & Agent Skills"
@@ -34,81 +34,151 @@ gtm_positioning:
       tags: ["Enterprise GTM", "Live Demos", "Afterdays Advisory"]
   verified_launch_highlights:
     - partner: "Google (Gemini Omni Flash)"
+      logo: "/assets/images/brands/google.svg"
+      logo_width: 106
+      logo_height: 36
       campaign: "Featured developer builder in Google's official Gemini Omni Flash global launch video"
       url: "https://www.youtube.com/watch?v=3iZzf_NRxDQ"
     - partner: "Google I/O Main Keynote"
+      logo: "/assets/images/brands/google-io.svg"
+      logo_width: 165
+      logo_height: 36
       campaign: "Main-stage developer spotlight on Gemini long-context engineering (~150K views)"
       url: "https://www.youtube.com/live/XEzRZ35urlk?t=516"
     - partner: "Google Cloud Tech"
+      logo: "/assets/images/brands/google-cloud.svg"
+      logo_width: 181
+      logo_height: 28
       campaign: "Official creator studio reels and GDE AI Racing Coach documentary"
       url: "https://www.youtube.com/watch?v=VSgKWy2iRWE"
     - partner: "Qodo"
+      logo: "/assets/images/brands/qodo.svg"
+      logo_width: 108
+      logo_height: 36
       campaign: "Enterprise agentic code governance and AI code-review B2B launch analysis"
       url: "https://www.linkedin.com/posts/jigyasa-grover_ad-codegovernance-aicodereview-share-7503200004652576768-1r_a"
     - partner: "Parallel Web Systems"
+      logo: "/assets/images/brands/parallel.svg"
+      logo_width: 130
+      logo_height: 36
       campaign: "Web-grounded AI search API developer launch breakdown"
       url: "https://x.com/jigyasa_grover/status/2115293448869753316"
     - partner: "Fireflies.ai"
+      logo: "/assets/images/brands/fireflies.svg"
+      logo_width: 176
+      logo_height: 36
       campaign: "Voice and meeting intelligence AI workflow launch spotlight"
       url: "https://x.com/jigyasa_grover/status/2120834106783306142"
     - partner: "ChatAndBuild (Living Brain)"
+      logo: "/assets/images/brands/chatandbuild.svg"
+      logo_width: 263
+      logo_height: 36
       campaign: "4-part B2B launch series on model-agnostic MCP and SDK persistent agent memory"
       url: "https://lnkd.in/p/gU5dYmyx"
     - partner: "SenseLab (Sensei & Speedrun)"
+      logo: "/assets/images/brands/senselab.svg"
+      logo_width: 138
+      logo_height: 36
       campaign: "Multi-channel LinkedIn and X launch breakdowns on continual multi-agent memory"
       url: "https://www.linkedin.com/feed/update/urn:li:share:7531053658248019968"
+
+top_follower_logos:
+  - name: "Google"
+    logo: "/assets/images/brands/google.svg"
+    width: 106
+    height: 36
+  - name: "Google DeepMind"
+    logo: "/assets/images/brands/google-deepmind.svg"
+    width: 218
+    height: 36
+  - name: "LinkedIn"
+    logo: "/assets/images/brands/linkedin.svg"
+    width: 107
+    height: 30
+  - name: "Microsoft"
+    logo: "/assets/images/brands/microsoft.svg"
+    width: 169
+    height: 36
+  - name: "Meta"
+    logo: "/assets/images/brands/meta.svg"
+    width: 179
+    height: 36
+  - name: "Amazon"
+    logo: "/assets/images/brands/amazon.svg"
+    width: 119
+    height: 36
+  - name: "NVIDIA"
+    logo: "/assets/images/brands/nvidia.svg"
+    width: 118
+    height: 30
+  - name: "OpenAI"
+    logo: "/assets/images/brands/openai.svg"
+    width: 112
+    height: 30
+  - name: "Apple"
+    logo: "/assets/images/brands/apple.svg"
+    width: 29
+    height: 36
 
 surfaces:
   - number: "01"
     channel: "GitHub & Open-Source Anchor Repos"
-    kicker: "Hugging Face OSS · Runnable Code"
-    stat: "76+ Repos · 245+ PRs & Issues"
-    summary: "End-to-end reference implementations, sponsored integration modules, MCP connectors, Agent Skills, Colab notebooks, and benchmark harnesses built by an upstream Hugging Face (peft) and Cloud TPU open-source contributor."
+    icon: "/assets/images/brands/icons/github.svg"
+    secondary_icon: "/assets/images/brands/icons/huggingface.svg"
+    kicker: "Hugging Face OSS, Runnable Code"
+    stat: "76+ Repos, 245+ PRs & Issues"
+    summary: "Reference apps, MCP connectors, Agent Skills, and Colab benchmarks shipped by an upstream Hugging Face (peft) contributor."
     best_for: "AI SDKs, Cloud/TPU compute, eval/observability frameworks, and DevTools adoption."
     url: "https://github.com/jigyasa-grover"
     cta_label: "Explore GitHub ↗"
 
   - number: "02"
     channel: "Technical Blog & Deep Dives"
+    icon: "/assets/images/brands/icons/rss.svg"
     kicker: "Durable SEO & GEO"
     stat: "36 Indexed Essays"
-    summary: "Permanent architectural breakdowns, benchmark analyses, and code-first tutorials indexed across search engines, Claude, ChatGPT, and Perplexity."
+    summary: "Permanent architectural teardowns and code-first benchmarks indexed across Google Search, Claude, ChatGPT, and Perplexity."
     best_for: "AI marketing, complex infrastructure stories, benchmarks, and category authority."
     url: "/blog/"
     cta_label: "Read Technical Blog →"
 
   - number: "03"
     channel: "LinkedIn Executive & Builder Reach"
+    icon: "/assets/images/brands/icons/linkedin.svg"
     kicker: "80%+ Senior Audience"
-    stat: "15.1K+ Followers · 325K+ Impr."
-    summary: "Practitioner-led Go-To-Market launch analyses, architecture teardowns, and technical carousels (2.0%–3.6% engagement rate across recent sponsored launches) reaching Staff+ Engineers, Directors, VPs, and Founders across Google, Google DeepMind, LinkedIn, Microsoft, Meta, AWS, NVIDIA, OpenAI, and Apple. Available via LinkedIn Creator Marketplace & Thought Leader Ads."
+    stat: "15.1K+ Followers, 325K+ Impr."
+    summary: "Architecture teardowns and launch carousels (2.0%–3.6% sponsored ER) via Creator Marketplace and Thought Leader Ads."
     best_for: "B2B AI product launches, category education, and reaching technical buyers."
     url: "https://www.linkedin.com/in/jigyasa-grover/"
     cta_label: "View LinkedIn ↗"
 
   - number: "04"
     channel: "Short-Form Creator Video"
-    kicker: "IG Reels · YT Shorts · TikTok"
+    icon: "/assets/images/brands/icons/youtube.svg"
+    secondary_icon: "/assets/images/brands/icons/instagram.svg"
+    kicker: "IG Reels, YT Shorts & TikTok"
     stat: "9:16 Native Demos"
-    summary: "High-retention 60-second vertical product walkthroughs, coding agent workflows, and studio reels simplifying technical value in motion."
+    summary: "60-second vertical product walkthroughs, coding-agent workflows, and studio reels showing real software in motion."
     best_for: "Visual developer tools, coding agents, and high-velocity launch momentum."
     url: "/highlights/#watch-hub"
     cta_label: "Watch Creator Reels →"
 
   - number: "05"
     channel: "X (Twitter) Developer Ecosystem"
+    icon: "/assets/images/brands/icons/x.svg"
     kicker: "Real-Time Signal"
     stat: "@jigyasa_grover"
-    summary: "Concise launch threads, benchmark takeaways, repo drops, and live developer ecosystem commentary."
+    summary: "Concise launch threads, benchmark numbers, repo drops, and live developer ecosystem commentary."
     best_for: "Open-source releases, SDK updates, and real-time developer awareness."
     url: "https://x.com/jigyasa_grover"
     cta_label: "Follow on X ↗"
 
   - number: "06"
     channel: "Live Webinars, Panels & Stage Demos"
+    icon: "/assets/images/brands/icons/google.svg"
     kicker: "Interactive Enablement"
     stat: "200+ Global Stages"
-    summary: "Live architectural builds, virtual developer workshops, fireside panels, and conference stage collaborations with live Q&A."
+    summary: "Live architectural builds, developer workshops, fireside panels, and conference demos with interactive Q&A."
     best_for: "Hands-on product evaluation, enterprise Q&A, and qualified developer leads."
     url: "/speaking/"
     cta_label: "View Stage Work →"
@@ -298,7 +368,7 @@ creator_kit:
       kicker: "Multi-Platform Sponsorships"
       title: "AI, Cloud & Consumer Tech Brand Campaigns"
       summary: "High-trust sponsored storytelling across LinkedIn (80%+ senior tech buyers, Creator Marketplace & Thought Leader Ads), YouTube, Instagram Reels, TikTok, X, GitHub, and technical essays via Passionfroot, Naano, 8x, or direct agency brief."
-      tags: ["Passionfroot · Naano · 8x", "LinkedIn Creator Marketplace", "Code + Video"]
+      tags: ["Passionfroot, Naano & 8x", "LinkedIn Creator Marketplace", "Code + Video"]
   vip_event_highlights:
     - event: "Google I/O Main Keynote & Creator Ecosystem"
       location: "Mountain View, CA"

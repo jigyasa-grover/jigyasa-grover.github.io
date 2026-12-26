@@ -6,24 +6,22 @@
 <div class="social-feed" data-social-feed {% unless is_compact %}data-behold-url="{{ behold_url | escape }}"{% endunless %}>
   <div class="social-feed__header">
     {% unless is_compact %}
-    <div class="filter-pills" role="group" aria-label="Filter social posts by platform or sponsorship">
-      <button type="button" class="filter-btn is-active" data-social-filter="all" aria-pressed="true">All</button>
-      <button type="button" class="filter-btn" data-social-filter="sponsored" aria-pressed="false">Sponsored</button>
-      <button type="button" class="filter-btn" data-social-filter="linkedin" aria-pressed="false">LinkedIn</button>
-      <button type="button" class="filter-btn" data-social-filter="x" aria-pressed="false">X (Twitter)</button>
-      <button type="button" class="filter-btn" data-social-filter="instagram" aria-pressed="false">Instagram</button>
-      <button type="button" class="filter-btn" data-social-filter="youtube" aria-pressed="false">YouTube</button>
+    <div class="filter-pills" role="group" aria-label="Filter sponsored launches by platform">
+      <button type="button" class="filter-btn is-active" data-social-filter="all" aria-pressed="true">All (6)</button>
+      <button type="button" class="filter-btn" data-social-filter="linkedin" aria-pressed="false"><img class="brand-glyph brand-glyph--xs" src="/assets/images/brands/icons/linkedin.svg" width="13" height="13" loading="lazy" decoding="async" alt="" aria-hidden="true" />LinkedIn</button>
+      <button type="button" class="filter-btn" data-social-filter="x" aria-pressed="false"><img class="brand-glyph brand-glyph--xs" src="/assets/images/brands/icons/x.svg" width="13" height="13" loading="lazy" decoding="async" alt="" aria-hidden="true" />X (Twitter)</button>
     </div>
-    {% endunless %}
-
+    {% else %}
     <div class="social-channels" aria-label="Follow Jigyasa Grover">
       {% for ch in sf.channels %}
       <a class="social-channel-pill" href="{{ ch.url }}" target="_blank" rel="noopener">
+        {% if ch.icon %}<img class="brand-glyph brand-glyph--xs" src="{{ ch.icon }}" width="13" height="13" loading="lazy" decoding="async" alt="" aria-hidden="true" />{% endif %}
         <span class="social-channel-pill__name">{{ ch.name }}</span>
         <span class="social-channel-pill__meta">{{ ch.handle }} ↗</span>
       </a>
       {% endfor %}
     </div>
+    {% endunless %}
   </div>
 
   <div class="social-grid" data-social-grid>
@@ -38,7 +36,7 @@
         <div class="social-card__top">
           <div class="social-card__brand">
             <span class="social-badge social-badge--{{ post.platform }}">
-              {% if post.platform == "linkedin" %}in{% elsif post.platform == "x" %}𝕏{% elsif post.platform == "youtube" %}▶{% else %}IG{% endif %}
+              <img class="brand-glyph brand-glyph--md" src="/assets/images/brands/icons/{{ post.platform }}.svg" width="18" height="18" loading="lazy" decoding="async" alt="" aria-hidden="true" />
             </span>
             <div>
               <div class="social-card__platform">{{ post.platform_label }}</div>
@@ -47,7 +45,7 @@
           </div>
           <div class="social-card__meta-right">
             {% if post.sponsored %}
-              <span class="social-card__sponsored">Sponsored · {{ post.partner }}</span>
+              <span class="social-card__sponsored">Sponsored ({{ post.partner }})</span>
             {% else %}
               <span class="social-card__date">{{ post.date }}</span>
             {% endif %}
@@ -90,7 +88,7 @@
         {% endif %}
 
         <div class="social-card__body">
-          <div class="social-card__kicker">{{ post.badge }} · {{ post.date }}</div>
+          <div class="social-card__kicker">{{ post.badge }}</div>
           <p class="social-card__excerpt">{{ post.excerpt }}</p>
         </div>
 

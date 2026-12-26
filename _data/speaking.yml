@@ -66,7 +66,7 @@ signature_talks:
   - title: "Sculpting Data for ML & Large-Scale Personalization"
     format: "Keynote / Fireside / Technical Session"
     themes: "Data-Centric AI · Ranking & Recommendation · Feature Stores"
-    abstract: "Field lessons from billion-request ranking pipelines across Uber, Faire, and Twitter/X, alongside dataset curation practices from Sculpting Data for ML."
+    abstract: "Field lessons from large-scale ranking and feature pipelines across Twitter/X and Faire, alongside dataset curation practices from Sculpting Data for ML."
     stages: "PyCon US · All Things Open · LeadDev Live · MLconf · Data Innovation Summit Stockholm"
     video_url: "https://www.youtube.com/watch?v=jAU1og-DqJ8"
     video_label: "Watch PyCon US talk"
@@ -81,11 +81,17 @@ appearances:
     url: "https://www.apidays.global/events/paris"
   - date: "Oct 2026"
     event: "Codemotion Milan"
+    logo: "/assets/images/brands/codemotion.svg"
+    logo_width: 174
+    logo_height: 36
     location: "Milan, Italy"
     role: "Speaker (Top 5 Extraordinary Speakers) · When NOT to Build an Agent: Lessons from Systems That Didn't Want Autonomy"
     url: "https://www.codemotion.com/magazine/ai-ml/the-ai-you-didnt-know-you-were-using-wrong/"
   - date: "Oct 2026"
     event: "Open Source Summit Europe (Linux Foundation)"
+    logo: "/assets/images/brands/linux-foundation.svg"
+    logo_width: 107
+    logo_height: 36
     location: "Prague, Czech Republic"
     role: "Speaker & Program Committee · Guarding the LLM Galaxy & Quantitative LLM Evaluation"
     url: "https://events.linuxfoundation.org/open-source-summit-europe/"
@@ -96,6 +102,9 @@ appearances:
     url: "https://techfusedsm.com/"
   - date: "Sep 2026"
     event: "swampUP New York (JFrog)"
+    logo: "/assets/images/brands/jfrog.svg"
+    logo_width: 54
+    logo_height: 36
     location: "New York, NY"
     role: "Speaker · Weights, Worms, and Wreckage: Attacking AI"
     url: "https://swampup.jfrog.com/"
@@ -140,6 +149,9 @@ appearances:
     url: "https://community.svsecuritygroup.org/events/235555"
   - date: "Apr 2026"
     event: "Google Cloud Next '26"
+    logo: "/assets/images/brands/google-cloud.svg"
+    logo_width: 181
+    logo_height: 28
     location: "Las Vegas, NV"
     role: "Panelist, Google Cloud Live Host & Featured Developer · Edge/Agentic AI & AI Racing Coach"
     url: "https://www.youtube.com/watch?v=N7N0TU9tkzw&t=4114"
@@ -184,6 +196,9 @@ appearances:
     url: "https://www.youtube.com/watch?v=0pm5LDV3k-M"
   - date: "Jun 2025"
     event: "Open Source Summit North America (Linux Foundation)"
+    logo: "/assets/images/brands/linux-foundation.svg"
+    logo_width: 107
+    logo_height: 36
     location: "Denver, CO"
     role: "Speaker & Program Committee · Guarding the LLM Galaxy"
     url: "https://www.youtube.com/watch?v=q__B79sB5cw"
@@ -204,6 +219,9 @@ appearances:
     url: "https://www.dataconnectconf.com/dccwest/conference"
   - date: "Apr 2025"
     event: "Google Cloud Next '25"
+    logo: "/assets/images/brands/google-cloud.svg"
+    logo_width: 181
+    logo_height: 28
     location: "Las Vegas, NV"
     role: "Panelist · Google Cloud Champion & GDE"
   - date: "Jan 2025"
@@ -218,6 +236,9 @@ appearances:
     url: "https://www.youtube.com/watch?v=Sq_UH9QDjMI"
   - date: "Oct 2024"
     event: "TED AI San Francisco & All Things Open"
+    logo: "/assets/images/brands/ted.svg"
+    logo_width: 98
+    logo_height: 36
     location: "San Francisco, CA & Raleigh, NC"
     role: "AI for Good Judge & 20 Years of Google Open Source Keynote Feature"
     url: "https://www.youtube.com/watch?v=hgNgqNSraL0"
@@ -238,11 +259,17 @@ appearances:
     url: "https://www.devtalks.ro/speakers/406-jigyasa-grover"
   - date: "May 2024"
     event: "Google I/O 2024 Main Keynote"
+    logo: "/assets/images/brands/google-io.svg"
+    logo_width: 165
+    logo_height: 36
     location: "Mountain View, CA"
     role: "Featured Developer on Main Stage (Introduced by Sundar Pichai)"
     url: "https://www.youtube.com/live/XEzRZ35urlk?t=516"
   - date: "Apr 2024"
     event: "Google Cloud Next '24 & Open Source Summit NA"
+    logo: "/assets/images/brands/google-cloud.svg"
+    logo_width: 181
+    logo_height: 28
     location: "Las Vegas, NV & Seattle, WA"
     role: "Panelist (Building a Cloud-Powered Future) & Speaker (Guarding the ML Galaxy)"
     url: "https://www.youtube.com/watch?v=V6MDXcyhtn0"

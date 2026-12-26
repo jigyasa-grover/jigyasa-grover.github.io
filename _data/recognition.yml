@@ -2,10 +2,16 @@ awards:
   - year: "2026"
     title: "Top 5 Extraordinary Speakers — Codemotion Milan"
     issuer: "Codemotion"
+    logo: "/assets/images/brands/codemotion.svg"
+    logo_width: 174
+    logo_height: 36
     url: "https://www.codemotion.com/magazine/ai-ml/the-ai-you-didnt-know-you-were-using-wrong/"
   - year: "2025/26"
     title: "Distinguished Alumni — Young Achiever / Young Trailblazer Award"
     issuer: "Delhi Technological University (DTU / DCE)"
+    logo: "/assets/images/brands/dtu.svg"
+    logo_width: 116
+    logo_height: 36
     url: "https://www.youtube.com/watch?v=fKUt9hJ96LA"
   - year: "2025"
     title: "DigiLeaders AI 100 UK Award Winner"
@@ -56,6 +62,9 @@ awards:
   - year: "2022"
     title: "Women in AI — Rising Star Award"
     issuer: "VentureBeat Transform"
+    logo: "/assets/images/brands/venturebeat.svg"
+    logo_width: 165
+    logo_height: 21
     url: "https://venturebeat.com/2022/07/19/transform-2020-women-in-ai-and-ai-innovation-awards-the-winners-are/"
     image: "/assets/images/opt/venture_beat_rising_star.jpg"
   - year: "2022"
@@ -71,6 +80,9 @@ awards:
   - year: "2022"
     title: "Chief Data & Analytics Officer (CDAO) Rising Star Award"
     issuer: "Corinium Global Intelligence"
+    logo: "/assets/images/brands/corinium.svg"
+    logo_width: 132
+    logo_height: 36
     url: "https://web.archive.org/web/20230328211425/https://cdao-fall.coriniumintelligence.com/bod-awards"
   - year: "2020–24"
     title: "Multi-Year International Award Finalist (Women in Tech Excellence 3×, Globant Women That Build, Lead5050 Berlin, TalkTalk UK, WIT STEAM & Women in IT Top 5)"
@@ -83,11 +95,17 @@ awards:
   - year: "2017"
     title: "Women in Open Source Academic Award Winner"
     issuer: "Red Hat Summit (Boston)"
+    logo: "/assets/images/brands/red-hat.svg"
+    logo_width: 116
+    logo_height: 36
     url: "https://www.redhat.com/en/about/press-releases/red-hat-announces-2017-women-open-source-award-winners"
     image: "/assets/images/opt/red_hat_award_winner.jpg"
   - year: "2017"
     title: "Facebook Grace Hopper Scholar & Featured Technologist"
     issuer: "Grace Hopper Celebration (AnitaB.org × Meta)"
+    logo: "/assets/images/brands/meta.svg"
+    logo_width: 179
+    logo_height: 36
     url: "https://www.youtube.com/watch?v=wLvTRzDOaJw"
 
 press_mastheads:
@@ -320,7 +338,7 @@ media_features:
     width: 1280
     height: 720
     focal: "left center"
-    takeaway: "Unpacking silent failure modes in multi-step agents (from unbounded tool loops to missing trajectory evaluations) and how Uber-scale ML teams fix them."
+    takeaway: "Unpacking silent failure modes in multi-step agents (from unbounded tool loops to missing trajectory evaluations) and how large-scale production ML teams fix them."
     summary: "In-depth technical conversation dissecting the hidden cost of broken AI agents, deterministic vs. agentic routing decisions, and production evaluation pipelines."
     tags: ["Agentic Evaluation", "Production ML", "Podcast"]
     cta_label: "Watch Episode on YouTube"
@@ -1036,260 +1054,6 @@ brand_partners:
   - "DEV Community"
   - "Communications of the ACM"
 
-brand_partner_logos:
-  - name: "Google"
-    category: "Hyperscaler & Launch"
-    logo: "/assets/images/brands/google.svg"
-    width: 106
-    height: 36
-    proof_label: "Launch Video ↗"
-    url: "https://www.youtube.com/watch?v=3iZzf_NRxDQ"
-  - name: "Google DeepMind"
-    category: "Frontier AI Lab"
-    logo: "/assets/images/brands/google-deepmind.svg"
-    width: 218
-    height: 36
-    proof_label: "Early Access ↗"
-    url: "https://x.com/jigyasa_grover/status/2105464156656939298"
-  - name: "Google Cloud"
-    category: "Cloud & Agentic AI"
-    logo: "/assets/images/brands/google-cloud.svg"
-    width: 220
-    height: 36
-    proof_label: "Creator Collab ↗"
-    url: "https://www.youtube.com/watch?v=W54cRxp-bSA"
-  - name: "LinkedIn Learning"
-    category: "4 Courses · 45K+ Learners"
-    logo: "/assets/images/brands/linkedin-learning.svg"
-    width: 192
-    height: 36
-    proof_label: "4 Courses ↗"
-    url: "https://www.linkedin.com/learning/instructors/jigyasa-grover"
-  - name: "Meta"
-    category: "AI & Ecosystem"
-    logo: "/assets/images/brands/meta.svg"
-    width: 179
-    height: 36
-    proof_label: "Ecosystem ↗"
-    url: "https://ai.meta.com/"
-  - name: "Udacity × FedEx"
-    category: "Enterprise AI Curriculum"
-    logo: "/assets/images/brands/udacity-fedex.svg"
-    width: 278
-    height: 36
-    proof_label: "Curriculum →"
-    url: "/teaching/#courses-catalog-heading"
-  - name: "Adobe"
-    category: "Creative & Enterprise AI"
-    logo: "/assets/images/brands/adobe.svg"
-    width: 143
-    height: 36
-    proof_label: "Partner ↗"
-    url: "https://www.adobe.com/"
-  - name: "Fireflies.ai"
-    category: "AI Meeting & Voice Stack"
-    logo: "/assets/images/brands/fireflies.svg"
-    width: 176
-    height: 36
-    proof_label: "Read Post ↗"
-    url: "https://x.com/jigyasa_grover/status/2120834106783306142"
-  - name: "Qodo"
-    category: "Agentic Code Governance"
-    logo: "/assets/images/brands/qodo.svg"
-    width: 108
-    height: 36
-    proof_label: "Campaign ↗"
-    url: "https://www.linkedin.com/posts/jigyasa-grover_ad-codegovernance-aicodereview-share-7503200004652576768-1r_a"
-  - name: "Parallel Web Systems"
-    category: "Web-Grounded AI APIs"
-    logo: "/assets/images/brands/parallel.svg"
-    width: 132
-    height: 36
-    proof_label: "Read Thread ↗"
-    url: "https://x.com/jigyasa_grover/status/2115293448869753316"
-  - name: "Nuanu AI Lab"
-    category: "AI Summit & Ecosystem"
-    logo: "/assets/images/brands/nuanu.svg"
-    width: 190
-    height: 36
-    proof_label: "Read Post ↗"
-    url: "https://x.com/jigyasa_grover/status/2132505803496255762"
-  - name: "Lenovo"
-    category: "Lenovo Creator Community"
-    logo: "/assets/images/brands/lenovo.svg"
-    width: 171
-    height: 36
-    proof_label: "Creator Profile ↗"
-    url: "https://www.lenovo.com/creator/member/KOVKBMEnx6"
-  - name: "ChatAndBuild"
-    category: "Agentic Memory Series"
-    logo: "/assets/images/brands/chatandbuild.svg"
-    width: 263
-    height: 36
-    proof_label: "4-Part Series ↗"
-    url: "https://lnkd.in/p/gU5dYmyx"
-  - name: "AI Aspire"
-    category: "Afterdays Training Partner"
-    logo: "/assets/images/brands/ai-aspire.png"
-    width: 87
-    height: 36
-    proof_label: "NYC Bootcamp ↗"
-    url: "https://www.linkedin.com/feed/update/urn:li:activity:7523121887259029504/"
-  - name: "SenseLab (a16z Speedrun)"
-    category: "Multi-Agent Memory"
-    logo: "/assets/images/brands/senselab.svg"
-    width: 138
-    height: 36
-    proof_label: "Campaign ↗"
-    url: "https://www.linkedin.com/posts/jigyasa-grover_ad-agenticai-machinelearning-activity-7508189831764566016-sg2l"
-  - name: "Opaque Systems"
-    category: "Confidential AI & Privacy"
-    logo: "/assets/images/brands/opaque.svg"
-    width: 195
-    height: 36
-    proof_label: "Partner ↗"
-    url: "https://www.opaque.co/"
-  - name: "Pensieve"
-    category: "MCP Context Engineering"
-    logo: "/assets/images/brands/pensieve.svg"
-    width: 132
-    height: 36
-    proof_label: "Campaign ↗"
-    url: "https://www.linkedin.com/posts/jigyasa-grover_ad-contextengineering-agentharness-share-7516155573327790080-WXGO/"
-  - name: "Guidde"
-    category: "AI Video & MCP Docs"
-    logo: "/assets/images/brands/guidde.svg"
-    width: 110
-    height: 36
-    proof_label: "Campaign ↗"
-    url: "https://www.linkedin.com/posts/jigyasa-grover_ad-guidde-aieducation-activity-7513332803313430528-8qYl"
-  - name: "Appsmith"
-    category: "Open-Source AI Apps"
-    logo: "/assets/images/brands/appsmith.svg"
-    width: 166
-    height: 36
-    proof_label: "Watch Reel ↗"
-    url: "https://www.youtube.com/shorts/kqYCl5uCxLI"
-  - name: "Simplilearn"
-    category: "Technical Education"
-    logo: "/assets/images/brands/simplilearn.svg"
-    width: 117
-    height: 36
-    proof_label: "Partner ↗"
-    url: "https://www.simplilearn.com/"
-  - name: "CreativePro"
-    category: "Design + AI Education"
-    logo: "/assets/images/brands/creativepro.svg"
-    width: 152
-    height: 36
-    proof_label: "Feature ↗"
-    url: "https://creativepro.com/event/design-ai-summit-2025/"
-  - name: "Interview Kickstart"
-    category: "Agentic AI Education"
-    logo: "/assets/images/brands/interview-kickstart.svg"
-    width: 186
-    height: 36
-    proof_label: "Program ↗"
-    url: "https://interviewkickstart.com/agentic-ai-career-boost"
-  - name: "The Forage"
-    category: "Engineering Career Guide"
-    logo: "/assets/images/brands/the-forage.svg"
-    width: 136
-    height: 36
-    proof_label: "Read Feature ↗"
-    url: "https://www.theforage.com/blog/careers/computer-science-vs-software-engineering"
-  - name: "Jobright AI"
-    category: "AI Career Platform"
-    logo: "/assets/images/brands/jobright.svg"
-    width: 144
-    height: 36
-    proof_label: "Watch Reel ↗"
-    url: "https://www.youtube.com/shorts/9cWdw6Y2_Gw"
-  - name: "Codemotion"
-    category: "Editorial & Top 5 Speaker"
-    logo: "/assets/images/brands/codemotion.svg"
-    width: 174
-    height: 36
-    proof_label: "Read Feature ↗"
-    url: "https://www.codemotion.com/magazine/ai-ml/the-ai-you-didnt-know-you-were-using-wrong/"
-  - name: "LeadDev"
-    category: "Engineering Leadership"
-    logo: "/assets/images/brands/leaddev.svg"
-    width: 92
-    height: 36
-    proof_label: "Read Feature ↗"
-    url: "https://leaddev.com/software-quality/using-open-source-safely-and-effectively"
-  - name: "DEV Community"
-    category: "Authored Column · Google GDE"
-    logo: "/assets/images/brands/devto.svg"
-    width: 58
-    height: 36
-    proof_label: "Read Series ↗"
-    url: "https://dev.to/jigyasagrover/ces-2026-my-top-5-picks-lf4"
-  - name: "Communications of the ACM"
-    category: "ACM News Feature"
-    logo: "/assets/images/brands/acm.svg"
-    width: 92
-    height: 36
-    proof_label: "Read Feature ↗"
-    url: "https://cacm.acm.org/news/rethinking-the-stack-ai-native-operating-systems-and-tools/"
-  - name: "Routledge"
-    category: "Taylor & Francis Endorsement"
-    logo: "/assets/images/brands/routledge.svg"
-    width: 129
-    height: 36
-    proof_label: "Spotlight ↗"
-    url: "https://blog.routledge.com/social-sciences/ai-culture-how-can-ai-preserve-heritage-empower-communities/"
-  - name: "O'Reilly Media"
-    category: "Technical Book Review"
-    logo: "/assets/images/brands/oreilly.svg"
-    width: 198
-    height: 36
-    proof_label: "Editorial ↗"
-    url: "https://www.oreilly.com/library/view/scalable-ai-systems/0642572342883/"
-  - name: "Packt"
-    category: "AI Book Reviewer"
-    logo: "/assets/images/brands/packt.svg"
-    width: 108
-    height: 36
-    proof_label: "Review ↗"
-    url: "/ExploringDeepfakes/"
-  - name: "Forbes"
-    category: "Media & AI Commentary"
-    logo: "/assets/images/brands/forbes.svg"
-    width: 96
-    height: 36
-    proof_label: "Read Feature ↗"
-    url: "https://www.forbes.com/sites/rdaniel-foster/2026/01/24/conversational-video-ai-teaching-machines-the-art-of-being-human/"
-  - name: "Business Insider"
-    category: "Big Tech ML Career Profile"
-    logo: "/assets/images/brands/business-insider.svg"
-    width: 176
-    height: 36
-    proof_label: "Read Profile ↗"
-    url: "https://www.businessinsider.com/resume-tips-meta-internship-x-machine-learning-engineer-tech-career-2025-5"
-  - name: "VentureBeat"
-    category: "Women in AI & Transform"
-    logo: "/assets/images/brands/venturebeat.svg"
-    width: 156
-    height: 36
-    proof_label: "Award & Press ↗"
-    url: "https://venturebeat.com/2022/07/19/transform-2020-women-in-ai-and-ai-innovation-awards-the-winners-are/"
-  - name: "Grazia UK"
-    category: "Editorial Feature"
-    logo: "/assets/images/brands/grazia.svg"
-    width: 106
-    height: 36
-    proof_label: "Press →"
-    url: "/press/"
-  - name: "Ticker News"
-    category: "Live Broadcast TV"
-    logo: "/assets/images/brands/ticker-news.svg"
-    width: 144
-    height: 36
-    proof_label: "Live TV Clip ↗"
-    url: "https://www.youtube.com/shorts/-NVc001WxYY"
-
 advisory_client_logos:
   - name: "Google"
     logo: "/assets/images/brands/google.svg"
@@ -1436,6 +1200,274 @@ advisory_client_logos:
     width: 184
     height: 36
 
+advisory_client_tiers:
+  - label: "AI Labs & Big Tech"
+    cta_label: "Core Domains ↓"
+    cta_url: "#advisory-domains-heading"
+    logos:
+      - name: "Google"
+        logo: "/assets/images/brands/google.svg"
+        width: 118
+        height: 36
+      - name: "Anthropic"
+        logo: "/assets/images/brands/anthropic.svg"
+        width: 158
+        height: 36
+      - name: "Meta"
+        logo: "/assets/images/brands/meta.svg"
+        width: 104
+        height: 36
+      - name: "Apple"
+        logo: "/assets/images/brands/apple.svg"
+        width: 104
+        height: 36
+      - name: "Microsoft"
+        logo: "/assets/images/brands/microsoft.svg"
+        width: 138
+        height: 36
+      - name: "Amazon"
+        logo: "/assets/images/brands/amazon.svg"
+        width: 112
+        height: 36
+      - name: "Spotify"
+        logo: "/assets/images/brands/spotify.svg"
+        width: 122
+        height: 36
+      - name: "Adobe"
+        logo: "/assets/images/brands/adobe.svg"
+        width: 112
+        height: 36
+      - name: "Figma"
+        logo: "/assets/images/brands/figma.svg"
+        width: 108
+        height: 36
+      - name: "Atlassian"
+        logo: "/assets/images/brands/atlassian.svg"
+        width: 136
+        height: 36
+      - name: "Coinbase"
+        logo: "/assets/images/brands/coinbase.svg"
+        width: 128
+        height: 36
+      - name: "Grammarly"
+        logo: "/assets/images/brands/grammarly.svg"
+        width: 144
+        height: 36
+  - label: "Enterprise & Scale"
+    cta_label: "Team Workshops →"
+    cta_url: "/teaching/"
+    logos:
+      - name: "FedEx"
+        logo: "/assets/images/brands/fedex.svg"
+        width: 82
+        height: 36
+      - name: "HP"
+        logo: "/assets/images/brands/hp.svg"
+        width: 82
+        height: 36
+      - name: "Southwest Airlines"
+        logo: "/assets/images/brands/southwest.svg"
+        width: 144
+        height: 36
+      - name: "Neutrogena"
+        logo: "/assets/images/brands/neutrogena.svg"
+        width: 163
+        height: 36
+      - name: "CommonSpirit Health"
+        logo: "/assets/images/brands/commonspirit.svg"
+        width: 150
+        height: 36
+      - name: "Remitly"
+        logo: "/assets/images/brands/remitly.svg"
+        width: 118
+        height: 36
+      - name: "Eero"
+        logo: "/assets/images/brands/eero.svg"
+        width: 132
+        height: 36
+      - name: "Innodata"
+        logo: "/assets/images/brands/innodata.svg"
+        width: 132
+        height: 36
+      - name: "Superhuman"
+        logo: "/assets/images/brands/superhuman.svg"
+        width: 166
+        height: 36
+      - name: "Fusion Hill"
+        logo: "/assets/images/brands/fusion-hill.svg"
+        width: 138
+        height: 36
+      - name: "Corinium Global Intelligence"
+        logo: "/assets/images/brands/corinium.svg"
+        width: 132
+        height: 36
+      - name: "VigiTrust"
+        logo: "/assets/images/brands/vigitrust.svg"
+        width: 132
+        height: 36
+  - label: "Startups & Venture"
+    cta_label: "Book 1:1 on Intro ↗"
+    cta_url: "https://intro.co/JigyasaGrover"
+    logos:
+      - name: "Windsurf"
+        logo: "/assets/images/brands/windsurf.svg"
+        width: 134
+        height: 36
+      - name: "Base44"
+        logo: "/assets/images/brands/base44.svg"
+        width: 154
+        height: 36
+      - name: "Diem AI"
+        logo: "/assets/images/brands/diem.svg"
+        width: 116
+        height: 36
+      - name: "Okareo"
+        logo: "/assets/images/brands/okareo.svg"
+        width: 122
+        height: 36
+      - name: "BackOps AI"
+        logo: "/assets/images/brands/backops.svg"
+        width: 144
+        height: 36
+      - name: "Bezoku AI"
+        logo: "/assets/images/brands/bezoku.svg"
+        width: 136
+        height: 36
+      - name: "Optica Labs AI"
+        logo: "/assets/images/brands/optica-labs.svg"
+        width: 148
+        height: 36
+      - name: "Preston-Werner Ventures"
+        logo: "/assets/images/brands/preston-werner.svg"
+        width: 184
+        height: 36
+      - name: "Founders Circle Capital"
+        logo: "/assets/images/brands/founders-circle.svg"
+        width: 176
+        height: 36
+      - name: "Capital Hill Ventures"
+        logo: "/assets/images/brands/capital-hill.svg"
+        width: 168
+        height: 36
+      - name: "AI Assurance Council"
+        logo: "/assets/images/brands/ai-assurance.svg"
+        width: 166
+        height: 36
+      - name: "World Economic Forum"
+        logo: "/assets/images/brands/wef.svg"
+        width: 184
+        height: 36
+
+partnership_tiers:
+  - label: "AI Labs & Cloud"
+    cta_label: "Watch Launches →"
+    cta_url: "/highlights/"
+    logos:
+      - name: "Google"
+        logo: "/assets/images/brands/google.svg"
+        width: 106
+        height: 36
+      - name: "Google DeepMind"
+        logo: "/assets/images/brands/google-deepmind.svg"
+        width: 218
+        height: 36
+      - name: "Google Cloud"
+        logo: "/assets/images/brands/google-cloud.svg"
+        width: 220
+        height: 36
+      - name: "Meta"
+        logo: "/assets/images/brands/meta.svg"
+        width: 179
+        height: 36
+      - name: "Anthropic"
+        logo: "/assets/images/brands/anthropic.svg"
+        width: 160
+        height: 36
+      - name: "Hugging Face"
+        logo: "/assets/images/brands/huggingface.svg"
+        width: 168
+        height: 36
+      - name: "Opaque Systems"
+        logo: "/assets/images/brands/opaque.svg"
+        width: 195
+        height: 36
+      - name: "Nuanu AI Lab"
+        logo: "/assets/images/brands/nuanu.svg"
+        width: 190
+        height: 36
+  - label: "DevTools & Agent Infra"
+    cta_label: "Passionfroot ↗"
+    cta_url: "https://www.passionfroot.me/jigyasa-grover"
+    logos:
+      - name: "Windsurf"
+        logo: "/assets/images/brands/windsurf.svg"
+        width: 165
+        height: 36
+      - name: "Qodo"
+        logo: "/assets/images/brands/qodo.svg"
+        width: 108
+        height: 36
+      - name: "Parallel Web Systems"
+        logo: "/assets/images/brands/parallel.svg"
+        width: 132
+        height: 36
+      - name: "Fireflies.ai"
+        logo: "/assets/images/brands/fireflies.svg"
+        width: 176
+        height: 36
+      - name: "ChatAndBuild"
+        logo: "/assets/images/brands/chatandbuild.svg"
+        width: 263
+        height: 36
+      - name: "Pensieve"
+        logo: "/assets/images/brands/pensieve.svg"
+        width: 132
+        height: 36
+      - name: "Guidde"
+        logo: "/assets/images/brands/guidde.svg"
+        width: 110
+        height: 36
+      - name: "SenseLab"
+        logo: "/assets/images/brands/senselab.svg"
+        width: 138
+        height: 36
+  - label: "Hardware & Apps"
+    cta_label: "Hardware & Events ↓"
+    cta_url: "#hardware-events"
+    logos:
+      - name: "Lenovo"
+        logo: "/assets/images/brands/lenovo.svg"
+        width: 171
+        height: 36
+      - name: "Adobe"
+        logo: "/assets/images/brands/adobe.svg"
+        width: 143
+        height: 36
+      - name: "Appsmith"
+        logo: "/assets/images/brands/appsmith.svg"
+        width: 166
+        height: 36
+      - name: "Jobright AI"
+        logo: "/assets/images/brands/jobright.svg"
+        width: 144
+        height: 36
+      - name: "LinkedIn Learning"
+        logo: "/assets/images/brands/linkedin-learning.svg"
+        width: 192
+        height: 36
+      - name: "Udacity × FedEx"
+        logo: "/assets/images/brands/udacity-fedex.svg"
+        width: 278
+        height: 42
+      - name: "AI Aspire"
+        logo: "/assets/images/brands/ai-aspire.png"
+        width: 87
+        height: 36
+      - name: "Interview Kickstart"
+        logo: "/assets/images/brands/interview-kickstart.svg"
+        width: 186
+        height: 36
+
 home_ecosystem_tiers:
   - label: "Stages & Press"
     cta_label: "Press & Speaking →"
@@ -1459,7 +1491,7 @@ home_ecosystem_tiers:
         height: 36
       - name: "Red Hat"
         logo: "/assets/images/brands/red-hat.svg"
-        width: 47
+        width: 116
         height: 36
       - name: "Forbes"
         logo: "/assets/images/brands/forbes.svg"
@@ -1550,6 +1582,10 @@ career_education_logos:
   - name: "Uber"
     logo: "/assets/images/brands/uber.svg"
     width: 104
+    height: 36
+  - name: "Afterdays"
+    logo: "/assets/images/brands/afterdays.svg"
+    width: 41
     height: 36
   - name: "Bordo AI"
     logo: "/assets/images/brands/bordo-ai.svg"

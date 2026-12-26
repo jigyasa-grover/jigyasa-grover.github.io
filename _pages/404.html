@@ -2,7 +2,6 @@
 layout: page
 title: "Page Not Found"
 heading: "404 — That URL could not be found."
-eyebrow: "Navigation Assistance"
 lead: "The page may have moved or the URL may contain a casing or punctuation typo. Search all technical essays or jump directly to a core section below."
 permalink: /404.html
 noindex: true
@@ -42,13 +41,14 @@ sitemap: false
         "partner": "/partnerships/",
         "sponsor": "/partnerships/",
         "sponsors": "/partnerships/",
-        "mediakit": "/media-kit/",
-        "creator": "/media-kit/",
-        "uses": "/media-kit/",
+        "mediakit": "/partnerships/#hardware-events",
+        "creator": "/partnerships/#hardware-events",
+        "uses": "/partnerships/#hardware-events",
         "workwithme": "/work-with-me/",
         "collaborate": "/work-with-me/",
         "contact": "/work-with-me/",
-        "experience": "/experience/",
+        "pricing": "/work-with-me/#pricing",
+        "experience": "/about#experience",
         "links": "/links/",
         "qr": "/links/",
         "bio": "/links/"{% for post in site.posts %}{% unless post.url == "/archive/" %},
@@ -85,9 +85,9 @@ sitemap: false
   })();
 </script>
 
-<form action="/blog/" method="get" class="filter-bar mb-xl" role="search" aria-label="Search technical articles">
+<form action="/blog/" method="get" class="filter-bar content-section" role="search" aria-label="Search technical articles">
   <div>
-    <label for="not-found-search" class="eyebrow">Instant Article &amp; Topic Search</label>
+    <label for="not-found-search">Search technical articles</label>
     <p class="mb-0">Looking for a specific benchmark, Google ADK tutorial, TPU profiler, or research note?</p>
   </div>
   <div class="btn-group">
@@ -99,7 +99,7 @@ sitemap: false
 <div class="project-grid">
   <div class="project-dossier">
     <div>
-      <div class="project-dossier__meta"><span>01</span><span>Identity &amp; Engineering</span></div>
+      <div class="project-dossier__meta"><span>Identity &amp; Engineering</span></div>
       <h2 class="project-dossier__title"><a href="/about">About, Projects &amp; Publications</a></h2>
       <p class="project-dossier__summary">Explore Jigyasa Grover's production ML career at Uber, X, Meta &amp; Faire, 76+ open-source repositories, and <em>Sculpting Data for ML</em>.</p>
     </div>
@@ -113,7 +113,7 @@ sitemap: false
 
   <div class="project-dossier">
     <div>
-      <div class="project-dossier__meta"><span>02</span><span>Collaborate &amp; Read</span></div>
+      <div class="project-dossier__meta"><span>Collaborate &amp; Read</span></div>
       <h2 class="project-dossier__title"><a href="/work-with-me/">Work With Me &amp; Most-Read Essays</a></h2>
       <p class="project-dossier__summary">Book 1:1 AI advisory, corporate Google ADK &amp; evaluation training, conference keynotes, or read flagship engineering deep dives.</p>
     </div>

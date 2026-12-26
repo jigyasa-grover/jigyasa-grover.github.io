@@ -9,8 +9,8 @@ sitemap: false
 
 - [AI GTM & Brand Partnerships (HTML)](https://jigyasa-grover.github.io/partnerships/) · [Partnerships (Markdown)](https://jigyasa-grover.github.io/partnerships.md)
 - [Technical Advisory Boards as a GTM Channel for AI & Developer Tools](https://jigyasa-grover.github.io/TechnicalAdvisoryBoardsDevToolsGTM/) · [Full Markdown](https://jigyasa-grover.github.io/TechnicalAdvisoryBoardsDevToolsGTM/index.md)
-- [Creator Media Kit, VIP Events & Hardware PR](https://jigyasa-grover.github.io/media-kit/)
-- [Pricing & Launch Packages](https://jigyasa-grover.github.io/pricing/) · [pricing.md](https://jigyasa-grover.github.io/pricing.md)
+- [Creator Media Kit, VIP Events & Hardware PR](https://jigyasa-grover.github.io/partnerships/#hardware-events)
+- [Pricing & Launch Packages](https://jigyasa-grover.github.io/work-with-me/#pricing) · [pricing.md](https://jigyasa-grover.github.io/pricing.md)
 - [Collaboration JSON API](https://jigyasa-grover.github.io/api/v1/collaboration.json)
 - [Passionfroot Storefront](https://www.passionfroot.me/jigyasa-grover) · [Naano Profile](https://naano.com/creators/jigyasa-grover) · [8x Launch Series](https://8x.business/p/b623ba2ed48544748601a75a3569c6ee)
 - [Root llms.txt](https://jigyasa-grover.github.io/llms.txt): Full site index.

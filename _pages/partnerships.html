@@ -1,28 +1,74 @@
 ---
 layout: page
 title: "AI Go-To-Market, Content & Brand Partnerships"
-heading: "Practitioner-led AI/ML go-to-market (GTM), developer marketing, and technical storytelling in the SF Bay Area."
-eyebrow: "Pillar 04 · SF Bay Area AI/ML GTM, Developer Marketing & Brand Partnerships"
-lead: "Runnable GitHub & MCP reference architectures, Agent Skills, GEO deep dives, 9:16 coding video, and full-funnel AI product launches built in the San Francisco Bay Area by Jigyasa Grover, Uber ML Tech Lead and B2B DevTools GTM creator."
+heading: "Practitioner-led developer marketing and AI go-to-market."
+lead: "Runnable GitHub and MCP reference apps, technical deep dives, and 9:16 video launches reaching an 80%+ senior engineering and founder audience."
 hero_cta_label: "View on Passionfroot ↗"
 hero_cta_url: "https://www.passionfroot.me/jigyasa-grover"
 seo_title: "AI & DevTools GTM Partner — Jigyasa Grover (28+ Brands · Packages)"
 description: "Hands-on AI & DevTools GTM partner in SF (28+ brands, 80%+ senior buyers, 325K+ impr.): forkable GitHub/MCP repos, GEO essays, 9:16 video & live packages."
 faq_key: "partnerships"
-last_modified_at: 2026-12-25
+last_modified_at: 2026-12-26
 permalink: /partnerships/
 redirect_from:
   - /partner/
   - /sponsor/
   - /sponsors/
+  - /media-kit/
+  - /creator/
+  - /mediakit/
+  - /uses/
 ---
 {% assign b = site.data.identity.booking %}
 {% assign pdata = site.data.partnerships %}
+{% assign ck = pdata.creator_kit %}
 
-<section class="content-section" aria-labelledby="audience-profile-heading">
+<section class="content-section" aria-labelledby="past-partners-heading">
   <div class="section-header">
     <div>
-      <div class="eyebrow">Audience &amp; Distribution Surfaces</div>
+      <h2 id="past-partners-heading">Partner roster &amp; shipped launches</h2>
+    </div>
+    <a class="section-header__link" href="#booking-heading">Book or send a launch brief ↓</a>
+  </div>
+
+  <div class="ecosystem-tiers" aria-label="Brand, AI lab, DevTools, hardware, and training partners">
+    {% for tier in site.data.recognition.partnership_tiers %}
+    <div class="ecosystem-tier">
+      <div class="ecosystem-tier__head">
+        <span class="ecosystem-tier__label">{{ tier.label }}</span>
+        <a class="ecosystem-tier__link" href="{{ tier.cta_url }}"{% if tier.cta_url contains "http" %} target="_blank" rel="noopener"{% endif %}>{{ tier.cta_label }}</a>
+      </div>
+      <div class="ecosystem-tier__logos" role="list" aria-label="{{ tier.label }}">
+        {% for item in tier.logos %}
+        <span class="ecosystem-tier__item" role="listitem">
+          <img
+            src="{{ item.logo }}"
+            width="{{ item.width }}"
+            height="{{ item.height }}"
+            decoding="async"
+            alt="{{ item.name }}"
+          />
+        </span>
+        {% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="brand-showcase__footer mb-lg">
+    <span class="brand-showcase__note">35+ AI labs, DevTools, hardware &amp; training partners</span>
+    <div class="brand-showcase__links">
+      <a class="brand-logo-strip__more" href="/advisory/">Advisory Roster →</a>
+      <a class="brand-logo-strip__more" href="/speaking/">Speaking &amp; Stages →</a>
+      <a class="brand-logo-strip__more" href="/teaching/">Workshops &amp; Courses →</a>
+    </div>
+  </div>
+
+  {% include social-feed.html context="partnerships" %}
+</section>
+
+<section class="content-section--bordered" aria-labelledby="audience-profile-heading">
+  <div class="section-header">
+    <div>
       <h2 id="audience-profile-heading">Pick the surface that matches your launch</h2>
     </div>
     <a class="section-header__link" href="#packages-heading">Compare packages &amp; bundles ↓</a>
@@ -53,12 +99,17 @@ redirect_from:
     </div>
   </div>
 
-  <div class="callout-strip mb-lg" role="region" aria-label="Verified LinkedIn audience companies and Creator Marketplace support">
-    <div class="eyebrow mb-xs">Verified LinkedIn Demographics ({{ pdata.creator_kit.metrics_as_of }})</div>
-    <p class="mb-0">
-      <strong>Top 10 Follower Companies:</strong> Google (4%), Google DeepMind, LinkedIn, Microsoft, Meta, AWS, Amazon, NVIDIA, OpenAI, and Apple.
-      <strong>Top Hubs:</strong> SF Bay Area (22%), NYC (8%), London (4%).
-      <strong>Campaign Delivery:</strong> 2.0%–3.6% engagement rate across recent sponsored B2B launches, with native <strong>LinkedIn Creator Marketplace</strong> &amp; <strong>Thought Leader Ads</strong> support.
+  <div class="logo-showcase-strip" role="region" aria-label="Verified LinkedIn audience companies and Creator Marketplace support">
+    <div class="eyebrow mb-xs">Top follower companies ({{ pdata.creator_kit.metrics_as_of }})</div>
+    <div class="brand-logo-strip brand-logo-strip--compact mb-xs" aria-label="Top follower companies on LinkedIn">
+      {% for item in pdata.top_follower_logos %}
+      <span class="brand-logo-strip__item">
+        <img src="{{ item.logo }}" width="{{ item.width }}" height="{{ item.height }}" loading="lazy" decoding="async" alt="{{ item.name }}" />
+      </span>
+      {% endfor %}
+    </div>
+    <p class="mb-0 form-note">
+      SF Bay Area 22%, NYC 8%, London 4% — <strong>2.0%–3.6% sponsored ER</strong>, LinkedIn Creator Marketplace &amp; Thought Leader Ads ready.
     </p>
   </div>
 
@@ -67,10 +118,18 @@ redirect_from:
     <article class="surface-card">
       <div>
         <div class="surface-card__meta">
-          <span class="surface-card__num">{{ s.number }} · {{ s.kicker }}</span>
+          <span>{{ s.kicker }}</span>
           <span class="surface-card__stat">{{ s.stat }}</span>
         </div>
-        <h3 class="surface-card__title">{{ s.channel }}</h3>
+        <div class="surface-card__title-row">
+          {% if s.icon %}
+          <span class="surface-card__icons">
+            <img class="brand-glyph brand-glyph--md" src="{{ s.icon }}" width="18" height="18" loading="lazy" decoding="async" alt="" aria-hidden="true" />
+            {% if s.secondary_icon %}<img class="brand-glyph brand-glyph--md" src="{{ s.secondary_icon }}" width="18" height="18" loading="lazy" decoding="async" alt="" aria-hidden="true" />{% endif %}
+          </span>
+          {% endif %}
+          <h3 class="surface-card__title">{{ s.channel }}</h3>
+        </div>
         <p class="surface-card__summary">{{ s.summary }}</p>
       </div>
       <div>
@@ -87,40 +146,9 @@ redirect_from:
   </div>
 </section>
 
-<section class="content-section--bordered" aria-labelledby="gtm-motions-heading">
-  <div class="section-header">
-    <div>
-      <div class="eyebrow">AI Go-To-Market (GTM) &amp; Marketing Motions</div>
-      <h2 id="gtm-motions-heading">How AI platforms, hyperscalers &amp; DevTools win technical buyers</h2>
-    </div>
-    <a class="section-header__link" href="/advisory/">Need 1:1 GTM &amp; SDK advisory? →</a>
-  </div>
-
-  <div class="callout-strip mb-lg" role="region" aria-label="Developer-First AI GTM versus Outbound RevOps GTM">
-    <div class="eyebrow mb-xs">San Francisco Bay Area · Developer-First AI/ML GTM Engineering</div>
-    <p class="mb-0">{{ pdata.gtm_positioning.developer_gtm_focus }} Looking for the full practitioner framework on pre-GA SDK feedback loops and equity/legal governance? Read <a href="/TechnicalAdvisoryBoardsDevToolsGTM/"><strong>Technical Advisory Boards as a GTM Channel for AI &amp; Developer Tools →</strong></a></p>
-  </div>
-
-  <div class="project-grid">
-    {% for m in pdata.gtm_positioning.gtm_motions %}
-    <article class="project-dossier">
-      <div>
-        <div class="project-dossier__meta"><span>{{ m.number }} · {{ m.kicker }}</span><span>AI GTM</span></div>
-        <h3 class="project-dossier__title project-dossier__title--md">{{ m.title }}</h3>
-        <p class="project-dossier__summary">{{ m.summary }}</p>
-      </div>
-      <div class="tag-row mb-0">
-        {% for tag in m.tags %}<span class="mono-tag">{{ tag }}</span>{% endfor %}
-      </div>
-    </article>
-    {% endfor %}
-  </div>
-</section>
-
 <section class="content-section--bordered" aria-labelledby="packages-heading">
   <div class="section-header">
     <div>
-      <div class="eyebrow">Deliverables &amp; Launch Bundles</div>
       <h2 id="packages-heading">Choose a focused format, or bundle into one technical story</h2>
     </div>
     <a class="section-header__link" href="/work-with-me/?topic=Content%20%26%20Brand%20Partnerships#contact">Request
@@ -129,15 +157,12 @@ redirect_from:
 
   <div class="bundle-callout mb-lg">
     <div>
-      <div class="eyebrow mb-xs">Most Requested · Unified Launch Sequence</div>
       <h3 class="bundle-callout__title">Full-Stack Technical Launch Bundle</h3>
       <p class="bundle-callout__desc">
-        When a product needs more than a passing mention, we build a working reference implementation with your SDK or
-        model, document the architecture and trade-offs in a permanent blog deep dive, and carry that single technical
-        story across GitHub, LinkedIn, X, and 9:16 creator video.
+        We build one working reference app with your SDK or model, publish a durable architecture deep dive, and launch it across GitHub, LinkedIn, X, and 9:16 video.
       </p>
     </div>
-    <a class="btn btn--accent" href="/work-with-me/?topic=Content%20%26%20Brand%20Partnerships#contact">Scope a Launch
+    <a class="btn btn--secondary" href="/work-with-me/?topic=Content%20%26%20Brand%20Partnerships#contact">Scope a Launch
       Bundle →</a>
   </div>
 
@@ -177,20 +202,39 @@ redirect_from:
   </div>
 </section>
 
-<div class="callout-strip split-panel mb-lg" role="region" aria-label="Creator Media Kit and Hardware PR">
-  <div>
-    <div class="eyebrow">VIP Creator Events, Sponsored Conference Travel &amp; Hardware PR</div>
+<section class="content-section--bordered" aria-labelledby="gtm-motions-heading">
+  <div class="section-header">
+    <div>
+      <h2 id="gtm-motions-heading">How AI platforms, hyperscalers &amp; DevTools win technical buyers</h2>
+    </div>
+    <a class="section-header__link" href="/advisory/">Need 1:1 GTM &amp; SDK advisory? →</a>
+  </div>
+
+  <div class="callout-strip mb-lg" role="region" aria-label="Developer-First AI GTM versus Outbound RevOps GTM">
     <p class="mb-0">
-      Hosting an SF Bay Area launch dinner, sponsoring conference Creator-in-Residence travel, or seeding AI laptops, smart glasses, wearables &amp; studio gear?
+      Developer-first launches built around runnable GitHub/MCP reference apps rather than outbound sales scripts. Read <a href="/TechnicalAdvisoryBoardsDevToolsGTM/"><strong>Technical Advisory Boards as a GTM Channel for AI &amp; Developer Tools →</strong></a>
     </p>
   </div>
-  <a class="btn btn--secondary btn--compact" href="/media-kit/">Open Creator &amp; Hardware Kit →</a>
-</div>
+
+  <div class="project-grid">
+    {% for m in pdata.gtm_positioning.gtm_motions %}
+    <article class="project-dossier">
+      <div>
+        <div class="project-dossier__meta"><span>{{ m.kicker }}</span></div>
+        <h3 class="project-dossier__title project-dossier__title--md">{{ m.title }}</h3>
+        <p class="project-dossier__summary">{{ m.summary }}</p>
+      </div>
+      <div class="tag-row mb-0">
+        {% for tag in m.tags %}<span class="mono-tag">{{ tag }}</span>{% endfor %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
 
 {% assign cmp = site.data.comparisons.partnerships %}
 <section id="why-practitioner" class="content-section--bordered" aria-labelledby="partnerships-compare-heading">
-  <div class="eyebrow">{{ cmp.eyebrow }}</div>
-  <h2 id="partnerships-compare-heading" class="mb-md">{{ cmp.heading }}</h2>
+  <h2 id="partnerships-compare-heading">{{ cmp.heading }}</h2>
   <div class="comparison-table-wrap" role="region" aria-labelledby="partnerships-compare-heading" tabindex="0">
     <table class="comparison-table">
       <thead>
@@ -202,7 +246,7 @@ redirect_from:
         {% for row in cmp.rows %}
         <tr>
           <th scope="row">{{ row.factor }}</th>
-          <td><strong>{{ row.jigyasa }}</strong></td>
+          <td>{{ row.jigyasa }}</td>
           <td>{{ row.alt1 }}</td>
           <td>{{ row.alt2 }}</td>
         </tr>
@@ -212,61 +256,150 @@ redirect_from:
   </div>
 </section>
 
-<section class="content-section--bordered" aria-labelledby="past-partners-heading">
-  <div class="eyebrow">Verified Launch Proof &amp; Campaigns</div>
-  <h2 id="past-partners-heading">Shipped launches, partner roster &amp; booking</h2>
+<section id="hardware-events" class="content-section--bordered" aria-labelledby="hardware-events-heading">
+  <div class="section-header">
+    <div>
+      <h2 id="hardware-events-heading">VIP events, conference coverage &amp; hardware PR (/uses)</h2>
+    </div>
+    <button type="button" class="btn btn--secondary btn--compact no-print" data-print-page>Save Media Kit PDF</button>
+  </div>
+  <p class="section-lead">{{ ck.availability }} {{ ck.independence_note }}</p>
 
-  <div class="ledger mb-lg" aria-label="Verified developer and brand launch collaborations">
-    {% for item in pdata.gtm_positioning.verified_launch_highlights %}
-    <div class="ledger-row">
-      <div class="ledger-row__date">{{ item.partner }}</div>
+  <div id="gear" class="project-grid mb-lg">
+    {% for tr in ck.tracks %}
+    <article class="project-dossier">
       <div>
-        <div class="ledger-row__title">
-          <a href="{{ item.url }}" target="_blank" rel="noopener">{{ item.campaign }} ↗</a>
+        <div class="project-dossier__meta">
+          <span>{{ tr.kicker }}</span>
         </div>
+        <h3 class="project-dossier__title">{{ tr.title }}</h3>
+        <p class="project-dossier__summary">{{ tr.summary }}</p>
       </div>
-      <div class="ledger-row__aside">Verified</div>
+    </article>
+    {% endfor %}
+  </div>
+
+  <div class="gallery-grid mb-lg">
+    <a
+      class="gallery-card"
+      href="https://www.youtube.com/shorts/5pnyzzMNZ9Q"
+      target="_blank"
+      rel="noopener"
+      data-cinema="5pnyzzMNZ9Q"
+      data-cinema-mode="vertical"
+      data-cinema-title="Gemini 4 Argon — Builder Breakdown"
+      data-cinema-channel="@JigyasaGrover"
+    >
+      <img
+        src="/assets/images/opt/gemini_dinner_2026.jpg"
+        width="1080"
+        height="1080"
+        loading="lazy"
+        style="object-position: center 28%;"
+        alt="Jigyasa Grover at an invite-only Google Gemini creator and advisory dinner in San Francisco"
+      />
+      <div class="gallery-card__body">
+        <div class="gallery-card__title">VIP Launch Dinners &amp; Early Access</div>
+        <p class="gallery-card__sub">SF Bay Area previews &amp; builder breakdowns ▶&nbsp;Play&nbsp;Reel</p>
+      </div>
+    </a>
+
+    <a
+      class="gallery-card"
+      href="https://www.youtube.com/shorts/5AflJGyIZt4"
+      target="_blank"
+      rel="noopener"
+      data-cinema="5AflJGyIZt4"
+      data-cinema-mode="vertical"
+      data-cinema-title="Codemotion Milan Keynote &amp; Backstage Reel"
+      data-cinema-channel="@JigyasaGrover"
+    >
+      <img
+        src="/assets/images/opt/codemotion_speaker_2026.jpg"
+        width="1080"
+        height="1080"
+        loading="lazy"
+        style="object-position: center 22%;"
+        alt="Jigyasa Grover filming backstage creator coverage at Codemotion Milan 2026"
+      />
+      <div class="gallery-card__body">
+        <div class="gallery-card__title">International Summit Reels</div>
+        <p class="gallery-card__sub">Keynotes &amp; backstage coverage across 21 countries ▶&nbsp;Play&nbsp;Reel</p>
+      </div>
+    </a>
+
+    <a
+      class="gallery-card"
+      href="https://www.youtube.com/watch?v=3iZzf_NRxDQ"
+      target="_blank"
+      rel="noopener"
+      data-cinema="3iZzf_NRxDQ"
+      data-cinema-mode="vertical"
+      data-cinema-title="Official Google Gemini Omni Flash Global Launch"
+      data-cinema-channel="@googlegemini × @JigyasaGrover"
+    >
+      <img
+        src="/assets/images/opt/gemini_live_2026.jpg"
+        width="1200"
+        height="1200"
+        loading="lazy"
+        style="object-position: center 38%;"
+        alt="Jigyasa Grover testing multimodal hardware and live voice AI at a Google builder showcase"
+      />
+      <div class="gallery-card__body">
+        <div class="gallery-card__title">Official Launch Films &amp; Live Demos</div>
+        <p class="gallery-card__sub">Google Gemini Omni Flash global launch ▶&nbsp;Play&nbsp;Clip</p>
+      </div>
+    </a>
+  </div>
+
+  <div id="event-calendar" class="ledger mb-lg" aria-label="Upcoming summits and press briefing windows">
+    {% for item in ck.event_briefing_calendar %}
+    <div class="ledger-row">
+      <div class="ledger-row__date">{{ item.window }}</div>
+      <div>
+        <div class="ledger-row__title">{{ item.event }}</div>
+        <p class="ledger-row__sub">{{ item.status }}</p>
+      </div>
+      <div class="ledger-row__aside">{{ item.location }}</div>
     </div>
     {% endfor %}
   </div>
 
-  <div class="brand-logo-wall" role="list" aria-label="Brand and technical content partners">
-    {% for partner in site.data.recognition.brand_partner_logos %}
-    <a class="brand-logo-card" role="listitem" href="{{ partner.url }}" {% if partner.url contains "http"
-      %}target="_blank" rel="noopener" {% endif %} aria-label="{{ partner.name }} — {{ partner.category }}">
-      <div class="brand-logo-card__mark">
-        <img src="{{ partner.logo }}" width="{{ partner.width }}" height="{{ partner.height }}" loading="lazy"
-          alt="{{ partner.name }} logo" />
-      </div>
-      <div class="brand-logo-card__footer">
-        <span class="brand-logo-card__cat">{{ partner.category }}</span>
-        <span class="brand-logo-card__proof" aria-hidden="true">{{ partner.proof_label }}</span>
-      </div>
-    </a>
-    {% endfor %}
+  <div id="disclosure-policy" class="secondary-platforms-bar" role="region" aria-label="Disclosure, NDA, and hardware loaner policy">
+    <span class="secondary-platforms-bar__label">FTC-disclosed, NDA &amp; embargo ready · 14–30 day SF Bay Area hardware loaner workflow</span>
+    <div class="secondary-platforms-bar__links">
+      {% if site.contact.fallback_email and site.contact.fallback_email != "" %}
+      <button type="button" class="btn btn--secondary btn--compact" data-copy-email="{{ site.contact.fallback_email | escape }}">Copy PR Email</button>
+      {% endif %}
+      <a href="/work-with-me/?topic=Creator%20Events%20%26%20Hardware%20PR#contact">VIP Invite / PR Seeding →</a>
+    </div>
   </div>
+</section>
 
-  <div class="mb-lg">
-    {% include social-feed.html context="partnerships" %}
-  </div>
+<section id="booking" class="content-section--bordered" aria-labelledby="booking-heading">
+  <h2 id="booking-heading">Book a launch or send a partnership brief</h2>
 
   <div class="platform-grid platform-grid--primary">
     <div class="platform-box">
       <div>
         <div class="platform-box__badge">{{ b.passionfroot.badge }}</div>
-        <h3 class="platform-box__name">{{ b.passionfroot.name }}</h3>
+        <div class="platform-box__head">
+          {% if b.passionfroot.icon %}<img class="brand-glyph brand-glyph--lg" src="{{ b.passionfroot.icon }}" width="22" height="22" loading="lazy" decoding="async" alt="" aria-hidden="true" />{% endif %}
+          <h3 class="platform-box__name">{{ b.passionfroot.name }}</h3>
+        </div>
         <p class="platform-box__desc">{{ b.passionfroot.use_case }}</p>
       </div>
-      <a class="btn btn--primary" href="{{ b.passionfroot.url }}" target="_blank" rel="noopener">{{ b.passionfroot.cta }} ↗</a>
+      <a class="btn btn--secondary" href="{{ b.passionfroot.url }}" target="_blank" rel="noopener">{{ b.passionfroot.cta }} ↗</a>
     </div>
 
     <div class="platform-box">
       <div>
-        <div class="platform-box__badge">Custom Scope · 48h Response</div>
+        <div class="platform-box__badge">Custom Scope (48h response)</div>
         <h3 class="platform-box__name">Direct Launch Brief</h3>
         <p class="platform-box__desc">Custom reference builds, live developer webinars, stage demos, or multi-part technical series.</p>
       </div>
-      <a class="btn btn--accent" href="/work-with-me/?topic=Content%20%26%20Brand%20Partnerships#contact">Inquire Directly →</a>
+      <a class="btn btn--secondary" href="/work-with-me/?topic=Content%20%26%20Brand%20Partnerships#contact">Inquire Directly →</a>
     </div>
   </div>
 
@@ -276,7 +409,6 @@ redirect_from:
       <a href="{{ b.naano.url }}" target="_blank" rel="noopener">{{ b.naano.name }} ({{ b.naano.badge }}) ↗</a>
       <a href="{{ b.eightx.url }}" target="_blank" rel="noopener">{{ b.eightx.name }} ({{ b.eightx.badge }}) ↗</a>
       <a href="https://www.linkedin.com/in/jigyasa-grover/" target="_blank" rel="noopener">LinkedIn Creator Marketplace &amp; Thought Leader Ads ↗</a>
-      <a href="/media-kit/">Creator &amp; Hardware PR Media Kit →</a>
       <a href="/TechnicalAdvisoryBoardsDevToolsGTM/">Technical Advisory Boards as a GTM Channel for AI &amp; Developer Tools →</a>
     </div>
   </div>
@@ -284,7 +416,6 @@ redirect_from:
   <div class="brief-checklist mt-lg" aria-labelledby="brief-checklist-heading">
     <div class="brief-checklist__header">
       <div>
-        <div class="eyebrow mb-xs">Fast Scoping · Typical Response Within 2 Business Days</div>
         <h3 id="brief-checklist-heading" class="brief-checklist__title">What to include in your partnership inquiry</h3>
       </div>
       <a class="btn btn--secondary btn--compact"
@@ -302,7 +433,6 @@ redirect_from:
 </section>
 
 <section class="content-section--bordered content-section--last" aria-labelledby="partnerships-faq-heading">
-  <div class="eyebrow">Partnership FAQ</div>
   <h2 id="partnerships-faq-heading">Common questions</h2>
   {% include faq-section.html key="partnerships" %}
 </section>

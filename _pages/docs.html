@@ -1,8 +1,7 @@
 ---
 layout: page
 title: "Agent & Public API Docs"
-heading: "Agent & Public Read-Only API Documentation"
-eyebrow: "Developers & Autonomous Agents · OpenAPI 3.1 · WebMCP · ARD"
+heading: "Public read-only JSON APIs, Markdown twins, and agent discovery."
 lead: "Free, unauthenticated, read-only JSON and Markdown endpoints exposing Jigyasa Grover's canonical biography, speaker kit, technical essays, projects, courses, and collaboration channels."
 hero_cta_label: "Open OpenAPI 3.1 Spec →"
 hero_cta_url: "/openapi.json"
@@ -19,14 +18,13 @@ redirect_from:
 <section class="content-section" aria-labelledby="quickstart-heading">
   <div class="section-header">
     <div>
-      <div class="eyebrow">Zero-Auth Read-Only API &amp; Free Sandbox</div>
       <h2 id="quickstart-heading">Authentication, base URL &amp; quickstart</h2>
     </div>
     <a class="section-header__link" href="/docs.md">Read this page in Markdown (.md) →</a>
   </div>
 
   <div class="callout-strip mb-lg">
-    <div class="eyebrow mb-xs">Authentication &amp; Sandbox Policy</div>
+    <div class="eyebrow mb-xs">Authentication &amp; sandbox policy</div>
     <p class="mb-0">
       <strong>Authentication:</strong> None required (public read-only HTTPS <code>GET</code> endpoints, CORS-enabled, <strong>$0 / Free</strong> with no API key or account signup).
       <strong>Sandbox &amp; Safe Testing:</strong> Every endpoint under <code>/api/v1/</code> is an idempotent static JSON document served over GitHub Pages CDN, making all live endpoints safe for automated agent evaluation and testing without side effects.
@@ -64,8 +62,7 @@ curl -s https://jigyasa-grover.github.io/TorchTPUDoctor/index.md | head -n 30</c
 </section>
 
 <section class="content-section--bordered" aria-labelledby="endpoints-heading">
-  <div class="eyebrow">REST JSON Reference · Base URL: https://jigyasa-grover.github.io</div>
-  <h2 id="endpoints-heading" class="mb-md">Public read-only JSON endpoints</h2>
+  <h2 id="endpoints-heading">Public read-only JSON endpoints</h2>
   <p class="section-lead">
     All endpoints return UTF-8 <code>application/json</code> and are generated directly from the repository's canonical <code>_data/*.yml</code> single source of truth so HTML pages, JSON-LD, Markdown twins, and REST responses never drift.
   </p>
@@ -136,8 +133,7 @@ curl -s https://jigyasa-grover.github.io/TorchTPUDoctor/index.md | head -n 30</c
 </section>
 
 <section class="content-section--bordered" aria-labelledby="discovery-heading">
-  <div class="eyebrow">Open Standards &amp; Machine-Readable Manifests</div>
-  <h2 id="discovery-heading" class="mb-lg">Agent discovery, skills &amp; Markdown surfaces</h2>
+  <h2 id="discovery-heading">Agent discovery, skills &amp; Markdown surfaces</h2>
 
   <div class="project-grid">
     <article class="project-dossier">
@@ -197,18 +193,16 @@ curl -s https://jigyasa-grover.github.io/TorchTPUDoctor/index.md | head -n 30</c
 </section>
 
 <section id="versioning" class="content-section--bordered" aria-labelledby="versioning-heading">
-  <div class="eyebrow">Contract Stability &amp; Error Handling</div>
-  <h2 id="versioning-heading" class="mb-sm">Versioning, deprecation &amp; error recovery</h2>
+  <h2 id="versioning-heading">Versioning, deprecation &amp; error recovery</h2>
   <p>
     Endpoints under <code>/api/v1/</code> follow Semantic Versioning (currently <code>1.0.0</code>). Additive properties may be introduced without breaking clients; any breaking schema change will be released under <code>/api/v2/</code> while keeping <code>/api/v1/</code> live for at least 90 days with a deprecation notice in <code>/openapi.json</code> and on this page.
   </p>
   <p class="mb-0">
-    All endpoints are served statically over HTTPS by GitHub Pages. Missing paths return HTTP <code>404</code>; agents encountering a <code>404</code> should re-discover valid paths from <a href="/openapi.json">/openapi.json</a>, <a href="/api/v1/index.json">/api/v1/index.json</a>, or <a href="/llms.txt">/llms.txt</a>. For collaboration questions, see <a href="/pricing/">Engagement Modes &amp; Pricing</a> or <a href="/work-with-me/">Work With Me</a>.
+    All endpoints are served statically over HTTPS by GitHub Pages. Missing paths return HTTP <code>404</code>; agents encountering a <code>404</code> should re-discover valid paths from <a href="/openapi.json">/openapi.json</a>, <a href="/api/v1/index.json">/api/v1/index.json</a>, or <a href="/llms.txt">/llms.txt</a>. For collaboration questions, see <a href="/work-with-me/#pricing">Engagement Modes &amp; Pricing</a> or <a href="/work-with-me/">Work With Me</a>.
   </p>
 </section>
 
 <section class="content-section--bordered content-section--last" aria-labelledby="docs-faq-heading">
-  <div class="eyebrow">API &amp; Agent Discovery FAQ</div>
   <h2 id="docs-faq-heading">Common questions</h2>
   {% include faq-section.html key="docs" %}
 </section>

@@ -1,7 +1,7 @@
 ---
 layout: default
-seo_title: "Jigyasa Grover | ML Tech Lead, AI Creator, Educator & Advisor"
-description: "San Francisco Bay Area Machine Learning Tech Lead at Uber & technical AI/ML creator (LinkedIn, YouTube, X), Google gDAB member, 14× Award Winner & author."
+seo_title: "Jigyasa Grover | ML Engineer, AI Creator, Educator & Advisor"
+description: "San Francisco Bay Area Machine Learning Engineer & technical AI/ML creator (LinkedIn, YouTube, X), Google gDAB member, 14× Award Winner & book author."
 last_modified_at: 2026-12-25
 ---
 {% assign id = site.data.identity %}
@@ -11,9 +11,9 @@ last_modified_at: 2026-12-25
 <div class="stage-ribbon" role="region" aria-label="Upcoming conference stage">
   <div class="container stage-ribbon__inner">
     <div class="stage-ribbon__main">
-      <span class="stage-ribbon__badge"><span class="stage-ribbon__dot" aria-hidden="true"></span>Upcoming Stage</span>
+      <span class="stage-ribbon__badge">Upcoming stage</span>
       <span class="stage-ribbon__text">
-        <strong>{{ next_stage.event }}</strong> ({{ next_stage.date }} · {{ next_stage.location }}) — {{ next_stage.role | remove_first: "Speaker · " }}
+        <strong>{{ next_stage.event }}</strong> ({{ next_stage.date }}, {{ next_stage.location }}) — {{ next_stage.role | remove_first: "Speaker · " }}
       </span>
     </div>
     <a id="ribbon-cta-speaking" class="stage-ribbon__cta" href="/work-with-me/?topic=Speaking%20%26%20Workshops#contact">Book a briefing or invite →</a>
@@ -27,10 +27,8 @@ last_modified_at: 2026-12-25
     <div class="hero__copy">
       <div>
         <div class="hero__kicker">
-          <span class="hero__dot" aria-hidden="true"></span>
           <span>{{ id.award_badge }}</span>
-          <span aria-hidden="true">·</span>
-          <span>Google Developer Advisory Board</span>
+          <span class="inline-icon-label"><img class="brand-glyph brand-glyph--xs" src="/assets/images/brands/icons/google.svg" width="13" height="13" decoding="async" alt="" aria-hidden="true" />Google Developer Advisory Board</span>
         </div>
 
         <h1 id="hero-heading" class="hero__title">
@@ -38,12 +36,25 @@ last_modified_at: 2026-12-25
         </h1>
 
         <p class="hero__lead">
-          I'm <strong>Jigyasa Grover</strong>, a <strong>San Francisco Bay Area</strong> Machine Learning Tech Lead at <strong>Uber</strong>, technical AI/ML creator, educator, author, and advisor helping teams ship reliable AI.
+          I'm <strong>Jigyasa Grover</strong>, a <strong>San Francisco Bay Area</strong> Machine Learning Engineer, technical AI/ML creator, educator, author, and advisor helping teams ship reliable AI.
         </p>
 
         <div class="btn-group">
           <a id="hero-cta-collaborate" class="btn btn--primary" href="/work-with-me/">Work With Me →</a>
           <a id="hero-cta-speaking" class="btn btn--secondary" href="/speaking/">Invite Me to Speak</a>
+        </div>
+
+        <div class="hero-pedigree" aria-label="Career and research pedigree">
+          <span class="hero-pedigree__label">Built at</span>
+          <div class="hero-pedigree__logos">
+            <img src="/assets/images/brands/uber.svg" width="104" height="36" loading="eager" decoding="async" alt="Uber" />
+            <img src="/assets/images/brands/x.svg" width="40" height="36" loading="eager" decoding="async" alt="X (Twitter)" />
+            <img src="/assets/images/brands/meta.svg" width="179" height="36" loading="eager" decoding="async" alt="Meta" />
+            <img src="/assets/images/brands/faire.svg" width="288" height="36" loading="eager" decoding="async" alt="Faire" />
+            <img src="/assets/images/brands/ucsd.svg" width="184" height="36" loading="eager" decoding="async" alt="UC San Diego" />
+            <img src="/assets/images/brands/max-planck.svg" width="184" height="36" loading="eager" decoding="async" alt="Max Planck Society" />
+          </div>
+          <a class="hero-pedigree__more" href="/about#experience">Timeline →</a>
         </div>
       </div>
 
@@ -69,7 +80,7 @@ last_modified_at: 2026-12-25
         />
         <figcaption class="hero__caption">
           <span class="hero__caption-name">Jigyasa Grover</span>
-          <span class="hero__caption-role">SF Bay Area · Production ML</span>
+          <span class="hero__caption-role">SF Bay Area, Production ML</span>
         </figcaption>
       </figure>
     </div>
@@ -79,7 +90,7 @@ last_modified_at: 2026-12-25
 <!-- 2. Categorized High-Signal Ecosystem Collaborations -->
 <section class="section section--compact section--subtle section--ecosystem-fold" aria-label="Selected ecosystem, training, media, and launch collaborations">
   <div class="container">
-    <div class="eyebrow mb-xs">Selected Ecosystem, Training, Media &amp; Launch Collaborations</div>
+    <div class="eyebrow mb-xs">Selected ecosystem, training, media, and launch collaborations</div>
     <div class="ecosystem-tiers" aria-label="Categorized collaborations across stages, training, and developer launches">
       {% for tier in site.data.recognition.home_ecosystem_tiers %}
       <div class="ecosystem-tier">
@@ -105,12 +116,12 @@ last_modified_at: 2026-12-25
       {% endfor %}
     </div>
     <div class="brand-showcase__footer">
-      <span class="brand-showcase__note">70+ organizations across workshops, keynotes, launches &amp; Afterdays</span>
+      <span class="brand-showcase__note">70+ organizations across workshops, keynotes, launches, and Afterdays</span>
       <div class="brand-showcase__links">
-        <a class="brand-logo-strip__more" href="/experience/">Career Timeline →</a>
+        <a class="brand-logo-strip__more" href="/about#experience">Career Timeline →</a>
         <a class="brand-logo-strip__more" href="/advisory/">Advisory Roster →</a>
         <a class="brand-logo-strip__more" href="/partnerships/">Brand Partnerships →</a>
-        <a class="brand-logo-strip__more" href="/media-kit/">Creator &amp; PR Kit →</a>
+        <a class="brand-logo-strip__more" href="/partnerships/#hardware-events">Creator &amp; PR Kit →</a>
       </div>
     </div>
   </div>
@@ -147,20 +158,28 @@ last_modified_at: 2026-12-25
           </span>
         </a>
         <div class="media-frame__caption">
-          Google I/O Main Keynote · Introduced by Sundar Pichai (~150K views)
+          Google I/O Main Keynote, introduced by Sundar Pichai (~150K views)
         </div>
       </div>
 
       <div>
-        <div class="eyebrow">Keynotes, Broadcasts &amp; Media</div>
         <h2 id="speaking-spotlight-heading">200+ talks across 21 countries</h2>
         <p>
-          Named among <strong>Sessionize's Top 3% Speakers globally</strong>, delivering grounded keynotes and executive panels across <strong>Google I/O</strong>, <strong>Google Cloud Next</strong>, <strong>Linux Foundation OSS Summit</strong>, <strong>Driving AI Copenhagen</strong>, <strong>Codemotion Milan</strong>, and <strong>PyCon US</strong>, with commentary in <strong>Forbes</strong>, <strong>Business Insider</strong>, and <strong>VentureBeat</strong>.
+          <strong>Sessionize Top 3% speaker globally</strong> translating production ranking, evaluation harnesses, and agentic trade-offs across flagship engineering stages, universities, and global policy forums.
         </p>
+        <div class="brand-logo-strip brand-logo-strip--compact stage-mini-logos mt-sm mb-sm" aria-label="Selected conference, university, and policy stages">
+          <span class="brand-logo-strip__item"><img src="/assets/images/brands/codemotion.svg" width="174" height="36" loading="lazy" decoding="async" alt="Codemotion" /></span>
+          <span class="brand-logo-strip__item"><img src="/assets/images/brands/python.svg" width="122" height="36" loading="lazy" decoding="async" alt="Python / PyCon" /></span>
+          <span class="brand-logo-strip__item"><img src="/assets/images/brands/harvard.svg" width="131" height="36" loading="lazy" decoding="async" alt="Harvard University" /></span>
+          <span class="brand-logo-strip__item"><img src="/assets/images/brands/un-itu.svg" width="116" height="36" loading="lazy" decoding="async" alt="UN ITU" /></span>
+          <span class="brand-logo-strip__item"><img src="/assets/images/brands/ted.svg" width="98" height="36" loading="lazy" decoding="async" alt="TED" /></span>
+          <span class="brand-logo-strip__item"><img src="/assets/images/brands/acm.svg" width="92" height="36" loading="lazy" decoding="async" alt="ACM" /></span>
+        </div>
         <div class="btn-group mt-md">
-          <a class="btn btn--primary" href="/speaking/">Topics &amp; Speaker Kit →</a>
-          <a class="btn btn--secondary" href="/highlights/#watch-hub">Watch Videos &amp; Reels →</a>
-          <button type="button" class="btn btn--secondary" data-cinema-shuffle><span aria-hidden="true">🎲</span> Surprise Video</button>
+          <a class="btn btn--secondary btn--compact" href="/speaking/">Speaker Kit →</a>
+          <a class="btn btn--secondary btn--compact" href="/highlights/#watch-hub">Videos →</a>
+          <a class="btn btn--secondary btn--compact" href="/press/">Press Kit →</a>
+          <button type="button" class="btn btn--secondary btn--compact" data-cinema-shuffle>Random Video</button>
         </div>
       </div>
     </div>
@@ -176,7 +195,7 @@ last_modified_at: 2026-12-25
           alt="Jigyasa Grover holding her speaker badge at Codemotion Milan 2026"
         />
         <div class="gallery-card__body">
-          <div class="gallery-card__title">Codemotion Milan · Oct 2026</div>
+          <div class="gallery-card__title">Codemotion Milan, Oct 2026</div>
           <p class="gallery-card__sub">"When NOT to Build an Agent" →</p>
         </div>
       </a>
@@ -200,8 +219,8 @@ last_modified_at: 2026-12-25
           alt="Jigyasa Grover keynoting Driving AI 2026 in Copenhagen for the Danish Society of Engineers (IDA)"
         />
         <div class="gallery-card__body">
-          <div class="gallery-card__title">Driving AI · Copenhagen (May 2026)</div>
-          <p class="gallery-card__sub">Keynote · Danish Society of Engineers (IDA) ▶</p>
+          <div class="gallery-card__title">Driving AI Copenhagen, May 2026</div>
+          <p class="gallery-card__sub">Keynote, Danish Society of Engineers (IDA) ▶</p>
         </div>
       </a>
 
@@ -223,7 +242,7 @@ last_modified_at: 2026-12-25
 
     <div class="cinema-mini-strip mt-lg" aria-label="Featured developer films and reels">
       <div class="cinema-mini-strip__header">
-        <span class="eyebrow mb-0">Quick Watch · Official Google Films &amp; 60s Reels</span>
+        <span class="eyebrow mb-0">Official Google films &amp; short reels</span>
         <a class="section-header__link" href="/highlights/#watch-hub">All 50+ talks, playlists &amp; tagged reels →</a>
       </div>
       <div class="cinema-mini-grid">
@@ -250,7 +269,7 @@ last_modified_at: 2026-12-25
               <span class="cinema-mini-card__play" aria-hidden="true">▶</span>
             </div>
             <div class="cinema-mini-card__body">
-              <div class="cinema-mini-card__meta">{{ film.channel }} · {{ film.date }}</div>
+              <div class="cinema-mini-card__meta">{{ film.channel }}, {{ film.date }}</div>
               <div class="cinema-mini-card__title">{{ film.title }}</div>
             </div>
           </a>
@@ -278,7 +297,7 @@ last_modified_at: 2026-12-25
             <span class="cinema-mini-card__play" aria-hidden="true">▶</span>
           </div>
           <div class="cinema-mini-card__body">
-            <div class="cinema-mini-card__meta">Google Cloud × 9:16 Reel · 2026</div>
+            <div class="cinema-mini-card__meta">Google Cloud short reel, 2026</div>
             <div class="cinema-mini-card__title">The Glow-Up Your AI Agent Needs</div>
           </div>
         </a>
@@ -292,7 +311,6 @@ last_modified_at: 2026-12-25
   <div class="container">
     <div class="section-header">
       <div>
-        <div class="eyebrow">Book, Courses &amp; Journal</div>
         <h2 id="education-heading">Published book &amp; recent essays</h2>
       </div>
       <a class="section-header__link" href="/blog/">All 36 technical articles →</a>
@@ -309,22 +327,23 @@ last_modified_at: 2026-12-25
             alt="Book cover of Sculpting Data for ML: The First Act of Machine Learning"
           />
         </a>
-        <div>
-          <div class="book-compact__kicker">Book · 100+ Citations · 4.8★</div>
+        <div class="book-compact__body">
+          <div class="book-compact__kicker">100+ citations, 4.8★ Goodreads</div>
           <h3 class="book-compact__title">Sculpting Data for ML</h3>
           <p class="book-compact__desc">
             {{ site.data.publications.featured_book.home_summary | default: site.data.publications.featured_book.summary }}
           </p>
-          <div class="dossier-links dossier-links--bare">
-            <a href="{{ site.data.publications.featured_book.amazon_url }}" target="_blank" rel="noopener">Amazon ↗</a>
-            <a href="/teaching/">AI Courses (45K+) →</a>
-            <a href="/publications/">Papers →</a>
-          </div>
+        </div>
+
+        <div class="dossier-links dossier-links--bare book-compact__links">
+          <a href="{{ site.data.publications.featured_book.amazon_url }}" target="_blank" rel="noopener"><img class="brand-glyph brand-glyph--xs" src="/assets/images/brands/icons/amazon.svg" width="13" height="13" loading="lazy" decoding="async" alt="" aria-hidden="true" />Amazon ↗</a>
+          <a href="/teaching/"><img class="brand-glyph brand-glyph--xs" src="/assets/images/brands/icons/linkedin.svg" width="13" height="13" loading="lazy" decoding="async" alt="" aria-hidden="true" />Courses (45K+) →</a>
+          <a href="/publications/"><img class="brand-glyph brand-glyph--xs" src="/assets/images/brands/icons/scholar.svg" width="13" height="13" loading="lazy" decoding="async" alt="" aria-hidden="true" />Papers →</a>
         </div>
 
         <div class="book-compact__shelf">
           <div class="book-compact__shelf-head">
-            <span class="book-compact__shelf-label">Reviewed, Endorsed &amp; Featured · {{ site.data.publications.reviewed_books.size }} Books</span>
+            <span class="book-compact__shelf-label">Reviewed, endorsed &amp; featured ({{ site.data.publications.reviewed_books.size }} books)</span>
             <a class="book-compact__shelf-link" href="/publications/#reviewed-books">Details →</a>
           </div>
           <div class="book-compact__shelf-covers">
@@ -359,7 +378,7 @@ last_modified_at: 2026-12-25
               <div class="ledger-row__date">{{ post.date | date: "%b %Y" }}</div>
               <div>
                 <div class="ledger-row__title"><a href="{{ post.url }}">{{ post.title }}</a></div>
-                {% if pmeta.summary %}<p class="ledger-row__sub">{{ pmeta.summary | truncate: 115 }}</p>{% endif %}
+                {% if pmeta.summary %}<p class="ledger-row__sub">{{ pmeta.summary | truncatewords: 17 }}</p>{% endif %}
               </div>
               <div class="ledger-row__aside">{{ pmeta.category }}</div>
             </div>
@@ -375,7 +394,6 @@ last_modified_at: 2026-12-25
   <div class="container">
     <div class="section-header">
       <div>
-        <div class="eyebrow">Hands-On AI &amp; Open-Source Engineering</div>
         <h2 id="selected-work-heading">Selected systems &amp; upstream open source</h2>
       </div>
       <a class="section-header__link" href="/projects/">Hugging Face peft PR, 12+ systems &amp; 76+ repos →</a>
@@ -388,7 +406,15 @@ last_modified_at: 2026-12-25
         <div>
           <div class="project-dossier__meta">
             <span>{{ proj.category }}</span>
+            {% if proj.brand_icons %}
+            <span class="dossier-brands">
+              {% for bi in proj.brand_icons %}
+              <img src="{{ bi.icon }}" width="15" height="15" loading="lazy" decoding="async" alt="{{ bi.name }}" title="{{ bi.name }}" />
+              {% endfor %}
+            </span>
+            {% else %}
             <span>{{ proj.year }}</span>
+            {% endif %}
           </div>
           <h3 class="project-dossier__title">
             {% if proj.post_url %}
@@ -399,13 +425,13 @@ last_modified_at: 2026-12-25
               <a href="{{ proj.repo_url }}" target="_blank" rel="noopener">{{ proj.short_title | default: proj.title }}</a>
             {% endif %}
           </h3>
-          <p class="project-dossier__summary">{{ proj.home_summary | default: proj.summary }}</p>
+          <p class="project-dossier__summary">{{ proj.home_summary | default: proj.summary | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
         </div>
         <div class="dossier-links">
           {% if proj.post_url %}<a href="{{ proj.post_url }}">Deep Dive →</a>{% endif %}
-          {% if proj.repo_url %}<a href="{{ proj.repo_url }}" target="_blank" rel="noopener">{{ proj.repo_label | default: "GitHub ↗" }}</a>{% endif %}
-          {% if proj.secondary_repo_url %}<a href="{{ proj.secondary_repo_url }}" target="_blank" rel="noopener">{{ proj.secondary_repo_label | default: "PR ↗" }}</a>{% endif %}
-          {% if proj.video_url %}<a href="{{ proj.video_url }}" target="_blank" rel="noopener">▶ Watch Film</a>{% endif %}
+          {% if proj.repo_url %}<a href="{{ proj.repo_url }}" target="_blank" rel="noopener"><img class="brand-glyph brand-glyph--xs" src="{% if proj.repo_url contains 'huggingface' %}/assets/images/brands/icons/huggingface.svg{% else %}/assets/images/brands/icons/github.svg{% endif %}" width="13" height="13" loading="lazy" decoding="async" alt="" aria-hidden="true" />{{ proj.repo_label | default: "GitHub ↗" }}</a>{% endif %}
+          {% if proj.secondary_repo_url %}<a href="{{ proj.secondary_repo_url }}" target="_blank" rel="noopener"><img class="brand-glyph brand-glyph--xs" src="{% if proj.secondary_repo_url contains 'torch_tpu' %}/assets/images/brands/icons/pytorch.svg{% else %}/assets/images/brands/icons/github.svg{% endif %}" width="13" height="13" loading="lazy" decoding="async" alt="" aria-hidden="true" />{{ proj.secondary_repo_label | default: "PR ↗" }}</a>{% endif %}
+          {% if proj.video_url %}<a href="{{ proj.video_url }}" target="_blank" rel="noopener"><img class="brand-glyph brand-glyph--xs" src="/assets/images/brands/icons/youtube.svg" width="13" height="13" loading="lazy" decoding="async" alt="" aria-hidden="true" />Watch Film</a>{% endif %}
         </div>
       </article>
       {% endfor %}
@@ -418,7 +444,6 @@ last_modified_at: 2026-12-25
   <div class="container">
     <div class="section-header">
       <div>
-        <div class="eyebrow">5.0★ Verified Client &amp; Learner Reviews</div>
         <h2 id="testimonials-heading">Trusted by founders, leaders &amp; teams</h2>
       </div>
       <a class="section-header__link" href="/advisory/#advisory-reviews-heading">More verified reviews →</a>
@@ -433,7 +458,6 @@ last_modified_at: 2026-12-25
   <div class="container">
     <div class="section-header">
       <div>
-        <div class="eyebrow">Selective Collaborations</div>
         <h2 id="pillars-heading">How we can work together</h2>
       </div>
       <a class="section-header__link" href="/work-with-me/">All scopes, press &amp; instant booking →</a>
@@ -445,7 +469,6 @@ last_modified_at: 2026-12-25
       <article class="pillar-cell">
         <div>
           <div class="pillar-cell__top">
-            <span class="pillar-cell__num">{{ p.number }}</span>
             <span class="pillar-cell__audience">{{ p.audience }}</span>
           </div>
           <h3 class="pillar-cell__title"><a href="{{ p.cta_url }}">{{ p.title }}</a></h3>
@@ -465,7 +488,6 @@ last_modified_at: 2026-12-25
 
     <div class="lead-panel" aria-labelledby="cta-banner-heading">
       <div>
-        <div class="eyebrow">Start a Conversation</div>
         <h3 id="cta-banner-heading" class="lead-panel__title">Building an AI product, planning a summit, or upskilling an engineering team?</h3>
         <p class="lead-panel__desc">Send a direct inquiry for keynotes, corporate workshops, advisory retainers, or partnerships, or book instantly through my primary storefronts.</p>
         <div class="btn-group">
@@ -476,23 +498,32 @@ last_modified_at: 2026-12-25
 
       <div class="fast-lanes" aria-label="Primary booking and PR pathways">
         <a class="fast-lane" href="{{ id.booking.intro.url }}" target="_blank" rel="noopener">
-          <div>
-            <span class="fast-lane__name">Intro</span>
-            <span class="fast-lane__meta">1:1 AI &amp; Architecture Advisory · 5.0★</span>
+          <div class="fast-lane__lead">
+            <span class="fast-lane__icon"><img src="/assets/images/brands/icons/intro.svg" width="17" height="17" loading="lazy" decoding="async" alt="" aria-hidden="true" /></span>
+            <div class="fast-lane__copy">
+              <span class="fast-lane__name">Intro</span>
+              <span class="fast-lane__meta">1:1 AI &amp; Architecture Advisory (5.0★)</span>
+            </div>
           </div>
           <span class="fast-lane__cta">Book 1:1 ↗</span>
         </a>
         <a class="fast-lane" href="{{ id.booking.passionfroot.url }}" target="_blank" rel="noopener">
-          <div>
-            <span class="fast-lane__name">Passionfroot</span>
-            <span class="fast-lane__meta">Sponsored Demos &amp; Dev Campaigns</span>
+          <div class="fast-lane__lead">
+            <span class="fast-lane__icon"><img src="/assets/images/brands/icons/passionfroot.svg" width="17" height="17" loading="lazy" decoding="async" alt="" aria-hidden="true" /></span>
+            <div class="fast-lane__copy">
+              <span class="fast-lane__name">Passionfroot</span>
+              <span class="fast-lane__meta">Sponsored Demos &amp; Dev Campaigns</span>
+            </div>
           </div>
           <span class="fast-lane__cta">Partner ↗</span>
         </a>
-        <a class="fast-lane" href="/media-kit/">
-          <div>
-            <span class="fast-lane__name">Creator &amp; PR Media Kit</span>
-            <span class="fast-lane__meta">VIP Events, Press Briefings &amp; Hardware PR</span>
+        <a class="fast-lane" href="/partnerships/#hardware-events">
+          <div class="fast-lane__lead">
+            <span class="fast-lane__icon"><img src="/assets/images/brands/icons/youtube.svg" width="17" height="17" loading="lazy" decoding="async" alt="" aria-hidden="true" /></span>
+            <div class="fast-lane__copy">
+              <span class="fast-lane__name">Creator &amp; PR Media Kit</span>
+              <span class="fast-lane__meta">VIP Events, Press Briefings &amp; Hardware PR</span>
+            </div>
           </div>
           <span class="fast-lane__cta">Open Kit →</span>
         </a>

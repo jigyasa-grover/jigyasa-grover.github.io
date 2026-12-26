@@ -41,8 +41,8 @@
       "url": "https://jigyasa-grover.github.io/",
       "mainEntityOfPage": "https://jigyasa-grover.github.io/about",
       "image": "https://jigyasa-grover.github.io/assets/images/opt/profile_photo.jpg",
-      "jobTitle": "Machine Learning Engineer (Tech Lead), SF Bay Area AI/ML GTM Developer-Creator, Educator, Author & Advisor",
-      "disambiguatingDescription": "San Francisco Bay Area Machine Learning Engineer (Tech Lead) at Uber, AI/ML GTM developer-creator & B2B DevTools launch partner, Principal at Afterdays, Google Developer Advisory Board member, LinkedIn Learning AI instructor, and co-author of Sculpting Data for ML (Google Knowledge Graph MID /g/11nkd9r5jp).",
+      "jobTitle": "Machine Learning Engineer, SF Bay Area AI/ML GTM Developer-Creator, Educator, Author & Advisor",
+      "disambiguatingDescription": "San Francisco Bay Area Machine Learning Engineer at Uber, AI/ML GTM developer-creator & B2B DevTools launch partner, Principal at Afterdays, Google Developer Advisory Board member, LinkedIn Learning AI instructor, and co-author of Sculpting Data for ML (Google Knowledge Graph MID /g/11nkd9r5jp).",
       "description": {{ id.short_bio_50 | jsonify }},
       "knowsLanguage": ["en", "hi"],
       "identifier": [
@@ -318,7 +318,7 @@
       "url": "https://jigyasa-grover.github.io/",
       "mainEntityOfPage": "https://jigyasa-grover.github.io/about",
       "image": "https://jigyasa-grover.github.io/assets/images/opt/profile_photo.jpg",
-      "jobTitle": "Machine Learning Engineer (Tech Lead), SF Bay Area AI/ML GTM Developer-Creator, Educator, Author & Advisor",
+      "jobTitle": "Machine Learning Engineer, SF Bay Area AI/ML GTM Developer-Creator, Educator, Author & Advisor",
       "homeLocation": {
         "@type": "Place",
         "name": "San Francisco Bay Area, California, USA"
@@ -603,10 +603,10 @@
       }
     }
     {% endif %}
-    {% if page.url == "/experience/" %},
+    {% if page.url == "/about" %},
     {
       "@type": "ItemList",
-      "@id": "https://jigyasa-grover.github.io/experience/#career",
+      "@id": "https://jigyasa-grover.github.io/about#career",
       "name": "Production ML & AI Engineering Career of Jigyasa Grover",
       "itemListElement": [
         {% for job in id.career %}
@@ -1021,36 +1021,6 @@
       }
     }
     {% endif %}
-    {% if page.url == "/media-kit/" %},
-    {
-      "@type": "Service",
-      "@id": "https://jigyasa-grover.github.io/media-kit/#service",
-      "name": "SF Bay Area & Global AI Creator Media Kit, VIP Events & Hardware PR Reviews",
-      "serviceType": "Technical AI Creator Partnerships, Conference Creator-in-Residence & Hardware PR Seeding",
-      "description": {{ site.data.partnerships.creator_kit.availability | jsonify }},
-      "url": "https://jigyasa-grover.github.io/media-kit/",
-      "provider": {
-        "@id": "https://jigyasa-grover.github.io/#person"
-      },
-      "areaServed": ["San Francisco Bay Area", "Global"],
-      "hasOfferCatalog": {
-        "@type": "OfferCatalog",
-        "name": "Creator, VIP Event & Hardware PR Tracks",
-        "itemListElement": [
-          {% for tr in site.data.partnerships.creator_kit.tracks %}
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": {{ tr.title | jsonify }},
-              "description": {{ tr.summary | jsonify }}
-            }
-          }{% unless forloop.last %},{% endunless %}
-          {% endfor %}
-        ]
-      }
-    }
-    {% endif %}
     {% if page.url == "/docs/" %},
     {
       "@type": "WebAPI",
@@ -1071,12 +1041,12 @@
       }
     }
     {% endif %}
-    {% if page.url == "/pricing/" %},
+    {% if page.url == "/work-with-me/" %},
     {
       "@type": "OfferCatalog",
-      "@id": "https://jigyasa-grover.github.io/pricing/#offers",
+      "@id": "https://jigyasa-grover.github.io/work-with-me/#offers",
       "name": "Jigyasa Grover Free Open-Source Resources & Collaboration Engagement Modes",
-      "url": "https://jigyasa-grover.github.io/pricing/",
+      "url": "https://jigyasa-grover.github.io/work-with-me/#pricing",
       "itemListElement": [
         {
           "@type": "Offer",

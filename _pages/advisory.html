@@ -2,8 +2,7 @@
 layout: page
 title: "AI Startup, Technical & GTM Advisory"
 heading: "Architectural, product, and go-to-market guidance for AI founders, VPs, and investors."
-eyebrow: "Pillar 01 · AI & DevTools GTM Advisory · Afterdays (SF Bay Area)"
-lead: "San Francisco Bay Area technical and developer GTM advisory by Jigyasa Grover through Afterdays on production ML ranking, agentic AI orchestration, SDK/MCP adoption, evaluation harnesses, and inference economics."
+lead: "Independent architecture, evaluation, and developer GTM advisory through Afterdays for AI startups, enterprise teams, and venture funds."
 hero_cta_label: "Book 1:1 on Intro ↗"
 hero_cta_url: "https://intro.co/JigyasaGrover"
 seo_title: "AI & DevTools GTM Advisor — Jigyasa Grover (5.0★ · Afterdays)"
@@ -14,45 +13,40 @@ permalink: /advisory/
 ---
 {% assign id = site.data.identity %}
 
-<div class="feature-split feature-split--book mb-xl">
+<div class="feature-split feature-split--book content-section">
   <div class="media-frame media-frame--portrait">
     <img src="/assets/images/opt/studio_headshot.jpg" width="960" height="960" fetchpriority="high"
       alt="Official studio portrait of Jigyasa Grover" />
     <div class="media-frame__caption">
-      ML Tech Lead @ Uber · Principal @ Afterdays · Google gDAB
+      Principal at Afterdays, Google gDAB, ML Engineer at Uber
     </div>
   </div>
   <div>
-    <div class="eyebrow">Operator Perspective · Afterdays (2015 – Present)</div>
+    <div class="practice-lockup">
+      <img src="/assets/images/brands/afterdays.svg" width="41" height="36" loading="eager" decoding="async" alt="Afterdays" />
+      <span class="practice-lockup__label">Independent AI advisory &amp; technical GTM practice (est. 2015)</span>
+    </div>
     <h2 class="mb-sm">Practical guidance from an active Tech Lead</h2>
     <p>
-      Through my independent practice, <strong>Afterdays</strong>, I work directly with founders, engineering VPs, and
-      investors on architecture, evaluation, latency/cost trade-offs, and developer GTM. All advisory, design-partner,
-      and expert-consultation work is conducted independently in my personal capacity, with selective bandwidth
-      structured around focused 1:1 sessions and scoped architectural retainers.
+      Available for focused 1:1 architecture reviews on Intro or scoped monthly retainers covering ranking pipelines, agent orchestration, evaluation harnesses, and SDK ergonomics.
     </p>
     <div class="btn-group mt-sm">
-      <a class="btn btn--primary" href="{{ id.booking.intro.url }}" target="_blank" rel="noopener">Book 1:1 on Intro
-        (5.0★) ↗</a>
-      <a class="btn btn--secondary" href="{{ id.booking.linkedin_advice.url }}" target="_blank" rel="noopener">LinkedIn
-        Advice ↗</a>
-      <a class="btn btn--accent" href="/work-with-me/?topic=Advisory%20%26%20Consulting#contact">Ongoing Retainer →</a>
+      <a class="btn btn--secondary" href="/work-with-me/?topic=Advisory%20%26%20Consulting#contact">Ongoing Retainer →</a>
+      <a class="btn btn--secondary" href="{{ id.booking.linkedin_advice.url }}" target="_blank" rel="noopener">LinkedIn Advice ↗</a>
     </div>
   </div>
 </div>
 
-<section class="content-section" aria-labelledby="advisory-proof-heading">
-  <div class="eyebrow">Practitioner Proof of Work</div>
-  <h2 id="advisory-proof-heading" class="mb-md">Production systems &amp; outcomes informing every session</h2>
+<section class="content-section--bordered" aria-labelledby="advisory-proof-heading">
+  <h2 id="advisory-proof-heading">Production systems &amp; outcomes informing every session</h2>
   <div class="project-grid project-grid--3col">
     <article class="project-dossier">
       <div>
         <div class="project-dossier__meta"><span>Ranking &amp; GPU Efficiency</span><span>Production Scale</span></div>
-        <h3 class="project-dossier__title project-dossier__title--md">2× GPU Utilization &amp; 2,537× TPU Step Speedup
+        <h3 class="project-dossier__title project-dossier__title--md">Billion-Request Ranking &amp; 2,537× TPU Step Speedup
         </h3>
         <p class="project-dossier__summary">
-          Led DCNv2 MoE ranking across ~750M–950M daily requests (44% → 98% GPU utilization; 42.4h → 15.6h 8× A100
-          training) and authored open-source TorchTPU Doctor diagnostics.
+          Owned billion-request/day ads ranking at Twitter/X (70% infra cost reduction under sub-50ms SLAs), 0→1 feature stores at Faire, and open-source TorchTPU Doctor diagnostics.
         </p>
       </div>
       <div class="dossier-links"><a href="/TorchTPUDoctor/">Read TorchTPU Deep Dive →</a></div>
@@ -67,7 +61,7 @@ permalink: /advisory/
           deterministic SQL ground-truth reward graders across 25+ organizations.
         </p>
       </div>
-      <div class="dossier-links"><a href="/experience/">Full Engineering Track Record →</a></div>
+      <div class="dossier-links"><a href="/about#experience">Full Engineering Track Record →</a></div>
     </article>
 
     <article class="project-dossier">
@@ -85,107 +79,131 @@ permalink: /advisory/
   </div>
 </section>
 
-<section class="content-section" aria-labelledby="advisory-clients-heading">
-  <div class="eyebrow">30+ Organizations · Advisory, Design-Partner &amp; Expert Consultations</div>
+<section class="content-section--bordered" aria-labelledby="advisory-clients-heading">
   <h2 id="advisory-clients-heading">Selected enterprises, AI labs, startups &amp; venture funds collaborated with</h2>
-  <p class="section-lead">
-    Includes startup advisory retainers, paid expert consultations, product design-partner feedback, and executive
-    workshops delivered independently via Afterdays and ecosystem boards.
-  </p>
-  <div class="brand-tile-grid" role="list" aria-label="Organizations advised and consulted by Jigyasa Grover">
-    {% for item in site.data.recognition.advisory_client_logos %}
-    <div class="brand-tile" role="listitem">
-      <img src="{{ item.logo }}" width="{{ item.width }}" height="{{ item.height }}" loading="lazy"
-        alt="{{ item.name }}" />
+  <div class="ecosystem-tiers" aria-label="Organizations advised and consulted by Jigyasa Grover across AI labs, enterprises, startups, and venture funds">
+    {% for tier in site.data.recognition.advisory_client_tiers %}
+    <div class="ecosystem-tier">
+      <div class="ecosystem-tier__head">
+        <span class="ecosystem-tier__label">{{ tier.label }}</span>
+        <a class="ecosystem-tier__link" href="{{ tier.cta_url }}"{% if tier.cta_url contains "http" %} target="_blank" rel="noopener"{% endif %}>{{ tier.cta_label }}</a>
+      </div>
+      <div class="ecosystem-tier__logos" role="list" aria-label="{{ tier.label }}">
+        {% for item in tier.logos %}
+        <span class="ecosystem-tier__item" role="listitem">
+          <img
+            src="{{ item.logo }}"
+            width="{{ item.width }}"
+            height="{{ item.height }}"
+            loading="lazy"
+            decoding="async"
+            alt="{{ item.name }}"
+          />
+        </span>
+        {% endfor %}
+      </div>
     </div>
     {% endfor %}
   </div>
+  <div class="brand-showcase__footer">
+    <span class="brand-showcase__note">Retainers, expert calls, design-partner reviews &amp; workshops via Afterdays and boards</span>
+    <div class="brand-showcase__links">
+      <a class="brand-logo-strip__more" href="/TechnicalAdvisoryBoardsDevToolsGTM/">DevTools TAB Playbook →</a>
+      <a class="brand-logo-strip__more" href="/teaching/">Team Workshops →</a>
+      <a class="brand-logo-strip__more" href="/partnerships/">Brand Partnerships →</a>
+    </div>
+  </div>
 </section>
 
-<div class="project-grid content-section">
-  <article class="project-dossier">
+<section class="content-section--bordered" aria-labelledby="advisory-domains-heading">
+  <div class="section-header">
     <div>
-      <div class="project-dossier__meta"><span>01 · Architecture</span><span>Agentic Systems</span></div>
-      <h2 class="project-dossier__title project-dossier__title--md">Agentic AI vs. Deterministic Workflows</h2>
-      <p class="project-dossier__summary">
-        Separate workflows best served by state machines or single-step retrieval from genuine multi-agent topologies,
-        auditing MCP schemas, memory, and routing.
-      </p>
+      <h2 id="advisory-domains-heading">Core technical advisory domains</h2>
     </div>
-    <div class="tag-row mb-0">
-      <span class="mono-tag">Google ADK</span>
-      <span class="mono-tag">LangGraph &amp; MCP</span>
-      <span class="mono-tag">RAG vs. Fine-Tuning</span>
-    </div>
-  </article>
-
-  <article class="project-dossier">
-    <div>
-      <div class="project-dossier__meta"><span>02 · Production ML</span><span>Ranking &amp; Scale</span></div>
-      <h2 class="project-dossier__title project-dossier__title--md">Ranking, Personalization &amp; Feature Stores</h2>
-      <p class="project-dossier__summary">
-        Design calibrated multi-task ranking pipelines, real-time feature stores, cold-start smoothing, and sub-50ms
-        serving architectures.
-      </p>
-    </div>
-    <div class="tag-row mb-0">
-      <span class="mono-tag">Multi-Task Ranking</span>
-      <span class="mono-tag">Feature Stores</span>
-      <span class="mono-tag">Low-Latency SLAs</span>
-    </div>
-  </article>
-
-  <article class="project-dossier">
-    <div>
-      <div class="project-dossier__meta"><span>03 · Reliability &amp; FinOps</span><span>Guardrails</span></div>
-      <h2 class="project-dossier__title project-dossier__title--md">LLM Evaluation &amp; Token Economics</h2>
-      <p class="project-dossier__summary">
-        Build golden datasets, trajectory assertions, Pass@k benchmarks, calibrated LLM-as-a-Judge rubrics, and per-turn
-        token circuit breakers.
-      </p>
-    </div>
-    <div class="tag-row mb-0">
-      <span class="mono-tag">Eval Harnesses</span>
-      <span class="mono-tag">Cost Guardrails</span>
-      <span class="mono-tag">Responsible AI</span>
-    </div>
-  </article>
-
-  <article class="project-dossier">
-    <div>
-      <div class="project-dossier__meta"><span>04 · AI &amp; Developer GTM</span><span>Positioning &amp; DevEx</span>
-      </div>
-      <h2 class="project-dossier__title project-dossier__title--md">AI Go-To-Market (GTM), SDK Ergonomics &amp;
-        Positioning</h2>
-      <p class="project-dossier__summary">
-        Pressure-test API contracts, MCP/Agent Skill onboarding friction, benchmark-led marketing, and technical GTM
-        positioning for AI startups selling to senior engineers and VPs.
-      </p>
-    </div>
-    <div class="tag-row mb-0">
-      <span class="mono-tag">AI Go-To-Market</span>
-      <span class="mono-tag">Developer Marketing</span>
-      <span class="mono-tag">Google gDAB</span>
-    </div>
-  </article>
-</div>
-
-<div class="callout-strip split-panel mb-xl">
-  <div>
-    <div class="eyebrow">Advisory + Hands-On Team Enablement (Afterdays × AI Aspire)</div>
-    <p class="mb-0">
-      Need to upskill your engineering org alongside architectural advisory? Pair an Afterdays retainer with private
-      workshops or multi-week pod bootcamps, such as our <strong>2-week in-person NYC Production GenAI Engineering Bootcamp
-        at Morgan Stanley</strong> delivered via <strong>Afterdays × Andrew Ng's AI Aspire</strong>.
-    </p>
   </div>
-  <a class="btn btn--secondary btn--compact" href="/teaching/">Explore Team Workshops →</a>
-</div>
+
+  <div class="project-grid">
+    <article class="project-dossier">
+      <div>
+        <div class="project-dossier__meta"><span>Architecture</span><span>Agentic Systems</span></div>
+        <h3 class="project-dossier__title">Agentic AI vs. Deterministic Workflows</h3>
+        <p class="project-dossier__summary">
+          Separate workflows best served by state machines or single-step retrieval from genuine multi-agent topologies,
+          auditing MCP schemas, memory, and routing.
+        </p>
+      </div>
+      <div class="tag-row mb-0">
+        <span class="mono-tag">Google ADK</span>
+        <span class="mono-tag">LangGraph &amp; MCP</span>
+        <span class="mono-tag">RAG vs. Fine-Tuning</span>
+      </div>
+    </article>
+
+    <article class="project-dossier">
+      <div>
+        <div class="project-dossier__meta"><span>Production ML</span><span>Ranking &amp; Scale</span></div>
+        <h3 class="project-dossier__title">Ranking, Personalization &amp; Feature Stores</h3>
+        <p class="project-dossier__summary">
+          Design calibrated multi-task ranking pipelines, real-time feature stores, cold-start smoothing, and sub-50ms
+          serving architectures.
+        </p>
+      </div>
+      <div class="tag-row mb-0">
+        <span class="mono-tag">Multi-Task Ranking</span>
+        <span class="mono-tag">Feature Stores</span>
+        <span class="mono-tag">Low-Latency SLAs</span>
+      </div>
+    </article>
+
+    <article class="project-dossier">
+      <div>
+        <div class="project-dossier__meta"><span>Reliability &amp; FinOps</span><span>Guardrails</span></div>
+        <h3 class="project-dossier__title">LLM Evaluation &amp; Token Economics</h3>
+        <p class="project-dossier__summary">
+          Build golden datasets, trajectory assertions, Pass@k benchmarks, calibrated LLM-as-a-Judge rubrics, and per-turn
+          token circuit breakers.
+        </p>
+      </div>
+      <div class="tag-row mb-0">
+        <span class="mono-tag">Eval Harnesses</span>
+        <span class="mono-tag">Cost Guardrails</span>
+        <span class="mono-tag">Responsible AI</span>
+      </div>
+    </article>
+
+    <article class="project-dossier">
+      <div>
+        <div class="project-dossier__meta"><span>AI &amp; Developer GTM</span><span>Positioning &amp; DevEx</span>
+        </div>
+        <h3 class="project-dossier__title">AI Go-To-Market (GTM), SDK Ergonomics &amp;
+          Positioning</h3>
+        <p class="project-dossier__summary">
+          Pressure-test API contracts, MCP/Agent Skill onboarding friction, benchmark-led marketing, and technical GTM
+          positioning for AI startups selling to senior engineers and VPs.
+        </p>
+      </div>
+      <div class="tag-row mb-0">
+        <span class="mono-tag">AI Go-To-Market</span>
+        <span class="mono-tag">Developer Marketing</span>
+        <span class="mono-tag">Google gDAB</span>
+      </div>
+    </article>
+  </div>
+
+  <div class="callout-strip split-panel mt-lg mb-0">
+    <div>
+      <div class="eyebrow">Advisory + hands-on team enablement (Afterdays × AI Aspire)</div>
+      <p class="mb-0">
+        Pair an advisory retainer with private workshops or pod bootcamps like our <a href="/teaching/#featured-bootcamp-heading"><strong>Morgan Stanley 2-week NYC GenAI bootcamp (Afterdays × AI Aspire) →</strong></a>
+      </p>
+    </div>
+    <a class="btn btn--secondary btn--compact" href="/teaching/">Explore Team Workshops →</a>
+  </div>
+</section>
 
 {% assign cmp = site.data.comparisons.advisory %}
 <section id="advisory-comparison" class="content-section--bordered" aria-labelledby="advisory-compare-heading">
-  <div class="eyebrow">{{ cmp.eyebrow }}</div>
-  <h2 id="advisory-compare-heading" class="mb-md">{{ cmp.heading }}</h2>
+  <h2 id="advisory-compare-heading">{{ cmp.heading }}</h2>
   <div class="comparison-table-wrap" role="region" aria-labelledby="advisory-compare-heading" tabindex="0">
     <table class="comparison-table">
       <thead>
@@ -198,7 +216,7 @@ permalink: /advisory/
         <tr>
           <th scope="row">{{ row.factor }}</th>
           <td>{{ row.jigyasa }}</td>
-          <td><strong>{{ row.alt1 }}</strong></td>
+          <td>{{ row.alt1 }}</td>
           <td>{{ row.alt2 }}</td>
         </tr>
         {% endfor %}
@@ -206,7 +224,6 @@ permalink: /advisory/
     </table>
   </div>
   <div class="callout-strip mt-lg">
-    <div class="eyebrow mb-xs">Practitioner Playbook</div>
     <p class="mb-0">
       Building a developer-facing advisory board or planning an AI product launch? Read <a
         href="/TechnicalAdvisoryBoardsDevToolsGTM/"><strong>Technical Advisory Boards as a GTM Channel for AI &amp;
@@ -218,7 +235,6 @@ permalink: /advisory/
 <section class="content-section--bordered" aria-labelledby="advisory-reviews-heading">
   <div class="section-header">
     <div>
-      <div class="eyebrow">Verified 5.0★ Track Record · Intro &amp; Advisory Clients</div>
       <h2 id="advisory-reviews-heading">What founders &amp; advisory clients say</h2>
     </div>
     <a class="section-header__link" href="{{ id.booking.intro.url }}" target="_blank" rel="noopener">All reviews on
@@ -228,7 +244,6 @@ permalink: /advisory/
 </section>
 
 <section class="content-section--bordered content-section--last" aria-labelledby="advisory-faq-heading">
-  <div class="eyebrow">Advisory FAQ</div>
   <h2 id="advisory-faq-heading">Common questions</h2>
   {% include faq-section.html key="advisory" %}
 </section>

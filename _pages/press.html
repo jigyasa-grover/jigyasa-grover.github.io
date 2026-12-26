@@ -2,8 +2,7 @@
 layout: page
 title: "Press, Media & Speaker Kit"
 heading: "Media features, 14× awards, and approved speaker assets."
-eyebrow: "Pillar 06 · Press & Speaker Kit"
-lead: "Official press kit for Jigyasa Grover: interactive media clippings, broadcast snapshots, 14× verified awards, copy-ready biographies, and high-resolution photography."
+lead: "Press clippings, broadcast interviews, award citations, copy-ready biographies, and high-resolution stage and studio photography."
 hero_cta_label: "Media Inquiry →"
 hero_cta_url: "/work-with-me/?topic=Media%20%26%20Interviews#contact"
 seo_title: "Press, Media & Speaker Kit — Jigyasa Grover"
@@ -21,13 +20,12 @@ permalink: /press/
 
 <!-- 1. Interactive Press, Broadcast & Podcasts Wall -->
 <section id="press-wall-section" class="content-section" aria-labelledby="media-ledger-heading" data-press-root>
-  <div class="section-header section-header--compact">
+  <div class="section-header">
     <div>
-      <div class="eyebrow">Press, Broadcast &amp; Podcasts</div>
-      <h2 id="media-ledger-heading">Featured Press &amp; Broadcast Archive</h2>
+      <h2 id="media-ledger-heading">Featured press &amp; broadcast archive</h2>
     </div>
     <div class="press-section-links">
-      <a class="section-header__link" href="/media-kit/">Creator &amp; Hardware Kit →</a>
+      <a class="section-header__link" href="/partnerships/#hardware-events">Creator &amp; Hardware Kit →</a>
       <a class="section-header__link" href="#awards-section">14× Honors ↓</a>
       <a class="section-header__link" href="#media-kit-section">Bios &amp; Headshots ↓</a>
     </div>
@@ -270,16 +268,20 @@ permalink: /press/
 <section id="awards-section" class="content-section--bordered" aria-labelledby="awards-ledger-heading">
   <div class="section-header">
     <div>
-      <div class="eyebrow">Verified Honors</div>
-      <h2 id="awards-ledger-heading">14× Awards &amp; Industry Honors</h2>
+      <h2 id="awards-ledger-heading">14× awards &amp; industry honors</h2>
     </div>
-    <a class="section-header__link" href="/highlights/">Visual award &amp; stage gallery →</a>
+    <a class="section-header__link" href="/highlights/">Watch talks, films &amp; reels →</a>
   </div>
 
   <div class="ledger">
     {% for a in rec.awards limit:7 %}
     <div class="ledger-row">
-      <div class="ledger-row__date">{{ a.year }}</div>
+      <div class="ledger-row__date">
+        {% if a.logo %}
+        <span class="ledger-brand-mark"><img src="{{ a.logo }}" width="{{ a.logo_width }}" height="{{ a.logo_height }}" loading="lazy" decoding="async" alt="{{ a.issuer }}" /></span>
+        {% endif %}
+        <div>{{ a.year }}</div>
+      </div>
       <div>
         <div class="ledger-row__title">
           {% if a.url %}
@@ -288,9 +290,8 @@ permalink: /press/
             {{ a.title }}
           {% endif %}
         </div>
-        <p class="ledger-row__sub">{{ a.issuer }}</p>
       </div>
-      <div class="ledger-row__aside">Honoree</div>
+      <div class="ledger-row__aside">{{ a.issuer }}</div>
     </div>
     {% endfor %}
   </div>
@@ -305,7 +306,12 @@ permalink: /press/
     <div class="ledger ledger--nested">
       {% for a in rec.awards offset:7 %}
       <div class="ledger-row">
-        <div class="ledger-row__date">{{ a.year }}</div>
+        <div class="ledger-row__date">
+          {% if a.logo %}
+          <span class="ledger-brand-mark"><img src="{{ a.logo }}" width="{{ a.logo_width }}" height="{{ a.logo_height }}" loading="lazy" decoding="async" alt="{{ a.issuer }}" /></span>
+          {% endif %}
+          <div>{{ a.year }}</div>
+        </div>
         <div>
           <div class="ledger-row__title">
             {% if a.url %}
@@ -314,9 +320,8 @@ permalink: /press/
               {{ a.title }}
             {% endif %}
           </div>
-          <p class="ledger-row__sub">{{ a.issuer }}</p>
         </div>
-        <div class="ledger-row__aside">Honoree</div>
+        <div class="ledger-row__aside">{{ a.issuer }}</div>
       </div>
       {% endfor %}
     </div>
@@ -326,7 +331,6 @@ permalink: /press/
 
 <!-- 3. Speaker & Press Assets (Bios + Approved Photos) -->
 <section id="media-kit-section" class="content-section--bordered" aria-labelledby="media-kit-assets-heading">
-  <div class="eyebrow">Approved Media Assets</div>
   <h2 id="media-kit-assets-heading">Official bios &amp; press photography</h2>
   <p class="section-lead">
     Approved for event programs and press with attribution to <strong>Jigyasa Grover</strong> (pronounced <em>{{ id.pronunciation }}</em>).
@@ -417,7 +421,6 @@ permalink: /press/
 
 <!-- 4. Press & Speaker Kit FAQ -->
 <section class="content-section--bordered content-section--last" aria-labelledby="press-faq-heading">
-  <div class="eyebrow">Press &amp; Organizer FAQ</div>
   <h2 id="press-faq-heading">Common questions</h2>
   {% include faq-section.html key="press" %}
 </section>

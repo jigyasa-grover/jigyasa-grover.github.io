@@ -6,7 +6,7 @@ sitemap: false
 ---
 title: "Career & Production ML Experience — Jigyasa Grover"
 description: "Production ML engineering career across Uber, Afterdays (2015–Present), Bordo AI, Faire, Twitter/X, and Meta, plus UC San Diego M.S. CS, CMMRS, and DTU."
-canonical: "https://jigyasa-grover.github.io/experience/"
+canonical: "https://jigyasa-grover.github.io/about"
 last-updated: "2026-11-26"
 ---
 

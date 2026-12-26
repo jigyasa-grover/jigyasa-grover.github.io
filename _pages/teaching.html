@@ -2,8 +2,7 @@
 layout: page
 title: "Corporate AI Training, Workshops & Courses"
 heading: "Hands-on AI engineering enablement for technical teams and leaders."
-eyebrow: "Pillar 03 · Courses & Workshops"
-lead: "Corporate AI workshops and LinkedIn Learning courses led by Jigyasa Grover (45,000+ learners, 22K+ bookmarks), taking engineering teams from prompt prototypes to production-grade agentic and ML systems."
+lead: "Live enterprise engineering workshops, pod bootcamps, and LinkedIn Learning courses taking teams from prompt prototypes to production AI."
 hero_cta_label: "Book an AI Workshop →"
 hero_cta_url: "/work-with-me/?topic=Corporate%20AI%20Training#contact"
 seo_title: "Jigyasa Grover AI Courses (LinkedIn Learning · 45K+) & Labs"
@@ -21,14 +20,13 @@ redirect_from:
 <section class="content-section" aria-labelledby="workshops-heading">
   <div class="section-header">
     <div>
-      <div class="eyebrow">Live Corporate Enablement</div>
       <h2 id="workshops-heading">Customizable enterprise AI workshops</h2>
     </div>
     <a class="section-header__link" href="#capabilities-heading">All 6 production capability domains ↓</a>
   </div>
 
-  <div class="callout-strip">
-    <div class="eyebrow">Corporate Training &amp; Enablement Delivered With</div>
+  <div class="logo-showcase-strip">
+    <div class="eyebrow">Corporate training &amp; enablement delivered with</div>
     <div class="brand-logo-strip brand-logo-strip--compact" aria-label="Corporate training and enablement clients">
       {% for client in cdata.training_client_logos %}
       <span class="brand-logo-strip__item">
@@ -42,7 +40,13 @@ redirect_from:
   {% if cdata.featured_bootcamp %}
   <div class="bundle-callout mb-lg" aria-labelledby="featured-bootcamp-heading">
     <div>
-      <div class="eyebrow mb-xs">{{ cdata.featured_bootcamp.eyebrow }}</div>
+      <div class="bootcamp-logos" aria-label="Morgan Stanley, Afterdays, and AI Aspire">
+        <img src="/assets/images/brands/morgan-stanley.svg" width="156" height="36" loading="lazy" decoding="async" alt="Morgan Stanley" />
+        <span class="bootcamp-logos__x" aria-hidden="true">×</span>
+        <img src="/assets/images/brands/afterdays.svg" width="41" height="36" loading="lazy" decoding="async" alt="Afterdays" />
+        <span class="bootcamp-logos__x" aria-hidden="true">×</span>
+        <img src="/assets/images/brands/ai-aspire.png" width="87" height="36" loading="lazy" decoding="async" alt="AI Aspire" />
+      </div>
       <h3 id="featured-bootcamp-heading" class="bundle-callout__title">{{ cdata.featured_bootcamp.title }}</h3>
       <p class="bundle-callout__desc mb-sm">{{ cdata.featured_bootcamp.summary }}</p>
       <div class="tag-row mb-0">
@@ -53,7 +57,7 @@ redirect_from:
     </div>
     <div class="btn-group">
       <a class="btn btn--secondary btn--compact" href="{{ cdata.featured_bootcamp.proof_url }}" target="_blank" rel="noopener">{{ cdata.featured_bootcamp.proof_label }}</a>
-      <a class="btn btn--accent btn--compact" href="/work-with-me/?topic=Corporate%20AI%20Training#contact">Scope a Pod Bootcamp →</a>
+      <a class="btn btn--secondary btn--compact" href="/work-with-me/?topic=Corporate%20AI%20Training#contact">Scope a Pod Bootcamp →</a>
     </div>
   </div>
   {% endif %}
@@ -61,7 +65,7 @@ redirect_from:
   <div class="mode-strip mb-lg" aria-label="Team engagement formats">
     {% for mode in cdata.engagement_modes %}
     <div class="mode-strip__cell">
-      <div class="mode-strip__meta">{{ mode.number }} · {{ mode.kicker }}</div>
+      <div class="mode-strip__meta">{{ mode.kicker | replace: " · ", ", " }}</div>
       <h3 class="mode-strip__title">{{ mode.title }}</h3>
       <p class="mode-strip__desc">{{ mode.summary }}</p>
       {% if mode.cta_url %}
@@ -103,9 +107,9 @@ redirect_from:
       <strong>Corporate L&amp;D &amp; Custom Cohorts:</strong> {{ cdata.ld_reimbursement_note }}
     </p>
     <div class="btn-group">
-      <a class="btn btn--accent" href="/work-with-me/?topic=Corporate%20AI%20Training#contact">Request a Workshop
+      <a class="btn btn--secondary btn--compact" href="/work-with-me/?topic=Corporate%20AI%20Training#contact">Request a Workshop
         Syllabus →</a>
-      <a class="btn btn--secondary" href="/advisory/">Need Architecture Advisory? →</a>
+      <a class="btn btn--secondary btn--compact" href="/advisory/">Need Architecture Advisory? →</a>
     </div>
   </div>
 </section>
@@ -114,7 +118,6 @@ redirect_from:
 <section class="content-section--bordered" aria-labelledby="capabilities-heading">
   <div class="section-header">
     <div>
-      <div class="eyebrow">Applied to Your Stack · Not a Fixed Generic Curriculum</div>
       <h2 id="capabilities-heading">Production AI &amp; ML capability areas</h2>
     </div>
     <a class="section-header__link" href="/projects/">Inspect open-source lab repos →</a>
@@ -123,7 +126,6 @@ redirect_from:
   <div class="capability-matrix mb-lg">
     {% for dom in cdata.capability_domains %}
     <article class="capability-cell">
-      <div class="capability-cell__num">{{ dom.number }}</div>
       <h3 class="capability-cell__title">{{ dom.title }}</h3>
       <p class="capability-cell__summary">{{ dom.summary }}</p>
     </article>
@@ -131,7 +133,6 @@ redirect_from:
   </div>
 
   <div class="room-box" aria-labelledby="room-calibration-heading">
-    <div class="eyebrow mb-xs">Calibrated for Technical Depth</div>
     <h3 id="room-calibration-heading" class="room-box__heading">The right depth for the people in the room</h3>
     <div class="room-box__grid">
       {% for rp in cdata.room_profiles %}
@@ -148,9 +149,8 @@ redirect_from:
 <section class="content-section--bordered" aria-labelledby="courses-catalog-heading">
   <div class="section-header">
     <div>
-      <div class="eyebrow">On-Demand Curriculum · {{ cdata.total_learners }} Learners · {{ cdata.total_bookmarks }} Bookmarks · {{ cdata.total_likes }} Likes · {{ cdata.avg_rating }} ({{
-        cdata.total_ratings }} Ratings)</div>
-      <h2 id="courses-catalog-heading">LinkedIn Learning Courses &amp; Enterprise Curricula</h2>
+      <h2 id="courses-catalog-heading">LinkedIn Learning courses &amp; enterprise curricula</h2>
+      <p class="section-header__desc">{{ cdata.total_learners }} learners, {{ cdata.total_bookmarks }} bookmarks, {{ cdata.avg_rating }} average rating ({{ cdata.total_ratings }} ratings)</p>
     </div>
     <div class="btn-group">
       <a class="btn btn--secondary btn--compact" href="https://www.youtube.com/shorts/WMSSAYHlMYo" target="_blank"
@@ -167,8 +167,12 @@ redirect_from:
     <article class="project-dossier">
       <div>
         <div class="project-dossier__meta">
-          <span>{{ c.provider }} · {{ c.year }}</span>
-          <span>{% if c.rating_value %}{{ c.rating_value }}★ ({{ c.rating_count }}) · {% endif %}{{ c.learners }}</span>
+          {% if c.provider_logo %}
+          <span class="dossier-provider-logo"><img src="{{ c.provider_logo }}" width="{{ c.logo_width }}" height="{{ c.logo_height }}" loading="lazy" decoding="async" alt="{{ c.provider }}" /><span>{{ c.year }}</span></span>
+          {% else %}
+          <span>{{ c.provider }}, {{ c.year }}</span>
+          {% endif %}
+          <span>{% if c.rating_value %}{{ c.rating_value }}★ ({{ c.rating_count }}), {% endif %}{{ c.learners }}</span>
         </div>
         <h3 class="project-dossier__title"><a href="{{ c.url }}" target="_blank" rel="noopener">{{ c.title }} ↗</a></h3>
         <p class="project-dossier__summary">{{ c.summary }}</p>
@@ -180,8 +184,8 @@ redirect_from:
           {% endfor %}
         </div>
         <div class="dossier-links">
-          <a href="{{ c.url }}" target="_blank" rel="noopener">Take Course ↗</a>
-          {% if c.repo_url %}<a href="{{ c.repo_url }}" target="_blank" rel="noopener">GitHub Labs ↗</a>{% endif %}
+          <a href="{{ c.url }}" target="_blank" rel="noopener">{% if c.provider == 'LinkedIn Learning' %}<img class="brand-glyph brand-glyph--xs" src="/assets/images/brands/icons/linkedin.svg" width="13" height="13" loading="lazy" decoding="async" alt="" aria-hidden="true" />{% endif %}Take Course ↗</a>
+          {% if c.repo_url %}<a href="{{ c.repo_url }}" target="_blank" rel="noopener"><img class="brand-glyph brand-glyph--xs" src="/assets/images/brands/icons/github.svg" width="13" height="13" loading="lazy" decoding="async" alt="" aria-hidden="true" />GitHub Labs ↗</a>{% endif %}
         </div>
       </div>
     </article>
@@ -189,15 +193,14 @@ redirect_from:
   </div>
 
   <div class="mt-lg">
-    <div class="eyebrow mb-sm">Verified Learner &amp; Research Feedback</div>
+    <div class="eyebrow mb-sm">Verified learner &amp; research feedback</div>
     {% include testimonials-grid.html key="teaching" columns=2 %}
   </div>
 </section>
 
 {% assign cmp = site.data.comparisons.teaching %}
 <section id="format-comparison" class="content-section--bordered" aria-labelledby="teaching-compare-heading">
-  <div class="eyebrow">{{ cmp.eyebrow }}</div>
-  <h2 id="teaching-compare-heading" class="mb-md">{{ cmp.heading }}</h2>
+  <h2 id="teaching-compare-heading">{{ cmp.heading }}</h2>
   <div class="comparison-table-wrap" role="region" aria-labelledby="teaching-compare-heading" tabindex="0">
     <table class="comparison-table">
       <thead>
@@ -210,7 +213,7 @@ redirect_from:
         <tr>
           <th scope="row">{{ row.factor }}</th>
           <td>{{ row.jigyasa }}</td>
-          <td><strong>{{ row.alt1 }}</strong></td>
+          <td>{{ row.alt1 }}</td>
           <td>{{ row.alt2 }}</td>
         </tr>
         {% endfor %}
@@ -220,7 +223,6 @@ redirect_from:
 </section>
 
 <section class="content-section--bordered content-section--last" aria-labelledby="teaching-faq-heading">
-  <div class="eyebrow">Enablement FAQ</div>
   <h2 id="teaching-faq-heading">Common questions</h2>
   {% include faq-section.html key="teaching" %}
 </section>

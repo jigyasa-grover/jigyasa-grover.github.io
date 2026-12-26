@@ -61,22 +61,23 @@ h1, h2, h3, h4 {
 }
 
 h1 {
-  font-size: unquote("clamp(2.25rem, 4.2vw, 3.65rem)");
-  line-height: 1.09;
-  letter-spacing: -0.025em;
-  margin-bottom: 1.25rem;
+  font-size: unquote("clamp(1.95rem, 3.2vw, 2.65rem)");
+  line-height: 1.1;
+  letter-spacing: -0.022em;
+  margin-bottom: 0.65rem;
 }
 
 h2 {
-  font-size: unquote("clamp(1.65rem, 2.7vw, 2.35rem)");
+  font-size: unquote("clamp(1.5rem, 2.35vw, 2.05rem)");
   line-height: 1.18;
+  letter-spacing: -0.018em;
   margin-bottom: 1rem;
 }
 
 h3 {
-  font-size: unquote("clamp(1.22rem, 1.8vw, 1.5rem)");
-  line-height: 1.28;
-  margin-bottom: 0.65rem;
+  font-size: unquote("clamp(1.18rem, 1.6vw, 1.34rem)");
+  line-height: 1.26;
+  margin-bottom: 0.55rem;
 }
 
 h4 {
@@ -115,6 +116,11 @@ a {
   }
 }
 
+a:not(.link-inherit) strong,
+a:not(.link-inherit) b {
+  color: currentColor;
+}
+
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
@@ -124,11 +130,15 @@ a {
 hr {
   border: 0;
   border-top: 1px solid var(--rule-light);
-  margin: 2.5rem 0;
+  margin: var(--space-section) 0;
 }
 
 code, pre, kbd {
   font-family: var(--font-mono);
+}
+
+button, input, select, textarea, optgroup {
+  font-family: inherit;
 }
 
 ::selection {

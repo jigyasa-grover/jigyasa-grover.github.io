@@ -22,7 +22,7 @@ last-updated: "2026-12-06"
 - **Passionfroot (Brand Campaigns):** {{ site.data.identity.booking.passionfroot.url }}
 - **Naano (LinkedIn/X Creator):** {{ site.data.identity.booking.naano.url }}
 - **8x (AI Launch Series):** {{ site.data.identity.booking.eightx.url }}
-- **Creator & Hardware PR Media Kit:** https://jigyasa-grover.github.io/media-kit/
+- **Creator & Hardware PR Media Kit:** https://jigyasa-grover.github.io/partnerships/#hardware-events
 
 ## Official Profiles
 

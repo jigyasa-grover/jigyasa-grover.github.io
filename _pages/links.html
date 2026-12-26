@@ -26,18 +26,18 @@ redirect_from:
       <img class="links-hub__avatar" src="/assets/images/opt/profile_photo.jpg" width="768" height="960"
         fetchpriority="high" alt="Portrait of Jigyasa Grover" />
       <div class="links-hub__kicker">
-        <span class="hero__dot" aria-hidden="true"></span>
         <span>{{ id.award_badge }}</span>
       </div>
       <h1 id="links-hub-heading" class="links-hub__name">Jigyasa Grover</h1>
       <p class="links-hub__bio">
-        ML Tech Lead @ <strong>Uber</strong> · <strong>Google</strong> Developer Advisory Board &amp; AI/ML GDE ·
-        LinkedIn Learning Instructor (45K+ learners) · Co-author, <em>Sculpting Data for ML</em>
+        Machine Learning Engineer at <strong>Uber</strong>, <strong>Google</strong> Developer Advisory Board &amp; AI/ML GDE,
+        LinkedIn Learning instructor (45K+ learners), and co-author of <em>Sculpting Data for ML</em>.
       </p>
 
       <div class="links-hub__socials" aria-label="Verified social profiles">
         {% for s in id.socials %}
         <a class="social-channel-pill" href="{{ s.url }}" target="_blank" rel="noopener me">
+          {% if s.icon %}<img class="brand-glyph brand-glyph--xs" src="{{ s.icon }}" width="13" height="13" loading="lazy" decoding="async" alt="" aria-hidden="true" />{% endif %}
           <span class="social-channel-pill__name">{{ s.name }}</span>
           <span class="social-channel-pill__meta">↗</span>
         </a>
@@ -51,8 +51,7 @@ redirect_from:
       href="/work-with-me/?topic=Speaking%20%26%20Workshops#contact">
       <div>
         <div class="links-card__eyebrow">
-          <span class="stage-ribbon__dot" aria-hidden="true"></span>
-          <span>Next Stage · {{ next_stage.date }} · {{ next_stage.location }}</span>
+          <span>Next stage — {{ next_stage.date }}, {{ next_stage.location }}</span>
         </div>
         <div class="links-card__title">{{ next_stage.event }} — {{ next_stage.role | remove_first: "Speaker · " }}</div>
         <div class="links-card__sub">Book an in-person briefing or invite Jigyasa to speak</div>
@@ -67,59 +66,60 @@ redirect_from:
 
       <a id="links-intro" class="links-card links-card--featured" href="{{ id.booking.intro.url }}" target="_blank"
         rel="noopener">
-        <div>
-          <div class="links-card__eyebrow">5.0★ · Verified Founder &amp; Executive Reviews</div>
-          <div class="links-card__title">Book 1:1 AI Strategy &amp; Architecture Call on Intro</div>
-          <div class="links-card__sub">Startup advisory, agentic architecture reviews &amp; leadership coaching</div>
+        <div class="links-card__lead">
+          <img class="links-card__icon" src="/assets/images/brands/icons/intro.svg" width="20" height="20" loading="lazy" decoding="async" alt="" aria-hidden="true" />
+          <div>
+            <div class="links-card__title">Book 1:1 AI Strategy &amp; Architecture Call on Intro</div>
+            <div class="links-card__sub">5.0★ verified reviews — startup advisory, agentic architecture &amp; leadership</div>
+          </div>
         </div>
         <span class="links-card__arrow" aria-hidden="true">↗</span>
       </a>
 
       <a id="links-linkedin-advice" class="links-card" href="{{ id.booking.linkedin_advice.url }}" target="_blank"
         rel="noopener">
-        <div>
-          <div class="links-card__eyebrow">LinkedIn Advice Sessions · 1:1 Video Consultations</div>
-          <div class="links-card__title">Book a 1:1 Session Directly on LinkedIn</div>
-          <div class="links-card__sub">AI architecture, production ML systems &amp; engineering leadership advice</div>
+        <div class="links-card__lead">
+          <img class="links-card__icon" src="/assets/images/brands/icons/linkedin.svg" width="20" height="20" loading="lazy" decoding="async" alt="" aria-hidden="true" />
+          <div>
+            <div class="links-card__title">Book a 1:1 Session Directly on LinkedIn</div>
+            <div class="links-card__sub">LinkedIn Advice Sessions — production ML systems &amp; engineering leadership</div>
+          </div>
         </div>
         <span class="links-card__arrow" aria-hidden="true">↗</span>
       </a>
 
       <a id="links-passionfroot" class="links-card" href="{{ id.booking.passionfroot.url }}" target="_blank"
         rel="noopener">
-        <div>
-          <div class="links-card__eyebrow">Brand &amp; Developer Ecosystem Partnerships</div>
-          <div class="links-card__title">Sponsor Technical Content via Passionfroot</div>
-          <div class="links-card__sub">LinkedIn, X &amp; Instagram technical deep dives (Google, Meta, Fireflies.ai,
-            Qodo, Parallel)</div>
+        <div class="links-card__lead">
+          <img class="links-card__icon" src="/assets/images/brands/icons/passionfroot.svg" width="20" height="20" loading="lazy" decoding="async" alt="" aria-hidden="true" />
+          <div>
+            <div class="links-card__title">Sponsor Technical Content via Passionfroot</div>
+            <div class="links-card__sub">LinkedIn, X &amp; Instagram deep dives (Google, Meta, Fireflies.ai, Qodo, Parallel)</div>
+          </div>
         </div>
         <span class="links-card__arrow" aria-hidden="true">↗</span>
       </a>
 
       <a id="links-eightx" class="links-card" href="{{ id.booking.eightx.url }}" target="_blank" rel="noopener">
         <div>
-          <div class="links-card__eyebrow">AI &amp; Tech Launch Campaigns</div>
           <div class="links-card__title">Partner on Multi-Part AI Product Launches via 8x</div>
-          <div class="links-card__sub">Verified creator campaigns &amp; launch series for AI platforms and DevTools
-          </div>
+          <div class="links-card__sub">Verified creator campaigns &amp; launch series for AI platforms and DevTools</div>
         </div>
         <span class="links-card__arrow" aria-hidden="true">↗</span>
       </a>
 
-      <a id="links-media-kit" class="links-card" href="/media-kit/">
+      <a id="links-media-kit" class="links-card" href="/partnerships/#hardware-events">
         <div>
-          <div class="links-card__eyebrow">SF Bay Area &amp; Global · Creator Media Kit</div>
           <div class="links-card__title">VIP Creator Events, Sponsored Summit Travel &amp; Hardware PR</div>
-          <div class="links-card__sub">Launch dinners, Creator-in-Residence packages &amp; AI laptop / wearable / gear reviews</div>
+          <div class="links-card__sub">SF Bay Area &amp; global — launch dinners, Creator-in-Residence &amp; hardware reviews</div>
         </div>
         <span class="links-card__arrow" aria-hidden="true">→</span>
       </a>
 
       <a id="links-speaking" class="links-card" href="/speaking/">
         <div>
-          <div class="links-card__eyebrow">Google I/O Keynote Feature · Sessionize Top 3%</div>
           <div class="links-card__title">Invite Jigyasa to Keynote, Moderate, or Lead a Workshop</div>
-          <div class="links-card__sub">Signature talk abstracts, past global stages &amp; approved speaker kit</div>
+          <div class="links-card__sub">Google I/O stage, Sessionize Top 3% — talk abstracts &amp; approved speaker kit</div>
         </div>
         <span class="links-card__arrow" aria-hidden="true">→</span>
       </a>
@@ -128,21 +128,24 @@ redirect_from:
 
       <a id="links-courses" class="links-card" href="{{ site.data.courses.linkedin_learning_profile }}" target="_blank"
         rel="noopener">
-        <div>
-          <div class="links-card__eyebrow">LinkedIn Learning · 45,000+ Learners · 22K+ Bookmarks · 4.6–4.8★</div>
-          <div class="links-card__title">Hands-On Google ADK, Agent Evaluation &amp; Responsible AI Courses</div>
-          <div class="links-card__sub">4 code-first courses on building, evaluating, and shipping AI systems</div>
+        <div class="links-card__lead">
+          <img class="links-card__icon" src="/assets/images/brands/icons/linkedin.svg" width="20" height="20" loading="lazy" decoding="async" alt="" aria-hidden="true" />
+          <div>
+            <div class="links-card__title">Hands-On Google ADK, Agent Evaluation &amp; Responsible AI Courses</div>
+            <div class="links-card__sub">LinkedIn Learning (45,000+ learners, 4.6–4.8★) — 4 code-first AI courses</div>
+          </div>
         </div>
         <span class="links-card__arrow" aria-hidden="true">↗</span>
       </a>
 
       <a id="links-book" class="links-card" href="{{ site.data.publications.featured_book.amazon_url }}" target="_blank"
         rel="noopener">
-        <div>
-          <div class="links-card__eyebrow">Published Book · 100+ Academic Citations · 4.8★</div>
-          <div class="links-card__title">Sculpting Data for ML: The First Act of Machine Learning</div>
-          <div class="links-card__sub">Paperback, Kindle &amp; Audible · Forewords by Julian McAuley &amp; Laurence
-            Moroney</div>
+        <div class="links-card__lead">
+          <img class="links-card__icon" src="/assets/images/brands/icons/amazon.svg" width="20" height="20" loading="lazy" decoding="async" alt="" aria-hidden="true" />
+          <div>
+            <div class="links-card__title">Sculpting Data for ML: The First Act of Machine Learning</div>
+            <div class="links-card__sub">100+ citations, 4.8★ — paperback, Kindle &amp; Audible (forewords by Julian McAuley &amp; Laurence Moroney)</div>
+          </div>
         </div>
         <span class="links-card__arrow" aria-hidden="true">↗</span>
       </a>
@@ -150,19 +153,20 @@ redirect_from:
       {% if latest_post %}
       <a id="links-latest-essay" class="links-card" href="{{ latest_post.url }}">
         <div>
-          <div class="links-card__eyebrow">Latest Technical Essay · {{ latest_post.date | date: "%b %Y" }}</div>
           <div class="links-card__title">{{ latest_post.title }}</div>
-          <div class="links-card__sub">Read the full benchmark &amp; engineering write-up on the journal</div>
+          <div class="links-card__sub">Latest essay ({{ latest_post.date | date: "%b %Y" }}) — full benchmark &amp; engineering write-up</div>
         </div>
         <span class="links-card__arrow" aria-hidden="true">→</span>
       </a>
       {% endif %}
 
       <a id="links-opensource" class="links-card" href="/projects/#upstream-foss-heading">
-        <div>
-          <div class="links-card__eyebrow">Open Source · 245+ Upstream PRs &amp; Issues · 76+ Repos</div>
-          <div class="links-card__title">Merged Hugging Face peft Fix &amp; Cloud TPU Tooling</div>
-          <div class="links-card__sub">TorchTPU Doctor (2,537× LoRA speedup), Google ADK agents &amp; runnable benchmarks</div>
+        <div class="links-card__lead">
+          <img class="links-card__icon" src="/assets/images/brands/icons/huggingface.svg" width="20" height="20" loading="lazy" decoding="async" alt="" aria-hidden="true" />
+          <div>
+            <div class="links-card__title">Merged Hugging Face peft Fix &amp; Cloud TPU Tooling</div>
+            <div class="links-card__sub">245+ upstream PRs &amp; issues, 76+ repos — TorchTPU Doctor, ADK agents &amp; benchmarks</div>
+          </div>
         </div>
         <span class="links-card__arrow" aria-hidden="true">→</span>
       </a>
@@ -171,29 +175,31 @@ redirect_from:
         rel="noopener" data-cinema="XEzRZ35urlk" data-cinema-start="516" data-cinema-mode="wide"
         data-cinema-title="{{ site.data.speaking.featured_video.title | escape }}"
         data-cinema-channel="Google I/O Main Keynote">
-        <div>
-          <div class="links-card__eyebrow">Featured Video · ~150K Views</div>
-          <div class="links-card__title">▶ Play Google I/O Main Keynote Feature Inline</div>
-          <div class="links-card__sub">Introduced by Sundar Pichai at Shoreline Amphitheatre</div>
+        <div class="links-card__lead">
+          <img class="links-card__icon" src="/assets/images/brands/icons/google.svg" width="20" height="20" loading="lazy" decoding="async" alt="" aria-hidden="true" />
+          <div>
+            <div class="links-card__title">Play Google I/O Main Keynote Feature Inline</div>
+            <div class="links-card__sub">~150K views — introduced by Sundar Pichai at Shoreline Amphitheatre</div>
+          </div>
         </div>
         <span class="links-card__arrow" aria-hidden="true">▶</span>
       </a>
 
       <a id="links-watch-hub" class="links-card" href="/highlights/#watch-hub">
-        <div>
-          <div class="links-card__eyebrow">64+ Playlists · 70+ Shorts &amp; Tagged IG Reels</div>
-          <div class="links-card__title">Interactive Screening Room &amp; 9:16 AI Reels Hub</div>
-          <div class="links-card__sub">Google Cloud Tech films, Linux Foundation talks, podcasts &amp; behind-the-stage
-            reels</div>
+        <div class="links-card__lead">
+          <img class="links-card__icon" src="/assets/images/brands/icons/youtube.svg" width="20" height="20" loading="lazy" decoding="async" alt="" aria-hidden="true" />
+          <div>
+            <div class="links-card__title">Interactive Screening Room &amp; 9:16 AI Reels Hub</div>
+            <div class="links-card__sub">64+ playlists, 70+ Shorts &amp; tagged IG Reels — Google films, talks &amp; podcasts</div>
+          </div>
         </div>
         <span class="links-card__arrow" aria-hidden="true">→</span>
       </a>
 
       <a id="links-direct-inquiry" class="links-card" href="/work-with-me/#contact">
         <div>
-          <div class="links-card__eyebrow">Direct Inbox</div>
           <div class="links-card__title">Send a Custom Advisory, Corporate Training, or Press Inquiry</div>
-          <div class="links-card__sub">Open the direct collaboration form or copy direct email</div>
+          <div class="links-card__sub">Direct collaboration form or copy direct email</div>
         </div>
         <span class="links-card__arrow" aria-hidden="true">→</span>
       </a>
@@ -204,7 +210,6 @@ redirect_from:
       <img class="qr-card__img" src="/assets/images/links-qr.svg" width="128" height="128" loading="lazy"
         alt="Scan QR code to open jigyasa-grover.github.io/links/" />
       <div>
-        <div class="eyebrow mb-xs">Conference Slide &amp; Bio QR</div>
         <h2 id="qr-card-heading" class="qr-card__title">Share or scan this page onstage</h2>
         <p class="qr-card__desc">
           Point any phone camera here to save Jigyasa's slides, courses, and booking links in one tap.

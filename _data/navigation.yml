@@ -3,7 +3,6 @@ primary:
     url: "/about"
     match_urls:
       - "/about"
-      - "/experience/"
   - label: "Projects"
     url: "/projects/"
     match_urls:
@@ -18,6 +17,7 @@ primary:
     url: "/speaking/"
     match_urls:
       - "/speaking/"
+      - "/highlights/"
   - label: "Advisory"
     url: "/advisory/"
     match_urls:
@@ -30,39 +30,33 @@ primary:
     url: "/partnerships/"
     match_urls:
       - "/partnerships/"
-      - "/media-kit/"
   - label: "Press"
     url: "/press/"
     match_urls:
       - "/press/"
-      - "/highlights/"
 
 footer_explore:
-  - label: "About & Biography"
+  - label: "About & Experience"
     url: "/about"
-  - label: "Career & Experience"
-    url: "/experience/"
-  - label: "Selected Engineering Work"
+  - label: "Projects & Open Source"
     url: "/projects/"
-  - label: "Technical Writing & Blog"
+  - label: "Technical Writing"
     url: "/blog/"
   - label: "Books & Publications"
     url: "/publications/"
-  - label: "Watch, Reels & Highlights"
+  - label: "Videos & Talks"
     url: "/highlights/"
-  - label: "Press & Media Kit"
+  - label: "Press & Speaker Bios"
     url: "/press/"
-  - label: "Quick Links & Slide QR"
-    url: "/links/"
 
 footer_collaborate:
-  - label: "AI Startup & Product Advisory"
-    url: "/advisory/"
-  - label: "Keynotes & Conference Speaking"
+  - label: "Overview & Pricing"
+    url: "/work-with-me/"
+  - label: "Keynotes & Speaking"
     url: "/speaking/"
-  - label: "Corporate AI Workshops & Courses"
+  - label: "Technical Advisory"
+    url: "/advisory/"
+  - label: "Workshops & Courses"
     url: "/teaching/"
-  - label: "Technical Content Partnerships"
+  - label: "Brand Partnerships"
     url: "/partnerships/"
-  - label: "Creator & Hardware PR Kit"
-    url: "/media-kit/"

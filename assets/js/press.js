@@ -22,6 +22,32 @@
   var activePressView = "wall";
   var totalPressCount = pressCards.length;
 
+  var syncPressUrl = function () {
+    if (!window.history || !window.history.replaceState) return;
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var q = pressSearchInput ? pressSearchInput.value.trim() : "";
+      if (q) {
+        params.set("q", q);
+      } else {
+        params.delete("q");
+      }
+      if (activePressCat && activePressCat !== "all") {
+        params.set("category", activePressCat);
+      } else {
+        params.delete("category");
+      }
+      if (activePressView && activePressView !== "wall") {
+        params.set("view", activePressView);
+      } else {
+        params.delete("view");
+      }
+      var qs = params.toString();
+      var nextUrl = window.location.pathname + (qs ? "?" + qs : "") + window.location.hash;
+      window.history.replaceState(null, "", nextUrl);
+    } catch (e) { }
+  };
+
   var syncMastheadChips = function (queryVal) {
     var qLower = (queryVal || "").trim().toLowerCase();
     pressMastheadBtns.forEach(function (chip) {
@@ -84,6 +110,7 @@
         b.setAttribute("aria-pressed", String(match));
       });
       applyPressFilters();
+      syncPressUrl();
     });
   });
 
@@ -104,24 +131,56 @@
         });
       }
       applyPressFilters();
+      syncPressUrl();
     });
   });
 
   if (pressSearchInput) {
     try {
       var pressInitParams = new URLSearchParams(window.location.search);
+      var pressInitCat = (pressInitParams.get("category") || "").toLowerCase();
+      if (pressInitCat && pressInitCat !== "all") {
+        var matchedCatBtn = pressCatBtns.find(function (b) {
+          return (b.getAttribute("data-press-filter") || "").toLowerCase() === pressInitCat;
+        });
+        if (matchedCatBtn) {
+          activePressCat = pressInitCat;
+          pressCatBtns.forEach(function (b) {
+            var match = b === matchedCatBtn;
+            b.classList.toggle("is-active", match);
+            b.setAttribute("aria-pressed", String(match));
+          });
+        }
+      }
       var pressInitQ = pressInitParams.get("q");
       if (pressInitQ) {
         pressSearchInput.value = pressInitQ;
+      }
+      var pressInitView = (pressInitParams.get("view") || "").toLowerCase();
+      if (pressInitView === "ledger" || pressInitView === "wall") {
+        activePressView = pressInitView;
+        pressViewBtns.forEach(function (b) {
+          var match = (b.getAttribute("data-press-view") || "wall").toLowerCase() === activePressView;
+          b.classList.toggle("is-active", match);
+          b.setAttribute("aria-pressed", String(match));
+        });
+        if (pressWall) pressWall.hidden = activePressView !== "wall";
+        if (pressLedger) pressLedger.hidden = activePressView !== "ledger";
+      }
+      if (pressInitCat || pressInitQ) {
         applyPressFilters();
       }
     } catch (e) { }
-    pressSearchInput.addEventListener("input", applyPressFilters);
+    pressSearchInput.addEventListener("input", function () {
+      applyPressFilters();
+      syncPressUrl();
+    });
     var pressSearchForm = document.getElementById("press-search-form");
     if (pressSearchForm) {
       pressSearchForm.addEventListener("submit", function (e) {
         e.preventDefault();
         applyPressFilters();
+        syncPressUrl();
         var visibleNow = pressCards.filter(function (c) { return !c.hidden; }).length;
         if (typeof e.respondWith === "function") {
           e.respondWith(Promise.resolve({ ok: true, visible_features: visibleNow, query: pressSearchInput.value }));
@@ -140,6 +199,7 @@
         b.setAttribute("aria-pressed", String(isAll));
       });
       applyPressFilters();
+      syncPressUrl();
     });
   }
 
@@ -153,6 +213,7 @@
       });
       if (pressWall) pressWall.hidden = activePressView !== "wall";
       if (pressLedger) pressLedger.hidden = activePressView !== "ledger";
+      syncPressUrl();
     });
   });
 

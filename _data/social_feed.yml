@@ -2,22 +2,26 @@ channels:
   - id: "linkedin"
     name: "LinkedIn"
     handle: "in/jigyasa-grover"
-    metric: "15.1K+ Followers · 80%+ Senior Tech"
+    icon: "/assets/images/brands/icons/linkedin.svg"
+    metric: "15.1K+ Followers, 80%+ Senior Tech"
     url: "https://www.linkedin.com/in/jigyasa-grover/"
   - id: "x"
     name: "X (Twitter)"
     handle: "@jigyasa_grover"
+    icon: "/assets/images/brands/icons/x.svg"
     metric: "2.5K+ AI Practitioners"
     url: "https://x.com/jigyasa_grover"
   - id: "instagram"
     name: "Instagram"
     handle: "@jigyasagroverofficial"
+    icon: "/assets/images/brands/icons/instagram.svg"
     metric: "Reels & Tagged Features"
     url: "https://www.instagram.com/jigyasagroverofficial/"
   - id: "youtube"
     name: "YouTube"
     handle: "@JigyasaGrover"
-    metric: "64+ Playlists · 70+ Shorts"
+    icon: "/assets/images/brands/icons/youtube.svg"
+    metric: "64+ Playlists, 70+ Shorts"
     url: "https://www.youtube.com/@JigyasaGrover/playlists"
 
 posts:
@@ -78,7 +82,7 @@ posts:
     sponsored: true
     partner: "Fireflies.ai"
     badge: "Fred Launch · Unified AI Workflow"
-    contexts: ["partnerships", "highlights"]
+    contexts: ["highlights"]
     excerpt: "Looking at my stack (separate apps for call notes, voice dictation, prep, clips & manual follow-ups) and seeing @firefliesai consolidate notes, meeting prep, system-wide dictation, and post-call agents into one workflow."
     tag: "@firefliesai · Partner"
     cta: "View on X"
@@ -128,7 +132,7 @@ posts:
     date: "Oct 2026"
     sponsored: false
     badge: "Keynote Reel · Milan"
-    contexts: ["highlights", "partnerships", "home"]
+    contexts: ["highlights", "home"]
     hide_media_on_highlights: true
     image: "/assets/images/opt/codemotion_speaker_2026.jpg"
     width: 1080
@@ -148,7 +152,7 @@ posts:
     date: "Aug 2026"
     sponsored: false
     badge: "Keynote Reel · Copenhagen"
-    contexts: ["highlights", "partnerships", "home"]
+    contexts: ["highlights", "home"]
     hide_media_on_highlights: true
     image: "/assets/images/opt/driving_ai_keynote_card_2026.jpg"
     width: 1120
@@ -182,7 +186,7 @@ posts:
     sponsored: true
     partner: "Qodo"
     badge: "Shift-Left Agentic Review"
-    contexts: ["partnerships"]
+    contexts: ["highlights"]
     excerpt: "Shifting code review left into the active coding agent session: tracing PR history, downstream dependencies, and engineering standards before a pull request ever hits CI."
     tag: "Qodo · Partner"
     cta: "Read on X"
@@ -195,7 +199,7 @@ posts:
     sponsored: true
     partner: "SenseLab"
     badge: "Continual Multi-Agent Memory"
-    contexts: ["partnerships", "highlights"]
+    contexts: ["highlights"]
     excerpt: "Adding more autonomy doesn't automatically equal more capability. Mostly, it adds a coordination tax unless versioned, outcome-driven shared memory over MCP is treated as infrastructure."
     tag: "SenseLab (a16z Speedrun) · #ad"
     cta: "Read on LinkedIn"
@@ -221,7 +225,7 @@ posts:
     sponsored: true
     partner: "Google Cloud"
     badge: "Multi-Agent Orchestration on Cloud"
-    contexts: ["partnerships", "highlights", "home"]
+    contexts: ["highlights", "home"]
     hide_media_on_highlights: true
     image: "https://i.ytimg.com/vi/W54cRxp-bSA/hqdefault.jpg"
     width: 480
@@ -238,7 +242,7 @@ posts:
     date: "Jul 2026"
     sponsored: false
     badge: "Gemini Omni Flash Official Launch"
-    contexts: ["partnerships", "highlights"]
+    contexts: ["highlights"]
     image: "/assets/images/opt/press/gemini_omni_flash_2026.jpg"
     width: 1280
     height: 720
@@ -258,7 +262,7 @@ posts:
     sponsored: true
     partner: "Google Cloud"
     badge: "The Glow-Up Your AI Agent Needs"
-    contexts: ["partnerships"]
+    contexts: ["highlights"]
     image: "/assets/images/opt/gcloud_creator_studio_2026.jpg"
     width: 960
     height: 720
@@ -276,7 +280,7 @@ posts:
     date: "2026"
     sponsored: false
     badge: "Ecosystem · Google Gemini"
-    contexts: ["highlights", "partnerships", "home"]
+    contexts: ["highlights", "home"]
     hide_media_on_highlights: true
     image: "/assets/images/opt/gemini_live_2026.jpg"
     width: 1200

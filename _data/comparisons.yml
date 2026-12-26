@@ -3,7 +3,7 @@
 
 partnerships:
   eyebrow: "Buyer Decision Guide · Practitioner vs. Alternatives"
-  heading: "Why DevTools & AI teams choose a practicing ML Tech Lead"
+  heading: "Why DevTools & AI teams choose a practicing ML engineer"
   columns:
     - "Decision Factor"
     - "Jigyasa Grover (Practitioner Creator)"
@@ -23,7 +23,7 @@ partnerships:
       alt1: "48-hour feed spike that decays rapidly in search and AI retrieval."
       alt2: "Traffic stops immediately when paid ad spend ends."
     - factor: "Peer Trust & Engagement"
-      jigyasa: "2.0%–3.6% sponsored launch ER backed by active Uber ML Tech Lead, Google gDAB, and open-source credibility."
+      jigyasa: "2.0%–3.6% sponsored launch ER backed by production Big Tech ML, Google gDAB, and open-source credibility."
       alt1: "Broad vanity impressions, lower evaluation-stage trust among skeptical senior engineers."
       alt2: "Predictable impressions, minimal peer-to-peer technical endorsement."
     - factor: "GTM Motion & SF Bay Area Hub"
@@ -71,7 +71,7 @@ advisory:
       alt1: "Biweekly or monthly design-partner reviews aligned to product milestones and launches."
       alt2: "3–6+ month Staff ML recruiting cycle or multi-week agency discovery ramp."
     - factor: "Production Pattern Matching"
-      jigyasa: "Immediate reality check grounded in Uber, Bordo AI, Faire, Twitter/X, and Meta production ML systems."
+      jigyasa: "Immediate reality check grounded in Twitter/X, Faire, Bordo AI, Meta, and Uber production ML experience."
       alt1: "Sustained guidance across multi-agent orchestration, ranking, Cloud TPU costs, and SDK onboarding."
       alt2: "Dedicated daily implementation bandwidth once recruited, onboarded, and ramped."
     - factor: "Ideal Trigger"
@@ -85,17 +85,17 @@ advisory:
 
 speaking:
   eyebrow: "Organizer Fit Matrix · Conference Tracks & Positioning"
-  heading: "Track alignment: practicing ML Tech Lead vs. career keynote speakers"
+  heading: "Track alignment: practicing ML engineer vs. career keynote speakers"
   columns:
     - "Conference Track / Need"
-    - "Jigyasa Grover (Practicing Tech Lead)"
+    - "Jigyasa Grover (Practicing ML Engineer)"
     - "Career Generalist / Futurist Speaker"
   rows:
     - factor: "Agentic Systems & Production Architecture"
       jigyasa: "Concrete failure modes ('When NOT to Build an Agent'), Google ADK & MCP tool boundaries, deterministic state machines, and token circuit breakers."
       alt1: "High-level AI trend predictions and abstract multi-agent hype slides."
     - factor: "ML Ranking, Compute & Cloud TPUs"
-      jigyasa: "Live production patterns from ~750M–950M daily ranking requests, MoE scaling, feature stores, and open-source PyTorch Cloud TPU profiling (2,537× speedup)."
+      jigyasa: "Production lessons from billion-request ranking at Twitter/X, 0→1 feature stores at Faire, and open-source PyTorch Cloud TPU profiling (2,537× speedup)."
       alt1: "Secondhand summaries of research papers without hands-on serving or profiling scars."
     - factor: "Enterprise AI Security, Evals & Trust"
       jigyasa: "Quantitative Pass@k harnesses, PII safety callbacks, differential privacy, LLM Comparator rubrics, and SSRN 2026 enterprise readiness pillars."

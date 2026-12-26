@@ -2,7 +2,7 @@
 {% if faq_items %}
 <div class="faq-list">
   {% for item in faq_items %}
-  <details class="faq-item" {% if forloop.first %}open{% endif %}>
+  <details class="faq-item">
     <summary>{{ item.q }}</summary>
     <div class="faq-item__answer">
       {{ item.a | markdownify }}

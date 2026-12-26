@@ -27,7 +27,7 @@
   border: 1px solid rgba(255, 255, 255, 0.24);
   border-radius: var(--radius-sm);
   color: #FFFFFF;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.7rem;
   font-weight: 500;
   letter-spacing: 0.02em;
@@ -54,9 +54,9 @@
   gap: 0.25rem;
   margin-left: 0.4rem;
   padding: 0.14rem 0.48rem;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  font-weight: 500;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
   vertical-align: middle;
   border-radius: var(--radius-xs);
   background-color: var(--accent-wash);
@@ -77,7 +77,6 @@ a:hover .inline-play-pill {
   &:hover .cinema-chip {
     background-color: rgba(20, 20, 19, 0.95);
     border-color: var(--accent);
-    transform: translateY(-1px);
   }
 }
 
@@ -110,7 +109,7 @@ a:hover .inline-play-pill {
 .cinema-mini-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1rem;
+  gap: var(--gap-grid-compact);
 
   @include tablet {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -126,14 +125,13 @@ a:hover .inline-play-pill {
   flex-direction: column;
   background-color: var(--bg-surface);
   border: 1px solid var(--rule-light);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-card);
   overflow: hidden;
   text-decoration: none;
-  transition: border-color 180ms var(--ease-editorial), transform 180ms var(--ease-editorial), box-shadow 180ms var(--ease-editorial);
+  transition: border-color 180ms var(--ease-editorial), box-shadow 180ms var(--ease-editorial);
 
   &:hover {
     border-color: var(--ink-primary);
-    transform: translateY(-2px);
     box-shadow: var(--shadow-subtle);
 
     .cinema-mini-card__play {
@@ -187,10 +185,10 @@ a:hover .inline-play-pill {
 }
 
 .cinema-mini-card__meta {
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
   color: var(--ink-muted);
   margin-bottom: 0.25rem;
 }
@@ -205,14 +203,10 @@ a:hover .inline-play-pill {
 
 // /highlights/ Watch Channel Strip & Instant Tuner
 .watch-channel-bar {
-  padding: 1.5rem;
-  background-color: var(--bg-surface);
-  border: 1px solid var(--rule-strong);
-  border-radius: var(--radius-md);
-
-  @include mobile {
-    padding: 1.15rem;
-  }
+  padding: 0;
+  background-color: transparent;
+  border: 0;
+  border-radius: 0;
 }
 
 .watch-channel-bar__top {
@@ -221,8 +215,8 @@ a:hover .inline-play-pill {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding-bottom: 1.15rem;
-  margin-bottom: 1.15rem;
+  padding-bottom: 0.85rem;
+  margin-bottom: 1rem;
   border-bottom: 1px solid var(--rule-light);
 }
 
@@ -235,7 +229,7 @@ a:hover .inline-play-pill {
 .watch-channels-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.85rem;
+  gap: var(--gap-grid-compact);
 
   @include tablet {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -250,15 +244,14 @@ a:hover .inline-play-pill {
   display: flex;
   flex-direction: column;
   padding: 0.95rem 1.05rem;
-  background-color: var(--bg-canvas);
+  background-color: var(--bg-surface);
   border: 1px solid var(--rule-light);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-card);
   text-decoration: none;
-  transition: border-color 180ms var(--ease-editorial), transform 180ms var(--ease-editorial);
+  transition: border-color 180ms var(--ease-editorial);
 
   &:hover {
     border-color: var(--accent);
-    transform: translateY(-1px);
 
     .watch-channel-card__arrow {
       color: var(--accent);
@@ -274,7 +267,7 @@ a:hover .inline-play-pill {
 }
 
 .watch-channel-card__arrow {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.85rem;
   color: var(--ink-muted);
 }
@@ -288,7 +281,7 @@ a:hover .inline-play-pill {
 }
 
 .watch-channel-card__handle {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.7rem;
   color: var(--accent);
   margin-top: 0.15rem;
@@ -307,15 +300,16 @@ a:hover .inline-play-pill {
   align-items: center;
   justify-content: space-between;
   gap: 0.85rem 1.25rem;
-  margin-bottom: 1.5rem;
-  padding: 0.9rem 1.1rem;
-  background-color: var(--bg-surface);
-  border: 1px solid var(--rule-light);
-  border-radius: var(--radius-sm);
+  margin-bottom: var(--space-header-mb);
+  padding: 0 0 1.1rem;
+  background-color: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--rule-light);
+  border-radius: 0;
 }
 
 .watch-toolbar--compact {
-  margin-bottom: 1.2rem;
+  margin-bottom: 1.25rem;
 }
 
 .watch-toolbar__search {
@@ -329,7 +323,7 @@ a:hover .inline-play-pill {
 .cinema-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.35rem;
+  gap: var(--gap-grid);
 
   @include tablet {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -337,16 +331,19 @@ a:hover .inline-play-pill {
 
   @include mobile {
     grid-template-columns: minmax(0, 1fr);
+    gap: var(--gap-grid-mobile);
   }
 }
 
 .cinema-card {
   background-color: var(--bg-surface);
   border: 1px solid var(--rule-light);
+  border-radius: var(--radius-card);
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  transition: border-color 180ms var(--ease-editorial), transform 180ms var(--ease-editorial), box-shadow 180ms var(--ease-editorial);
+  transition: border-color 180ms var(--ease-editorial), box-shadow 180ms var(--ease-editorial);
 
   &.is-collapsed-initial {
     display: none;
@@ -354,7 +351,6 @@ a:hover .inline-play-pill {
 
   &:hover {
     border-color: var(--ink-primary);
-    transform: translateY(-2px);
     box-shadow: var(--shadow-subtle);
 
     .cinema-chip {
@@ -391,22 +387,16 @@ a:hover .inline-play-pill {
   right: 0.65rem;
   padding: 0.2rem 0.5rem;
   border-radius: var(--radius-xs);
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   background-color: rgba(20, 20, 19, 0.78);
   color: #FFFFFF;
   border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
-.cinema-card__pill--featured {
-  background-color: rgba(27, 77, 68, 0.9);
-}
-
 .cinema-card__body {
-  padding: 1rem 1.15rem;
+  padding: 1.05rem 1.2rem;
   flex: 1;
 }
 
@@ -415,8 +405,9 @@ a:hover .inline-play-pill {
   justify-content: space-between;
   align-items: baseline;
   gap: 0.5rem;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
   color: var(--ink-muted);
   margin-bottom: 0.4rem;
 }
@@ -428,8 +419,9 @@ a:hover .inline-play-pill {
 
 .cinema-card__title {
   font-family: var(--font-serif);
-  font-size: 1.14rem;
-  line-height: 1.3;
+  font-size: 1.1rem;
+  line-height: 1.28;
+  font-weight: 500;
   margin-bottom: 0.45rem;
 
   a {
@@ -443,8 +435,8 @@ a:hover .inline-play-pill {
 }
 
 .cinema-card__summary {
-  font-size: 0.87rem;
-  line-height: 1.5;
+  font-size: 0.86rem;
+  line-height: 1.52;
   color: var(--ink-secondary);
   margin: 0;
 }
@@ -454,16 +446,23 @@ a:hover .inline-play-pill {
   align-items: center;
   justify-content: space-between;
   gap: 0.6rem;
-  padding: 0.75rem 1.15rem;
+  padding: 0.8rem 1.2rem;
   border-top: 1px solid var(--rule-light);
+
+  .mono-tag {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
 }
 
 .cinema-card__links {
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
   font-weight: 600;
   flex-shrink: 0;
 
@@ -497,7 +496,7 @@ a:hover .inline-play-pill {
   border: 1px solid var(--rule-strong);
   background-color: var(--bg-surface);
   color: var(--ink-primary);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.9rem;
   cursor: pointer;
   display: inline-flex;
@@ -516,8 +515,8 @@ a:hover .inline-play-pill {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
 
   a {
     color: var(--ink-primary);
@@ -574,7 +573,6 @@ a:hover .inline-play-pill {
   }
 
   &:hover {
-    transform: translateY(-3px);
     border-color: var(--accent);
     box-shadow: var(--shadow-elevated);
 
@@ -612,12 +610,10 @@ a:hover .inline-play-pill {
 }
 
 .reel-card__badge {
-  font-family: var(--font-mono);
-  font-size: 0.64rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  padding: 0.2rem 0.48rem;
+  padding: 0.2rem 0.5rem;
   border-radius: var(--radius-xs);
   background-color: rgba(20, 20, 19, 0.72);
   backdrop-filter: blur(6px);
@@ -649,10 +645,9 @@ a:hover .inline-play-pill {
 
 .reel-card__tag {
   display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 0.64rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 600;
   color: #F5C2CF;
   margin-bottom: 0.28rem;
 }
@@ -667,141 +662,10 @@ a:hover .inline-play-pill {
 }
 
 .reel-card__date {
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  color: rgba(255, 255, 255, 0.72);
-}
-
-// Instagram Reels & Tagged Collaborations Sub-Panel
-.ig-tagged-panel {
-  padding: 1.5rem;
-  background-color: var(--bg-subtle);
-  border: 1px solid var(--rule-light);
-  border-radius: var(--radius-md);
-
-  @include mobile {
-    padding: 1.15rem;
-  }
-}
-
-.ig-tagged-panel__header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 1.25rem;
-}
-
-.ig-tagged-panel__title {
-  font-size: 1.32rem;
-  margin: 0;
-}
-
-.ig-spotlight-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.1rem;
-
-  @include tablet {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  @include mobile {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-.ig-spotlight-card {
-  background-color: var(--bg-surface);
-  border: 1px solid var(--rule-light);
-  border-radius: var(--radius-sm);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-}
-
-.ig-spotlight-card__media {
-  position: relative;
-  display: block;
-  aspect-ratio: 4 / 4.4;
-  overflow: hidden;
-  background-color: var(--bg-code);
-  border-bottom: 1px solid var(--rule-light);
-
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: transform 280ms var(--ease-editorial);
-  }
-
-  &:hover img {
-    transform: scale(1.03);
-  }
-}
-
-.ig-spotlight-card__pill {
-  position: absolute;
-  top: 0.65rem;
-  right: 0.65rem;
-  padding: 0.2rem 0.5rem;
-  border-radius: var(--radius-xs);
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  font-weight: 600;
-  background-color: rgba(20, 20, 19, 0.8);
-  color: #FFFFFF;
-}
-
-.ig-spotlight-card__body {
-  padding: 0.95rem 1rem;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
-
-.ig-spotlight-card__handle {
-  font-family: var(--font-mono);
-  font-size: 0.67rem;
-  color: var(--ink-muted);
-  margin-bottom: 0.25rem;
-}
-
-.ig-spotlight-card__title {
-  font-family: var(--font-serif);
-  font-size: 1.04rem;
-  line-height: 1.26;
-  margin-bottom: 0.35rem;
-}
-
-.ig-spotlight-card__caption {
-  font-size: 0.82rem;
-  line-height: 1.48;
-  color: var(--ink-secondary);
-  margin-bottom: 0.75rem;
-  flex: 1;
-}
-
-.ig-spotlight-card__links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  padding-top: 0.65rem;
-  border-top: 1px solid var(--rule-light);
-  font-family: var(--font-mono);
-  font-size: 0.71rem;
-  font-weight: 600;
-
-  a {
-    color: var(--ink-primary);
-    text-decoration: none;
-
-    &:hover {
-      color: var(--accent);
-    }
-  }
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.78);
 }
 
 // Global Instant Cinema Lightbox (16:9 Widescreen + 9:16 Vertical Studio)
@@ -868,20 +732,18 @@ a:hover .inline-play-pill {
 }
 
 .cinema-lightbox__badge {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  padding: 0.2rem 0.5rem;
+  padding: 0.2rem 0.55rem;
   border-radius: var(--radius-xs);
   background-color: var(--accent-wash);
   color: var(--accent);
 }
 
 .cinema-lightbox__channel {
-  font-family: var(--font-mono);
-  font-size: 0.73rem;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
   color: var(--ink-muted);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -900,10 +762,10 @@ a:hover .inline-play-pill {
   border: 1px solid var(--rule-strong);
   border-radius: var(--radius-xs);
   color: var(--ink-primary);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
   font-weight: 500;
-  padding: 0.34rem 0.6rem;
+  padding: 0.34rem 0.65rem;
   cursor: pointer;
   transition: border-color 150ms var(--ease-editorial), background-color 150ms var(--ease-editorial), color 150ms var(--ease-editorial);
 

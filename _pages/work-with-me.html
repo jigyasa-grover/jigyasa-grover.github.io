@@ -2,26 +2,31 @@
 layout: page
 title: "Work With Me"
 heading: "Advisory, keynotes, corporate AI training, and technical partnerships."
-eyebrow: "Collaborate & Connect"
-lead: "Book a 1:1 consultation or brand campaign with Jigyasa Grover below, send a direct inquiry, or explore advisory, speaking, and corporate training scopes."
+lead: "Book a 1:1 consultation or creator campaign via verified storefronts, or send a custom scope inquiry below."
 hero_cta_label: "Send Direct Inquiry ↓"
 hero_cta_url: "#contact"
+hero_cta_secondary: true
 seo_title: "Work With Jigyasa Grover: 5.0★ AI Advisory, Keynotes & GTM"
 description: "Book Jigyasa Grover for 5.0★ AI startup & DevTools GTM advisory (Intro, Afterdays), keynotes (200+ talks), corporate AI workshops, or brand sponsorships."
 faq_key: "work_with_me"
-last_modified_at: 2026-12-22
+last_modified_at: 2026-12-26
 permalink: /work-with-me/
 redirect_from:
 - /collaborate/
 - /contact/
+- /pricing/
 ---
+{% assign b = site.data.identity.booking %}
 
 <!-- 1. Instant Booking Platforms & Verified Reviews (Above the Fold) -->
 <section class="content-section" aria-labelledby="booking-platforms-heading">
-  <div class="eyebrow">Direct Platforms · 5.0★ Verified Client Reviews</div>
-  <h2 id="booking-platforms-heading" class="mb-sm">Instant 1:1 booking &amp; creator storefronts</h2>
+  <div class="practice-lockup">
+    <img src="/assets/images/brands/afterdays.svg" width="41" height="36" loading="eager" decoding="async" alt="Afterdays" />
+    <span class="practice-lockup__label">Independent advisory, speaking, training &amp; creator practice</span>
+  </div>
+  <h2 id="booking-platforms-heading">Instant 1:1 booking &amp; creator storefronts</h2>
   <p class="section-lead">
-    All advisory, speaking, corporate training, and creator partnerships are conducted independently in my personal capacity (via Afterdays) with selective weekly availability.
+    Operated independently in my personal capacity via Afterdays (San Francisco Bay Area).
   </p>
   {% include booking-platforms.html %}
   <div class="mt-lg">
@@ -31,29 +36,26 @@ redirect_from:
 
 <!-- 2. Direct Inquiry Form -->
 <section id="contact" class="content-section--bordered" aria-labelledby="direct-inquiry-heading">
-  <div class="eyebrow">Direct Inquiry</div>
-  <h2 id="direct-inquiry-heading" class="mb-lg">Send an inquiry</h2>
+  <h2 id="direct-inquiry-heading">Send an inquiry</h2>
   {% include contact-form.html %}
 </section>
 
 <!-- 3. Compact Collaboration Scope Reference -->
 <section class="content-section--bordered" aria-labelledby="six-pillars-heading">
-  <div class="eyebrow">Engagement Scopes</div>
-  <h2 id="six-pillars-heading" class="mb-lg">Explore dedicated collaboration tracks</h2>
+  <h2 id="six-pillars-heading">Explore dedicated collaboration tracks</h2>
 
   <div class="pillar-matrix">
     {% for p in site.data.pillars %}
     <article class="pillar-cell" id="{{ p.id }}">
       <div>
         <div class="pillar-cell__top">
-          <span class="pillar-cell__num">{{ p.number }}</span>
           <span class="pillar-cell__audience">{{ p.audience }}</span>
         </div>
         <h3 class="pillar-cell__title"><a href="{{ p.cta_url }}">{{ p.title }}</a></h3>
         <p class="pillar-cell__summary">{{ p.summary }}</p>
-        <p class="pillar-cell__evidence">{{ p.evidence }}</p>
       </div>
       <div>
+        <p class="pillar-cell__evidence">{{ p.evidence }}</p>
         <a class="pillar-cell__cta" href="{{ p.cta_url }}">{{ p.cta_label }} <span aria-hidden="true">→</span></a>
       </div>
     </article>
@@ -61,9 +63,69 @@ redirect_from:
   </div>
 </section>
 
-<!-- 4. Collaboration FAQ -->
+<!-- 4. Engagement Modes & Free Public Resources -->
+<section id="pricing" class="content-section--bordered" aria-labelledby="tiers-heading">
+  <div class="section-header">
+    <div>
+      <h2 id="tiers-heading">Engagement modes &amp; free public resources</h2>
+    </div>
+    <a class="section-header__link" href="/pricing.md">Machine-readable pricing.md →</a>
+  </div>
+
+  <div class="table-wrap">
+    <table class="comparison-table">
+      <thead>
+        <tr>
+          <th scope="col">Tier / Offering</th>
+          <th scope="col">Pricing Model</th>
+          <th scope="col">What Is Included</th>
+          <th scope="col">Direct Access / Booking</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Public Articles, Open Source &amp; Read-Only APIs</th>
+          <td>Free ($0 USD) · No signup or API key</td>
+          <td>36 indexed AI/ML &amp; open-source essays, full Markdown twins for every indexed page, 76+ public GitHub repos, TorchTPU Doctor Agent Skill, and all <code>/api/v1/*.json</code> endpoints.</td>
+          <td><a href="/docs/">API Docs&nbsp;→</a> · <a href="/blog/">Blog&nbsp;→</a></td>
+        </tr>
+        <tr>
+          <th scope="row">Book &amp; On-Demand Courses</th>
+          <td>Platform retail / subscription (open datasets Free)</td>
+          <td><em>Sculpting Data for ML</em> (Amazon paperback, Kindle &amp; audiobook; free Kaggle datasets) and 4 LinkedIn Learning courses (45K+ learners).</td>
+          <td><a href="/publications/">Book&nbsp;→</a> · <a href="/teaching/">Courses&nbsp;→</a></td>
+        </tr>
+        <tr>
+          <th scope="row">1:1 AI Architecture &amp; GTM Advisory Call</th>
+          <td>Transparent live per-session rate on Intro or LinkedIn Advice Sessions</td>
+          <td>Direct 1:1 video consultation covering ranking/MoE architecture, Google ADK/MCP agents, eval harnesses, or developer GTM strategy (5.0★ verified).</td>
+          <td><a href="{{ b.intro.url }}" target="_blank" rel="noopener">Book on Intro ↗</a> · <a href="{{ b.linkedin_advice.url }}" target="_blank" rel="noopener">LinkedIn Advice ↗</a></td>
+        </tr>
+        <tr>
+          <th scope="row">AI GTM &amp; Developer Content Campaigns</th>
+          <td>Transparent package cards on Passionfroot, Naano &amp; 8x</td>
+          <td>5 formats: Reference Build (GitHub + Essay), Editorial &amp; Social, 9:16 Creator Video, Live Dev Session, or Full-Stack Launch Bundle (80%+ senior tech buyer ICP).</td>
+          <td><a href="{{ b.passionfroot.url }}" target="_blank" rel="noopener">Passionfroot ↗</a> · <a href="{{ b.naano.url }}" target="_blank" rel="noopener">Naano ↗</a> · <a href="{{ b.eightx.url }}" target="_blank" rel="noopener">8x ↗</a></td>
+        </tr>
+        <tr>
+          <th scope="row">Corporate AI Workshops &amp; Keynotes</th>
+          <td>Custom-scoped by format &amp; team size (L&amp;D eligible)</td>
+          <td>90-min executive briefings, half-day/full-day engineering labs (ADK, MCP, LLM evals, coding-agent workflows), conference keynotes, and sponsor-funded SMB/community cohorts.</td>
+          <td><a href="#contact">Request Scope ↑</a></td>
+        </tr>
+        <tr>
+          <th scope="row">Afterdays Ongoing Startup Advisory</th>
+          <td>Custom monthly retainer or equity/advisory agreement</td>
+          <td>Recurring architecture reviews, eval benchmarks, GTM positioning, and hiring/technical roadmap guidance via Afterdays (30+ organizations advised).</td>
+          <td><a href="/advisory/">Explore Advisory →</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 5. Collaboration FAQ -->
 <section class="content-section--bordered content-section--last" aria-labelledby="work-faq-heading">
-  <div class="eyebrow">Collaboration FAQ</div>
   <h2 id="work-faq-heading">Common questions</h2>
   {% include faq-section.html key="work_with_me" %}
 </section>

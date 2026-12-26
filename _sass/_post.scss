@@ -1,10 +1,10 @@
 // Editorial Article & Technical Blog Reading Experience
 
 .post-shell {
-  padding: 3.5rem 0 4.5rem;
+  padding: 2.15rem 0 3.25rem;
 
   @include mobile {
-    padding: 2.25rem 0 3.25rem;
+    padding: 1.65rem 0 2.25rem;
   }
 
   .breadcrumb span[aria-current="page"] {
@@ -23,14 +23,14 @@
 
 .post-header {
   max-width: 750px;
-  padding-bottom: 2.25rem;
-  margin-bottom: 2.5rem;
+  padding-bottom: 1.75rem;
+  margin-bottom: 2rem;
   border-bottom: 1px solid var(--rule-strong);
 
   @include tablet {
     max-width: 100%;
     margin-bottom: 1.5rem;
-    padding-bottom: 1.75rem;
+    padding-bottom: 1.5rem;
   }
 }
 
@@ -38,46 +38,32 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.45rem 0.65rem;
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
+  gap: 0.35rem 1.25rem;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
   color: var(--ink-muted);
-  margin-bottom: 1.1rem;
-
-  > *:not(:last-child)::after {
-    content: "·";
-    margin-left: 0.65rem;
-    color: var(--rule-strong);
-  }
-
-  @include mobile {
-    gap: 0.35rem 0.85rem;
-
-    > *:not(:last-child)::after {
-      content: none;
-    }
-  }
+  margin-bottom: 0.85rem;
 }
 
 .post-category {
   color: var(--accent);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .post-title {
-  font-size: unquote("clamp(2rem, 3.6vw, 3.05rem)");
-  line-height: 1.13;
-  margin-bottom: 1.15rem;
+  font-size: unquote("clamp(1.95rem, 3.2vw, 2.65rem)");
+  line-height: 1.12;
+  letter-spacing: -0.022em;
+  margin-bottom: 0.85rem;
 }
 
 .post-summary-box {
   font-family: var(--font-serif);
-  font-size: unquote("clamp(1.18rem, 1.55vw, 1.32rem)");
-  line-height: 1.52;
+  font-size: unquote("clamp(1.08rem, 1.4vw, 1.2rem)");
+  line-height: 1.54;
   color: var(--ink-secondary);
-  margin-bottom: 1.35rem;
+  margin-bottom: 1.15rem;
 }
 
 .post-layout {
@@ -138,7 +124,7 @@
 
       &::after {
         content: "+";
-        font-family: var(--font-mono);
+        font-family: var(--font-sans);
         font-size: 0.95rem;
         color: var(--accent);
         margin-left: 0.35rem;
@@ -158,10 +144,9 @@
 }
 
 .toc-heading {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
   color: var(--ink-muted);
   margin-bottom: 0.5rem;
 }
@@ -189,11 +174,15 @@
 
   a {
     font-size: 0.78rem;
+    font-weight: 500;
     line-height: 1.28;
     color: var(--ink-muted);
     text-decoration: none;
     display: block;
-    transition: color 140ms var(--ease-editorial);
+    padding-left: 0.55rem;
+    margin-left: -0.55rem;
+    border-left: 2px solid transparent;
+    transition: color 140ms var(--ease-editorial), border-color 140ms var(--ease-editorial);
 
     &:hover,
     &.is-active {
@@ -201,7 +190,7 @@
     }
 
     &.is-active {
-      font-weight: 600;
+      border-left-color: var(--accent);
     }
   }
 
@@ -277,7 +266,7 @@
     cite {
       display: block;
       margin-top: 0.55rem;
-      font-family: var(--font-mono);
+      font-family: var(--font-sans);
       font-size: 0.76rem;
       font-style: normal;
       line-height: 1.45;
@@ -302,17 +291,6 @@
     font-style: normal;
     line-height: 1.56;
     color: var(--ink-primary);
-
-    &::before {
-      content: "THESIS";
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-      margin-bottom: 0.42rem;
-    }
 
     strong {
       color: var(--ink-primary);
@@ -712,7 +690,7 @@
       content: "Swipe table →";
       display: block;
       text-align: right;
-      font-family: var(--font-mono);
+      font-family: var(--font-sans);
       font-size: 0.7rem;
       letter-spacing: 0.04em;
       text-transform: uppercase;
@@ -817,7 +795,7 @@
   }
 
   .reblog-from {
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 0.78rem;
     color: var(--ink-muted);
     margin-bottom: 0.85rem;
@@ -825,7 +803,7 @@
 }
 
 .post-archival-note {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.8rem;
   line-height: 1.55;
   color: var(--ink-muted);
@@ -838,16 +816,21 @@
 // Post Footer: Author Card & Share Bar
 .post-footer {
   max-width: 750px;
-  margin-top: 3.5rem;
-  padding-top: 2rem;
+  margin-top: var(--space-section);
+  padding-top: var(--space-section);
   border-top: 1px solid var(--rule-strong);
+
+  @include mobile {
+    margin-top: var(--space-section-mobile);
+    padding-top: var(--space-section-mobile);
+  }
 
   @include tablet {
     max-width: 100%;
   }
 
   h2 {
-    font-size: unquote("clamp(1.32rem, 1.9vw, 1.62rem)");
+    font-size: unquote("clamp(1.35rem, 2vw, 1.65rem)");
   }
 }
 
@@ -859,7 +842,7 @@
   }
 
   h2 {
-    font-size: unquote("clamp(1.32rem, 1.9vw, 1.62rem)");
+    font-size: unquote("clamp(1.35rem, 2vw, 1.65rem)");
   }
 }
 
@@ -869,26 +852,28 @@
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
-  margin-bottom: 2rem;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
+  margin-bottom: var(--space-header-mb);
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
   color: var(--ink-muted);
 }
 
 .share-bar__links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.65rem;
+  gap: 0.5rem 1.15rem;
 
   a, button {
     appearance: none;
-    background: var(--bg-surface);
-    border: 1px solid var(--rule-strong);
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--rule-strong);
     color: var(--ink-primary);
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    padding: 0.38rem 0.75rem;
-    border-radius: var(--radius-xs);
+    font-family: var(--font-sans);
+    font-size: 0.84rem;
+    font-weight: 500;
+    padding: 0.15rem 0;
+    border-radius: 0;
     text-decoration: none;
     cursor: pointer;
 
@@ -907,7 +892,7 @@
   padding: 1.5rem;
   background-color: var(--bg-subtle);
   border: 1px solid var(--rule-light);
-  border-radius: 10px;
+  border-radius: var(--radius-xs);
 
   @include mobile {
     grid-template-columns: 1fr;
@@ -919,7 +904,7 @@
     object-fit: cover;
     object-position: center top;
     border: 1px solid var(--rule-strong);
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
   }
 }
 
@@ -940,44 +925,35 @@
 }
 
 .author-card__bio {
-  font-size: 0.89rem;
+  font-size: 0.9rem;
+  line-height: 1.55;
   color: var(--ink-secondary);
   margin-bottom: 0.65rem;
 }
 
 .reader-flywheel {
-  padding: 1.5rem 1.65rem;
+  padding: 1.5rem 0;
   margin-bottom: 1.5rem;
-  background-color: var(--bg-surface);
-  border: 1px solid var(--rule-light);
-  border-left: 3px solid var(--accent);
-  border-radius: 10px;
+  background-color: transparent;
+  border-top: 2px solid var(--ink-primary);
+  border-bottom: 1px solid var(--rule-light);
 
   @include mobile {
-    padding: 1.2rem 1.15rem;
+    padding: 1.25rem 0;
   }
-}
-
-.reader-flywheel__eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
-  color: var(--accent);
-  margin-bottom: 0.35rem;
 }
 
 .reader-flywheel__title {
   font-family: var(--font-serif);
-  font-size: 1.32rem;
+  font-size: 1.34rem;
   font-weight: 500;
   color: var(--ink-primary);
   margin-bottom: 0.4rem;
 }
 
 .reader-flywheel__desc {
-  font-size: 0.91rem;
-  line-height: 1.58;
+  font-size: 0.9rem;
+  line-height: 1.55;
   color: var(--ink-secondary);
   margin-bottom: 1rem;
 }
@@ -4434,4 +4410,14 @@ dialog.img-lightbox {
   font-size: 0.82rem;
   line-height: 1.5;
   color: var(--ink-muted);
+}
+
+// Keep wide display-mode MathJax equations horizontally scrollable on narrow viewports
+.post-prose mjx-container[display="true"],
+mjx-container[jax="CHTML"][display="true"] {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
 }

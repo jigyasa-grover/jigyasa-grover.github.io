@@ -6,9 +6,9 @@ sitemap: false
 {
   "api_version": "1.0.0",
   "work_with_me_url": "{{ site.url }}/work-with-me/",
-  "pricing_url": "{{ site.url }}/pricing/",
+  "pricing_url": "{{ site.url }}/work-with-me/#pricing",
   "pricing_md_url": "{{ site.url }}/pricing.md",
-  "media_kit_url": "{{ site.url }}/media-kit/",
+  "media_kit_url": "{{ site.url }}/partnerships/#hardware-events",
   "booking_platforms": {{ site.data.identity.booking | jsonify }},
   "pillars": {{ site.data.pillars | jsonify }},
   "gtm_and_ai_marketing": {{ site.data.partnerships.gtm_positioning | jsonify }},

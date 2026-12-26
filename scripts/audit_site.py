@@ -254,7 +254,7 @@ class PageInspector(HTMLParser):
                 self.srcs.append(ad["src"])
             if "alt" not in ad:
                 self.imgs_missing_alt.append(ad.get("src", "unknown"))
-            elif not (ad.get("alt") or "").strip():
+            elif not (ad.get("alt") or "").strip() and ad.get("aria-hidden") != "true":
                 self.imgs_empty_alt.append(ad.get("src", "unknown"))
 
     def handle_endtag(self, tag) -> None:
@@ -664,13 +664,13 @@ def main() -> None:
                     errors.append("MISSING SoftwareSourceCode SCHEMA in /projects/")
                 if rel_path == "/speaking/index.html" and not ({"VideoObject", "Event"} <= gtypes):
                     errors.append("MISSING VideoObject OR Event SCHEMA in /speaking/")
-                if rel_path == "/experience/index.html" and "OrganizationRole" not in blk:
-                    errors.append("MISSING OrganizationRole SCHEMA in /experience/")
+                if rel_path == "/about.html" and "OrganizationRole" not in blk:
+                    errors.append("MISSING OrganizationRole SCHEMA in /about")
                 if rel_path == "/press/index.html" and "NewsArticle" not in blk:
                     errors.append("MISSING NewsArticle SCHEMA in /press/")
                 if rel_path == "/teaching/index.html" and ("CourseInstance" not in blk or "Service" not in gtypes):
                     errors.append("MISSING CourseInstance OR Workshop Service SCHEMA in /teaching/")
-                if rel_path in ("/partnerships/index.html", "/advisory/index.html", "/media-kit/index.html") and "Service" not in gtypes:
+                if rel_path in ("/partnerships/index.html", "/advisory/index.html") and "Service" not in gtypes:
                     errors.append(f"MISSING Service SCHEMA in {rel_path}")
             except Exception as exc:
                 errors.append(f"INVALID JSON-LD in {rel_path}: {exc}")

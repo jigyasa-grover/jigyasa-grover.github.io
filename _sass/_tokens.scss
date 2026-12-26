@@ -48,6 +48,21 @@
   --radius-xs: 2px;
   --radius-sm: 4px;
   --radius-md: 6px;
+  --radius-card: var(--radius-xs);
+
+  --space-section: 2.25rem;
+  --space-section-mobile: 1.75rem;
+  --space-header-mb: 1.5rem;
+
+  --pad-card: 1.5rem;
+  --pad-card-mobile: 1.25rem;
+  --pad-card-lg: 1.85rem;
+  --pad-card-lg-mobile: 1.35rem;
+  --pad-strip: 1rem 1.25rem;
+
+  --gap-grid: 1.5rem;
+  --gap-grid-mobile: 1.15rem;
+  --gap-grid-compact: 1rem;
 
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
 }

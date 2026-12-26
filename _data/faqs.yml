@@ -1,10 +1,12 @@
 about:
-  - q: "Who is Jigyasa Grover?"
-    a: "Jigyasa Grover is a San Francisco Bay Area Machine Learning Engineer at Uber (Tech Lead for Product Selector Ranking and Engineering Lead for an Org-Wide AI Initiative), technical AI/ML and DevTools creator across LinkedIn, YouTube (@JigyasaGrover), X, and Instagram, 14× AI and Open Source award winner, Google Developer Advisory Board member, LinkedIn Learning instructor (45,000+ learners, 22K+ bookmarks), and co-author of Sculpting Data for ML."
-  - q: "What is her engineering background?"
-    a: "Before Uber, she led AI & Research at Bordo AI, built a 0→1 feature store and ads bidding engine at Faire, owned sub-50ms billion-request ads ranking at Twitter/X, and worked at Meta, alongside completing her M.S. in CS (AI) at UC San Diego and attending the Cornell, Maryland, Max Planck Pre-doctoral Research School (CMMRS)."
-  - q: "How can founders, organizers, or brands work with her?"
-    a: "Submit an inquiry on Work With Me, book a 1:1 consultation via Intro or LinkedIn Advice Sessions, or scope developer brand campaigns via Passionfroot, Naano, 8x, or LinkedIn Creator Marketplace."
+  - q: "How is Jigyasa Grover's name pronounced, and where are official speaker bios and press photos?"
+    a: "Jigyasa Grover is pronounced jig-YAH-sah GROH-ver (/dʒɪɡˈjɑːsɑː ˈɡroʊvər/). Copy-ready third-person 50-word, 150-word, and full keynote biographies alongside high-resolution downloadable press portraits are available on the [Press & Media Kit](/press/#media-kit-section)."
+  - q: "Are her advisory, speaking, and creator collaborations affiliated with her employer?"
+    a: "No. All startup and enterprise advisory, corporate AI workshops, conference keynotes, and developer brand partnerships are conducted independently in her personal capacity (via Afterdays in the San Francisco Bay Area), separate from her full-time engineering role at Uber and unpaid community appointments."
+  - q: "Where has Jigyasa Grover worked as a Machine Learning Engineer and AI leader?"
+    a: "She is a Machine Learning Engineer at Uber (2025–Present) and Principal AI Strategist at Afterdays (2015–Present). Previously she was Lead Engineer, AI & Research at Bordo AI (2024–2025), Senior Data Scientist for 0→1 Feature Store & Ads Bidding at Faire (2023–2024), Senior ML Engineer for billion-request Ads Ranking at Twitter/X (2019–2023), and Software Engineer at Meta (2018)."
+  - q: "What is Jigyasa Grover's academic and research background?"
+    a: "She earned her M.S. in Computer Science (AI Specialization, 3.9/4.0 GPA) at UC San Diego (with research at the San Diego Supercomputer Center), was selected on full scholarship among the Top 30 globally for the Cornell, Maryland, Max Planck Pre-doctoral Research School (CMMRS) in Germany, and earned her B.Tech. in Computer Engineering (9.3/10.0, Top 5%) from Delhi Technological University."
 
 advisory:
   - q: "What topics does Jigyasa advise startups and engineering leaders on?"
@@ -14,7 +16,7 @@ advisory:
   - q: "How are advisory engagements structured?"
     a: "Book focused 1:1 architecture or GTM strategy calls via Intro (5.0★) or LinkedIn Advice Sessions, or inquire via Work With Me for ongoing startup advisory retainers through her independent practice, Afterdays."
   - q: "When should an AI startup work with a fractional ML advisor instead of hiring a full-time Staff ML engineer or consulting agency?"
-    a: "A 1:1 Intro call or fractional Afterdays retainer delivers Staff+ production pattern matching (from Uber, Bordo AI, Faire, Twitter/X, and Meta) within days rather than waiting 3–6+ months for a full-time Bay Area Staff ML search or committing to a $150K+ agency SOW. Founders typically use advisory to de-risk agentic vs. deterministic architecture, evaluation harnesses, token economics, and developer GTM before or alongside hiring full-time engineers."
+    a: "A 1:1 Intro call or fractional Afterdays retainer delivers Staff+ production pattern matching (across Twitter/X, Faire, Bordo AI, Meta, and Uber) within days rather than waiting 3–6+ months for a full-time Bay Area Staff ML search or committing to a $150K+ agency SOW. Founders typically use advisory to de-risk agentic vs. deterministic architecture, evaluation harnesses, token economics, and developer GTM before or alongside hiring full-time engineers."
 
 speaking:
   - q: "What are Jigyasa's signature keynote and conference topics?"
@@ -22,7 +24,7 @@ speaking:
   - q: "Which conference tracks and audiences are the strongest fit for Jigyasa Grover's keynotes?"
     a: "Her talks fit enterprise AI, engineering, and product summits, C-suite leadership offsites and board retreats, and customer conferences or security/platform forums across four tracks: Agentic Systems & Production Architecture (ADK, MCP, reliability guardrails), Production ML & Compute Scaling (billion-request ranking, MoE, Cloud TPU profiling), Enterprise AI Security & Evaluation (ground-truth harnesses, MCP threat modeling, privacy-preserving ML), and Executive AI Strategy."
   - q: "Can a hands-on AI/ML Tech Lead engage a C-suite or boardroom audience as effectively as engineers?"
-    a: "Yes. Jigyasa pairs active production leadership at Uber (hundreds of millions of daily requests across 500+ cities) and prior systems at Twitter/X, Faire, Bordo AI, and Meta with 200+ talks across 21 countries and 50,000+ professionals taught. She translates hands-on engineering trade-offs into concrete build-vs.-buy, agent ROI, and governance frameworks calibrated to either executive boards or deep technical audiences."
+    a: "Yes. Jigyasa pairs hands-on production ML experience across Twitter/X, Faire, Bordo AI, Meta, and Uber with 200+ talks across 21 countries and 50,000+ professionals taught. She translates hands-on engineering trade-offs into concrete build-vs.-buy, agent ROI, and governance frameworks calibrated to either executive boards or deep technical audiences."
   - q: "Which speaking samples should organizers review first, and what helps tailor her session?"
     a: "Planners can preview her main-stage keynote delivery in her AGNTCon + MCPCon Europe live stage clip (timestamp 2:55:23) and her conversational Q&A style in her AWAAI fireside chat on evaluating AI agents, alongside her Google I/O main keynote feature. Sharing audience seniority, current AI deployment stage, and the 1 to 2 decisions leaders need to leave ready to make allows her to customize a 30–60 minute keynote, executive briefing, or interactive workshop exercise."
   - q: "Where is she based for event travel, and how are travel and accommodation handled?"
@@ -40,17 +42,15 @@ teaching:
 
 partnerships:
   - q: "How does Jigyasa Grover's AI/ML GTM developer-creator work in the San Francisco Bay Area differ from outbound RevOps GTM engineering?"
-    a: "Based in the San Francisco Bay Area, Jigyasa specializes in developer-first AI/ML Go-To-Market (Developer GTM, PLG, and DevRel engineering) rather than cold outbound CRM or Clay sales automation. As an active Uber ML Tech Lead, Google Developer Advisory Board (gDAB) member, and Principal at Afterdays, she builds runnable GitHub reference architectures, Model Context Protocol (MCP) servers, Claude and Google ADK Agent Skills, quantitative Colab benchmarks, GEO-indexed technical essays, and 9:16 coding demos that help AI labs, hyperscalers, and DevTools teams win Staff+ engineers, VPs, and founders."
+    a: "Based in the San Francisco Bay Area, Jigyasa specializes in developer-first AI/ML Go-To-Market (Developer GTM, PLG, and DevRel engineering) rather than cold outbound CRM or Clay sales automation. As a practicing Machine Learning Engineer, Google Developer Advisory Board (gDAB) member, and Principal at Afterdays, she builds runnable GitHub reference architectures, Model Context Protocol (MCP) servers, Claude and Google ADK Agent Skills, quantitative Colab benchmarks, GEO-indexed technical essays, and 9:16 coding demos that help AI labs, hyperscalers, and DevTools teams win Staff+ engineers, VPs, and founders."
   - q: "Why partner with a 15K+ senior-tech practitioner creator instead of a 200K+ general AI influencer?"
     a: "For B2B AI infrastructure, SDKs, and developer tools, buyer density and peer credibility convert far better than broad consumer impressions. Over 80% of Jigyasa's 15.1K+ LinkedIn followers (325K+ annual impressions, 170K+ reached) are senior engineers, VPs, CXOs, and founders at Google, Google DeepMind, LinkedIn, Microsoft, Meta, AWS, NVIDIA, OpenAI, and Apple, and every Full-Stack Launch Bundle pairs social reach with a forkable GitHub repo and a GEO-indexed technical essay that compounds in AI search long after launch week."
-  - q: "How does Jigyasa support AI go-to-market (GTM) and developer marketing launches?"
-    a: "She partners with AI labs, hyperscalers, and B2B DevTools teams on code-backed go-to-market (GTM) launches, pairing forkable GitHub reference implementations and GEO/SEO technical essays with LinkedIn, X, 9:16 creator video, and live webinars across 28+ past brand partners including Google, DeepMind, Google Cloud, Meta, Adobe, Fireflies.ai, Qodo, and Parallel."
-  - q: "What developer partnerships and launch bundles does Jigyasa take on?"
-    a: "Single-channel or Full-Stack Technical Launch Bundles combining runnable GitHub reference repos, permanent technical blog essays, LinkedIn/X launch sequences, 9:16 creator Reels/Shorts, and live developer webinars."
   - q: "Who makes up her audience and target buyer ICP?"
     a: "Across LinkedIn (325K+ annual impressions, 170K+ unique members reached, 15.1K+ followers, +140% YoY), GitHub (76+ repos), YouTube (@JigyasaGrover), X, Instagram Reels, and her RSS-syndicated technical blog, 80%+ of her audience are senior technical practitioners and buyers (including 9% CXO, 9% Owner, 9% Director, 9% Founder, and 5% Co-Founder; 22% SF Bay Area, 8% NYC, 4% London; top follower companies: Google, Google DeepMind, LinkedIn, Microsoft, Meta, AWS, Amazon, NVIDIA, OpenAI, and Apple)."
-  - q: "What standalone channels does Jigyasa Grover publish on as a B2B AI, YouTube, and technical creator?"
-    a: "She publishes directly across her standalone @JigyasaGrover YouTube channel (70+ AI Shorts, 64+ playlists, 300K+ aggregate video and talk views), LinkedIn (15,100+ followers, 325K+ annual impressions, 170K+ reached, 2.0%+ 90-day engagement rate), X (@jigyasa_grover, 2,500+ practitioners), Instagram Reels and TikTok (@jigyasagroverofficial), DEV Community (@jigyasagrover), GitHub (76+ public repos, 245+ upstream PRs & issues), and her RSS-syndicated AI Engineering Blog (/blog/, 36 indexed essays at /feed.xml), booking sponsorships via Passionfroot, Naano, 8x, and LinkedIn Creator Marketplace (including Thought Leader Ads)."
+  - q: "Does Jigyasa accept tech hardware, AI gadgets, API/compute credits, or launch PR kits for review?"
+    a: "Yes. She evaluates select AI laptops, developer workstations, smart glasses, AI wearables, edge inference kits, creator travel gear, and builder allocations of AI API/cloud compute credits, pro DevTool licenses, and launch PR boxes inside real ML engineering and GitHub workflows. PR and DevRel teams can request SF Bay Area shipping details or credit onboarding via Work With Me."
+  - q: "Is she available for VIP creator events in San Francisco and sponsored global summits?"
+    a: "Yes. Based in the San Francisco Bay Area (SFO / SJC), she attends local embargoed hardware demos, founder/creator dinners, and launch showcases, and travels internationally for hosted creator summits and flagship launches."
   - q: "What should GTM and marketing teams include when inquiring about a sponsorship?"
     a: "Share your product URL, target developer or enterprise AI buyer persona, preferred channel or Full-Stack Launch Bundle, target launch window, and sandbox access, or book standard packages directly via Passionfroot, Naano, 8x, or LinkedIn Creator Marketplace."
   - q: "How much does a DevTools GTM partner or code-backed technical launch campaign cost?"
@@ -61,6 +61,8 @@ work_with_me:
     a: "Six tracks: AI Startup & GTM Advisory (via Afterdays & Intro), Global Keynotes & Executive Panels, Corporate AI Training & Workshops, AI Go-To-Market & Developer Marketing Partnerships (via Passionfroot, Naano & 8x), Books & Curriculum Authoring, and Press & Broadcast Commentary."
   - q: "What is the fastest way to book a 1:1 consultation or developer launch campaign?"
     a: "Book instant 1:1 video consultations on Intro (5.0★ verified reviews) or LinkedIn Advice Sessions, scope sponsored developer or AI launch campaigns directly via Passionfroot, Naano, 8x, or LinkedIn Creator Marketplace, or submit custom scopes through the direct inquiry form (typical response within 48 hours)."
+  - q: "Which resources and APIs on jigyasa-grover.github.io are free ($0 USD)?"
+    a: "All 36 indexed technical AI/ML essays, full Markdown twins, 76+ public GitHub repositories, open Kaggle benchmark datasets, the torchtpu-doctor Agent Skill, and all read-only /api/v1/*.json and OpenAPI 3.1 endpoints are permanently free ($0 USD) with zero authentication or signup required."
 
 projects:
   - q: "What open-source AI, Hugging Face, and Cloud TPU contributions has Jigyasa Grover authored?"
@@ -72,7 +74,7 @@ press:
   - q: "Where has Jigyasa Grover been featured in global press and broadcasts?"
     a: "She has been featured on the Google I/O main keynote stage (introduced by Sundar Pichai), Google's official Gemini Omni Flash launch video, Google Cloud Tech documentaries & livestreams, Remitly (NASDAQ: RELY) Wall Street earnings presentations, Forbes, Business Insider, Communications of the ACM, Codemotion Magazine, Routledge, The Forage, LeadDev, VentureBeat, Observer, Hyperight, MIT Sloan × BCG, Grazia UK, UN ITU, and NTD Live TV."
   - q: "How should event organizers and journalists pronounce and credit Jigyasa Grover?"
-    a: "Jigyasa Grover is pronounced jig-YAH-sah GROH-ver (/dʒɪɡˈjɑːsɑː ˈɡroʊvər/). Credit her as Machine Learning Engineer (Tech Lead, Product Selector Ranking) at Uber, Google Developer Advisory Board (gDAB) member, 14× AI & Open Source Award Winner, and co-author of Sculpting Data for ML, using the approved 50-word, 150-word, or full 3-paragraph bios and portraits on this page."
+    a: "Jigyasa Grover is pronounced jig-YAH-sah GROH-ver (/dʒɪɡˈjɑːsɑː ˈɡroʊvər/). Credit her as Machine Learning Engineer at Uber, Google Developer Advisory Board (gDAB) member, 14× AI & Open Source Award Winner, and co-author of Sculpting Data for ML, using the approved 50-word, 150-word, or full 3-paragraph bios and portraits on this page."
 
 publications:
   - q: "What books and peer-reviewed papers has Jigyasa Grover authored?"
@@ -92,7 +94,7 @@ media_kit:
 
 experience:
   - q: "Where has Jigyasa Grover worked as a Machine Learning Engineer and AI leader?"
-    a: "She is a Machine Learning Engineer (Tech Lead, Product Selector Ranking & Engineering Lead, Org-Wide AI Initiative) at Uber (2025–Present) and Principal AI Strategist at Afterdays (2015–Present). Previously she was Lead Engineer, AI & Research at Bordo AI (2024–2025), Senior Data Scientist for 0→1 Feature Store & Ads Bidding at Faire (2023–2024), Senior ML Engineer for billion-request Ads Ranking at Twitter/X (2019–2023), and Software Engineer at Meta (2018)."
+    a: "She is a Machine Learning Engineer at Uber (2025–Present) and Principal AI Strategist at Afterdays (2015–Present). Previously she was Lead Engineer, AI & Research at Bordo AI (2024–2025), Senior Data Scientist for 0→1 Feature Store & Ads Bidding at Faire (2023–2024), Senior ML Engineer for billion-request Ads Ranking at Twitter/X (2019–2023), and Software Engineer at Meta (2018)."
   - q: "What is Jigyasa Grover's academic and research background?"
     a: "She earned her M.S. in Computer Science (AI Specialization, 3.9/4.0 GPA) at UC San Diego (with research at the San Diego Supercomputer Center), was selected on full scholarship among the Top 30 globally for the Cornell, Maryland, Max Planck Pre-doctoral Research School (CMMRS) in Germany, and earned her B.Tech. in Computer Engineering (9.3/10.0, Top 5%) from Delhi Technological University."
 
