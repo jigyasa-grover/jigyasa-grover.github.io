@@ -4,7 +4,7 @@ type: blog
 title: Differential Privacy for Privacy-Preserving Machine Learning 🔐
 comments: true
 mathjax: false
-last_modified_at: 2026-12-25
+last_modified_at: 2026-12-26
 ---
 
 In [Part 1 of this Privacy-Preserving ML guide](/PrivacyPreservingML1/), we broke privacy-preserving machine learning into **Data Privacy + Model Privacy** and mapped out the core inference and memorization threats facing production systems. This follow-up dives into the gold standard for mathematically bounding individual data leakage in analytics and machine learning: **Differential Privacy (DP)**.
@@ -97,11 +97,53 @@ Notice why **dataset scale matters**: adding `±2` of noise to a true count of `
 
 ## Differential Privacy in Deep Learning: How DP-SGD Works
 
-Training neural networks with differential privacy uses **Differentially Private Stochastic Gradient Descent (DP-SGD)** (Abadi et al.), implemented in libraries like PyTorch **Opacus** and **TensorFlow Privacy**. Each training step modifies standard SGD in two concrete ways:
+Training neural networks with differential privacy uses **Differentially Private Stochastic Gradient Descent (DP-SGD)** (Abadi et al.), implemented in libraries like PyTorch **Opacus** and **TensorFlow Privacy**. Each training step modifies standard SGD in three concrete ways:
 
 1. **Per-Sample Gradient Clipping:** Before averaging a minibatch, compute each individual example's gradient and clip its `L2` norm to a fixed threshold `C` (`max_grad_norm`). This bounds how much any single training record can pull the model weights, capping sensitivity even for extreme outliers.
 2. **Calibrated Gaussian Noise Injection:** Add zero-mean Gaussian noise proportional to `noise_multiplier * C` to the summed clipped gradients, then average and take the optimizer step.
 3. **Privacy Accounting Across Epochs:** Every pass over the data consumes privacy budget (**composition**). Modern privacy accountants (such as Rényi Differential Privacy, or RDP) track cumulative `(ε, δ)` tightly across thousands of minibatch steps and halt training once the target privacy budget is reached.
+
+Here is a runnable PyTorch + Opacus DP-SGD loop showing `PrivacyEngine.make_private()`, `BatchMemoryManager` (for large logical batches without GPU/CPU OOMs), and per-epoch `(ε, δ)` accounting:
+
+```python
+import torch
+import torch.nn as nn
+from torch.utils.data import DataLoader, TensorDataset
+from opacus import PrivacyEngine
+from opacus.utils.batch_memory_manager import BatchMemoryManager
+
+torch.manual_seed(42)
+dataset = TensorDataset(torch.randn(2_000, 16), torch.randint(0, 2, (2_000,)))
+train_loader = DataLoader(dataset, batch_size=256, shuffle=True)
+
+model = nn.Sequential(nn.Linear(16, 32), nn.ReLU(), nn.Linear(32, 2))
+optimizer = torch.optim.SGD(model.parameters(), lr=0.05)
+criterion = nn.CrossEntropyLoss()
+
+privacy_engine = PrivacyEngine()
+model, optimizer, train_loader = privacy_engine.make_private(
+    module=model,
+    optimizer=optimizer,
+    data_loader=train_loader,
+    noise_multiplier=1.1,
+    max_grad_norm=1.0,
+)
+
+target_delta = 1.0 / (len(dataset) * 10)  # Keep delta well below 1 / N
+for epoch in range(3):
+    with BatchMemoryManager(
+        data_loader=train_loader, max_physical_batch_size=64, optimizer=optimizer
+    ) as memory_safe_loader:
+        for x_batch, y_batch in memory_safe_loader:
+            optimizer.zero_grad()
+            loss = criterion(model(x_batch), y_batch)
+            loss.backward()
+            optimizer.step()
+    eps = privacy_engine.get_epsilon(delta=target_delta)
+    print(f"epoch={epoch + 1} epsilon={eps:.2f} (delta={target_delta:.1e})")
+```
+
+Larger logical batch sizes amortize Gaussian noise across more records, improving utility at the same privacy budget. `BatchMemoryManager` lets you keep that large logical batch size while fitting gradients inside tight accelerator memory.
 
 ---
 
@@ -132,6 +174,8 @@ Differential privacy is a continuous engineering trade-off between **privacy pro
 - **Privacy Budget Composition (Repeated Queries Leak):** Running the same `ε = 1.0` query 20 times does *not* stay at `ε = 1.0`: privacy loss accumulates across queries. Production analytics systems enforce hard per-dataset privacy budget ledgers.
 - **Disparate Accuracy Impact on Long-Tail Subgroups:** Per-sample gradient clipping in DP-SGD disproportionately dampens rare, underrepresented classes and minority subgroups (whose gradients are naturally larger because the model fits them less easily). Always evaluate sliced accuracy across underrepresented cohorts alongside aggregate validation loss.
 - **Unit of Privacy Matters (Record-Level vs. User-Level DP):** If one user contributes 500 events to your log table, standard record-level DP only hides a *single event*, not the entire user. True **user-level DP** requires bounding per-user contribution counts before clipping and noise injection.
+- **Hyperparameter-Tuning Privacy Leakage:** Selecting learning rates, clipping thresholds `C`, or model architectures by sweeping over private training and validation data leaks private signal outside the training accountant (Papernot and Steinke). Tune hyperparameters on public proxy corpora whenever possible, or budget explicitly for private tuning runs.
+- **Per-Sample Gradient Memory & Ghost Clipping for LoRA:** Instantiating full per-sample gradients scales activation memory linearly with batch size, which stalls naive DP-SGD on Transformers. Pairing low-rank **LoRA** adapters with **Ghost Clipping** (or Opacus `BatchMemoryManager`) restricts private updates to small adapter matrices and keeps fine-tuning memory tractable.
 - **Pair With Runtime Guardrails:** Differential privacy protects training data and aggregate releases, but does not prevent an LLM agent from echoing live PII retrieved from a connected database tool. Pair DP training/analytics with runtime PII redaction (such as Microsoft Presidio checks).
 
 ---

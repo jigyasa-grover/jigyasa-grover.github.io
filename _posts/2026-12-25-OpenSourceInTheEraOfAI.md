@@ -3,7 +3,7 @@ layout: post
 type: blog
 title: "Merge Conflict: Open Source in the Era of AI 🔀"
 date: 2026-12-25 08:00:00 +0000
-last_modified_at: 2026-12-25
+last_modified_at: 2026-12-26
 prose_read_mins: 22
 comments: true
 og_image: "/assets/images/opt/open-source-ai-era-cover.jpg"
@@ -689,6 +689,33 @@ The Processing Foundation's mentor-first `AGENTS.md` ([`processing/processing4#1
   </div>
   <figcaption class="ed-caption">Five-rule cooperative agent contract for volunteer and foundation repos; pair with automated CI gates to catch non-compliant bots.</figcaption>
 </figure>
+
+For human contributors (and emerging machine-readable policy proposals such as `ai-policy.yml`), publish a short sibling `AI_POLICY.md` at the repository root so expectations are unambiguous before anyone opens a pull request:
+
+<figure class="ed-figure">
+  <div class="ed-code-card ed-code-card--wrap">
+    <div class="ed-code-card__bar">
+      <span>AI_POLICY.md · Human-Readable Contribution Policy</span>
+      <span>Drop-In Starter · Repo Root</span>
+    </div>
+    <pre><code class="language-markdown"># AI Contribution Policy
+- **Human accountability:** You must understand, test, and defend every line you submit.
+- **No autonomous PRs:** Unsupervised bots opening PRs or issue comments will be closed and blocked.
+- **Evidence over prose:** Every code PR needs a failing-on-base repro test or benchmark; non-native English grammar edits are always fine.
+- **Open-PR cap:** First-time contributors may keep at most 1 open PR until 2 PRs have merged.
+- **Honest disclosure:** Note substantial AI assistance in the PR body and write the problem summary in your own words.</code></pre>
+  </div>
+  <figcaption class="ed-caption">Drop-in <code>AI_POLICY.md</code> paired with <code>AGENTS.md</code> and Tier 0 CI: welcomes human-owned AI workflows while blocking drive-by slop.</figcaption>
+</figure>
+
+Pair repository files with platform-level controls so maintainers do not rely on honor-system markdown alone:
+
+| Control Layer | Mechanism | What It Stops |
+| :--- | :--- | :--- |
+| **Platform queue guard** | GitHub non-collaborator PR throttling &amp; first-time workflow approval | Burst floods from autonomous bounty scripts and unapproved CI compute burn. |
+| **Repository workflow lock** | `CODEOWNERS` on `.github/` + Required Status Checks | Fork PRs silently editing `.github/workflows/` to bypass the Tier 0 repro gate. |
+| **Supply-chain defense** | Hashed lockfiles (`uv.lock` / `package-lock.json`) + OpenSSF advisory feeds | Slopsquatting installs and unvetted agent dependency additions. |
+| **Social + evidence gate** | `AI_POLICY.md`, `AGENTS.md`, `VOUCHED.td`, and Tier 0 repro CI | Drive-by unverified diffs without penalizing earnest non-native English newcomers. |
 
 Put team capacity, threat model, and onboarding goals together, and no single AI contribution policy fits every repository. Match the gate directly to your project's structure:
 

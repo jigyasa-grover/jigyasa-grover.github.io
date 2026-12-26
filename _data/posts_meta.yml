@@ -108,9 +108,9 @@
     - "https://github.com/huggingface/transformers/pull/50267"
     - "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-255"
   related:
-    - "/StartupOnAShoestring/"
     - "/OpenSourceInTheEraOfAI/"
     - "/TorchTPUDoctor/"
+    - "/ProofOfWork/"
   faqs:
     - q: "How does a Builder Technical Advisory Board (TAB) differ from a Buyer Customer Advisory Board (CAB)?"
       a: "A Builder TAB brings practicing Staff+ engineers and ML infra leads to stress-test SDKs, runtimes, error handling, and docs before GA, while a Buyer CAB brings VPs of Engineering, CISOs, and platform heads to uncover enterprise procurement, security, and pricing blockers. Seed DevTools startups typically start with 3 to 5 Builder advisors before adding a formal Buyer CAB."
@@ -166,9 +166,9 @@
     - "https://github.com/huggingface/transformers/pull/50267"
     - "https://github.com/jigyasa-grover/TorchTPU-Doctor"
   related:
-    - "/KineticFinetuningOnCloudTPU/"
-    - "/ColabVSCodeExtension/"
     - "/OpenSourceInTheEraOfAI/"
+    - "/ProofOfWork/"
+    - "/KineticFinetuningOnCloudTPU/"
   faqs:
     - q: "Why does a standard CUDA PyTorch LoRA script stall on Google Cloud TPU v6e?"
       a: "Three silent bottlenecks cause 44 s to 77 s step stalls on torch_tpu: unpatched device helpers like peft's infer_device() falling back to CPU, dynamic batch sequence padding triggering full StableHLO XLA recompilations every step, and scalar .item() or boolean host syncs inside Hugging Face transformers flushing the TPU HBM queue."
@@ -215,9 +215,9 @@
     - "https://ai.google.dev/gemini-api/docs/batch-api"
     - "https://github.com/jigyasa-grover/proof-of-work"
   related:
-    - "/SmarterThanA5thGrader-LLMComparatorOnGoogleVertexAI/"
-    - "/CriticsCutMultilingualContextADKAgent/"
     - "/OpenSourceInTheEraOfAI/"
+    - "/TechnicalAdvisoryBoardsDevToolsGTM/"
+    - "/TorchTPUDoctor/"
   faqs:
     - q: "How does Proof of Work evaluate engineering process instead of final code output?"
       a: "Proof of Work runs a decomposed five-pass Gemini 3.7 Flash agentic video pipeline over continuous coding screen recordings, scoring timeline planning (25%), debugging discipline (25%), resource usage and originality (20%), code iteration (15%), and time management (15%) with timestamped visual evidence rather than unit-test pass rates alone."
@@ -256,9 +256,9 @@
     - "https://antigravity.google/docs/sdk/overview"
     - "https://github.com/jigyasa-grover/startup-on-a-shoestring"
   related:
+    - "/ProofOfWork/"
     - "/TechnicalAdvisoryBoardsDevToolsGTM/"
-    - "/TrustAtTopSpeed/"
-    - "/SmartSuitcasePackingUsingGeminiImagenOpenWeather/"
+    - "/OpenSourceInTheEraOfAI/"
   faqs:
     - q: "What causes runaway token spend in multi-step AI agents?"
       a: "Each autonomous tool call appends full prior history and verbose tool outputs back into the prompt window, causing cumulative input tokens to scale quadratically (O(T^2)) across T turns while self-correction loops burn reasoning tokens retrying failing tools."
@@ -303,8 +303,8 @@
     - "https://github.com/jigyasa-grover/kinetic-finetuning-on-cloud-tpu"
   related:
     - "/TorchTPUDoctor/"
-    - "/GoodbyeToNewsCopyWriterBlock-SupervisedFineTunedGeminiPro/"
-    - "/ColabVSCodeExtension/"
+    - "/OpenSourceInTheEraOfAI/"
+    - "/ProofOfWork/"
   faqs:
     - q: "How can you fine-tune Gemma 3 on a Google Cloud TPU without Docker or Kubernetes YAML?"
       a: "Wrapping a standard Python training function with @kinetic.run(accelerator='v5litepod-1') serializes the function and dataset (~4 KB) to GCS, resolves a hash-cached TPU container (<30 s after the first ~5-minute build), schedules a GKE TPU v5 Lite job, streams live logs, and returns a pickled Python result while cleaning up cloud resources."
@@ -347,9 +347,9 @@
     - "https://cloud.google.com/run"
     - "https://antigravity.google/"
   related:
-    - "/SmartSuitcasePackingUsingGeminiImagenOpenWeather/"
-    - "/StartupOnAShoestring/"
-    - "/BifocalPerspectiveOfCAS/"
+    - "/ProofOfWork/"
+    - "/TechnicalAdvisoryBoardsDevToolsGTM/"
+    - "/OpenSourceInTheEraOfAI/"
   faqs:
     - q: "What is a split-brain edge and cloud AI architecture?"
       a: "A split-brain AI architecture pairs deterministic physics guardrails and sub-15 ms on-device inference (Gemini Nano) for immediate safety-sensitive cues with asynchronous cloud reasoning (Gemini 3.0 Flash on Cloud Run) for deeper post-lap telemetry synthesis."
@@ -388,8 +388,8 @@
     - "https://cupy.dev/"
   related:
     - "/TorchTPUDoctor/"
-    - "/KineticFinetuningOnCloudTPU/"
-    - "/perceiving-python-programming-paradigms/"
+    - "/OpenSourceInTheEraOfAI/"
+    - "/ProofOfWork/"
   faqs:
     - q: "How does the official Google Colab VS Code extension improve ML engineering workflows?"
       a: "It connects local VS Code workspaces, Git branches, and modular Python files directly to Google Colab's managed cloud GPUs and TPUs, eliminating browser copy-pasting while keeping full IDE debugging and Gemini Code Assist completions."
@@ -429,9 +429,9 @@
     - "https://microsoft.github.io/presidio/analyzer/"
     - "https://github.com/jigyasa-grover/critics-cut"
   related:
+    - "/ProofOfWork/"
+    - "/DifferentialPrivacy/"
     - "/PrivacyPreservingML1/"
-    - "/BookBuddyInteractiveStorytellingUsingAGemmaBasedRAG/"
-    - "/SmarterThanA5thGrader-LLMComparatorOnGoogleVertexAI/"
   faqs:
     - q: "How does Critic's Cut structure multilingual context and live search in Google ADK?"
       a: "Critic's Cut combines a Google ADK Agent powered by Gemini 2.0 Flash with the built-in google_search tool, Runner.run_async orchestration, and InMemorySessionService to preserve multi-turn dialogue history and adapt conversational framing to the user's language."
@@ -453,9 +453,9 @@
   repo_url: "https://github.com/jigyasa-grover/smart-suitcase-packing"
   md_url: "/SmartSuitcasePackingUsingGeminiImagenOpenWeather/index.md"
   related:
+    - "/ProofOfWork/"
+    - "/TechnicalAdvisoryBoardsDevToolsGTM/"
     - "/CriticsCutMultilingualContextADKAgent/"
-    - "/TrustAtTopSpeed/"
-    - "/StartupOnAShoestring/"
   faqs:
     - q: "How does Smart Suitcase Packing ground Gemini 2.0 outputs in live weather data?"
       a: "Gemini 2.0 invokes a typed OpenWeather API tool function for the traveler's destination and dates, then synthesizes structured packing checklists constrained by real forecast temperatures and precipitation."
@@ -488,8 +488,8 @@
     - "https://github.com/jigyasa-grover/Smarter-than-a-5th-Grader-Using-LLM-Comparator-on-Google-Vertex-AI"
   related:
     - "/ProofOfWork/"
-    - "/BifocalPerspectiveOfCAS/"
-    - "/CriticsCutMultilingualContextADKAgent/"
+    - "/OpenSourceInTheEraOfAI/"
+    - "/PrivacyPreservingML1/"
   faqs:
     - q: "Why use Google PAIR's LLM Comparator instead of single-number aggregate benchmarks?"
       a: "LLM Comparator combines automated LLM-as-a-Judge win-rate scoring with bulletized rationales and interactive per-prompt slices, exposing exact categories where Model A beats Model B on accuracy, clarity, verbosity, or safety."
@@ -529,9 +529,9 @@
     - "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2"
     - "https://github.com/jigyasa-grover/Book-Buddy-Interactive-Storytelling-using-a-Gemma-based-RAG"
   related:
+    - "/ProofOfWork/"
+    - "/OpenSourceInTheEraOfAI/"
     - "/KineticFinetuningOnCloudTPU/"
-    - "/CriticsCutMultilingualContextADKAgent/"
-    - "/BifocalPerspectiveOfCAS/"
   faqs:
     - q: "How does Book Buddy ground Gemma's responses to prevent plot hallucinations?"
       a: "Book Buddy splits the full text into overlapping 1,000-character chunks (200 overlap), embeds them with all-MiniLM-L6-v2 into ChromaDB, fetches top-2 diverse passages via Maximal Marginal Relevance, and instructs google/gemma-1.1-2b-it (temperature=0.1) to answer strictly from retrieved context."
@@ -551,9 +551,9 @@
   og_image_alt: "Supervised fine-tuning workflow for Google Gemini Pro in Google AI Studio"
   summary: "Step-by-step supervised fine-tuning of Gemini Pro in Google AI Studio for domain adaptation and news headline generation (historical 2024 walkthrough)."
   related:
-    - "/KineticFinetuningOnCloudTPU/"
     - "/TorchTPUDoctor/"
-    - "/BookBuddyInteractiveStorytellingUsingAGemmaBasedRAG/"
+    - "/ProofOfWork/"
+    - "/OpenSourceInTheEraOfAI/"
 
 "/BifocalPerspectiveOfCAS/":
   category: "Agentic AI & Evaluation"
@@ -582,9 +582,9 @@
     - "https://blog.google/technology/ai/google-gemini-next-generation-model-february-2024/"
     - "https://dspy.ai/"
   related:
-    - "/TrustAtTopSpeed/"
-    - "/StartupOnAShoestring/"
-    - "/SmarterThanA5thGrader-LLMComparatorOnGoogleVertexAI/"
+    - "/ProofOfWork/"
+    - "/OpenSourceInTheEraOfAI/"
+    - "/TechnicalAdvisoryBoardsDevToolsGTM/"
   faqs:
     - q: "What is a Compound AI System compared to a monolithic foundation model?"
       a: "A Compound AI System solves complex tasks by orchestrating multiple interacting components (routers, retrievers, external tool APIs, symbolic verifiers, and specialized models) rather than relying on one static LLM call, giving engineers tighter control over freshness, cost, and verification."
@@ -605,9 +605,9 @@
   summary: "Bridging production ad-ranking personalization with multimodal generative creative synthesis using Google Gemini Pro Vision."
   repo_url: "https://github.com/jigyasa-grover/Hyper-Personalized-Ad-Campaigns-using-Generative-AI-Quick-Demo-using-Gemini-Pro-Vision"
   related:
-    - "/research-reading-approaches-to-click-through-rate-estimation-1-x/"
-    - "/research-reading-approaches-to-click-through-rate-estimation-2-x/"
-    - "/research-reading-approaches-to-click-through-rate-estimation-3-x/"
+    - "/PrivacyPreservingML1/"
+    - "/DifferentialPrivacy/"
+    - "/ProofOfWork/"
   faqs:
     - q: "How does generative AI complement classical CTR and ads ranking models?"
       a: "Classical ranking models score relevance, expected CTR, and bid value under tight latency budgets, while multimodal generative models synthesize or tailor creative copy and imagery per audience segment before ranking and policy review."
@@ -638,6 +638,10 @@
   featured: false
   seo_title: "Top 3 Machine Learning & Ranking Papers — Jigyasa Grover"
   summary: "Practitioner notes on foundational machine learning papers shaping modern representation learning and production recommendation systems."
+  related:
+    - "/Data-Cascades/"
+    - "/DifferentialPrivacy/"
+    - "/ProofOfWork/"
 
 "/DataCleaning-Cleanlab/":
   category: "Data-Centric AI"
@@ -661,8 +665,8 @@
     - "https://cleanlab.ai/"
   related:
     - "/Data-Cascades/"
+    - "/DifferentialPrivacy/"
     - "/HumanDataAnnotators/"
-    - "/Data-Quality/"
   faqs:
     - q: "How does Cleanlab detect mislabeled examples in an ML dataset?"
       a: "Cleanlab implements Confident Learning: it takes out-of-sample predicted probabilities from k-fold cross-validation, estimates per-class confidence thresholds and the confident joint noise matrix, and ranks rows by label quality so teams can inspect and fix the worst mislabeled records first."
@@ -692,8 +696,8 @@
     - "https://research.google/pubs/everyone-wants-to-do-the-model-work-not-the-data-work-data-cascades-in-high-stakes-ai/"
   related:
     - "/Data-Cascades/"
-    - "/DataCleaning-Cleanlab/"
-    - "/Data-Quality/"
+    - "/DifferentialPrivacy/"
+    - "/OpenSourceInTheEraOfAI/"
   faqs:
     - q: "Why is percent agreement misleading when measuring ML annotation quality?"
       a: "On imbalanced datasets (such as fraud or toxicity where one class is 90% of examples), raters can exceed 85% raw agreement purely by chance. Chance-corrected metrics like Cohen's kappa, Fleiss' kappa, or Krippendorff's alpha isolate genuine rubric alignment."
@@ -730,7 +734,7 @@
   related:
     - "/PrivacyPreservingML1/"
     - "/Data-Cascades/"
-    - "/CriticsCutMultilingualContextADKAgent/"
+    - "/OpenSourceInTheEraOfAI/"
   faqs:
     - q: "What do epsilon and delta mean in differential privacy for machine learning?"
       a: "Epsilon (ε) bounds the privacy loss budget controlling how much one individual's record can shift output probabilities (smaller ε means stronger privacy and more noise), while delta (δ, kept well below 1/N) bounds the tiny probability that the strict ε guarantee is exceeded."
@@ -772,8 +776,8 @@
     - "https://microsoft.github.io/presidio/analyzer/"
   related:
     - "/DifferentialPrivacy/"
-    - "/ExploringDeepfakes/"
-    - "/CriticsCutMultilingualContextADKAgent/"
+    - "/Data-Cascades/"
+    - "/ProofOfWork/"
   faqs:
     - q: "What is privacy-preserving machine learning (PPML)?"
       a: "Privacy-preserving machine learning (PPML) is the engineering discipline of training, evaluating, and serving ML models without exposing sensitive user records, proprietary weights, or private inference inputs, combining Data Privacy (consent-scoped inputs, DP-SGD, federated learning, PII redaction) with Model Privacy (defenses against extraction and inversion)."
@@ -792,6 +796,10 @@
   featured: false
   seo_title: "Data Lakes & Feature Governance for ML — Jigyasa Grover"
   summary: "How data lakes, schema governance, and feature lineage underpin reliable downstream machine learning pipelines."
+  related:
+    - "/Data-Cascades/"
+    - "/DifferentialPrivacy/"
+    - "/Data-Quality/"
   faqs:
     - q: "Why do unmanaged data lakes turn into data swamps for ML teams?"
       a: "Ingesting raw structured and unstructured feeds without schema contracts, ownership metadata, or freshness tracking creates undocumented tables whose silent changes break downstream training and feature pipelines."
@@ -808,8 +816,8 @@
   summary: "Quantifying completeness, consistency, timeliness, and validity across production ML training and serving data pipelines."
   related:
     - "/Data-Cascades/"
+    - "/DifferentialPrivacy/"
     - "/DataCleaning-Cleanlab/"
-    - "/HumanDataAnnotators/"
   faqs:
     - q: "What are the core data quality dimensions for production machine learning?"
       a: "Production ML teams monitor completeness (null rates per slice), validity (schema and range conformance), consistency (identical offline and online transforms), accuracy (label fidelity), and timeliness (table freshness SLAs)."
@@ -826,8 +834,8 @@
   summary: "Why systematic dataset engineering outperforms endless hyperparameter tuning when taking ML models from benchmark notebooks to production."
   related:
     - "/Data-Cascades/"
-    - "/DataLakes/"
-    - "/BOOK-LAUNCH-Sculpting-Data-for-ML/"
+    - "/DifferentialPrivacy/"
+    - "/PrivacyPreservingML1/"
   faqs:
     - q: "What is Data-Centric AI compared to Model-Centric AI?"
       a: "Model-centric AI holds the dataset fixed while iterating on architectures and hyperparameters, whereas Data-Centric AI systematically improves data coverage, label consistency, feature engineering, and error-slice curation while keeping model iteration disciplined."
@@ -859,8 +867,8 @@
     - "https://research.google/pubs/everyone-wants-to-do-the-model-work-not-the-data-work-data-cascades-in-high-stakes-ai/"
     - "https://research.google/blog/data-cascades-in-machine-learning/"
   related:
-    - "/Data-Centric-ML/"
-    - "/Data-Quality/"
+    - "/DifferentialPrivacy/"
+    - "/PrivacyPreservingML1/"
     - "/OpenSourceInTheEraOfAI/"
   faqs:
     - q: "What is a data cascade in machine learning?"
@@ -880,6 +888,10 @@
   og_image: "/assets/images/opt/book_cover.jpg"
   og_image_alt: "Five dataset curation and preprocessing techniques from Sculpting Data for ML"
   summary: "Five practical dataset cleaning, outlier handling, and signal normalization techniques from Sculpting Data for ML."
+  related:
+    - "/Data-Cascades/"
+    - "/DifferentialPrivacy/"
+    - "/DataCleaning-Cleanlab/"
   faqs:
     - q: "What are the highest-impact preprocessing steps before training an ML model?"
       a: "Audit missingness patterns before imputing, deduplicate records to prevent train-test leakage, cap or transform skewed outliers, standardize numerical feature scales, and verify label balance across evaluation splits."
@@ -894,6 +906,10 @@
   og_image: "/assets/images/opt/book_cover.jpg"
   og_image_alt: "Book cover of Sculpting Data for ML: The First Act of Machine Learning"
   summary: "Introducing Sculpting Data for ML: The First Act of Machine Learning, and why we wrote a hands-on guide to dataset curation and data-centric engineering."
+  related:
+    - "/Data-Cascades/"
+    - "/DifferentialPrivacy/"
+    - "/PrivacyPreservingML1/"
 
 "/top-5-trends-in-artificial-intelligence-for-2023/":
   category: "Responsible AI & Privacy"
@@ -929,9 +945,9 @@
     - "https://arxiv.org/abs/1809.03672"
     - "https://arxiv.org/abs/1706.06978"
   related:
+    - "/ProofOfWork/"
+    - "/OpenSourceInTheEraOfAI/"
     - "/research-reading-approaches-to-click-through-rate-estimation-1-x/"
-    - "/research-reading-approaches-to-click-through-rate-estimation-2-x/"
-    - "/HyperPersonalizedAdsGenAI/"
   faqs:
     - q: "How does Alibaba's DIEN improve on Deep Interest Network (DIN) for CTR prediction?"
       a: "While DIN applies static target-item attention over unordered past clicks, DIEN models how latent user interests evolve chronologically using a GRU Interest Extractor supervised by next-click auxiliary loss plus a target-ad AUGRU Interest Evolving layer."
@@ -968,9 +984,9 @@
     - "https://arxiv.org/abs/1803.10739"
     - "https://arxiv.org/pdf/1803.10739.pdf"
   related:
-    - "/research-reading-approaches-to-click-through-rate-estimation-1-x/"
+    - "/DifferentialPrivacy/"
+    - "/ProofOfWork/"
     - "/research-reading-approaches-to-click-through-rate-estimation-3-x/"
-    - "/HyperPersonalizedAdsGenAI/"
   faqs:
     - q: "Why do classical feature-engineered CTR models fail on cold-start search ads?"
       a: "Models relying on historical click counts and ID crosses cannot generalize to unseen tail queries or brand-new ads that lack prior impressions, whereas DSM encodes query and ad text directly into dense semantic representations."
@@ -1007,9 +1023,9 @@
     - "https://www.microsoft.com/en-us/research/wp-content/uploads/2017/04/main-1.pdf"
     - "https://dl.acm.org/doi/10.1145/3041021.3054192"
   related:
+    - "/DifferentialPrivacy/"
+    - "/ProofOfWork/"
     - "/research-reading-approaches-to-click-through-rate-estimation-2-x/"
-    - "/research-reading-approaches-to-click-through-rate-estimation-3-x/"
-    - "/HyperPersonalizedAdsGenAI/"
   faqs:
     - q: "Why did NN+GBDT residual boosting outperform GBDT2LR cascading in Bing Search Ads?"
       a: "In Bing Search Ads, initializing GBDT with the neural network's base logit score lets boosted trees directly fit residual non-linear errors across dense statistics and position bias (+0.40% AUC and +2.81% RIG at ML1), whereas GBDT2LR leaf cascading lost calibration (-0.17% RIG)."
@@ -1048,8 +1064,8 @@
     - "https://docs.python.org/3/howto/functional.html"
   related:
     - "/OpenSourceInTheEraOfAI/"
-    - "/ColabVSCodeExtension/"
-    - "/dive-into-open-source-go-beyond-coding/"
+    - "/TorchTPUDoctor/"
+    - "/ProofOfWork/"
   faqs:
     - q: "Which programming paradigms does Python support out of the box?"
       a: "Python is natively multi-paradigm, supporting imperative, procedural, object-oriented (classes, dataclasses, protocols), and functional (first-class functions, lambdas, comprehensions, map/filter/reduce) styles within the same codebase."
@@ -1066,6 +1082,10 @@
   featured: false
   seo_title: "Contributing to Open Source Beyond Code — Jigyasa Grover"
   summary: "How engineers, technical writers, designers, and researchers create high-leverage impact in open-source ecosystems beyond writing code."
+  related:
+    - "/OpenSourceInTheEraOfAI/"
+    - "/TechnicalAdvisoryBoardsDevToolsGTM/"
+    - "/TorchTPUDoctor/"
 
 "/keynotin-at-open-source-101/":
   category: "Open Source & Python"
@@ -1075,6 +1095,10 @@
   og_image: "/assets/images/wp-archive/2018/whatsapp-image-2018-03-04-at-1-24-51-pm-071946ff.jpeg"
   og_image_alt: "Jigyasa Grover delivering the Open Source 101 keynote"
   summary: "Notes and takeaways from delivering the keynote at Open Source 101 on sustaining open-source communities and lowering contributor barriers."
+  related:
+    - "/OpenSourceInTheEraOfAI/"
+    - "/TorchTPUDoctor/"
+    - "/dive-into-open-source-go-beyond-coding/"
 
 "/paris-france-to-maribor-slovenia-and-beyond-chronicles-of-cormas-pharo/":
   category: "Open Source & Python"
@@ -1084,6 +1108,10 @@
   og_image: "/assets/images/wp-archive/2017/photogrid_1486052550585-0e97d0b5.jpg"
   og_image_alt: "CORMAS multi-agent simulation development in Pharo across Paris and ESUG Maribor"
   summary: "Engineering chronicle on modernizing the CORMAS multi-agent ecological simulation platform in Pharo Smalltalk across Paris and ESUG Maribor."
+  related:
+    - "/OpenSourceInTheEraOfAI/"
+    - "/TorchTPUDoctor/"
+    - "/ProofOfWork/"
 
 "/winning-red-hat-women-in-open-source-academic-award-2017-the-summit-a-week-in-boston-and-more/":
   category: "Open Source & Python"
@@ -1093,3 +1121,7 @@
   og_image: "/assets/images/opt/red_hat_award_winner.jpg"
   og_image_alt: "Jigyasa Grover receiving the 2017 Red Hat Women in Open Source Academic Award at Red Hat Summit"
   summary: "Receiving the 2017 Red Hat Women in Open Source Academic Award at Red Hat Summit in Boston and reflections on open-source mentorship."
+  related:
+    - "/OpenSourceInTheEraOfAI/"
+    - "/keynotin-at-open-source-101/"
+    - "/dive-into-open-source-go-beyond-coding/"

@@ -3,7 +3,7 @@ layout: post
 type: blog
 title: "TorchTPU Doctor: Agent Skill & Performance Profiler for PyTorch on Cloud TPUs 🩺"
 date: 2026-11-02 08:00:00 -0800
-last_modified_at: 2026-12-24
+last_modified_at: 2026-12-26
 comments: true
 mathjax: true
 og_image: "/assets/images/opt/torchtpu-doctor-cover.jpg"
@@ -403,12 +403,46 @@ Building `torchtpu-doctor` and running live `TorchDispatchMode` audits on a Clou
 
 ---
 
-## 8. Practical Caveats for Production Workloads
+## 8. Practical Caveats, XProf Traces & Multi-Chip Scale-Out
 
-Two engineering boundaries to keep in mind when adopting `torchtpu-doctor`:
+Two engineering boundaries shape how `torchtpu-doctor` fits into larger Cloud TPU workflows: wrap only 2 to 6 eager warmup steps in `TorchDispatchMode`, and pair single-chip hygiene with XProf and collective profiling when scaling across multi-chip pods.
 
 1. **Wrap warmup steps only, not full training epochs:** `TorchDispatchMode` intercepts every ATen call in Python. Wrap 2 to 6 eager warmup steps inside `with ttd.tpu_doctor():`, verify `status: clean`, and exit the context manager before calling `torch.compile(model, backend="tpu", dynamic=False)`.
-2. **Verify single-chip hygiene before multi-chip scale-out:** `torchtpu-doctor` targets single-chip XLA compilation stability, host-device sync elimination, and MXU tile occupancy. When scaling across multi-chip ICI pods with `DTensor` or `FSDP`, pair it with `torch.profiler` and `XProf` to inspect collective communication overlap.
+2. **Verify single-chip hygiene before multi-chip scale-out:** `torchtpu-doctor` targets single-chip XLA compilation stability, host-device sync elimination, and MXU tile occupancy. Once single-chip step time is flat, move to hardware-level profiling and multi-chip sharding.
+
+### 8.1 From Warmup Guard to Full XProf Traces
+
+Once `torchtpu-doctor` confirms zero host syncs and static bucket shapes, capture an **XProf** trace across 3 to 5 steady-state compiled steps to inspect HLO op breakdowns, MXU utilization, and host-to-device input queues in TensorBoard:
+
+```python
+import torch
+
+with torch.profiler.profile(
+    activities=[torch.profiler.ProfilerActivity.CPU, torch.profiler.ProfilerActivity.XPU]
+    if hasattr(torch.profiler.ProfilerActivity, "XPU")
+    else [torch.profiler.ProfilerActivity.CPU],
+    on_trace_ready=torch.profiler.tensorboard_trace_handler("/tmp/tpu_xprof_logs"),
+) as prof:
+    for step, batch in enumerate(steady_batches[:5]):
+        loss = compiled_model(**batch).loss
+        loss.backward()
+        optimizer.step()
+        optimizer.zero_grad(set_to_none=True)
+        prof.step()
+```
+
+Forward port `9009` over SSH from your Cloud TPU VM (`gcloud compute tpus tpu-vm ssh <tpu-name> --zone=<zone> -- -L 9009:localhost:9009`) and launch `tensorboard --logdir=/tmp/tpu_xprof_logs --port 9009` (with `tensorboard-plugin-profile` installed) to open the **Trace Viewer** and **Roofline** panels. Idle white gaps between XLA execution blocks immediately reveal lingering input-pipeline stalls or host syncs.
+
+### 8.2 Single-Chip (`v6e-1`) vs. Multi-Chip Pod (`v6e-4` / `v6e-8`) Checklist
+
+Scaling LoRA or full fine-tuning beyond a single chip introduces ICI collective communication alongside single-chip compiler discipline:
+
+| Workflow Stage | Single-Chip (`v6e-1`) | Multi-Chip Pod (`v6e-4` / `v6e-8`+) |
+| :--- | :--- | :--- |
+| **Static hygiene & syncs** | `torchtpu-doctor scan` + `with ttd.tpu_doctor():` warmup guard (`0` host syncs). | Same single-chip gate on rank 0 before launching distributed workers. |
+| **Shape & cache stability** | `TileAlignedCollator` (`128`-tile buckets) + `TORCH_TPU_TIER3_COMPILATION_CACHE_ROOT`. | Identical static local batch shapes per chip + shared GCS or persistent disk cache. |
+| **Parallelism & sharding** | Single-device `torch.compile(model, backend="tpu", dynamic=False)`. | `torch.distributed` (`DTensor` / FSDP) sharding base weights while ring-reducing LoRA gradients over ICI. |
+| **Deep profiler** | `TorchDispatchMode` op table + wall-clock step timer (`18.6 ms/step`). | `XProf` / TensorBoard Trace Viewer verifying compute-to-collective overlap and MFU. |
 
 ---
 

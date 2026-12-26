@@ -419,6 +419,30 @@ The Processing Foundation's mentor-first `AGENTS.md` ([`processing/processing4#1
 
 *Five-rule cooperative agent contract for volunteer and foundation repos; pair with automated CI gates to catch non-compliant bots.*
 
+For human contributors (and emerging machine-readable policy proposals such as `ai-policy.yml`), publish a short sibling `AI_POLICY.md` at the repository root so expectations are unambiguous before anyone opens a pull request:
+
+**AI_POLICY.md · Human-Readable Contribution Policy — Drop-In Starter · Repo Root**
+
+```markdown
+# AI Contribution Policy
+- **Human accountability:** You must understand, test, and defend every line you submit.
+- **No autonomous PRs:** Unsupervised bots opening PRs or issue comments will be closed and blocked.
+- **Evidence over prose:** Every code PR needs a failing-on-base repro test or benchmark; non-native English grammar edits are always fine.
+- **Open-PR cap:** First-time contributors may keep at most 1 open PR until 2 PRs have merged.
+- **Honest disclosure:** Note substantial AI assistance in the PR body and write the problem summary in your own words.
+```
+
+*Drop-in `AI_POLICY.md` paired with `AGENTS.md` and Tier 0 CI: welcomes human-owned AI workflows while blocking drive-by slop.*
+
+Pair repository files with platform-level controls so maintainers do not rely on honor-system markdown alone:
+
+| Control Layer | Mechanism | What It Stops |
+| :--- | :--- | :--- |
+| **Platform queue guard** | GitHub non-collaborator PR throttling &amp; first-time workflow approval | Burst floods from autonomous bounty scripts and unapproved CI compute burn. |
+| **Repository workflow lock** | `CODEOWNERS` on `.github/` + Required Status Checks | Fork PRs silently editing `.github/workflows/` to bypass the Tier 0 repro gate. |
+| **Supply-chain defense** | Hashed lockfiles (`uv.lock` / `package-lock.json`) + OpenSSF advisory feeds | Slopsquatting installs and unvetted agent dependency additions. |
+| **Social + evidence gate** | `AI_POLICY.md`, `AGENTS.md`, `VOUCHED.td`, and Tier 0 repro CI | Drive-by unverified diffs without penalizing earnest non-native English newcomers. |
+
 Put team capacity, threat model, and onboarding goals together, and no single AI contribution policy fits every repository. Match the gate directly to your project's structure:
 
 **2×2 Maintainer Governance Matrix for the AI Era** *(Practitioner Framework)*
