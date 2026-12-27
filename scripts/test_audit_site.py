@@ -83,6 +83,18 @@ class TestAuditSiteCli(unittest.TestCase):
             self.assertEqual(payload["error_count"], 1)
             self.assertIn("Build directory not found", payload["errors"][0])
 
+    def test_missing_site_dir_human_mode_prints_err_and_exits_nonzero(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            missing_dir = Path(tmp) / "does_not_exist"
+            proc = subprocess.run(
+                [sys.executable, str(SCRIPTS_DIR / "audit_site.py"), "--site-dir", str(missing_dir)],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(proc.returncode, 1)
+            self.assertIn("ERR: Build directory not found", proc.stdout)
+
     def test_json_and_human_modes_pass_on_built_site(self) -> None:
         site_dir = REPO_ROOT / "_site"
         if not site_dir.is_dir():
