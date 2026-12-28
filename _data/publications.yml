@@ -73,6 +73,8 @@ research_publications:
     year: "2017"
     type: "ACM Paper"
     doi_url: "https://dl.acm.org/doi/10.1145/3139903.3139915"
+    open_access_url: "https://agritrop.cirad.fr/586255/"
+    open_access_label: "CIRAD Open-Access PDF"
     summary: "Co-authored with N. Papoulias, S. Stinckwich, and P. Bommel (IRD Paris), introducing live spatial visualization interfaces for multi-agent ecological modeling in CORMAS and Pharo."
 
   - title: "Updated Pharo by Example 5.0, Fun With Pharo & Pharo In Progress"
@@ -164,6 +166,8 @@ reviewed_books:
     height: 500
     url: "https://www.amazon.com/dp/1837636303"
     cta_label: "Amazon ↗"
+    secondary_url: "https://github.com/PacktPublishing/Principles-of-Data-Science-Third-Edition"
+    secondary_label: "GitHub ↗"
     summary: "Reviewed foundational statistical modeling, Python data fluency pipelines, machine learning algorithms, and modern AI governance chapters."
 
   - id: "ml-python-cookbook-2e"

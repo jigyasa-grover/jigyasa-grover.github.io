@@ -21,14 +21,27 @@ channels:
     name: "YouTube"
     handle: "@JigyasaGrover"
     icon: "/assets/images/brands/icons/youtube.svg"
-    metric: "64+ Playlists, 70+ Shorts"
+    metric: "64+ Playlists, 75+ Shorts"
     url: "https://www.youtube.com/@JigyasaGrover/playlists"
 
 posts:
+  - platform: "x"
+    platform_label: "X Thread"
+    handle: "@jigyasa_grover"
+    date: "Dec 2026"
+    sponsored: true
+    partner: "Nuanu AI Lab"
+    badge: "Artificial Immunity · Agentic Mac Security"
+    contexts: ["partnerships", "highlights"]
+    excerpt: "Stress-testing Artificial Immunity on macOS with a sneaky .vscode/tasks.json folderOpen trigger: how an open-source local menu-bar monitor catches unexpected execution in under a second and hands it off to Claude Code or Codex."
+    tag: "#ImmunityPartner"
+    cta: "Read Thread on X"
+    url: "https://x.com/jigyasa_grover/status/2132505803496255762"
+
   - platform: "linkedin"
     platform_label: "LinkedIn Series"
     handle: "in/jigyasa-grover"
-    date: "Nov 2026"
+    date: "Nov–Dec 2026"
     sponsored: true
     partner: "ChatAndBuild"
     badge: "Living Brain · 4-Part Launch Series"
@@ -173,7 +186,7 @@ posts:
     sponsored: true
     partner: "Guidde"
     badge: "AI Enablement & MCP Knowledge"
-    contexts: ["partnerships"]
+    contexts: ["highlights"]
     excerpt: "Reaching 50K+ engineers and leaders across courses, workshops, and stages taught me that keeping engineering knowledge alive afterward is the hardest part: turning one screen walkthrough into multilingual video docs and a company-grounded MCP server inside Claude."
     tag: "Guidde · #ad"
     cta: "Read on LinkedIn"

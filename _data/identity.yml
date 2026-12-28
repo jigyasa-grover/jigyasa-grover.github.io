@@ -108,6 +108,8 @@ same_as:
   - "https://naano.com/creators/jigyasa-grover"
   - "https://8x.business/p/b623ba2ed48544748601a75a3569c6ee"
   - "https://www.lenovo.com/creator/member/KOVKBMEnx6"
+  - "https://openalex.org/authors/A5007498821"
+  - "https://open.spotify.com/playlist/6vRPsGPE6v2I81NlWkdGiY"
   - "https://jigyasagrover.wordpress.com/"
   - "https://medium.com/@jigyasagrover"
   - "https://dev.to/jigyasagrover"
@@ -261,12 +263,14 @@ ecosystem_roles:
     logo_width: 181
     logo_height: 28
     status: "Active"
-    detail: "5-year external AI/ML GDE and Gemini Trusted Tester featured on the Google I/O main stage, Google's Gemini Omni Flash launch video, Google Cloud Live Next '26 developer recap, Google Developers' AI Agent Bake Off, Google Cloud Tech documentary, and 8 official GDE roundups; Google Cloud BI Council member (2026–Present) and Enterprise Design Partner."
+    detail: "5-year external AI/ML GDE and Gemini Trusted Tester featured on the Google I/O main stage, Google's Gemini Omni Flash launch video, Google Antigravity film, Google Cloud Live Next '26 developer recap, Google Developers' AI Agent Bake Off, Google Cloud Tech documentary, and 8 official GDE roundups; Google Cloud BI Council member (2026–Present) and Enterprise Design Partner."
     links:
       - label: "Google I/O Keynote"
         url: "https://www.youtube.com/live/XEzRZ35urlk?t=516"
       - label: "Gemini Omni Flash Launch"
         url: "https://www.youtube.com/watch?v=3iZzf_NRxDQ"
+      - label: "Google Antigravity Film"
+        url: "https://www.youtube.com/watch?v=SzmfH4P00vI"
       - label: "Google Cloud Documentary"
         url: "https://www.youtube.com/watch?v=VSgKWy2iRWE"
       - label: "Cloud Next '26 Live Recap"
@@ -310,11 +314,11 @@ ecosystem_roles:
     logo_width: 107
     logo_height: 36
     status: "Active & Alumni"
-    detail: "GitHub Arctic Code Vault Contributor (76+ repos, 245+ upstream PRs including merged Hugging Face peft #4099). Program Committee for Linux Foundation (OSS NA/EU/India/Korea, AI_dev), ACM Tapia, EuroSciPy; past PyCon US Co-Chair & Women Who Code Director (10 → 10K+)."
+    detail: "GitHub Arctic Code Vault Contributor (76+ repos, 245+ upstream PRs including merged Hugging Face peft #4099). Program Committee for Linux Foundation (OSS NA/EU/India/Korea, AI_dev), PyCon DE & PyData 2027, ACM Tapia, EuroSciPy; past PyBay Program Chair (2022), PyCon US Co-Chair & Women Who Code Director (10 → 10K+)."
     links:
-      - label: "LF Program Committee (NA)"
+      - label: "LF Program Committee (AI_dev EU)"
         url: "https://www.credly.com/badges/89abb1ed-e032-49e7-adfc-f24efbe2682a"
-      - label: "LF Program Committee (EU)"
+      - label: "LF Program Committee (OSS NA)"
         url: "https://www.credly.com/badges/b288caa6-1058-4c71-999b-02b5a70a7133"
       - label: "Topmate Top 50 US Mentor"
         url: "https://topmate.io/topusers/top50-techmentors-us"

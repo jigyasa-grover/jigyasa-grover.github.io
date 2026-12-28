@@ -51,7 +51,7 @@ signature_talks:
     format: "Keynote / Security Session"
     themes: "AI Security · Adversarial ML · MCP Threat Modeling"
     abstract: "Practical threat modeling for CISOs, boards, and engineering leaders covering prompt injection, tool-use and Model Context Protocol (MCP) attack surfaces, data leakage, and concrete governance guardrails."
-    stages: "swampUP New York, JFrog (Sep 2026) · Milan0day Cybersecurity Conference (May 2026) · Silicon Valley Security Group (Apr–May 2026)"
+    stages: "Milan0day Cybersecurity Conference (May 2026) · Open Source Summit Europe & NA (Linux Foundation) · Silicon Valley Security Group (Apr–May 2026)"
     video_url: "https://www.youtube.com/watch?v=vGBYtNop6II"
     video_label: "Watch Milan0day security talk"
 
@@ -100,14 +100,6 @@ appearances:
     location: "Des Moines, IA"
     role: "Speaker · When NOT to Build an Agent"
     url: "https://techfusedsm.com/"
-  - date: "Sep 2026"
-    event: "swampUP New York (JFrog)"
-    logo: "/assets/images/brands/jfrog.svg"
-    logo_width: 54
-    logo_height: 36
-    location: "New York, NY"
-    role: "Speaker · Weights, Worms, and Wreckage: Attacking AI"
-    url: "https://swampup.jfrog.com/"
   - date: "Sep 2026"
     event: "AGNTCon + MCPCon Europe"
     location: "Amsterdam, Netherlands"

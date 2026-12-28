@@ -5,7 +5,7 @@ awards:
     logo: "/assets/images/brands/codemotion.svg"
     logo_width: 174
     logo_height: 36
-    url: "https://www.codemotion.com/magazine/ai-ml/the-ai-you-didnt-know-you-were-using-wrong/"
+    url: "https://www.codemotion.com/magazine/it/dev-life-it/eventi/%F0%9F%8F%86-5-speaker-con-percorsi-straordinari-a-codemotion-milano-2026/"
   - year: "2025/26"
     title: "Distinguished Alumni — Young Achiever / Young Trailblazer Award"
     issuer: "Delhi Technological University (DTU / DCE)"
@@ -24,7 +24,7 @@ awards:
   - year: "2025"
     title: "Women in AI Leadership — Emerging AI Leader Award"
     issuer: "AI 2030 Global Initiative"
-    url: "https://ai2030.org/"
+    url: "https://www.linkedin.com/posts/cmyidea_ai2030-responsibleai-womeninai-activity-7312676561164324865-DHZX"
   - year: "2024–25"
     title: "Top 50 Tech Mentors in the United States"
     issuer: "Topmate"
@@ -36,7 +36,7 @@ awards:
   - year: "2023"
     title: "Top 50 Women of Impact Honoree"
     issuer: "Women Impact Tech (Accelerate San Francisco)"
-    url: "https://womenimpacttech.com/"
+    url: "https://web.archive.org/web/20240806113250/https://hello.womenimpacttech.com/2023-women-of-impact-honorees"
     image: "/assets/images/opt/woman_of_impact_2023.jpg"
   - year: "2023"
     title: "50 Most Powerful Women in Technology & Top 50 ML Experts to Follow"
@@ -75,7 +75,7 @@ awards:
     year: "2022"
     title: "Moxie Women in Tech Award Winner"
     issuer: "Built In"
-    url: "https://builtin.com/articles/2022-moxie-award-winners"
+    url: "https://builtin.com/articles/moxie-award-winners"
     image: "/assets/images/opt/moxie_award_winner.jpg"
   - year: "2022"
     title: "Chief Data & Analytics Officer (CDAO) Rising Star Award"
@@ -211,7 +211,7 @@ media_features:
     url: "https://www.youtube.com/watch?v=3iZzf_NRxDQ"
 
   - id: "google-cloud-racing-coach-2026"
-    outlet: "Google Cloud Tech (Official YouTube)"
+    outlet: "Google Cloud Tech & Google Antigravity (Official YouTube)"
     masthead: "Google Cloud"
     masthead_style: "sans"
     date: "May 2026"
@@ -224,10 +224,13 @@ media_features:
     height: 720
     focal: "center center"
     takeaway: "Inside the split-brain telemetry architecture that combined deterministic physics guardrails with real-time Gemini coaching at Google Cloud Next."
-    summary: "Official Google Cloud Tech documentary profiling how Jigyasa Grover and fellow Google Developer Experts architected and stress-tested a real-time AI racing coach powered by Gemini and Cloud Run."
-    tags: ["Google Cloud Next", "Split-Brain AI", "Telemetry"]
+    summary: "Official Google Cloud Tech documentary and companion Google Antigravity product film profiling how Jigyasa Grover and fellow Google Developer Experts architected and stress-tested a real-time AI racing coach powered by Gemini, Antigravity, and Cloud Run."
+    tags: ["Google Cloud Next", "Google Antigravity", "Split-Brain AI"]
     cta_label: "Watch Documentary on YouTube"
     url: "https://www.youtube.com/watch?v=VSgKWy2iRWE"
+    secondary_links:
+      - label: "Google Antigravity Film"
+        url: "https://www.youtube.com/watch?v=SzmfH4P00vI"
 
   - id: "google-cloud-live-next26-recap"
     outlet: "Google Cloud Tech (Official Livestream)"
@@ -418,7 +421,7 @@ media_features:
     summary: "Magazine profile and photo essay tracing Jigyasa's journey from open-source contributor and author of Sculpting Data for ML to Big Tech ML engineering lead and global educator."
     tags: ["Magazine Profile", "AI Education", "Leadership"]
     cta_label: "Read Profile Interview"
-    url: "https://shoutoutcolorado.com/meet-jigyasa-grover/"
+    url: "https://shoutoutcolorado.com/meet-jigyasa-grover-12x-ai-open-source-award-winner-google-advisory-board-member-ai-ml-dev-expert-linkedin-instructor-book-author-sculpting-data-sta/"
 
   - id: "business-insider-career-strategy-2025"
     outlet: "Business Insider"
@@ -458,6 +461,11 @@ media_features:
     tags: ["AI Governance", "Innovation Norway", "Apple Podcasts"]
     cta_label: "Listen on Apple Podcasts"
     url: "https://podcasts.apple.com/us/podcast/3ps-policy-product-pragmatism-you-only-know-what-you-know/id1786419250?i=1000705516618"
+    secondary_links:
+      - label: "YouTube Video"
+        url: "https://www.youtube.com/watch?v=ADPwcx6Vb1w"
+      - label: "Spotify Playlist"
+        url: "https://open.spotify.com/playlist/6vRPsGPE6v2I81NlWkdGiY"
 
   - id: "appsmith-cloud-next-2025"
     outlet: "Appsmith @ Google Cloud Next '25"
@@ -666,7 +674,8 @@ media_features:
     takeaway: "Contributing practitioner benchmarks on how enterprise engineering organizations evaluate, govern, and scale generative AI developer tooling."
     summary: "Invited expert contributor to the joint MIT Sloan Management Review and Boston Consulting Group research initiative studying enterprise AI adoption across global organizations."
     tags: ["MIT Sloan", "BCG Research", "Enterprise AI"]
-    cta_label: "Media & Research Inquiry"
+    cta_label: "View Research Feature"
+    url: "https://www.linkedin.com/feed/update/urn:li:activity:7167595477381672960"
 
   - id: "techopedia-deepfakes-2023"
     outlet: "Techopedia"
@@ -925,14 +934,14 @@ visual_highlights:
     width: 825
     height: 1100
     focal: "center 45%"
-    url: "https://shoutoutcolorado.com/meet-jigyasa-grover/"
+    url: "https://shoutoutcolorado.com/meet-jigyasa-grover-12x-ai-open-source-award-winner-google-advisory-board-member-ai-ml-dev-expert-linkedin-instructor-book-author-sculpting-data-sta/"
   - title: "TEDAI San Francisco × Microsoft for Startups"
     subtitle: "San Francisco AI founder & builder ecosystem"
     image: "/assets/images/opt/tedai_sf.jpg"
     width: 880
     height: 1100
     focal: "center 22%"
-    url: "https://shoutoutcolorado.com/meet-jigyasa-grover/"
+    url: "https://www.youtube.com/shorts/4ltn3BcN14k"
   - title: "Featured in Google I/O 2024 Main Keynote"
     subtitle: "Introduced by Sundar Pichai at Shoreline Amphitheatre"
     image: "/assets/images/opt/google_io_feature.jpg"
@@ -977,7 +986,7 @@ visual_highlights:
     width: 825
     height: 1100
     focal: "center 62%"
-    url: "https://womenimpacttech.com/"
+    url: "https://web.archive.org/web/20240806113250/https://hello.womenimpacttech.com/2023-women-of-impact-honorees"
   - title: "@GoogleCloudTech Creator Studio (2026)"
     subtitle: "Filming production ADK & multi-agent architecture breakdowns"
     image: "/assets/images/opt/gcloud_creator_studio_2026.jpg"
@@ -990,7 +999,7 @@ visual_highlights:
     image: "/assets/images/opt/moxie_award_winner.jpg"
     width: 800
     height: 734
-    url: "https://builtin.com/articles/2022-moxie-award-winners"
+    url: "https://builtin.com/articles/moxie-award-winners"
   - title: "Gradle DevProdEng Showdown Champion (S1E5)"
     subtitle: "Open Source & Developer Productivity at Scale"
     image: "/assets/images/opt/devprodeng_showdown_winner.jpg"
@@ -1686,10 +1695,6 @@ speaking_stage_logos:
   - name: "LeadDev"
     logo: "/assets/images/brands/leaddev.svg"
     width: 92
-    height: 36
-  - name: "JFrog (swampUP)"
-    logo: "/assets/images/brands/jfrog.svg"
-    width: 54
     height: 36
   - name: "dbt Labs (Coalesce)"
     logo: "/assets/images/brands/dbt.svg"

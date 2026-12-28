@@ -10,7 +10,7 @@ seo_title: "Books & Research Publications — Jigyasa Grover"
 description: "Books and peer-reviewed research by Jigyasa Grover: Sculpting Data for ML, Enterprise LLM Deployment Readiness (SSRN 2026), Springer & ACM papers."
 og_image: "/assets/images/opt/book_cover.jpg"
 faq_key: "publications"
-last_modified_at: 2026-12-25
+last_modified_at: 2026-12-26
 permalink: /publications/
 ---
 {% assign pub = site.data.publications %}
@@ -172,7 +172,7 @@ permalink: /publications/
       <div>
         <div class="ledger-row__title"><a href="{{ r.doi_url }}" target="_blank" rel="noopener">{{ r.title }} ↗</a>
         </div>
-        <p class="venue-label">{{ r.venue }}</p>
+        <p class="venue-label">{{ r.venue }}{% if r.open_access_url %} · <a href="{{ r.open_access_url }}" target="_blank" rel="noopener">{{ r.open_access_label | default: "Open Access" }} ↗</a>{% endif %}</p>
         <p class="ledger-row__sub">{{ r.summary }}</p>
       </div>
       <div class="ledger-row__aside"><a href="{{ r.doi_url }}" target="_blank" rel="noopener">DOI / Link ↗</a></div>

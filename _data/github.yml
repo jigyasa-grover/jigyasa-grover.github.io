@@ -82,6 +82,15 @@ pinned_upstream:
     stack: "PyTorch, Cloud TPU, SDPA"
     summary: "Isolated two blocking device-to-host boolean syncs per eager forward pass in `_ignore_causal_mask_sdpa` on TorchTPU (`2.06×` eager speedup); closed as expected eager behavior, retained in `patch_hf_tpu()` for eager debugging."
 
+  - repo: "Taku-OS/taku-os (#236)"
+    url: "https://github.com/Taku-OS/taku-os/issues/236"
+    icon: "/assets/images/brands/icons/github.svg"
+    icon_label: "GitHub"
+    role: "Agentic OS Evaluation"
+    proof: "Contributor Wall"
+    stack: "Android 17, Gemini 2.5 Pro, ADB"
+    summary: "Filed reproducible ARM64 cross-app Calendar-to-Messaging approval-boundary evaluation and workspace lock analysis on TakuOS 1.4.0 (#236; invited to Taku Contributor Wall of Fame)."
+
   - repo: "adambard/learnxinyminutes-docs (Smalltalk)"
     url: "https://learnxinyminutes.com/smalltalk/"
     icon: "/assets/images/brands/icons/github.svg"

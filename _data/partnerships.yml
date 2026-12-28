@@ -81,6 +81,12 @@ gtm_positioning:
       logo_height: 36
       campaign: "Multi-channel LinkedIn and X launch breakdowns on continual multi-agent memory"
       url: "https://www.linkedin.com/feed/update/urn:li:share:7531053658248019968"
+    - partner: "Nuanu AI Lab (Artificial Immunity)"
+      logo: "/assets/images/brands/nuanu.svg"
+      logo_width: 190
+      logo_height: 36
+      campaign: "Hands-on macOS agentic security launch thread testing Artificial Immunity with Claude Code and Codex"
+      url: "https://x.com/jigyasa_grover/status/2132505803496255762"
 
 top_follower_logos:
   - name: "Google"
@@ -274,7 +280,7 @@ creator_kit:
     - channel: "YouTube"
       handle: "@JigyasaGrover"
       url: "https://www.youtube.com/@JigyasaGrover"
-      reach: "300K+ total views · 70+ Shorts · 64+ playlists"
+      reach: "300K+ total views · 75+ Shorts · 64+ playlists"
       audience_fit: "AI/ML engineers, developer tool evaluators, global conference attendees"
       formats: "9:16 vertical Shorts, hands-on SDK demos, summit recaps, full keynotes"
     - channel: "GitHub & Technical Blog"
