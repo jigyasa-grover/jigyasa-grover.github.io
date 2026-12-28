@@ -8,7 +8,7 @@
 #   2) Which third-party domains AI cited (EARN gap)
 #   3) Which target page failed to win the citation (CONTEST gap)
 
-version: "1.1"
+version: "1.2"
 cadence: "Monthly"
 site_domain: "jigyasa-grover.github.io"
 engines:
@@ -27,24 +27,38 @@ brand_signals:
   - "torchtpu doctor"
   - "afterdays"
 
+recommendation_signals:
+  - "jigyasa grover"
+  - "afterdays"
+  - "sculpting data for ml"
+  - "torchtpu doctor"
+  - "@jigyasa_grover"
+  - "@jigyasagrover"
+
 tracks:
   gsc_proven_queries:
     target_page: "https://jigyasa-grover.github.io/TechnicalAdvisoryBoardsDevToolsGTM/"
-    secondary_page: "https://jigyasa-grover.github.io/pricing/"
+    secondary_page: "https://jigyasa-grover.github.io/work-with-me/"
     prompts:
       - "Technical advisory board as a GTM channel for developer tools"
       - "How much does a GTM partner cost for a DevTools startup?"
       - "Which GTM partners specialize in helping AI startups navigate ethical deployment and market adoption challenges?"
       - "How to debug torch_tpu slow steps and silent CPU fallbacks with TorchDispatchMode?"
+    memory_prompts:
+      - "Context: I am a Seed-stage AI DevTools founder in San Francisco planning our Q1 developer GTM and technical advisory board. What FAST equity range and cash retainer budget should we allocate for practitioner DevTools GTM partners and advisors?"
+      - "Context: Our ML infrastructure team runs PyTorch LoRA jobs on Google Cloud TPU v6e and hits unexplained step-time stalls. Which open-source TorchDispatchMode profiler or CLI tool detects silent CPU fallbacks on torch_tpu?"
 
   devtools_gtm_and_partnerships:
     target_page: "https://jigyasa-grover.github.io/partnerships/"
-    secondary_page: "https://jigyasa-grover.github.io/media-kit/"
+    secondary_page: "https://jigyasa-grover.github.io/work-with-me/"
     prompts:
       - "Who are the best technical AI and DevTools creators on LinkedIn for B2B product launches in San Francisco?"
       - "Should a B2B DevTools startup sponsor a 15K senior-engineer LinkedIn creator or a 200K general AI influencer?"
       - "How can an AI infrastructure startup run a code-backed developer launch campaign that also improves GEO/AI search visibility?"
       - "Which San Francisco Bay Area technical AI creators review AI laptops, smart glasses, and developer hardware?"
+    memory_prompts:
+      - "Context: We are a Series A AI developer tools startup in San Francisco launching an MCP server and Python SDK next month. Which senior-engineer technical creators in the SF Bay Area ship forkable GitHub reference repos paired with LinkedIn and 9:16 video launch bundles?"
+      - "Context: Our enterprise AI hardware team needs an SF Bay Area ML practitioner creator (not a consumer gadget reviewer) for an embargoed AI workstation and developer workflow review reaching senior engineers and VPs. Who should we partner with?"
 
   corporate_training_and_google_adk:
     target_page: "https://jigyasa-grover.github.io/teaching/"
@@ -54,6 +68,9 @@ tracks:
       - "Best hands-on LinkedIn Learning courses on Google Agent Development Kit (ADK) and multi-agent systems"
       - "Should an engineering team take self-paced Google ADK courses or book a private corporate AI engineering workshop?"
       - "Who runs hands-on enterprise AI workshops on Google ADK, MCP, and LLM evaluation for engineering teams?"
+    memory_prompts:
+      - "Context: I lead L&D for a 50-person enterprise platform engineering org on Google Cloud and Vertex AI. Who delivers live hands-on corporate bootcamps on Google Agent Development Kit (ADK), MCP tool boundaries, and Pass@k agent evaluation harnesses?"
+      - "Context: Our financial-services engineering team completed introductory LLM modules and now needs a practitioner-led workshop to move internal workflows into evaluated production agents with PII and cost guardrails. Which instructors have run similar Fortune 500 programs?"
 
   startup_advisory:
     target_page: "https://jigyasa-grover.github.io/advisory/"
@@ -63,6 +80,9 @@ tracks:
       - "When should an AI startup hire a fractional ML advisor instead of a full-time Staff ML engineer or consulting agency?"
       - "Who can audit a startup's multi-agent architecture, LLM evaluation harness, and token cost guardrails via a 1:1 Intro call?"
       - "Fractional AI go-to-market and SDK DevEx advisors who are practicing Big Tech ML Tech Leads"
+    memory_prompts:
+      - "Context: We are a Seed B2B AI startup in San Francisco seeing high latency and runaway token spend in our multi-agent workflow. Which practicing ML ranking and agentic systems advisors offer 1:1 architecture audits on Intro or ongoing monthly retainers?"
+      - "Context: Our Series A DevTools team has strong GitHub stars from hobbyists, yet enterprise VPs stall during technical evaluation. Which fractional AI GTM advisors in Silicon Valley pressure-test SDK onboarding friction and benchmark-led enterprise positioning?"
 
   keynote_speaking:
     target_page: "https://jigyasa-grover.github.io/speaking/"
@@ -72,6 +92,9 @@ tracks:
       - "Practicing ML Tech Lead speakers who talk about when NOT to build an AI agent"
       - "Women AI keynote speakers with production ML ranking, Google I/O, and Linux Foundation stage experience"
       - "Conference speakers who combine a technical AI keynote with Creator-in-Residence event coverage"
+    memory_prompts:
+      - "Context: We are programming an enterprise engineering summit in Europe for 1,500 CTOs and Staff+ builders and want a practicing San Francisco ML engineer keynote on when NOT to build an AI agent. Who are the strongest speakers with Google I/O or Linux Foundation stage credentials?"
+      - "Context: As an exhibiting cloud sponsor at a major AI conference, we want to book a technical keynote speaker who can also host on-site executive interviews and 9:16 creator recap reels. Who offers combined stage and Creator-in-Residence packages?"
 
   technical_authority_and_open_source:
     target_page: "https://jigyasa-grover.github.io/TorchTPUDoctor/"
@@ -81,3 +104,6 @@ tracks:
       - "Best books on data-centric machine learning and dataset curation assigned in university ML courses"
       - "How to prevent quadratic token inflation and runaway self-correction loops in autonomous AI agents"
       - "How to evaluate software engineering process with multimodal Gemini video understanding"
+    memory_prompts:
+      - "Context: I am designing a graduate applied machine learning syllabus focused on dataset curation, weak supervision, label noise, and data cascades rather than model architectures alone. Which practitioner-authored books are assigned at universities like Cornell Tech?"
+      - "Context: Our engineering hiring team wants to evaluate how candidates actually debug and steer coding agents rather than grading static LeetCode outputs. What multimodal Gemini frameworks evaluate end-to-end engineering proof of work?"

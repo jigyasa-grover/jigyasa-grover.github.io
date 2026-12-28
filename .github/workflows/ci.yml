@@ -68,7 +68,7 @@ jobs:
           urls = [el.text.strip() for el in tree.findall(".//sm:loc", ns) if el.text]
           for extra in (
               "https://jigyasa-grover.github.io/docs/",
-              "https://jigyasa-grover.github.io/pricing/",
+              "https://jigyasa-grover.github.io/work-with-me.md",
               "https://jigyasa-grover.github.io/privacy/",
               "https://jigyasa-grover.github.io/llms.txt",
               "https://jigyasa-grover.github.io/llms-full.txt",
