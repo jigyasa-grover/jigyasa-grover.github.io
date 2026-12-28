@@ -846,10 +846,10 @@
   category: "Data-Centric AI"
   tags: ["Data Cascades", "Production ML", "Data-Centric AI", "Technical Debt"]
   featured: false
-  seo_title: "Data Cascades in ML & AI: Causes, Detection & Prevention"
+  seo_title: "Data Cascades in ML & RAG: 5 Triggers & Python Contract Gate"
   og_image: "/assets/images/opt/book_cover.jpg"
   og_image_alt: "Preventing upstream data cascades in production machine learning systems"
-  summary: "What data cascades are in production ML and LLM pipelines, the 5 upstream triggers behind silent model failures, and Python data-health gates to prevent them."
+  summary: "Why 92% of AI teams hit silent data cascades (Google CHI '21), the 5 upstream ML & RAG triggers behind metric illusions, and a Python pre-training contract gate."
   md_url: "/Data-Cascades.md"
   entities:
     - name: "Data Cascades"

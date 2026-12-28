@@ -4,7 +4,7 @@ type: blog
 title: "Data Cascades in Machine Learning: Causes, Detection & Prevention ⛲️"
 comments: true
 mathjax: false
-last_modified_at: 2026-12-24
+last_modified_at: 2026-12-28
 ---
 
 Machine learning models are only as reliable as the data pipelines feeding them. When teams treat data collection, labeling, schema validation, and feature maintenance as secondary chores behind model architecture tweaks, small upstream defects compound quietly across every downstream stage: training, evaluation, serving, and product decisions.
