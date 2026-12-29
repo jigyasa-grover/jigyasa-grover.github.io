@@ -122,24 +122,17 @@ permalink: /blog/
               {% endif %}
             {% endunless %}
           {% endfor %}
-          {% assign thumb_dims = site.data.og_images[door.thumb] %}
           <button type="button" class="blog-topic-door" data-blog-filter="{{ door.id }}" aria-pressed="false">
-            <span class="blog-topic-door__thumb{% if door.thumb_contain %} blog-topic-door__thumb--contain{% endif %}">
-              <img
-                src="{{ door.thumb }}"
-                {% if thumb_dims %}width="{{ thumb_dims.width }}" height="{{ thumb_dims.height }}"{% endif %}
-                loading="lazy"
-                decoding="async"
-                alt="{{ door.thumb_alt | escape }}"
-              />
+            <span class="blog-topic-door__icons" aria-hidden="true">
+              {% for ic in door.icons %}
+              <img class="brand-glyph" src="/assets/images/brands/icons/{{ ic }}.svg" width="16" height="16" loading="lazy" decoding="async" alt="" aria-hidden="true" />
+              {% endfor %}
             </span>
             <span class="blog-topic-door__text">
-              <span class="blog-topic-door__name">
-                <img class="brand-glyph brand-glyph--xs" src="/assets/images/brands/icons/{{ door.icon }}.svg" width="13" height="13" loading="lazy" decoding="async" alt="" aria-hidden="true" />
-                <span>{{ door.label }}</span>
-              </span>
-              <span class="blog-topic-door__count">{{ door_count }} essays</span>
+              <span class="blog-topic-door__name">{{ door.label }}</span>
+              <span class="blog-topic-door__scope">{{ door.scope }}</span>
             </span>
+            <span class="blog-topic-door__badge">{{ door_count }}</span>
           </button>
         {% endfor %}
       </div>

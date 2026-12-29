@@ -1,56 +1,62 @@
 # Visual topic doors for /blog/ — single source of truth partitioning all 36 primary essays.
+# Uses colored ecosystem logo pairs + scope cues (never single-post cover thumbnails).
 - id: "agentic-ai"
   label: "Agentic AI & Evals"
   short_label: "Agentic AI"
-  icon: "gemini"
-  thumb: "/assets/images/wp-archive/2026/cover-d3562309.jpg"
-  thumb_alt: "Proof of Work editorial cover"
+  icons:
+    - "gemini"
+    - "kaggle"
+  scope: "ADK · RAG · Vertex Evals"
   categories:
     - "Agentic AI & Evaluation"
 
 - id: "agentic-infra"
   label: "Agentic Infra & GTM"
   short_label: "Agentic Infra"
-  icon: "google-cloud"
-  thumb: "/assets/images/wp-archive/2026/cover-c3565608.jpg"
-  thumb_alt: "Startup on a Shoestring editorial cover"
+  icons:
+    - "google-cloud"
+    - "colab"
+  scope: "FinOps · Colab · TAB GTM"
   categories:
     - "Agentic Infrastructure"
 
 - id: "cloud-tpus"
   label: "Cloud TPUs & SFT"
   short_label: "Cloud TPUs"
-  icon: "pytorch"
-  thumb: "/assets/images/opt/torchtpu-doctor-cover.jpg"
-  thumb_alt: "TorchTPU Doctor Cloud TPU cover"
+  icons:
+    - "pytorch"
+    - "google-cloud"
+  scope: "TorchTPU · Gemma 3 · XLA"
   categories:
     - "Fine-Tuning & Compute"
 
 - id: "data-centric"
   label: "Data-Centric ML & Book"
   short_label: "Data-Centric ML"
-  icon: "amazon"
-  thumb: "/assets/images/opt/book_cover.jpg"
-  thumb_alt: "Sculpting Data for ML book cover"
-  thumb_contain: true
+  icons:
+    - "amazon"
+    - "python"
+  scope: "Sculpting Data · Cascades"
   categories:
     - "Data-Centric AI"
 
 - id: "open-source"
   label: "Open Source & Python"
   short_label: "Open Source"
-  icon: "python"
-  thumb: "/assets/images/opt/red_hat_award_winner.jpg"
-  thumb_alt: "Red Hat Women in Open Source Award"
+  icons:
+    - "huggingface"
+    - "github"
+  scope: "Hugging Face · GSoC · OSS"
   categories:
     - "Open Source & Python"
 
 - id: "ranking-privacy"
   label: "Ranking & Privacy"
   short_label: "Ranking & Privacy"
-  icon: "scholar"
-  thumb: "/assets/images/wp-archive/2024/image-9-30e43097.jpg"
-  thumb_alt: "Hyper-Personalized Ad Campaigns cover"
+  icons:
+    - "scholar"
+    - "google"
+  scope: "CTR Ranking · Diff. Privacy"
   categories:
     - "Personalization & Ranking"
     - "Responsible AI & Privacy"
