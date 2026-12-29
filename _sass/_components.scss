@@ -5578,40 +5578,42 @@
 // Unlisted Prompt Pack Page (/zap/) — Editorial Mobile-First Prompt Surface
 // ============================================================================
 .zap-hub {
-  padding: 2.5rem 0 3.5rem;
+  padding: 2.75rem 0 4rem;
   overflow-x: clip;
 
   @include mobile {
-    padding: 1.5rem 0 2.5rem;
+    padding: 1.5rem 0 2.75rem;
   }
 }
 
 .zap-hub__container {
-  max-width: 1040px;
   min-width: 0;
 }
 
 .zap-hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 360px;
-  gap: 2.25rem;
-  align-items: start;
-  margin-bottom: 2.1rem;
+  grid-template-columns: minmax(0, 1fr) 396px;
+  gap: 3rem;
+  align-items: stretch;
+  margin-bottom: 2.75rem;
 
   @include tablet {
     grid-template-columns: 1fr;
-    gap: 1.75rem;
+    gap: 2rem;
+    margin-bottom: 2.25rem;
   }
 }
 
 .zap-hero-main {
   min-width: 0;
+  display: flex;
+  flex-direction: column;
 }
 
 .zap-hub__header {
   border-bottom: 2px solid var(--rule-ink);
-  padding-bottom: 1.2rem;
-  margin-bottom: 1.1rem;
+  padding-bottom: 1.35rem;
+  margin-bottom: 1.2rem;
 }
 
 .zap-hub__eyebrow {
@@ -5630,35 +5632,36 @@
   border: 1px solid var(--verified-border);
   border-radius: var(--radius-xs);
   padding: 0.28rem 0.65rem;
-  margin-bottom: 0.9rem;
+  margin-bottom: 0.85rem;
 }
 
 .zap-hub__title {
   font-family: var(--font-serif);
-  font-size: clamp(1.95rem, 4.2vw, 2.75rem);
+  font-size: clamp(1.9rem, 3.2vw, 2.48rem);
   line-height: 1.12;
   letter-spacing: -0.02em;
+  text-wrap: balance;
   color: var(--ink-primary);
   margin: 0 0 0.75rem;
 }
 
 .zap-hub__lead {
-  font-size: 1.03rem;
+  font-size: 1rem;
   line-height: 1.58;
   color: var(--ink-secondary);
-  margin: 0 0 1.35rem;
-  max-width: 64ch;
+  margin: 0 0 1.25rem;
+  max-width: 60ch;
 }
 
 .zap-hub__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.55rem;
+  gap: 0.65rem;
   align-items: center;
 
   .btn {
-    padding: 0.62rem 1rem;
-    font-size: 0.875rem;
+    padding: 0.62rem 1.05rem;
+    font-size: 0.88rem;
 
     @include mobile {
       width: 100%;
@@ -5674,26 +5677,38 @@
 }
 
 .zap-setup-grid {
+  flex: 1;
   display: grid;
   grid-template-columns: 1fr;
-  gap: 0.65rem;
+  grid-template-rows: repeat(3, 1fr);
+  gap: 0.8rem;
   margin-bottom: 0;
+
+  @include tablet {
+    grid-template-rows: none;
+  }
 }
 
 .zap-setup-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   background: var(--bg-surface);
   border: 1px solid var(--rule-light);
   border-left: 3px solid var(--rule-ink);
   border-radius: var(--radius-xs);
-  padding: 0.72rem 0.95rem;
+  padding: 0.82rem 1.08rem;
 }
 
 .zap-reel-aside {
   min-width: 0;
   width: 100%;
-  max-width: 360px;
+  max-width: 396px;
+  display: flex;
+  flex-direction: column;
 
   @include tablet {
+    max-width: 360px;
     margin: 0 auto;
   }
 }
@@ -5703,7 +5718,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  margin-bottom: 0.5rem;
+  min-height: 29px;
+  margin-bottom: 0.85rem;
 }
 
 .zap-reel-aside__label {
