@@ -541,21 +541,123 @@
     });
   }
 
+  var copyTextFallback = function (text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(function () {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+        } finally {
+          document.body.removeChild(ta);
+        }
+      });
+    }
+    return new Promise(function (resolve) {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+      } finally {
+        document.body.removeChild(ta);
+      }
+      resolve();
+    });
+  };
+
   document.querySelectorAll("[data-copy-target]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var targetId = btn.getAttribute("data-copy-target");
       var el = document.getElementById(targetId);
-      if (el && navigator.clipboard && navigator.clipboard.writeText) {
-        var original = btn.textContent;
-        navigator.clipboard.writeText(el.innerText || el.textContent || "").then(function () {
+      if (el) {
+        var original = btn.getAttribute("data-copy-label") || btn.textContent;
+        btn.setAttribute("data-copy-label", original);
+        var payload = el.textContent || el.innerText || "";
+        copyTextFallback(payload).then(function () {
           btn.textContent = "Copied to Clipboard";
+          btn.classList.add("is-copied");
+          trackEvent("copy_prompt", {
+            target_id: targetId,
+            source_path: window.location.pathname
+          });
           setTimeout(function () {
             btn.textContent = original;
-          }, 1800);
+            btn.classList.remove("is-copied");
+          }, 2000);
         });
       }
     });
   });
+
+  // Unlisted prompt pack tabs, expand toggle & client-side .md download
+  var zapRoot = document.querySelector("[data-zap-root]");
+  if (zapRoot) {
+    var zapTabs = Array.prototype.slice.call(zapRoot.querySelectorAll("[data-zap-tab]"));
+    var zapPanels = Array.prototype.slice.call(zapRoot.querySelectorAll("[data-zap-panel]"));
+    var zapToolbarCopy = zapRoot.querySelector("[data-zap-active-copy]");
+    var zapExpandBtn = zapRoot.querySelector("[data-zap-expand]");
+    var zapDownloadBtn = zapRoot.querySelector("[data-download-target]");
+
+    zapTabs.forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        var key = tab.getAttribute("data-zap-tab");
+        zapTabs.forEach(function (t) {
+          var active = t.getAttribute("data-zap-tab") === key;
+          t.classList.toggle("is-active", active);
+          t.setAttribute("aria-selected", String(active));
+        });
+        zapPanels.forEach(function (p) {
+          var show = p.getAttribute("data-zap-panel") === key;
+          p.hidden = !show;
+        });
+        if (zapToolbarCopy) {
+          zapToolbarCopy.setAttribute(
+            "data-copy-target",
+            key === "short" ? "zap-prompt-short" : "zap-prompt-full"
+          );
+        }
+      });
+    });
+
+    if (zapExpandBtn) {
+      zapExpandBtn.addEventListener("click", function () {
+        var expanded = zapRoot.classList.toggle("is-expanded");
+        zapExpandBtn.setAttribute("aria-expanded", String(expanded));
+        zapExpandBtn.textContent = expanded ? "Collapse Box" : "Expand Full Text";
+      });
+    }
+
+    if (zapDownloadBtn) {
+      zapDownloadBtn.addEventListener("click", function () {
+        var tid = zapDownloadBtn.getAttribute("data-download-target");
+        var fname = zapDownloadBtn.getAttribute("data-download-filename") || "boarding-pass-reel-prompt.md";
+        var el = document.getElementById(tid);
+        if (!el) return;
+        var blob = new Blob([el.textContent || ""], { type: "text/markdown;charset=utf-8" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = fname;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () {
+          URL.revokeObjectURL(url);
+        }, 1000);
+        trackEvent("download_prompt", { filename: fname, source_path: window.location.pathname });
+      });
+    }
+  }
 
   document.querySelectorAll("[data-copy-email]").forEach(function (btn) {
     btn.addEventListener("click", function () {

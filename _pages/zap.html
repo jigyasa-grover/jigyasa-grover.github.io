@@ -1,0 +1,267 @@
+---
+layout: default
+title: "Boarding Pass & 3D Globe Reel Prompt"
+seo_title: "Boarding Pass & 3D Globe Travel Reel Prompt"
+description: "Unlisted prompt pack for coding a 60fps 3D leather passport, full-bleed boarding pass, and Earth-to-Moon travel recap Reel in Google Antigravity."
+permalink: /zap/
+noindex: true
+nofollow: true
+sitemap: false
+last_modified_at: 2026-12-29
+---
+
+<section class="zap-hub" data-zap-root aria-labelledby="zap-heading">
+  <div class="container zap-hub__container">
+    <header class="zap-hub__header">
+      <div class="zap-hub__eyebrow">Unlisted Prompt Pack · Google Antigravity (Gemini 4)</div>
+      <h1 id="zap-heading" class="zap-hub__title">Boarding Pass &amp; 3D Globe Travel Reel</h1>
+      <p class="zap-hub__lead">
+        Drop this prompt into Google Antigravity (or any agentic coding IDE with Python, FFmpeg, and headless Chromium)
+        to code a 1080×1920, 60 fps, seamless-looping travel recap Reel over your real camera roll. Zero CapCut or Premiere.
+      </p>
+      <div class="zap-hub__actions">
+        <button type="button" class="btn btn--primary" data-copy-target="zap-prompt-full">Copy Full Master Prompt</button>
+        <button type="button" class="btn btn--secondary" data-copy-target="zap-prompt-short">Copy Compact Prompt</button>
+        <button type="button" class="btn btn--secondary" data-download-target="zap-prompt-full" data-download-filename="boarding-pass-reel-prompt.md">Download .md</button>
+      </div>
+    </header>
+
+    <div class="zap-setup-grid" aria-label="Quick setup guide">
+      <article class="zap-setup-card">
+        <div class="zap-setup-card__step">Step 1 · Media</div>
+        <h2 class="zap-setup-card__title">Flexible Camera Roll</h2>
+        <p class="zap-setup-card__body">
+          Export 20–40 favorite photos and clips into <code>./media/</code> (choose <em>Export Unmodified Originals</em> on Apple Photos to keep HDR and GPS intact), or point the agent to an existing folder. Even 5–10 highlights work.
+        </p>
+      </article>
+
+      <article class="zap-setup-card">
+        <div class="zap-setup-card__step">Step 2 · Flight Log</div>
+        <h2 class="zap-setup-card__title">Zero Manual JSON Required</h2>
+        <p class="zap-setup-card__body">
+          Leave the flight log blank to auto-pull from connected Gmail/Calendar, paste a Flighty/TripIt CSV or rough list of trips, or let the agent infer routes straight from photo EXIF GPS and dates.
+        </p>
+      </article>
+
+      <article class="zap-setup-card">
+        <div class="zap-setup-card__step">Step 3 · IG Upload</div>
+        <h2 class="zap-setup-card__title">Audio Sync &amp; Sharpness</h2>
+        <p class="zap-setup-card__body">
+          Add a fast <code>~125 BPM</code> trending track in Instagram (locks to the <code>0.48 s</code> opening cuts). Mix <strong>Original Audio 100%</strong> + <strong>Music 22%–28%</strong> and enable <em>Upload at highest quality</em>.
+        </p>
+      </article>
+    </div>
+
+    <div class="zap-prompt-shell" aria-label="Copyable prompt text">
+      <div class="zap-prompt-toolbar">
+        <div class="zap-prompt-tabs" role="tablist" aria-label="Prompt length">
+          <button type="button" class="zap-prompt-tab is-active" role="tab" aria-selected="true" data-zap-tab="full">Full Master Prompt</button>
+          <button type="button" class="zap-prompt-tab" role="tab" aria-selected="false" data-zap-tab="short">Compact Version</button>
+        </div>
+        <div class="zap-prompt-controls">
+          <button type="button" class="zap-toolbar-btn" data-zap-expand aria-expanded="false">Expand Full Text</button>
+          <button type="button" class="zap-toolbar-btn" data-zap-active-copy data-copy-target="zap-prompt-full">Copy</button>
+        </div>
+      </div>
+
+      <div data-zap-panel="full" role="tabpanel">
+<pre id="zap-prompt-full" class="zap-prompt-code">{% raw %}You are a senior creative technologist, motion designer, and video pipeline engineer.
+Build a studio-grade, vertical 9:16 (1080×1920), 60 fps, seamless-looping travel recap Reel coded completely from scratch over my real camera roll — with ZERO cheesy clipart, ZERO video-editor templates, and ZERO baked-in music (synthesized cinema foley only, so I can layer trending audio natively in Instagram/TikTok).
+
+======================================================================
+[USER INPUTS — FILL IN BEFORE RUNNING]
+======================================================================
+- Display Name (Boarding Pass / Passport): &lt;LAST / FIRST&gt;   (e.g., DOE / ALEX)
+- Recap Year &amp; Cover Tagline:              &lt;YEAR&gt; / &lt;TAGLINE&gt; (e.g., 2026 / zip zap zoom)
+- Media Source (any of these works):       ./media/  (or tell the agent your local album path / Drive folder / ask it to guide a 1-min export)
+- Flight Log (OPTIONAL — leave blank to auto-build):
+    * ./flights.json, Flighty/TripIt CSV, pasted rough city list, OR write "AUTO" to extract from connected Gmail/Calendar OR infer from photo EXIF GPS + timestamps
+- Home Airport (helpful if auto-inferring): &lt;HOME_IATA&gt;     (e.g., JFK)
+- Headline Stats (auto-compute if omitted):
+    * Total Flights:                       &lt;N&gt; FLIGHTS
+    * Total Miles:                         &lt;MILES&gt; MILES
+    * Earth Circumferences (miles/24901):  &lt;X.XX&gt;x AROUND THE WORLD
+    * Moon Distance % (miles/238855*100):  &lt;PCT&gt;% TO THE MOON
+    * Optional 3rd Passport Stamp:         &lt;MILESTONE&gt;      (e.g., 14 COUNTRIES · 18 CITIES)
+- Target Vibe &amp; Audience:                  &lt;PROFESSIONAL / CREATOR / PERSONAL&gt;
+- Target Runtime:                          42–52 seconds (tight, high-retention pacing)
+- Optional Companion Reel Cover:           YES (1080×1920, 3:4 IG grid-safe)
+
+======================================================================
+PHASE 0 — AUTO-DISCOVERY, MEDIA AUDIT &amp; STORYBOARD GATE (DO THIS FIRST!)
+======================================================================
+Do NOT render a full 60 fps video yet. First, gracefully handle missing inputs:
+1. Build or Validate `flights.json` (with automatic fallbacks if missing):
+   - If `flights.json` or a CSV (Flighty / TripIt / airline export) or rough pasted trip list is provided, parse it into chronological legs and compute exact great-circle Haversine miles between IATA airports.
+   - If NO flight log is provided, try these fallbacks in order:
+     a) If Gmail or Google Calendar tools are connected, search `&lt;YEAR&gt;` flight confirmations &amp; calendar flight events, deduplicate cancellations/rebookings, and synthesize `flights.json`.
+     b) Otherwise, read EXIF timestamps + GPS coordinates (`exiftool` / `PIL` / `ffprobe`) from the user's photos/videos, cluster trips chronologically to nearest major IATA airports using `&lt;HOME_IATA&gt;`, and infer the flight chain.
+     c) If neither is available, ask the user for a quick bullet list of cities/months visited, then generate `flights.json`.
+   - Always present the parsed/inferred flight table + auto-computed totals (`N` flights, total miles, Earth laps = `miles / 24,901`, Moon % = `miles / 238,855 * 100`) for user confirmation before building!
+2. Handle Missing or Sparse Media Gracefully:
+   - If `./media/` is empty or missing, ask the user for their local photo/video folder (or tell them how to export 20–40 highlights as Unmodified Originals in 60 seconds, or pull from connected cloud storage).
+   - If the user has fewer than 15 photos/clips, adapt cleanly into a tighter 25–35 s cut paced around readable 3D route globes and clean scenic city frames so every beat still looks intentional.
+3. Enforce strict route continuity across the timeline:
+   - Keep legs in real chronological order (`prev.to === next.from` on every transition).
+   - Never fabricate fake flights between neighboring airports in the same metro area (e.g., short ground transfers); use accurate regional/rail labels or merge to the real flight leg.
+4. Curate media into a numbered Media Checklist for my approval:
+   - Prioritize sharp 4K video clips, dynamic motion shots, landmark/action/studio frames, and varied angles.
+   - Flag and exclude blurry/low-res shots, duplicates, near-identical outfits/venues back-to-back (keep at most 1 still per venue if video already covers it), screenshots with baked-in social UI/captions, and any private text, badges, or readable personal IDs.
+   - Recommend 2–4 clean scenic B-roll fillers (landscapes, transit, architecture) if any city hop needs visual breathing room.
+5. Generate a 6-frame visual storyboard PNG (Closed Passport, Open 3-Stamp Passport, 3D Earth Orbit, Full-Bleed Boarding Pass + Photo, 3D Route Globe, 3D Moon Reveal) so I can approve the itinerary, media checklist, and visual craft BEFORE you run the full 60 fps encode.
+
+======================================================================
+PHASE 1 — COLOR SCIENCE &amp; MEDIA EXTRACTION (STRICT QUALITY RULES)
+======================================================================
+Preserve native camera crispness and exact color fidelity across every photo and clip:
+1. iPhone HDR (HLG / Dolby Vision .MOV) Rule — CRITICAL:
+   - NEVER use raw FFmpeg `zscale + tonemap=hable` or `tonemap=mobius` on iPhone HDR clips (`hable` turns bright yellows and warm tones into dull gray mud; `mobius` clips highlights into neon orange/pink).
+   - On macOS, ALWAYS transcode HDR `.MOV` clips to Rec.709 SDR first using Apple's hardware ColorSync pipeline: `/usr/bin/avconvert` (`Preset3840x2160` for 4K sources, `Preset1920x1080` for 1080p sources). On non-macOS systems, use a verified color-managed HDR-to-Rec.709 transform and visually verify midtones/highlights against the original before proceeding.
+   - Extract 24–26 evenly spaced frames per video beat as 4:4:4 full-chroma JPEGs (`-q:v 1 -pix_fmt yuvj444p`) so 60 fps playback looks silky-smooth without 3:2 judder.
+2. Native Photo Fidelity Rule:
+   - NEVER run global auto-histogram luminance matching (`target_med_lum`) or black-floor lifts (`+0.02`) across photos — they wash dark blacks and stage backdrops into milky fog.
+   - Keep native RGB blacks and original color grading intact. If a single dim night shot genuinely needs exposure rescue, apply only a black-anchored gamma curve so blacks stay true black.
+   - NEVER stack aggressive `UnsharpMask` halos on upscaled stills (`&lt; 1350 px` wide).
+3. Framing &amp; Zero-Static-Frame Rule:
+   - Cover-crop all media cleanly into the cinema window below the boarding pass (`1080×1508 px`) with smart subject-safe vertical framing (never clip heads/eyes under the torn ticket edge).
+   - Give every still photo subtle optical Ken Burns lens-settle motion (`1.00 → 1.032` drift) so zero frame feels frozen.
+
+======================================================================
+PHASE 2 — VISUAL LANGUAGE (EDITORIAL REALISM, ZERO CARTOON GRAPHICS)
+======================================================================
+Everything must look like physical print photography paired with precision aerospace telemetry — NEVER flat vector clipart, flying cartoon suitcases, or static stickers.
+
+1. Palette &amp; Typography:
+   - Palette: Deep Navy Leather `#0E1F3A`, Airline Navy `#182E52`, Warm Cotton Ivory `#FDFCF9 → #EAE4D7`, Ink Charcoal `#121A26`, Muted Slate `#5B6878`, Crimson Stamp `#8F1A13`, Vermilion Plane `#C84228`, Indigo Stamp `#091B3A`, Forest-Teal Stamp `#124842`, Champagne Gold `#C9AD7B`.
+   - Primary Boarding Pass &amp; Space Hero Display Font: `DIN Condensed Bold` (fallback `Avenir Next Condensed Bold`). NEVER use slab-serif fonts for airport codes.
+   - Telemetry / Micro-Label Font: `PT Mono Bold` (fallback `Menlo` / `SF Mono`).
+   - Print Authenticity (Distressed Thermal Fiber Mask): Render boarding-pass ink and space hero numbers onto an offscreen canvas, erode microscopically via `destination-out` with a seeded 203-DPI printhead/paper-fiber noise mask, and composite onto cardstock using `globalCompositeOperation = "multiply"` so paper grain bleeds naturally through the ink.
+
+2. Full-Bleed Cotton Thermal ATB2 Boarding Pass Header (`y = 0..412 px`, ZERO Dead Black Top Bar!):
+   - Continuous warm cotton-ivory thermal cardstock (`y = 0` all the way down to a seeded hand-torn deckle edge around `y = 412 px`, casting a crisp soft drop shadow onto the media below).
+   - Top edge trim: `14 px` Airline Navy + `4 px` Champagne Gold stripe, with a semi-circular die-cut perforation punch notch (`r = 14 px`) at `(x = 796, y = 0)` and a dashed full-height vertical stub perforation line at `x = 796` running from the notch to the torn edge.
+   - Authentic ATB2 security print details: faint tractor-feed pinholes (`y = 34`), IATA optical timing ticks (`y = 52`), wavy banknote guilloché security rosettes, faint horizontal micro-rules, and muted upper-coupon micro-header (`PASSENGER TICKET &amp; BAGGAGE CHECK · IATA ATB2` + `ZONE 1`) positioned around `y = 149` so it clears phone status bars, notches/Dynamic Island, and Instagram top-left/top-right UI icons.
+   - Safe Margins: Keep all critical text inside `x = 62..1018` (`62 px` horizontal margins) so 19.5:9 full-bleed phone crops never clip a letter.
+   - Lower Coupon Content (`y = 200..400`):
+     * Top row (`y = 236`): IATA plane icon + `BOARDING PASS`, tilted miniature crimson oval chop (`ADMITTED ✈`), passenger `&lt;LAST / FIRST&gt;` right-aligned to the perforation stub.
+     * Left edge (`x = 62, y = 272..386`): Crisp vertical thermal barcode.
+     * Giant Airport Codes: `FROM` / `TO` micro-labels (`y = 285`) above `102 px DIN Condensed Bold` 3-letter IATA codes (`y = 382`), separated by a dashed flight path (`y = 345`) with an origin dot and vermilion IATA plane arrow.
+     * Right Stub (`x = 796..1018`, centered at `x = 907`): `FLIGHT` (`01/&lt;N&gt;` in `44 px DIN Condensed Bold`) over a thin divider and `MILES` (live rolling cumulative odometer in `37 px DIN Condensed Bold`, baseline-locked at `y = 382` with the airport codes).
+   - Motion Stability: Keep the top edge `y = 0` rock-steady on every leg change (NEVER bounce the whole card vertically); animate only a subtle `6 px` ink-flip fade on the updating airport codes and odometer.
+
+======================================================================
+PHASE 3 — 5-ACT CHOREOGRAPHY &amp; HIGH-RETENTION PACING (~45–51s)
+======================================================================
+Build a single deterministic HTML5 Canvas 2D engine (`1080×1920`, rendered cleanly at exact timestamps `renderPass(t)` for 60 fps frame capture):
+
+- ACT 0 (`0.00–1.44 s`) — Kinetic Sub-2s Human Cold Open:
+  3 punchy `0.48 s` high-motion real clips/portraits (synced to `125 BPM`) separated by crisp `42 ms` optical flash cuts so viewers see real motion and human energy before the 2-second Reels swipe threshold.
+
+- ACT 1 (`1.44–4.14 s`) — Photorealistic 3D Leather Passport Opening Bookend:
+  * Dark slate editorial desk backdrop.
+  * Closed navy pebbled calfskin passport (scale real leather grain cleanly to the full cover with ZERO tile seam), gold saddle stitching, debossed gold foil (`PASSPORT`, ICAO globe/biometric emblem, `&lt;LAST / FIRST&gt;`), and stacked cream cotton page fore-edges.
+  * 32-Strip 3D Perspective Cover Hinge Swing (`0.40 s`): Pivot the front cover open around the left spine hinge using 32 vertical perspective strips (subtle vertical foreshortening growth toward camera, rolling specular leather highlight, watered-silk interior endpaper past `90°`, and a real-time cast shadow sweeping off the visa page).
+  * Tactile Visa Page &amp; 3 Hero Rubber Stamps: Warm cotton page (`#FDFBF7 → #F4EFE6`) with wavy guilloché rosettes and ~25–30 faint, haphazardly placed &amp; randomly rotated multi-ink city arrival stamps (never a neat grid). Then slam 3 bold, distressed multiply-blended rubber stamps sequentially (each with procedural dry-ink pressure gradient, fiber skips, edge ink pooling, and a brief micro camera impact shake):
+      1. Circular crimson chop (`WHAT A YEAR` + plane)
+      2. Indigo immigration frame (`&lt;LAST / FIRST&gt; · &lt;N&gt; FLIGHTS · &lt;X.XX&gt;x EARTH · &lt;MILES&gt; MILES`)
+      3. Forest-teal chamfered/octagonal stamp (`&lt;MILESTONE&gt;`)
+  * Hold cleanly (`~1.5–1.6 s`) after the 3rd stamp so viewers can read every number effortlessly.
+
+- ACT 2 (`4.14–6.60 s`) — Dynamic Raycast 3D Earth (`&lt;X.XX&gt;x AROUND THE WORLD`):
+  * Per-pixel bilinear-sampled 3D raycast Earth sphere (real Earth daylight albedo, specular ocean glint, twilight terminator, night city lights on the dark limb, slowly drifting cloud layer, blue Fresnel atmospheric rim) over a subtle parallax starfield.
+  * Camera must be dynamic, NEVER static: start close-up (`R ≈ 465`), pull back smoothly (`R → 315`) while tilted 3D elliptical orbital rings wrap front-and-back around Earth counting smoothly from `0.00x → &lt;X.XX&gt;x` (`&lt;X.XX&gt;x AROUND THE WORLD` in distressed thermal `DIN Condensed Bold`).
+  * Transition smoothly into Act 3 by diving the camera into Earth (`R → 695`) while lifting the headline off-screen (zero text ghosting).
+
+- ACT 3 (~35–38 s) — Chronological Journey Under Full-Bleed ATB2 Boarding Pass:
+  * Sequence all approved photos, 4K clips, and 10–15 readable 3D great-circle route globes strictly in chronological `A → B → C` order.
+  * Readable Pacing (never strobe!):
+      - Still photos: `0.46–0.56 s` each (with gentle Ken Burns drift).
+      - 4K video clips: `0.44–0.64 s` each (24–26 extracted frames, full natural motion).
+      - 3D Route Globes: `0.74–0.78 s` each, placed right BEFORE arriving in major new cities/regions so viewers actually follow where you flew!
+  * Each 3D Route Globe shows: smoothly rotating raycast Earth centered along the great circle, accumulated champagne-gold past flight arcs, a bright animated active flight arc with a moving airplane beacon, clean origin/destination leader callouts with arrival pulse ring, and a live miles counter on the boarding pass above.
+
+- ACT 4 (`4.15 s`) — 3-Beat Dynamic `Earth → Clean 3D Moon → &lt;PCT&gt;% TO THE MOON`:
+  * Physically slide/tear the final `&lt;N&gt;/&lt;N&gt;` boarding pass straight upward off-screen (`0.24 s`, `-456 px`, zero ghost fade).
+  * 3 continuous virtual space camera beats with starfield parallax:
+      1. Beat 1 (`0.00–1.02 s`): Close-up rotating 3D Earth pull-back launching a crisp champagne-white orbital trajectory beam.
+      2. Beat 2 (`1.02–2.08 s`): Push-in flyby past a bump-mapped rotating 3D Moon — keep this beat 100% clean and text-free (no confusing telemetry labels like "LUNAR TARGET" or redundant route pills).
+      3. Beat 3 (`2.08–4.15 s`): Wide orbital pull-back showing Earth and Moon connected by the `&lt;PCT&gt;%` progress arc, fading in giant `&lt;PCT&gt;% TO THE MOON` (distressed thermal `DIN Condensed Bold`) + `&lt;MILES&gt; MI / OF 238,855 MI` ONLY after the receding Moon clears the headline rim (zero overlap!). Maintain gentle continuous orbital drift until cut (zero dead freeze).
+
+- ACT 5 (`1.55 s`) — Physical 3D Passport Closing Bookend &amp; Seamless Loop:
+  * Clean dissolve (`0.22 s`) from the wide Moon reveal back onto the open 3-stamped cotton visa page.
+  * Swing the 3D navy leather front cover shut left-to-right (`0.50 s`) with sweeping cast shadow and a weighted `1.6%` desk settle bounce.
+  * Hold `0.48 s` on the closed gold-foil passport, then cross-dissolve (`0.35 s`) straight back into Frame `0.00` so Instagram/TikTok auto-replay loops seamlessly (`Loop MAE &lt; 2.0`).
+
+======================================================================
+PHASE 4 — PROCEDURAL 48 kHz STEREO CINEMA FOLEY ENGINE (PYTHON WAV)
+======================================================================
+Synthesize a standalone 48 kHz stereo WAV track mathematically in Python (biquad-filtered noise bursts, damped modal partials, subtle stereo panning, `tanh` soft clipping, peak-normalized to `-1.15 dBFS`) with ZERO copyrighted audio and ZERO baked-in music:
+- Posh, restrained cinema sound design (NO noisy Solari flap spam, NO cartoonish Do-Re-Mi chimes):
+  * Weighted leather book thuds on passport land &amp; final cover close.
+  * Stereo-panned paper turns on 3D cover open, cover close, and Act 4 ticket tear-away.
+  * Punchy low-end rubber stamp slams timed to the exact frame each hero stamp hits.
+  * Clean Airbus dual-tone cabin chime (`659.25 Hz → 523.25 Hz`, `0.22 s` gap) reserved ONLY for major space locks (Earth lock &amp; Moon lock), plus crisp subtle mechanical instrument ticks on Earth orbital laps.
+  * Crisp route-change perforation snaps ONLY when the route actually changes (`prev !== next`).
+  * Subtle pitch-varied Leica dual-curtain mechanical camera shutters spaced `≥ 0.62 s` apart (never machine-gunning).
+  * Soft velvet air swells on 3D globe hops &amp; motion clips, plus sub-bass bloom and stereo flyby on the Earth→Moon camera move.
+  * Ultra-quiet continuous cabin room-tone bed (`gain ~0.02`) so there are zero sterile digital silences.
+
+======================================================================
+PHASE 5 — SINGLE-STREAM 60 FPS RENDER &amp; MANDATORY VERIFICATION GATE
+======================================================================
+1. Capture every frame continuously in a single deterministic 60 fps headless Chromium pass (never concat-splice separate H.264 chunks — avoids SPS/PPS glitches on IG's transcoder).
+2. Encode master MP4 in a single pass with exact Rec.709 color tags:
+   `ffmpeg -y -framerate 60 -i frame_%05d.png -i sfx_48k.wav -c:v libx264 -crf 13 -maxrate 20M -bufsize 40M -preset slow -tune film -profile:v high -level:v 4.2 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -c:a aac -b:a 256k -ar 48000 -movflags +faststart output_9x16_60fps_sfx.mp4`
+3. Before handing back the final file, run and report ALL 3 forensic checks:
+   - `ffprobe`: confirm `1080×1920`, `60 fps`, `bt709`, exact frame count, `AAC 48 kHz stereo`, and bitrate.
+   - Seamless Loop MAE: extract Frame 0 and the final frame (`ffmpeg -sseof -0.04`) and verify pixel Mean Absolute Error `&lt; 2.0`.
+   - Visual Contact Sheet Audit: decode 8–12 frames directly from the final `.mp4` (cold open, closed passport, mid-swing 3D cover, 3-stamp hold, Earth pull-back, full-bleed ATB2 boarding pass + photo, 3D route globe, clean Moon beat, `% TO THE MOON` rim clearance, passport close) into one verification grid PNG and visually inspect for zero clipping, zero washed blacks, zero text overlap, and crisp color fidelity.
+
+======================================================================
+BONUS MODULE — OPTIONAL IG PROFILE-GRID COVER (1080×1920)
+======================================================================
+If requested, generate a companion `1080×1920` PNG cover using my strongest hero frame:
+- Place ALL typography strictly inside Instagram's central 3:4 profile grid safe zone (`y = 240..1680 px`, `x = 80..1000 px`).
+- Subtle darkening veil (`~22–28%`) with a soft radial window keeping the main subject crisp and legible.
+- Typography matching the Reel's exact distressed thermal `DIN Condensed Bold` ink: `&lt;YEAR&gt;` as a smaller crisp kicker above a larger bold `&lt;TAGLINE&gt;` hero line.{% endraw %}</pre>
+      </div>
+
+      <div data-zap-panel="short" role="tabpanel" hidden>
+<pre id="zap-prompt-short" class="zap-prompt-code">{% raw %}Open a folder of travel media in Google Antigravity (Gemini 4) &amp; paste (no JSON needed):
+
+Code a 1080×1920 60fps looping travel Reel from scratch (no templates/music; 48kHz WAV foley only). Auto-build my flight log (Gmail/Calendar, Flighty CSV, pasted cities, or photo EXIF GPS), audit media &amp; show a 6-frame storyboard PNG first.
+
+5 Acts:
+1. 0.48s×3 cold-open cuts (125 BPM).
+2. 3D navy leather passport (32-strip hinge) opening onto cotton visa page w/ haphazard city stamps + 3 multiply-blend hero stamps (flights, miles, milestone).
+3. Raycast 3D Earth pull-back counting X.XX× AROUND THE WORLD, diving into Act 4.
+4. Chronological A→B journey under full-bleed cotton ATB2 boarding pass (y=0..412, top punch notch, 102px DIN Condensed Bold IATA codes, live miles) + 0.75s 3D globes.
+5. Ticket tears up → Earth → clean 3D Moon → % TO THE MOON → passport shuts &amp; loops (MAE&lt;2).
+
+Quality: macOS avconvert HDR→Rec.709 (no hable/mobius), native blacks, 24–26 frames/clip, x264 CRF 13 bt709.{% endraw %}</pre>
+      </div>
+    </div>
+
+    <section class="zap-ledger" aria-labelledby="zap-ledger-heading">
+      <h2 id="zap-ledger-heading" class="zap-ledger__title">What makes this build different</h2>
+      <ul class="zap-ledger__list">
+        <li class="zap-ledger__item"><strong>Storyboard-first gate:</strong> The agent curates your camera roll and renders a 6-frame design proof before committing to a full 60 fps encode.</li>
+        <li class="zap-ledger__item"><strong>True iPhone HDR color science:</strong> Uses macOS <code>/usr/bin/avconvert</code> ColorSync instead of raw FFmpeg tonemappers (avoiding muddy midtones and neon clipping) and preserves untouched native photo blacks.</li>
+        <li class="zap-ledger__item"><strong>Physical print realism:</strong> 32-strip 3D leather passport hinge, multiply-blended dry-ink rubber stamps, and a full-bleed cotton IATA ATB2 boarding pass header with <code>DIN Condensed Bold</code> codes.</li>
+        <li class="zap-ledger__item"><strong>Procedural cinema foley:</strong> Synthesizes a copyright-free <code>48 kHz</code> stereo WAV track (leather thuds, paper turns, Airbus cabin chimes, mechanical shutters) with zero baked-in music so native Reels audio sits cleanly underneath.</li>
+        <li class="zap-ledger__item"><strong>Forensic export audit:</strong> Single-pass <code>CRF 13</code> Rec.709 H.264 encode verified with <code>ffprobe</code>, seamless loop check (<code>MAE &lt; 2.0</code>), and decoded MP4 contact-sheet inspection.</li>
+      </ul>
+    </section>
+
+    <aside class="zap-footer-card" aria-label="Creator links">
+      <p class="zap-footer-card__note">
+        Built by <strong>Jigyasa Grover</strong> with Google Antigravity (Gemini 4). More production AI/ML writing, talks, and builds on the main site.
+      </p>
+      <div class="zap-footer-card__links">
+        <a class="btn btn--secondary btn--sm" href="/blog/">Technical Blog</a>
+        <a class="btn btn--secondary btn--sm" href="/links/">All Links</a>
+        <a class="btn btn--secondary btn--sm" href="https://www.instagram.com/jigyasagroverofficial/" target="_blank" rel="noopener">Instagram ↗</a>
+      </div>
+    </aside>
+  </div>
+</section>

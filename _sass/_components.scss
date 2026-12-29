@@ -5575,6 +5575,325 @@
 }
 
 // ============================================================================
+// Unlisted Prompt Pack Page (/zap/) — Editorial Mobile-First Prompt Surface
+// ============================================================================
+.zap-hub {
+  padding: 2.5rem 0 3.5rem;
+  overflow-x: clip;
+
+  @include mobile {
+    padding: 1.5rem 0 2.5rem;
+  }
+}
+
+.zap-hub__container {
+  max-width: 820px;
+  min-width: 0;
+}
+
+.zap-hub__header {
+  border-bottom: 2px solid var(--rule-ink);
+  padding-bottom: 1.5rem;
+  margin-bottom: 1.75rem;
+}
+
+.zap-hub__eyebrow {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  max-width: 100%;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  line-height: 1.35;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--verified);
+  background: var(--verified-wash);
+  border: 1px solid var(--verified-border);
+  border-radius: var(--radius-xs);
+  padding: 0.28rem 0.65rem;
+  margin-bottom: 0.9rem;
+}
+
+.zap-hub__title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.95rem, 4.2vw, 2.75rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+  margin: 0 0 0.75rem;
+}
+
+.zap-hub__lead {
+  font-size: 1.03rem;
+  line-height: 1.58;
+  color: var(--ink-secondary);
+  margin: 0 0 1.35rem;
+  max-width: 64ch;
+}
+
+.zap-hub__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+
+  .btn {
+    @include mobile {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+
+  .btn.is-copied {
+    background: var(--verified);
+    border-color: var(--verified);
+    color: var(--ink-inverse);
+  }
+}
+
+.zap-setup-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.85rem;
+
+  @include tablet {
+    grid-template-columns: 1fr;
+  }
+}
+
+.zap-setup-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--rule-light);
+  border-top: 2px solid var(--rule-ink);
+  border-radius: var(--radius-xs);
+  padding: 1.05rem 1.1rem;
+}
+
+.zap-setup-card__step {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  margin-bottom: 0.35rem;
+}
+
+.zap-setup-card__title {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  margin: 0 0 0.4rem;
+}
+
+.zap-setup-card__body {
+  font-size: 0.86rem;
+  line-height: 1.52;
+  color: var(--ink-secondary);
+  margin: 0;
+
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.8em;
+    background: var(--bg-subtle);
+    padding: 0.1rem 0.3rem;
+    border-radius: var(--radius-xs);
+  }
+}
+
+.zap-prompt-shell {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  background: var(--bg-code);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow-subtle);
+}
+
+.zap-prompt-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.7rem 0.95rem;
+  background: #21201d;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.zap-prompt-tabs {
+  display: inline-flex;
+  gap: 0.35rem;
+}
+
+.zap-prompt-tab {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: transparent;
+  color: #cfcac0;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.38rem 0.72rem;
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+
+  &:hover {
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.35);
+  }
+
+  &.is-active {
+    background: #faf8f5;
+    color: #141413;
+    border-color: #faf8f5;
+  }
+}
+
+.zap-prompt-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.zap-toolbar-btn {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f4f1ea;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.38rem 0.72rem;
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  transition: background 140ms ease, border-color 140ms ease;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.4);
+  }
+
+  &.is-copied {
+    background: #1b4d44;
+    border-color: #6bc2b2;
+    color: #ffffff;
+  }
+}
+
+.zap-prompt-code {
+  margin: 0;
+  padding: 1.15rem 1.2rem;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  max-height: 58vh;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  font-family: var(--font-mono);
+  font-size: 0.81rem;
+  line-height: 1.56;
+  color: #efece6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  tab-size: 2;
+
+  @include mobile {
+    font-size: 0.74rem;
+    padding: 0.9rem;
+    max-height: 52vh;
+  }
+}
+
+.zap-hub.is-expanded .zap-prompt-code {
+  max-height: none;
+}
+
+.zap-ledger {
+  border-top: 2px solid var(--rule-ink);
+  border-bottom: 1px solid var(--rule-strong);
+  padding: 1.25rem 0;
+  margin-bottom: 1.85rem;
+}
+
+.zap-ledger__title {
+  font-family: var(--font-serif);
+  font-size: 1.28rem;
+  color: var(--ink-primary);
+  margin: 0 0 0.85rem;
+}
+
+.zap-ledger__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.zap-ledger__item {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--rule-light);
+
+  &:first-child {
+    padding-top: 0;
+    border-top: none;
+  }
+
+  strong {
+    color: var(--ink-primary);
+  }
+
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.82em;
+    background: var(--bg-subtle);
+    padding: 0.08rem 0.28rem;
+    border-radius: var(--radius-xs);
+  }
+}
+
+.zap-footer-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--rule-light);
+  border-radius: var(--radius-xs);
+  padding: 1.1rem 1.25rem;
+}
+
+.zap-footer-card__note {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+  margin: 0;
+
+  strong {
+    color: var(--ink-primary);
+  }
+}
+
+.zap-footer-card__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+// ============================================================================
 // Executive Print / Save-to-PDF Media Kit & Broadsheet Rules
 // ============================================================================
 @media print {

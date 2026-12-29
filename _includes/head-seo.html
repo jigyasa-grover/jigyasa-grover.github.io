@@ -64,8 +64,11 @@
 <meta name="description" content="{{ meta_desc | escape }}" />
 <meta name="author" content="Jigyasa Grover" />
 {% if page.noindex %}
-<meta name="robots" content="noindex, follow" />
-<meta name="googlebot" content="noindex, follow" />
+{% assign robots_directive = "noindex, follow" %}
+{% if page.nofollow %}{% assign robots_directive = "noindex, nofollow" %}{% endif %}
+<meta name="robots" content="{{ robots_directive }}" />
+<meta name="googlebot" content="{{ robots_directive }}" />
+<meta name="bingbot" content="{{ robots_directive }}" />
 {% else %}
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
 <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
