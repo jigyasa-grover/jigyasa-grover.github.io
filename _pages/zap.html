@@ -12,44 +12,65 @@ last_modified_at: 2026-12-29
 
 <section class="zap-hub" data-zap-root aria-labelledby="zap-heading">
   <div class="container zap-hub__container">
-    <header class="zap-hub__header">
-      <div class="zap-hub__eyebrow">Unlisted Prompt Pack · Google Antigravity (Gemini 4)</div>
-      <h1 id="zap-heading" class="zap-hub__title">Boarding Pass &amp; 3D Globe Travel Reel</h1>
-      <p class="zap-hub__lead">
-        Drop this prompt into Google Antigravity (or any agentic coding IDE with Python, FFmpeg, and headless Chromium)
-        to code a 1080×1920, 60 fps, seamless-looping travel recap Reel over your real camera roll. Zero CapCut or Premiere.
-      </p>
-      <div class="zap-hub__actions">
-        <button type="button" class="btn btn--primary" data-copy-target="zap-prompt-full">Copy Full Master Prompt</button>
-        <button type="button" class="btn btn--secondary" data-copy-target="zap-prompt-short">Copy Compact Prompt</button>
-        <button type="button" class="btn btn--secondary" data-download-target="zap-prompt-full" data-download-filename="boarding-pass-reel-prompt.md">Download .md</button>
+    <div class="zap-hero-grid">
+      <div class="zap-hero-main">
+        <header class="zap-hub__header">
+          <div class="zap-hub__eyebrow">Unlisted Prompt Pack · Google Antigravity (Gemini 4)</div>
+          <h1 id="zap-heading" class="zap-hub__title">Boarding Pass &amp; 3D Globe Travel Reel</h1>
+          <p class="zap-hub__lead">
+            Drop this prompt into Google Antigravity (or any agentic coding IDE with Python, FFmpeg, and headless Chromium)
+            to code a 1080×1920, 60 fps, seamless-looping travel recap Reel over your real camera roll. Zero CapCut or Premiere.
+          </p>
+          <div class="zap-hub__actions">
+            <button type="button" class="btn btn--primary" data-copy-target="zap-prompt-full">Copy Full Master Prompt</button>
+            <button type="button" class="btn btn--secondary" data-copy-target="zap-prompt-short">Copy Compact Prompt</button>
+            <button type="button" class="btn btn--secondary" data-download-target="zap-prompt-full" data-download-filename="boarding-pass-reel-prompt.md">Download .md</button>
+          </div>
+        </header>
+
+        <div class="zap-setup-grid" aria-label="Quick setup guide">
+          <article class="zap-setup-card">
+            <div class="zap-setup-card__step">Step 1 · Media</div>
+            <h2 class="zap-setup-card__title">Flexible Camera Roll</h2>
+            <p class="zap-setup-card__body">
+              Export 20–40 favorite photos and clips into <code>./media/</code> (choose <em>Export Unmodified Originals</em> on Apple Photos to keep HDR and GPS intact), or point the agent to an existing folder. Even 5–10 highlights work.
+            </p>
+          </article>
+
+          <article class="zap-setup-card">
+            <div class="zap-setup-card__step">Step 2 · Flight Log</div>
+            <h2 class="zap-setup-card__title">Zero Manual JSON Required</h2>
+            <p class="zap-setup-card__body">
+              Leave the flight log blank to auto-pull from connected Gmail/Calendar, paste a Flighty/TripIt CSV or rough list of trips, or let the agent infer routes straight from photo EXIF GPS and dates.
+            </p>
+          </article>
+
+          <article class="zap-setup-card">
+            <div class="zap-setup-card__step">Step 3 · IG Upload</div>
+            <h2 class="zap-setup-card__title">Audio Sync &amp; Sharpness</h2>
+            <p class="zap-setup-card__body">
+              Add a fast <code>~125 BPM</code> trending track in Instagram (locks to the <code>0.48 s</code> opening cuts). Mix <strong>Original Audio 100%</strong> + <strong>Music 22%–28%</strong> and enable <em>Upload at highest quality</em>.
+            </p>
+          </article>
+        </div>
       </div>
-    </header>
 
-    <div class="zap-setup-grid" aria-label="Quick setup guide">
-      <article class="zap-setup-card">
-        <div class="zap-setup-card__step">Step 1 · Media</div>
-        <h2 class="zap-setup-card__title">Flexible Camera Roll</h2>
-        <p class="zap-setup-card__body">
-          Export 20–40 favorite photos and clips into <code>./media/</code> (choose <em>Export Unmodified Originals</em> on Apple Photos to keep HDR and GPS intact), or point the agent to an existing folder. Even 5–10 highlights work.
-        </p>
-      </article>
-
-      <article class="zap-setup-card">
-        <div class="zap-setup-card__step">Step 2 · Flight Log</div>
-        <h2 class="zap-setup-card__title">Zero Manual JSON Required</h2>
-        <p class="zap-setup-card__body">
-          Leave the flight log blank to auto-pull from connected Gmail/Calendar, paste a Flighty/TripIt CSV or rough list of trips, or let the agent infer routes straight from photo EXIF GPS and dates.
-        </p>
-      </article>
-
-      <article class="zap-setup-card">
-        <div class="zap-setup-card__step">Step 3 · IG Upload</div>
-        <h2 class="zap-setup-card__title">Audio Sync &amp; Sharpness</h2>
-        <p class="zap-setup-card__body">
-          Add a fast <code>~125 BPM</code> trending track in Instagram (locks to the <code>0.48 s</code> opening cuts). Mix <strong>Original Audio 100%</strong> + <strong>Music 22%–28%</strong> and enable <em>Upload at highest quality</em>.
-        </p>
-      </article>
+      <aside class="zap-reel-aside" aria-label="Example Instagram Reel output">
+        <div class="zap-reel-aside__head">
+          <span class="zap-reel-aside__label">Example Output · 60 fps</span>
+          <a class="zap-reel-aside__link" href="https://www.instagram.com/reel/DhhRtFNuAic/" target="_blank" rel="noopener">Open on Instagram ↗</a>
+        </div>
+        <div class="zap-reel-frame">
+          <blockquote
+            class="instagram-media"
+            data-instgrm-permalink="https://www.instagram.com/reel/DhhRtFNuAic/?utm_source=ig_embed"
+            data-instgrm-version="14">
+            <a class="zap-reel-fallback" href="https://www.instagram.com/reel/DhhRtFNuAic/" target="_blank" rel="noopener">
+              Watch the 2026 Boarding Pass &amp; 3D Globe Reel on Instagram ↗
+            </a>
+          </blockquote>
+        </div>
+      </aside>
     </div>
 
     <div class="zap-prompt-shell" aria-label="Copyable prompt text">
@@ -265,3 +286,4 @@ Quality: macOS avconvert HDR→Rec.709 (no hable/mobius), native blacks, 24–26
     </aside>
   </div>
 </section>
+<script async src="https://www.instagram.com/embed.js"></script>
