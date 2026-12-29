@@ -1,4 +1,9 @@
 "/OpenSourceInTheEraOfAI/":
+  blog_lead: true
+  brand_icon: "huggingface"
+  brand_icon_secondary: "pytorch"
+  card_title: "Merge Conflict: Open Source in the Era of AI"
+  lead_pull: "Why AI's throughput asymmetry makes verification, restraint, and explicit trust open source's new currency."
   category: "Open Source & Python"
   tags: ["Open Source", "Generative AI", "Hugging Face", "PyTorch", "GSoC"]
   featured: true
@@ -75,6 +80,8 @@
         Maintainers should pair a **3-Tier Repro-First Contribution Funnel** (read-only zero-secret CI pre-gates, `needs-repro` / `needs-trace` newcomer ramps, and vouched core lanes) with a cooperative [`AGENTS.md`](#agentsmd-is-robotstxt-not-a-firewall) contract that gates on technical evidence rather than English prose. Enterprises and frontier labs should remove raw external PR counts from promo rubrics, upstream fixes from private forks, join the [Open Source Pledge](https://opensourcepledge.com/) ($2,000+/dev/yr), and sponsor upstream CI verification compute.
 
 "/TechnicalAdvisoryBoardsDevToolsGTM/":
+  brand_icon: "github"
+  card_title: "Technical Advisory Boards as a GTM Channel for AI & Developer Tools"
   category: "Agentic Infrastructure"
   tags: ["DevTools GTM", "Technical Advisory Board", "Developer Marketing", "Responsible AI", "AI Startups"]
   featured: true
@@ -124,6 +131,9 @@
       a: "The highest-leverage DevTools GTM advisors are active Staff+ engineers, ML tech leads, or engineering VPs who stress-test SDK ergonomics, onboarding friction, and benchmark claims directly in a terminal before GA, then pair authentic technical artifacts (runnable repos, profiler traces, and transparent trade-offs) with peer introductions rather than agency hype."
 
 "/TorchTPUDoctor/":
+  blog_cover_wall: true
+  brand_icon: "pytorch"
+  card_title: "TorchTPU Doctor: Profiler & Agent Skill for PyTorch on TPUs"
   category: "Fine-Tuning & Compute"
   tags: ["TorchTPU", "PyTorch", "Cloud TPU", "Agent Skills"]
   featured: true
@@ -182,6 +192,9 @@
       a: "Install github.com/jigyasa-grover/TorchTPU-Doctor, run the zero-dependency AST linter over your training script, and wrap 2 to 6 warmup steps in 'with tpu_doctor():' to log every aten::_local_scalar_dense host sync and unaligned matmul stack trace before compiling with torch.compile(backend='tpu', dynamic=False)."
 
 "/ProofOfWork/":
+  blog_cover_wall: true
+  brand_icon: "gemini"
+  card_title: "Proof of Work: Agentic Video Understanding with Gemini"
   category: "Agentic AI & Evaluation"
   tags: ["Agentic AI", "Gemini", "Multimodal Video", "AI Evaluation"]
   featured: true
@@ -229,6 +242,9 @@
       a: "Yes. The open-source repository packages the five-pass evaluator as a drop-in Agent Skill under .agents/skills/proof_of_work/ alongside a CLI runner (uv run) that accepts local recordings or YouTube URIs without re-decoding unwatched frames."
 
 "/StartupOnAShoestring/":
+  blog_cover_wall: true
+  brand_icon: "google"
+  card_title: "Startup on a Shoestring: Building on a 50¢ Token Budget"
   category: "Agentic Infrastructure"
   tags: ["Agentic AI", "Token Economics", "Cost Guardrails", "FastAPI"]
   featured: true
@@ -270,6 +286,9 @@
       a: "A stopping condition written inside a system prompt is not an architectural guarantee because the model can rationalize one more retry or ignore soft constraints under context degradation. Enforcing escrow checks deterministically at the SDK pre_turn boundary guarantees hard dollar caps (e.g., shipping at $0.49 of a $0.50 budget)."
 
 "/KineticFinetuningOnCloudTPU/":
+  blog_cover_wall: true
+  brand_icon: "google-cloud"
+  card_title: "In My Kinetic Era: Fine-Tuning Gemma 3 on a Cloud TPU"
   category: "Fine-Tuning & Compute"
   tags: ["Gemma 3", "Cloud TPU", "Supervised Fine-Tuning", "Keras Kinetic"]
   featured: true
@@ -316,6 +335,9 @@
       a: "Full supervised fine-tuning on 30 prompt/response pairs demonstrates rapid style transfer on a single Cloud TPU v5 Lite in under a minute (~48 s), while illustrating how updating all 1B weights on a tiny dataset can cause factual drift; for production workloads, combine larger curated datasets with LoRA adapters, early stopping, and held-out factual evaluations."
 
 "/TrustAtTopSpeed/":
+  blog_cover_wall: true
+  brand_icon: "gemini"
+  card_title: "Trust at Top Speed: AI Racing Coach Powered by Gemini"
   category: "Agentic Infrastructure"
   tags: ["Gemini Nano", "Edge & Real-Time AI", "Cloud Run", "Telemetry"]
   featured: true
@@ -361,6 +383,9 @@
       a: "Instead of running live text-to-speech synthesis (which can add ~200 ms), the app triggered pre-cached audio command tokens via the Web Audio API right after Gemini Nano emitted a constrained command enum."
 
 "/ColabVSCodeExtension/":
+  blog_cover_wall: true
+  brand_icon: "colab"
+  card_title: "Supercharging VS Code with Gemini Code Assist & Colab"
   category: "Agentic Infrastructure"
   tags: ["Google Colab", "VS Code", "Cloud GPUs & TPUs", "Developer Tooling"]
   featured: false
@@ -401,6 +426,9 @@
       a: "Remote VMs still enforce Colab idle timeouts and session limits, local Pylance IntelliSense can fall out of sync with packages installed only on the remote kernel, and large local-to-remote file transfers are slower than local disk I/O."
 
 "/CriticsCutMultilingualContextADKAgent/":
+  blog_cover_wall: true
+  brand_icon: "google-cloud"
+  card_title: "Critic's Cut: Multilingual Movie Reviews with ADK & Gemini"
   category: "Agentic AI & Evaluation"
   tags: ["Google ADK", "Safety Guardrails", "Presidio", "Gemini 2.0"]
   featured: true
@@ -443,6 +471,9 @@
       a: "A short follow-up like 'How were its visuals?' lacks explicit domain keywords, so a naive prompt-only topic filter misclassifies it as off-topic unless the evaluator also inspects prior session context and response structure."
 
 "/SmartSuitcasePackingUsingGeminiImagenOpenWeather/":
+  blog_cover_wall: true
+  brand_icon: "gemini"
+  card_title: "Travel in Style: Smart Packing with Gemini 2.0 & Imagen 3"
   category: "Agentic AI & Evaluation"
   tags: ["Gemini 2.0", "Imagen 3", "Tool Calling", "Multimodal AI"]
   featured: false
@@ -463,6 +494,9 @@
       a: "Imagen 3 transforms the structured outfit and gear checklist produced by Gemini 2.0 into visual flat-lay packing previews tailored to the destination's climate and itinerary."
 
 "/SmarterThanA5thGrader-LLMComparatorOnGoogleVertexAI/":
+  blog_cover_wall: true
+  brand_icon: "google-cloud"
+  card_title: "Smarter Than a 5th Grader? LLM Comparator on Vertex AI"
   category: "Agentic AI & Evaluation"
   tags: ["LLM Evaluation", "Vertex AI", "LLM Comparator", "Responsible AI"]
   featured: true
@@ -501,6 +535,9 @@
       a: "Swap the retired default gemini-pro and textembedding-gecko@003 parameters for current Gemini 2.5/3.x and gemini-embedding-001 models, and pair single-turn pairwise response inspection with multi-turn Pass^k trajectory evaluations for tool-calling agents."
 
 "/BookBuddyInteractiveStorytellingUsingAGemmaBasedRAG/":
+  blog_cover_wall: true
+  brand_icon: "kaggle"
+  card_title: "Book Buddy: Interactive Storytelling with a Gemma RAG"
   category: "Agentic AI & Evaluation"
   tags: ["Gemma", "RAG", "Vector Search", "Open Models"]
   featured: false
@@ -543,6 +580,9 @@
       a: "Upgrade google/gemma-1.1-2b-it to Gemma 3 checkpoints, replace deprecated langchain_community / ConversationalRetrievalChain imports with LCEL or langchain-huggingface, and consider hybrid BM25 + dense retrieval or managed File Search stores for larger corpora."
 
 "/GoodbyeToNewsCopyWriterBlock-SupervisedFineTunedGeminiPro/":
+  blog_cover_wall: true
+  brand_icon: "gemini"
+  card_title: "Fine-Tuning Gemini Pro to Beat News Copy Writer's Block"
   category: "Fine-Tuning & Compute"
   tags: ["Gemini Pro", "Supervised Fine-Tuning", "Google AI Studio", "NLP"]
   featured: false
@@ -556,6 +596,8 @@
     - "/OpenSourceInTheEraOfAI/"
 
 "/BifocalPerspectiveOfCAS/":
+  brand_icon: "gemini"
+  card_title: "Bifocal Perspective of Compound AI Systems Using Gemini 1.5 Pro"
   category: "Agentic AI & Evaluation"
   tags: ["Compound AI Systems", "Gemini 1.5 Pro", "Long-Context LLMs", "BAIR"]
   featured: false
@@ -596,6 +638,9 @@
       a: "BAIR's core systems-first thesis held cleanly, while hand-wired 2024 orchestration chains matured into tool-calling agents over standardized MCP servers backed by pre-model guardrails and multi-turn Pass^k consistency evals."
 
 "/HyperPersonalizedAdsGenAI/":
+  blog_cover_wall: true
+  brand_icon: "google"
+  card_title: "Hyper-Personalized Ad Campaigns with Gemini Pro Vision"
   category: "Personalization & Ranking"
   tags: ["Personalization", "Ads ML", "Gemini Pro Vision", "Multimodal"]
   featured: false
@@ -615,6 +660,8 @@
       a: "Production ad systems require automated brand-safety filters, factual claim verification, privacy-safe audience aggregation, and offline/online A/B testing against strict policy and latency thresholds."
 
 "/ExploringDeepfakes/":
+  brand_icon: "scholar"
+  card_title: "Exploring Deepfakes: Responsible Face Replacement & Detection"
   category: "Responsible AI & Privacy"
   tags: ["Deepfakes", "Synthetic Media", "AI Safety", "Detection"]
   featured: false
@@ -633,6 +680,8 @@
       a: "Pair forensic detection with cryptographic media provenance (such as C2PA Content Credentials), multi-factor identity verification for high-stakes voice/video approvals, and organizational synthetic-media response protocols."
 
 "/Top3MLPapers/":
+  brand_icon: "scholar"
+  card_title: "My Top 3 Machine Learning Papers for 2022"
   category: "Personalization & Ranking"
   tags: ["ML Papers", "Recommender Systems", "Deep Learning"]
   featured: false
@@ -644,6 +693,8 @@
     - "/ProofOfWork/"
 
 "/DataCleaning-Cleanlab/":
+  brand_icon: "python"
+  card_title: "Automated Label Noise Detection & Data Correction with Cleanlab"
   category: "Data-Centric AI"
   tags: ["Data-Centric AI", "Confident Learning", "Cleanlab", "Label Noise"]
   featured: false
@@ -676,6 +727,8 @@
       a: "No. Inspect the top flagged rows manually first so rare classes and legitimate hard edge cases are not silently pruned, and trace clustered label errors back to upstream ingestion bugs or ambiguous annotation guidelines."
 
 "/HumanDataAnnotators/":
+  brand_icon: "amazon"
+  card_title: "Human Data Annotators: Lifeline of the AI Pipeline"
   category: "Data-Centric AI"
   tags: ["Data Curation", "Human-in-the-Loop", "Annotation Quality", "RLHF"]
   featured: false
@@ -707,6 +760,8 @@
       a: "Have ML engineers personally label the first 100 pilot examples, turn narrative policies into concrete decision trees with edge-case tie-breakers, add an explicit Ambiguous/Escalate option instead of forcing guesses, and mix expert gold-set anchors into live queues."
 
 "/DifferentialPrivacy/":
+  brand_icon: "python"
+  card_title: "Differential Privacy for Privacy-Preserving Machine Learning"
   category: "Responsible AI & Privacy"
   tags: ["Differential Privacy", "Privacy-Preserving ML", "DP-SGD", "Security"]
   featured: false
@@ -748,6 +803,8 @@
       a: "Basic composition sums epsilon linearly across steps and wastes privacy budget. Modern DP-SGD accountants combine Poisson subsampling amplification with Rényi DP moments, numerical Privacy Loss Distributions (PLDs), and shifted-interpolation iteration bounds (Feldman et al.) so cumulative (ε, δ) grows sublinearly and models retain practical accuracy."
 
 "/PrivacyPreservingML1/":
+  brand_icon: "scholar"
+  card_title: "Privacy-Preserving Machine Learning: Foundations & Threat Models"
   category: "Responsible AI & Privacy"
   tags: ["Privacy-Preserving ML", "Federated Learning", "Inference Attacks", "PII Guardrails"]
   featured: false
@@ -791,6 +848,8 @@
       a: "No. Keeping raw user data on client devices avoids centralized storage, but shared model gradients can still leak private inputs via gradient inversion unless paired with Secure Aggregation and Differential Privacy."
 
 "/DataLakes/":
+  brand_icon: "google-cloud"
+  card_title: "Data Lakes for Big Data & Production ML Pipelines"
   category: "Data-Centric AI"
   tags: ["Data Architecture", "Data Lakes", "ML Pipelines"]
   featured: false
@@ -807,6 +866,8 @@
       a: "Enforce versioned table schemas, automated data-quality checks at ingestion, point-in-time feature lineage, and clear access/PII policies so offline training tables stay consistent with online serving."
 
 "/Data-Quality/":
+  brand_icon: "amazon"
+  card_title: "Demystifying Data Quality in Machine Learning"
   category: "Data-Centric AI"
   tags: ["Data Quality", "Sculpting Data for ML", "Production ML"]
   featured: false
@@ -825,6 +886,8 @@
       a: "Global averages easily mask localized outages such as a broken mobile client version, a missing geographic region, or an under-represented demographic subgroup until model performance has already regressed."
 
 "/Data-Centric-ML/":
+  brand_icon: "amazon"
+  card_title: "Taking the Data-Centric Route to Machine Learning"
   category: "Data-Centric AI"
   tags: ["Data-Centric AI", "Dataset Engineering", "Sculpting Data for ML"]
   featured: false
@@ -843,6 +906,8 @@
       a: "Whenever error analysis shows mislabeled ground truth, missing edge-case slices, train-serve skew, or noisy retrieval chunks, fixing the data typically produces larger and more durable accuracy gains than training a larger model on noisy inputs."
 
 "/Data-Cascades/":
+  brand_icon: "amazon"
+  card_title: "Data Cascades in Machine Learning: Causes, Detection & Prevention"
   category: "Data-Centric AI"
   tags: ["Data Cascades", "Production ML", "Data-Centric AI", "Technical Debt"]
   featured: false
@@ -881,6 +946,8 @@
       a: "Unlike code crashes, corrupted defaults or subtle leakage rarely throw runtime exceptions. If both training and validation splits inherit the same upstream defect or label noise, offline AUC and accuracy look healthy while online product quality and subgroup fairness silently degrade."
 
 "/Polishing-Your-Dataset/":
+  brand_icon: "amazon"
+  card_title: "5 Practical Tips for Polishing Your Machine Learning Dataset"
   category: "Data-Centric AI"
   tags: ["Feature Engineering", "Data Cleaning", "Sculpting Data for ML"]
   featured: false
@@ -899,6 +966,8 @@
       a: "Fit scalers, imputers, encoders, and vocabulary tokenizers strictly on the training split inside a reproducible pipeline, then apply those frozen parameters unchanged to validation, test, and online serving inputs."
 
 "/BOOK-LAUNCH-Sculpting-Data-for-ML/":
+  brand_icon: "amazon"
+  card_title: "Book Launch: Sculpting Data for ML (The First Act of Machine Learning)"
   category: "Data-Centric AI"
   tags: ["Book", "Sculpting Data for ML", "Dataset Curation"]
   featured: false
@@ -912,6 +981,8 @@
     - "/PrivacyPreservingML1/"
 
 "/top-5-trends-in-artificial-intelligence-for-2023/":
+  brand_icon: "scholar"
+  card_title: "Top 5 Trends in Artificial Intelligence for 2023"
   category: "Responsible AI & Privacy"
   tags: ["Generative AI", "Explainable AI", "AI Governance", "Data-Centric AI"]
   featured: false
@@ -919,6 +990,8 @@
   summary: "Reflections with SaugaTalks on five defining shifts shaping enterprise AI adoption: generative models, data governance, explainability, spatial computing, and low-code ML."
 
 "/research-reading-approaches-to-click-through-rate-estimation-3-x/":
+  brand_icon: "scholar"
+  card_title: "Research Reading: Approaches to Click-Through Rate Estimation (3/3)"
   category: "Personalization & Ranking"
   tags: ["CTR Prediction", "Ads Ranking", "DIEN", "Recommender Systems"]
   featured: false
@@ -959,6 +1032,8 @@
       a: "DIEN lifted Amazon Electronics AUC to 0.7792 (vs. 0.7603 for DIN) and Alibaba industrial AUC to 0.6541, delivering +20.7% CTR, +17.1% eCPM, and -3.0% PPC in a 5-week live Taobao online A/B test."
 
 "/research-reading-approaches-to-click-through-rate-estimation-2-x/":
+  brand_icon: "scholar"
+  card_title: "Research Reading: Approaches to Click-Through Rate Estimation (2/3)"
   category: "Personalization & Ranking"
   tags: ["CTR Prediction", "Sponsored Search", "Deep Semantic Models", "Ads ML"]
   featured: false
@@ -998,6 +1073,8 @@
       a: "Trained on roughly 1 billion Yahoo! query-ad pairs, DSM achieved 0.775 AUC, 0.742 Accuracy, and 0.991 calibration Bias, beating DeepMatch (0.755 AUC), MatchTensor (0.745), VDCNN (0.744), and Linear baselines (0.711)."
 
 "/research-reading-approaches-to-click-through-rate-estimation-1-x/":
+  brand_icon: "scholar"
+  card_title: "Research Reading: Approaches to Click-Through Rate Estimation (1/3)"
   category: "Personalization & Ranking"
   tags: ["CTR Prediction", "Model Ensembles", "Search Ads", "GBDT + Neural Nets"]
   featured: false
@@ -1037,6 +1114,8 @@
       a: "Heterogeneous feature-interaction modeling and strict RIG/AUC calibration remain core principles, even though modern production systems mostly replace shallow MLPs + offline GBDT cascades with end-to-end multi-task deep rankers like DCNv2, DLRM, and sequence transformers."
 
 "/perceiving-python-programming-paradigms/":
+  brand_icon: "python"
+  card_title: "Perceiving Python Programming Paradigms"
   category: "Open Source & Python"
   tags: ["Python", "Programming Paradigms", "Functional Programming", "Software Architecture"]
   featured: false
@@ -1077,6 +1156,8 @@
       a: "Modern Python pairs functional data transformations with static type annotations, @dataclass models, typing.Protocol interfaces, and structural match/case pattern matching, while preferring readable loops or ''.join() over functools.reduce."
 
 "/dive-into-open-source-go-beyond-coding/":
+  brand_icon: "github"
+  card_title: "Dive into Open Source: Going Beyond Coding"
   category: "Open Source & Python"
   tags: ["Open Source", "Technical Documentation", "Community Leadership", "Mentorship"]
   featured: false
@@ -1088,6 +1169,8 @@
     - "/TorchTPUDoctor/"
 
 "/keynotin-at-open-source-101/":
+  brand_icon: "github"
+  card_title: "Keynoting at Open Source 101"
   category: "Open Source & Python"
   tags: ["Open Source 101", "Keynote", "Community", "Developer Advocacy"]
   featured: false
@@ -1101,6 +1184,8 @@
     - "/dive-into-open-source-go-beyond-coding/"
 
 "/paris-france-to-maribor-slovenia-and-beyond-chronicles-of-cormas-pharo/":
+  brand_icon: "github"
+  card_title: "Chronicles of CORMAS & Pharo Smalltalk: Paris to Maribor"
   category: "Open Source & Python"
   tags: ["Multi-Agent Simulation", "CORMAS", "Pharo Smalltalk", "ESUG"]
   featured: false
@@ -1114,6 +1199,8 @@
     - "/ProofOfWork/"
 
 "/winning-red-hat-women-in-open-source-academic-award-2017-the-summit-a-week-in-boston-and-more/":
+  brand_icon: "github"
+  card_title: "Winning the Red Hat Women in Open Source Academic Award"
   category: "Open Source & Python"
   tags: ["Red Hat Award", "Women in Open Source", "Red Hat Summit", "FOSS"]
   featured: false

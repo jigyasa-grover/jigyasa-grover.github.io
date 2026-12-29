@@ -595,55 +595,79 @@
     });
   });
 
-  // 5. Blog Topic Filtering & Instant Search
+  // 5. Blog Topic Doors Filtering, Live Search & URL Sync
   var searchInput = document.getElementById("blog-search");
   var filterBtns = document.querySelectorAll("[data-blog-filter]");
   var postRows = document.querySelectorAll("[data-post-item]");
   var emptyState = document.getElementById("blog-empty-state");
   var blogStatus = document.getElementById("blog-results-status");
-  var blogExpandWrap = document.getElementById("blog-expand-wrap");
-  var blogExpandBtn = document.getElementById("blog-expand-btn");
-  var blogExpanded = false;
+  var blogLeadSection = document.getElementById("blog-lead-section");
+  var blogCoverSection = document.getElementById("blog-cover-wall-section");
+  var blogLedgerSection = document.getElementById("blog-ledger-section");
+  var blogPartnerSection = document.getElementById("blog-partner-section");
+  var blogLedgerNote = document.getElementById("blog-ledger-note");
   var activeCategory = "all";
 
   function applyBlogFilter() {
     if (!postRows.length) return 0;
     var query = searchInput ? searchInput.value.trim().toLowerCase() : "";
-    var isDefaultCollapsed = activeCategory === "all" && !query && !blogExpanded;
+    var isFiltered = activeCategory !== "all" || query !== "";
     var visibleCount = 0;
+    var leadVisible = 0;
+    var wallVisible = 0;
+    var ledgerVisible = 0;
 
     postRows.forEach(function (row) {
+      var topic = (row.getAttribute("data-topic") || "").toLowerCase();
       var cat = (row.getAttribute("data-category") || "").toLowerCase();
       var hay = (row.getAttribute("data-search") || "").toLowerCase();
       var isArchival = row.getAttribute("data-archival") === "true";
-      var isInitial = row.getAttribute("data-initial") === "true";
+      var surface = row.getAttribute("data-post-surface") || "ledger";
       var catMatch;
+
       if (activeCategory === "all") {
-        // Keep default All Articles focused on the 36 primary essays unless user types a search query
+        // Keep default All focused on the 36 primary essays unless the user types a search query
         catMatch = query ? true : !isArchival;
       } else {
-        catMatch = cat === activeCategory;
+        catMatch =
+          topic === activeCategory ||
+          cat === activeCategory ||
+          (activeCategory.indexOf("-") === -1 && cat.indexOf(activeCategory) !== -1);
       }
+
       var queryMatch = !query || hay.indexOf(query) !== -1;
       var match = catMatch && queryMatch;
 
-      if (isDefaultCollapsed && !isArchival && !isInitial) {
-        row.classList.add("is-collapsed-initial");
-        row.hidden = false;
-        row.style.display = "";
-      } else {
-        row.classList.remove("is-collapsed-initial");
-        row.hidden = !match;
-        row.style.display = match ? "" : "none";
-        if (match) visibleCount++;
-      }
-      if (isDefaultCollapsed && !isArchival && isInitial) {
+      row.hidden = !match;
+      row.style.display = match ? "" : "none";
+      if (match) {
         visibleCount++;
+        if (surface === "lead") leadVisible++;
+        else if (surface === "wall") wallVisible++;
+        else ledgerVisible++;
       }
     });
 
-    if (blogExpandWrap) {
-      blogExpandWrap.style.display = isDefaultCollapsed ? "" : "none";
+    if (blogLeadSection) {
+      blogLeadSection.hidden = leadVisible === 0;
+    }
+    if (blogCoverSection) {
+      blogCoverSection.hidden = wallVisible === 0;
+    }
+    if (blogLedgerSection) {
+      blogLedgerSection.hidden = ledgerVisible === 0;
+    }
+    if (blogPartnerSection) {
+      blogPartnerSection.hidden = isFiltered;
+    }
+    if (blogLedgerNote) {
+      if (activeCategory === "early-archive") {
+        blogLedgerNote.textContent = ledgerVisible + " archived posts (2015–17)";
+      } else if (isFiltered) {
+        blogLedgerNote.textContent = ledgerVisible + (ledgerVisible === 1 ? " match" : " matches");
+      } else {
+        blogLedgerNote.textContent = "1-line index";
+      }
     }
     if (emptyState) {
       emptyState.style.display = visibleCount === 0 ? "block" : "none";
@@ -664,15 +688,12 @@
       } else {
         params.delete("q");
       }
+      params.delete("category");
+      params.delete("all");
       if (activeCategory && activeCategory !== "all") {
-        params.set("category", activeCategory);
+        params.set("topic", activeCategory);
       } else {
-        params.delete("category");
-      }
-      if (blogExpanded && activeCategory === "all" && !q) {
-        params.set("all", "1");
-      } else {
-        params.delete("all");
+        params.delete("topic");
       }
       var qs = params.toString();
       var nextUrl = window.location.pathname + (qs ? "?" + qs : "") + window.location.hash;
@@ -695,16 +716,10 @@
   if (filterBtns.length) {
     filterBtns.forEach(function (btn) {
       btn.addEventListener("click", function () {
-        setBlogCategory(btn.getAttribute("data-blog-filter") || "all");
+        var clicked = (btn.getAttribute("data-blog-filter") || "all").toLowerCase();
+        var nextCat = (clicked === activeCategory && clicked !== "all") ? "all" : clicked;
+        setBlogCategory(nextCat);
       });
-    });
-  }
-
-  if (blogExpandBtn) {
-    blogExpandBtn.addEventListener("click", function () {
-      blogExpanded = true;
-      syncBlogUrl();
-      applyBlogFilter();
     });
   }
 
@@ -712,15 +727,12 @@
     try {
       var blogParams = new URLSearchParams(window.location.search);
       var initialQuery = blogParams.get("q");
-      var initialCategory = blogParams.get("category");
-      if (blogParams.get("all") === "1") {
-        blogExpanded = true;
-      }
+      var initialTopic = blogParams.get("topic") || blogParams.get("category");
       if (initialQuery && searchInput) {
         searchInput.value = initialQuery;
       }
-      if (initialCategory && filterBtns.length) {
-        setBlogCategory(initialCategory, true);
+      if (initialTopic && filterBtns.length) {
+        setBlogCategory(initialTopic, true);
       }
     } catch (e) { }
   }

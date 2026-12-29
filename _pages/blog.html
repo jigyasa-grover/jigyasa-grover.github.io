@@ -1,211 +1,346 @@
 ---
 layout: page
+custom_hero: true
 title: "Technical Writing & Essays"
-heading: "Deep dives on Agentic AI, open source, Cloud TPUs, LLM evaluation, and data-centric ML."
-lead: "36 engineering essays, runnable benchmarks, and architecture postmortems, plus 57 early open-source archives (2015–2017)."
-hero_cta_label: "Follow on LinkedIn ↗"
-hero_cta_url: "https://www.linkedin.com/in/jigyasa-grover/"
 seo_title: "Technical Writing & AI Engineering Blog — Jigyasa Grover"
 description: "36+ technical AI engineering and open-source essays by Jigyasa Grover on Agentic AI, Cloud TPUs, DevTools GTM, Hugging Face & ML, plus 57 early archives."
-last_modified_at: 2026-12-26
+last_modified_at: 2026-12-28
 permalink: /blog/
 ---
 
-<!-- 1. Start Here: Guided Production Learning Tracks -->
-<section class="content-section" aria-labelledby="learning-tracks-heading">
-  <div class="section-header">
-    <div>
-      <h2 id="learning-tracks-heading">Signature engineering tracks</h2>
-    </div>
-    <a class="section-header__link" href="#all-essays-heading">Jump to all 36 essays &amp; search ↓</a>
-  </div>
-
-  {% include learning-tracks.html %}
-
-  <div class="secondary-platforms-bar mt-lg" aria-label="Follow new technical essays and repositories">
-    <span class="secondary-platforms-bar__label">Follow new benchmarks &amp; repos</span>
-    <div class="secondary-platforms-bar__links">
-      <a href="/feed.xml"><img class="brand-glyph brand-glyph--xs" src="/assets/images/brands/icons/rss.svg" width="13" height="13" loading="lazy" decoding="async" alt="" aria-hidden="true" />RSS</a>
-      <a href="https://www.linkedin.com/in/jigyasa-grover/" target="_blank" rel="noopener"><img class="brand-glyph brand-glyph--xs" src="/assets/images/brands/icons/linkedin.svg" width="13" height="13" loading="lazy" decoding="async" alt="" aria-hidden="true" />LinkedIn ↗</a>
-      <a href="https://github.com/jigyasa-grover" target="_blank" rel="noopener"><img class="brand-glyph brand-glyph--xs" src="/assets/images/brands/icons/github.svg" width="13" height="13" loading="lazy" decoding="async" alt="" aria-hidden="true" />GitHub ↗</a>
-      <a href="https://www.youtube.com/@JigyasaGrover" target="_blank" rel="noopener"><img class="brand-glyph brand-glyph--xs" src="/assets/images/brands/icons/youtube.svg" width="13" height="13" loading="lazy" decoding="async" alt="" aria-hidden="true" />YouTube ↗</a>
-      <a href="https://dev.to/jigyasagrover" target="_blank" rel="noopener"><img class="brand-glyph brand-glyph--xs" src="/assets/images/brands/icons/devto.svg" width="13" height="13" loading="lazy" decoding="async" alt="" aria-hidden="true" />DEV ↗</a>
-      <a href="https://x.com/jigyasa_grover" target="_blank" rel="noopener"><img class="brand-glyph brand-glyph--xs" src="/assets/images/brands/icons/x.svg" width="13" height="13" loading="lazy" decoding="async" alt="" aria-hidden="true" />X ↗</a>
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <span>Technical Writing &amp; Essays</span>
+    </nav>
+    <div class="blog-hero-bar">
+      <div class="blog-hero-bar__title-group">
+        <h1>Technical Writing</h1>
+        <p class="page-hero__lead blog-hero-bar__sub">36 essays &middot; 2017&ndash;2026</p>
+      </div>
+      <div class="blog-hero-bar__links" aria-label="Follow new technical essays and repositories">
+        <a href="/feed.xml"><img class="brand-glyph brand-glyph--xs" src="/assets/images/brands/icons/rss.svg" width="13" height="13" loading="lazy" decoding="async" alt="" aria-hidden="true" />RSS</a>
+        <a href="https://dev.to/jigyasagrover" target="_blank" rel="noopener"><img class="brand-glyph brand-glyph--xs" src="/assets/images/brands/icons/devto.svg" width="13" height="13" loading="lazy" decoding="async" alt="" aria-hidden="true" />DEV @gde &#8599;</a>
+        <a href="https://www.linkedin.com/in/jigyasa-grover/" target="_blank" rel="noopener"><img class="brand-glyph brand-glyph--xs" src="/assets/images/brands/icons/linkedin.svg" width="13" height="13" loading="lazy" decoding="async" alt="" aria-hidden="true" />LinkedIn &#8599;</a>
+        <a href="https://github.com/jigyasa-grover" target="_blank" rel="noopener"><img class="brand-glyph brand-glyph--xs" src="/assets/images/brands/icons/github.svg" width="13" height="13" loading="lazy" decoding="async" alt="" aria-hidden="true" />GitHub &#8599;</a>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- 2. Searchable & Filterable Technical Ledger -->
-<section class="content-section--bordered content-section--last" aria-labelledby="all-essays-heading">
-  <h2 id="all-essays-heading">Browse &amp; filter articles</h2>
+<div class="section section--no-border section--page-body">
+  <div class="container">
 
-  <div class="filter-bar" role="region" aria-label="Filter and search technical articles">
-    <div class="filter-pills" role="group" aria-label="Filter by topic">
-      <button id="blog-filter-all" type="button" class="filter-btn is-active" data-blog-filter="all"
-        aria-pressed="true">All Articles (36)</button>
-      <button id="blog-filter-agentic-eval" type="button" class="filter-btn" data-blog-filter="agentic ai & evaluation"
-        aria-pressed="false">Agentic AI &amp; Evaluation</button>
-      <button id="blog-filter-agentic-infra" type="button" class="filter-btn" data-blog-filter="agentic infrastructure"
-        aria-pressed="false">Agentic Infrastructure</button>
-      <button id="blog-filter-finetuning" type="button" class="filter-btn" data-blog-filter="fine-tuning & compute"
-        aria-pressed="false">Fine-Tuning &amp; Compute</button>
-      <button id="blog-filter-ranking" type="button" class="filter-btn" data-blog-filter="personalization & ranking"
-        aria-pressed="false">Personalization &amp; Ranking</button>
-      <button id="blog-filter-data-centric" type="button" class="filter-btn" data-blog-filter="data-centric ai"
-        aria-pressed="false">Data-Centric AI</button>
-      <button id="blog-filter-responsible-ai" type="button" class="filter-btn"
-        data-blog-filter="responsible ai & privacy" aria-pressed="false">Responsible AI &amp; Privacy</button>
-      <button id="blog-filter-oss-python" type="button" class="filter-btn" data-blog-filter="open source & python"
-        aria-pressed="false">Open Source &amp; Python</button>
-      <button id="blog-filter-early-archive" type="button" class="filter-btn" data-blog-filter="early archive (2015–17)"
-        aria-pressed="false">Early Archive (2015–17)</button>
-    </div>
-
-    <form id="blog-search-form" action="/blog/" method="get" role="search">
-      <label for="blog-search" class="sr-only">Search all 93 articles &amp; archives by keyword</label>
-      <input id="blog-search" name="q" type="search" class="search-input"
-        placeholder="Search all 93 articles &amp; archives…" />
-      <button type="submit" class="sr-only">Search articles</button>
-      <span id="blog-results-status" class="sr-only" role="status" aria-live="polite"></span>
-    </form>
-  </div>
-
-  <div class="ledger">
-    {% assign primary_idx = 0 %}
-    {% for post in site.posts %}
-    {% unless post.url == "/archive/" %}
-    {% assign meta = site.data.posts_meta[post.url] %}
-    {% assign words = post.content | strip_html | number_of_words %}
-    {% assign mins = words | divided_by: 210 | plus: 1 %}
-    {% if post.archival %}
-    {% assign cat_name = "Early Archive (2015–17)" %}
-    {% assign row_tags = post.archive_tags %}
-    {% assign row_summary = post.description %}
-    {% else %}
-    {% assign primary_idx = primary_idx | plus: 1 %}
-    {% assign cat_name = meta.category | default: "AI Engineering" %}
-    {% assign row_tags = meta.tags %}
-    {% assign row_summary = meta.summary %}
-    {% endif %}
-    {% assign tags_joined = row_tags | join: " " %}
-    <article class="ledger-row{% if post.archival != true and primary_idx > 12 %} is-collapsed-initial{% endif %}" data-post-item data-category="{{ cat_name | downcase | escape }}" {% if post.archival %}data-archival="true" hidden{% endif %} data-initial="{% if post.archival != true and primary_idx <= 12 %}true{% else %}false{% endif %}"
-      data-search="{{ post.title | escape }} {{ row_summary | escape }} {{ cat_name | escape }} {{ tags_joined | escape }}">
-      <div class="ledger-row__date">
-        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
-        <div class="ledger-row__meta-sub">{{ mins }} min read</div>
-      </div>
-
-      <div>
-        <div class="ledger-row__title"><a href="{{ post.url }}">{{ post.title }}</a></div>
-        {% if row_summary %}
-        <p class="ledger-row__sub">{{ row_summary }}</p>
-        {% else %}
-        <p class="ledger-row__sub">{{ post.excerpt | strip_html | truncate: 180 }}</p>
+    <!-- 1. Editorial Magazine Lead Story -->
+    <section id="blog-lead-section" class="blog-lead-section" aria-label="Flagship essay">
+      {% for post in site.posts %}
+        {% assign meta = site.data.posts_meta[post.url] %}
+        {% if meta and meta.blog_lead %}
+          {% assign words = post.content | strip_html | number_of_words %}
+          {% assign mins = words | divided_by: 210 | plus: 1 %}
+          {% assign cat_name = meta.category | default: "AI Engineering" %}
+          {% assign tags_joined = meta.tags | join: " " %}
+          {% assign lead_topic = "" %}
+          {% for door in site.data.blog_topics %}
+            {% if door.categories contains cat_name %}
+              {% assign lead_topic = door.id %}
+            {% endif %}
+          {% endfor %}
+          {% assign lead_dims = site.data.og_images[meta.og_image] %}
+          <article
+            class="blog-lead"
+            data-post-item
+            data-post-surface="lead"
+            data-topic="{{ lead_topic }}"
+            data-category="{{ cat_name | downcase | escape }}"
+            data-search="{{ post.title | escape }} {{ meta.card_title | escape }} {{ meta.summary | escape }} {{ cat_name | escape }} {{ tags_joined | escape }}"
+          >
+            <a class="blog-lead__media" href="{{ post.url }}">
+              <img
+                src="{{ meta.og_image }}"
+                {% if lead_dims %}width="{{ lead_dims.width }}" height="{{ lead_dims.height }}"{% endif %}
+                fetchpriority="high"
+                decoding="async"
+                alt="{{ meta.og_image_alt | default: post.title | escape }}"
+              />
+            </a>
+            <div class="blog-lead__body">
+              <div class="blog-lead__meta">
+                {% if meta.brand_icon %}
+                <img class="brand-glyph" src="/assets/images/brands/icons/{{ meta.brand_icon }}.svg" width="15" height="15" decoding="async" alt="" aria-hidden="true" />
+                {% endif %}
+                {% if meta.brand_icon_secondary %}
+                <img class="brand-glyph" src="/assets/images/brands/icons/{{ meta.brand_icon_secondary }}.svg" width="15" height="15" decoding="async" alt="" aria-hidden="true" />
+                {% endif %}
+                <strong class="blog-lead__kicker">Flagship Essay</strong>
+                <span class="blog-dot" aria-hidden="true">&middot;</span>
+                <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %Y" }}</time>
+                <span class="blog-dot" aria-hidden="true">&middot;</span>
+                <span>{{ mins }} min</span>
+              </div>
+              <h2 class="blog-lead__title"><a href="{{ post.url }}">{{ meta.card_title | default: post.title }}</a></h2>
+              <p class="blog-lead__thesis">{{ meta.lead_pull | default: meta.summary }}</p>
+              <div class="blog-lead__actions">
+                <a class="btn btn--primary" href="{{ post.url }}">Read essay &rarr;</a>
+                <a class="blog-lead__quiet-cta" href="/TorchTPUDoctor/">TorchTPU traces &rarr;</a>
+              </div>
+            </div>
+          </article>
         {% endif %}
-      </div>
+      {% endfor %}
+    </section>
 
-      <div class="ledger-row__aside">{{ cat_name }}</div>
-    </article>
-    {% endunless %}
-    {% endfor %}
-  </div>
-
-  <p id="blog-empty-state" class="empty-state">
-    No articles matched your current filter. Clear your search term or select "All Articles (36)".
-  </p>
-
-  <div id="blog-expand-wrap" class="watch-expand-wrap">
-    <button id="blog-expand-btn" type="button" class="btn btn--secondary">
-      Show all 36 technical articles ↓
-    </button>
-  </div>
-
-  <!-- External Columns, Syndicated Essays & Guest Publications -->
-  <div class="mt-xl">
-    <h3 class="mb-md">Essays, language guides &amp; dispatches hosted on partner platforms</h3>
-    <div class="ledger">
-      <div class="ledger-row">
-        <div class="ledger-row__date">Jan 2026</div>
-        <div>
-          <div class="ledger-row__title"><a href="https://dev.to/jigyasagrover/ces-2026-my-top-5-picks-lf4" target="_blank" rel="noopener">CES 2026: My Top 5 AI &amp; Robotics Hardware Picks ↗</a></div>
-          <p class="ledger-row__sub">Practitioner evaluation of physical AI, edge inference devices, and consumer robotics unveiled at CES 2026.</p>
+    <!-- 2. Visual Topic Doors (3x2) + Live Search -->
+    <section class="blog-topics-section" aria-labelledby="explore-topics-heading">
+      <div class="blog-section-bar">
+        <h2 id="explore-topics-heading" class="blog-section-bar__title">Explore by topic</h2>
+        <div class="blog-topics-controls" role="region" aria-label="Filter and search technical articles">
+          <div class="blog-quick-filters" role="group" aria-label="Quick filters">
+            <button id="blog-filter-all" type="button" class="filter-btn is-active" data-blog-filter="all" aria-pressed="true">All (36)</button>
+            <button id="blog-filter-early-archive" type="button" class="filter-btn" data-blog-filter="early-archive" aria-pressed="false">Early Archive (57)</button>
+          </div>
+          <form id="blog-search-form" action="/blog/" method="get" role="search">
+            <label for="blog-search" class="sr-only">Search all 93 articles &amp; archives by keyword</label>
+            <input id="blog-search" name="q" type="search" class="search-input blog-search-input" placeholder="Search 36 essays &amp; archives…" />
+            <button type="submit" class="sr-only">Search articles</button>
+            <span id="blog-results-status" class="sr-only" role="status" aria-live="polite"></span>
+          </form>
         </div>
-        <div class="ledger-row__aside"><span class="inline-icon-label"><img class="brand-glyph brand-glyph--xs" src="/assets/images/brands/icons/devto.svg" width="13" height="13" loading="lazy" decoding="async" alt="" aria-hidden="true" />DEV Community</span></div>
       </div>
 
-      <div class="ledger-row">
-        <div class="ledger-row__date">Jan 2026</div>
-        <div>
-          <div class="ledger-row__title"><a href="https://dev.to/jigyasagrover/the-og-vr-headset-1dn6" target="_blank" rel="noopener">The OG "VR Headset": Spatial Computing Before GPUs ↗</a></div>
-          <p class="ledger-row__sub">Tracing stereoscopic optics and human perception from 19th-century hardware to modern mixed-reality headsets.</p>
-        </div>
-        <div class="ledger-row__aside"><span class="inline-icon-label"><img class="brand-glyph brand-glyph--xs" src="/assets/images/brands/icons/devto.svg" width="13" height="13" loading="lazy" decoding="async" alt="" aria-hidden="true" />DEV Community</span></div>
+      <div class="blog-topics-grid" role="group" aria-label="Filter essays by topic">
+        {% for door in site.data.blog_topics %}
+          {% assign door_count = 0 %}
+          {% for p in site.posts %}
+            {% unless p.url == "/archive/" or p.archival %}
+              {% assign pmeta = site.data.posts_meta[p.url] %}
+              {% assign pcat = pmeta.category | default: "AI Engineering" %}
+              {% if door.categories contains pcat %}
+                {% assign door_count = door_count | plus: 1 %}
+              {% endif %}
+            {% endunless %}
+          {% endfor %}
+          {% assign thumb_dims = site.data.og_images[door.thumb] %}
+          <button type="button" class="blog-topic-door" data-blog-filter="{{ door.id }}" aria-pressed="false">
+            <span class="blog-topic-door__thumb{% if door.thumb_contain %} blog-topic-door__thumb--contain{% endif %}">
+              <img
+                src="{{ door.thumb }}"
+                {% if thumb_dims %}width="{{ thumb_dims.width }}" height="{{ thumb_dims.height }}"{% endif %}
+                loading="lazy"
+                decoding="async"
+                alt="{{ door.thumb_alt | escape }}"
+              />
+            </span>
+            <span class="blog-topic-door__text">
+              <span class="blog-topic-door__name">
+                <img class="brand-glyph brand-glyph--xs" src="/assets/images/brands/icons/{{ door.icon }}.svg" width="13" height="13" loading="lazy" decoding="async" alt="" aria-hidden="true" />
+                <span>{{ door.label }}</span>
+              </span>
+              <span class="blog-topic-door__count">{{ door_count }} essays</span>
+            </span>
+          </button>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- 3. Illustrated Essays & Builds (4x3 Real-Cover Wall) -->
+    <section id="blog-cover-wall-section" class="blog-cover-section" aria-labelledby="illustrated-essays-heading">
+      <div class="blog-section-bar">
+        <h2 id="illustrated-essays-heading" class="blog-section-bar__title">Illustrated essays &amp; builds</h2>
+        <span class="blog-section-bar__note">Cover &middot; stack &middot; headline</span>
       </div>
 
-      <div class="ledger-row">
-        <div class="ledger-row__date">Jan 2026</div>
-        <div>
-          <div class="ledger-row__title"><a href="https://dev.to/gde/googles-lego-tribute-92l" target="_blank" rel="noopener">Google's LEGO Tribute to the 2004 MapReduce Paper ↗</a></div>
-          <p class="ledger-row__sub">Distributed systems reflection published on the official Google Developer Experts DEV organization following the Bali AI Summit.</p>
-        </div>
-        <div class="ledger-row__aside"><span class="inline-icon-label"><img class="brand-glyph brand-glyph--xs" src="/assets/images/brands/icons/google.svg" width="13" height="13" loading="lazy" decoding="async" alt="" aria-hidden="true" /><img class="brand-glyph brand-glyph--xs" src="/assets/images/brands/icons/devto.svg" width="13" height="13" loading="lazy" decoding="async" alt="" aria-hidden="true" />Google GDE, DEV</span></div>
+      <div class="blog-cover-grid">
+        {% for post in site.posts %}
+          {% assign meta = site.data.posts_meta[post.url] %}
+          {% if meta and meta.blog_cover_wall %}
+            {% assign words = post.content | strip_html | number_of_words %}
+            {% assign mins = words | divided_by: 210 | plus: 1 %}
+            {% assign cat_name = meta.category | default: "AI Engineering" %}
+            {% assign tags_joined = meta.tags | join: " " %}
+            {% assign post_topic = "" %}
+            {% assign post_short_topic = cat_name %}
+            {% for door in site.data.blog_topics %}
+              {% if door.categories contains cat_name %}
+                {% assign post_topic = door.id %}
+                {% assign post_short_topic = door.short_label %}
+              {% endif %}
+            {% endfor %}
+            {% assign img_dims = site.data.og_images[meta.og_image] %}
+            <article
+              class="blog-cover-card"
+              data-post-item
+              data-post-surface="wall"
+              data-topic="{{ post_topic }}"
+              data-category="{{ cat_name | downcase | escape }}"
+              data-search="{{ post.title | escape }} {{ meta.card_title | escape }} {{ meta.summary | escape }} {{ cat_name | escape }} {{ tags_joined | escape }}"
+            >
+              <a class="blog-cover-card__media" href="{{ post.url }}" tabindex="-1" aria-hidden="true">
+                <img
+                  src="{{ meta.og_image }}"
+                  {% if img_dims %}width="{{ img_dims.width }}" height="{{ img_dims.height }}"{% endif %}
+                  loading="lazy"
+                  decoding="async"
+                  alt="{{ meta.og_image_alt | default: post.title | escape }}"
+                />
+              </a>
+              <div class="blog-cover-card__meta">
+                <span class="blog-cover-card__stack">
+                  {% if meta.brand_icon %}
+                  <img class="brand-glyph brand-glyph--xs" src="/assets/images/brands/icons/{{ meta.brand_icon }}.svg" width="13" height="13" loading="lazy" decoding="async" alt="" aria-hidden="true" />
+                  {% endif %}
+                  <span>{{ post_short_topic }} &middot; {{ mins }} min</span>
+                </span>
+                {% if meta.repo_url %}
+                <a class="blog-cover-card__ext" href="{{ meta.repo_url }}" target="_blank" rel="noopener">Repo &#8599;</a>
+                {% else %}
+                <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %Y" }}</time>
+                {% endif %}
+              </div>
+              <h3 class="blog-cover-card__title">
+                <a class="blog-cover-card__link" href="{{ post.url }}">{{ meta.card_title | default: post.title }}</a>
+              </h3>
+            </article>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- 4. Playbooks, Foundations & Searchable Archive (1-Line Compact Ledger) -->
+    <section id="blog-ledger-section" class="blog-ledger-section" aria-labelledby="all-essays-heading">
+      <div class="blog-section-bar">
+        <h2 id="all-essays-heading" class="blog-section-bar__title">Playbooks, foundations &amp; archive</h2>
+        <span id="blog-ledger-note" class="blog-section-bar__note">1-line index</span>
       </div>
 
-      <div class="ledger-row">
-        <div class="ledger-row__date">Dec 2019</div>
-        <div>
-          <div class="ledger-row__title"><a href="https://opensource.com/article/19/12/learn-python" target="_blank" rel="noopener">5 Ways to Learn Python: Practical Projects &amp; Open-Source Workflows ↗</a></div>
-          <p class="ledger-row__sub">Actionable roadmap on learning Python through documentation, open-source codebases, and hands-on tooling on Red Hat's Opensource.com.</p>
-        </div>
-        <div class="ledger-row__aside">Opensource.com</div>
+      <div class="blog-compact-ledger">
+        {% for post in site.posts %}
+          {% unless post.url == "/archive/" %}
+            {% assign meta = site.data.posts_meta[post.url] %}
+            {% assign is_showcased = false %}
+            {% if meta %}
+              {% if meta.blog_lead or meta.blog_cover_wall %}
+                {% assign is_showcased = true %}
+              {% endif %}
+            {% endif %}
+            {% unless is_showcased %}
+              {% assign words = post.content | strip_html | number_of_words %}
+              {% assign mins = words | divided_by: 210 | plus: 1 %}
+              {% if post.archival %}
+                {% assign cat_name = "Early Archive (2015–17)" %}
+                {% assign post_topic = "early-archive" %}
+                {% assign post_short_topic = "Archive" %}
+                {% assign row_tags = post.archive_tags %}
+                {% assign row_summary = post.description %}
+                {% assign row_icon = "github" %}
+                {% assign row_title = post.title %}
+              {% else %}
+                {% assign cat_name = meta.category | default: "AI Engineering" %}
+                {% assign post_topic = "" %}
+                {% assign post_short_topic = cat_name %}
+                {% for door in site.data.blog_topics %}
+                  {% if door.categories contains cat_name %}
+                    {% assign post_topic = door.id %}
+                    {% assign post_short_topic = door.short_label %}
+                  {% endif %}
+                {% endfor %}
+                {% assign row_tags = meta.tags %}
+                {% assign row_summary = meta.summary %}
+                {% assign row_icon = meta.brand_icon | default: "github" %}
+                {% assign row_title = meta.card_title | default: post.title %}
+              {% endif %}
+              {% assign tags_joined = row_tags | join: " " %}
+              <article
+                class="blog-compact-row"
+                data-post-item
+                data-post-surface="ledger"
+                data-topic="{{ post_topic }}"
+                data-category="{{ cat_name | downcase | escape }}"
+                {% if post.archival %}data-archival="true" hidden{% endif %}
+                data-search="{{ post.title | escape }} {{ row_title | escape }} {{ row_summary | escape }} {{ cat_name | escape }} {{ tags_joined | escape }}"
+              >
+                <img class="brand-glyph" src="/assets/images/brands/icons/{{ row_icon }}.svg" width="15" height="15" loading="lazy" decoding="async" alt="" aria-hidden="true" />
+                <h3 class="blog-compact-row__title">
+                  <a class="blog-compact-row__link" href="{{ post.url }}">{{ row_title }}</a>
+                </h3>
+                <span class="blog-compact-row__cat">{{ post_short_topic }}</span>
+                <time class="blog-compact-row__meta" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %Y" }} &middot; {{ mins }}m</time>
+              </article>
+            {% endunless %}
+          {% endunless %}
+        {% endfor %}
+      </div>
+    </section>
+
+    <p id="blog-empty-state" class="empty-state">
+      No articles matched your current filter. Clear your search term or select "All (36)".
+    </p>
+
+    <!-- 5. Partner Columns & External Dispatches (1-Line Compact Ledger) -->
+    <section id="blog-partner-section" class="blog-ledger-section" aria-labelledby="partner-columns-heading">
+      <div class="blog-section-bar">
+        <h2 id="partner-columns-heading" class="blog-section-bar__title">Partner columns &amp; external dispatches</h2>
+        <span class="blog-section-bar__note">DEV &middot; Opensource.com &middot; FOSSASIA</span>
       </div>
 
-      <div class="ledger-row">
-        <div class="ledger-row__date">Oct 2019</div>
-        <div>
-          <div class="ledger-row__title"><a href="https://opensource.com/article/19/10/python-programming-paradigms" target="_blank" rel="noopener">Perceiving Python Programming Paradigms (Opensource.com Top Article) ↗</a></div>
-          <p class="ledger-row__sub">Recognized among Opensource.com's top-read Python engineering guides on imperative, functional, procedural, and OOP design.</p>
-        </div>
-        <div class="ledger-row__aside">Opensource.com</div>
+      <div class="blog-compact-ledger">
+        <article class="blog-compact-row">
+          <img class="brand-glyph" src="/assets/images/brands/icons/devto.svg" width="15" height="15" loading="lazy" decoding="async" alt="" aria-hidden="true" />
+          <h3 class="blog-compact-row__title"><a class="blog-compact-row__link" href="https://dev.to/jigyasagrover/ces-2026-my-top-5-picks-lf4" target="_blank" rel="noopener">CES 2026: My Top 5 AI &amp; Robotics Hardware Picks &#8599;</a></h3>
+          <span class="blog-compact-row__cat">DEV Community</span>
+          <span class="blog-compact-row__meta">Jan 2026</span>
+        </article>
+        <article class="blog-compact-row">
+          <img class="brand-glyph" src="/assets/images/brands/icons/devto.svg" width="15" height="15" loading="lazy" decoding="async" alt="" aria-hidden="true" />
+          <h3 class="blog-compact-row__title"><a class="blog-compact-row__link" href="https://dev.to/jigyasagrover/the-og-vr-headset-1dn6" target="_blank" rel="noopener">The OG "VR Headset": Spatial Computing Before GPUs &#8599;</a></h3>
+          <span class="blog-compact-row__cat">DEV Community</span>
+          <span class="blog-compact-row__meta">Jan 2026</span>
+        </article>
+        <article class="blog-compact-row">
+          <img class="brand-glyph" src="/assets/images/brands/icons/google.svg" width="15" height="15" loading="lazy" decoding="async" alt="" aria-hidden="true" />
+          <h3 class="blog-compact-row__title"><a class="blog-compact-row__link" href="https://dev.to/gde/googles-lego-tribute-92l" target="_blank" rel="noopener">Google's LEGO Tribute to the 2004 MapReduce Paper &#8599;</a></h3>
+          <span class="blog-compact-row__cat">Google GDE, DEV</span>
+          <span class="blog-compact-row__meta">Jan 2026</span>
+        </article>
+        <article class="blog-compact-row">
+          <img class="brand-glyph" src="/assets/images/brands/icons/python.svg" width="15" height="15" loading="lazy" decoding="async" alt="" aria-hidden="true" />
+          <h3 class="blog-compact-row__title"><a class="blog-compact-row__link" href="https://opensource.com/article/19/12/learn-python" target="_blank" rel="noopener">5 Ways to Learn Python: Practical Projects &amp; Open-Source Workflows &#8599;</a></h3>
+          <span class="blog-compact-row__cat">Opensource.com</span>
+          <span class="blog-compact-row__meta">Dec 2019</span>
+        </article>
+        <article class="blog-compact-row">
+          <img class="brand-glyph" src="/assets/images/brands/icons/python.svg" width="15" height="15" loading="lazy" decoding="async" alt="" aria-hidden="true" />
+          <h3 class="blog-compact-row__title"><a class="blog-compact-row__link" href="https://opensource.com/article/19/10/python-programming-paradigms" target="_blank" rel="noopener">Perceiving Python Programming Paradigms (Top Article) &#8599;</a></h3>
+          <span class="blog-compact-row__cat">Opensource.com</span>
+          <span class="blog-compact-row__meta">Oct 2019</span>
+        </article>
+        <article class="blog-compact-row">
+          <img class="brand-glyph" src="/assets/images/brands/icons/github.svg" width="15" height="15" loading="lazy" decoding="async" alt="" aria-hidden="true" />
+          <h3 class="blog-compact-row__title"><a class="blog-compact-row__link" href="https://learnxinyminutes.com/smalltalk/" target="_blank" rel="noopener">Learn Smalltalk in Y Minutes (Official Language Reference) &#8599;</a></h3>
+          <span class="blog-compact-row__cat">Learn X in Y Minutes</span>
+          <span class="blog-compact-row__meta">2016&ndash;2021</span>
+        </article>
+        <article class="blog-compact-row">
+          <img class="brand-glyph" src="/assets/images/brands/icons/github.svg" width="15" height="15" loading="lazy" decoding="async" alt="" aria-hidden="true" />
+          <h3 class="blog-compact-row__title"><a class="blog-compact-row__link" href="/reblogged-more-power-to-hackers-jigyasa-grover/">More Power to Hackers: Entering Open Source &amp; Hackathons &rarr;</a></h3>
+          <span class="blog-compact-row__cat">HelloMeets &middot; Medium</span>
+          <span class="blog-compact-row__meta">Feb 2016</span>
+        </article>
+        <article class="blog-compact-row">
+          <img class="brand-glyph" src="/assets/images/brands/icons/github.svg" width="15" height="15" loading="lazy" decoding="async" alt="" aria-hidden="true" />
+          <h3 class="blog-compact-row__title"><a class="blog-compact-row__link" href="https://blog.fossasia.org/author/jigyasa08/index.html" target="_blank" rel="noopener">FOSSASIA Engineering Column (14 Authored Technical Posts) &#8599;</a></h3>
+          <span class="blog-compact-row__cat">FOSSASIA Blog</span>
+          <span class="blog-compact-row__meta">2015&ndash;2016</span>
+        </article>
       </div>
+    </section>
 
-      <div class="ledger-row">
-        <div class="ledger-row__date">2016 – 2021</div>
-        <div>
-          <div class="ledger-row__title"><a href="https://learnxinyminutes.com/smalltalk/" target="_blank" rel="noopener">Learn Smalltalk in Y Minutes (Official Language Reference) ↗</a></div>
-          <p class="ledger-row__sub">Authored and maintained the canonical Smalltalk syntax and object-model guide on Learn X in Y Minutes (12.4K+ GitHub stars).</p>
-        </div>
-        <div class="ledger-row__aside">Learn X in Y Minutes</div>
-      </div>
-
-      <div class="ledger-row">
-        <div class="ledger-row__date">Feb 2016</div>
-        <div>
-          <div class="ledger-row__title"><a href="/reblogged-more-power-to-hackers-jigyasa-grover/">More Power to Hackers: Entering Open Source &amp; Hackathons →</a></div>
-          <p class="ledger-row__sub">Originally commissioned by HelloMeets on Medium, chronicling early open-source contributions, GSoC, and Women Who Code leadership.</p>
-        </div>
-        <div class="ledger-row__aside">HelloMeets · Medium</div>
-      </div>
-
-      <div class="ledger-row">
-        <div class="ledger-row__date">2015 – 2016</div>
-        <div>
-          <div class="ledger-row__title"><a href="https://blog.fossasia.org/author/jigyasa08/index.html" target="_blank" rel="noopener">FOSSASIA Engineering Column (14 Authored Technical Posts) ↗</a></div>
-          <p class="ledger-row__sub">Fourteen authored engineering articles covering Loklak distributed search harvesters, Pharo Smalltalk, Android, and Google Summer of Code.</p>
-        </div>
-        <div class="ledger-row__aside">FOSSASIA Blog</div>
-      </div>
+    <div class="blog-archive-strip">
+      <span>Explore <a href="/teaching/">Corporate AI Workshops</a>, <a href="/advisory/">Technical Advisory</a> &amp; <a href="/projects/">Open-Source Systems</a>.</span>
+      <a class="blog-archive-strip__cta" href="/archive/">Chronological 2015&ndash;17 GSoC &amp; Pharo Archive (57) &rarr;</a>
     </div>
-  </div>
 
-  <!-- Complete Self-Hosted Open-Source & GSoC Archive Notice -->
-  <div class="contact-panel split-panel mt-xl">
-    <div>
-      <h3 class="split-panel__title">Looking for earlier Google Summer of Code, Loklak &amp; Pharo logs?</h3>
-      <p class="split-panel__desc">All 93 technical essays and historical WordPress posts (2015–2026) are preserved directly
-        on this website. Select <strong>Early Archive (2015–17)</strong> above or browse the chronological <a
-          href="/archive/">/archive/</a> index.</p>
-    </div>
-    <a class="btn btn--secondary" href="/archive/">Browse Early Archive (57) →</a>
   </div>
-</section>
+</div>
