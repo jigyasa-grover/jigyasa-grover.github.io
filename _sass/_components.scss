@@ -5718,6 +5718,7 @@
   font-family: var(--font-sans);
   font-size: 0.78rem;
   font-weight: 600;
+  white-space: nowrap;
   color: var(--accent);
   text-decoration: none;
 
@@ -5727,34 +5728,127 @@
   }
 }
 
-.zap-reel-frame {
-  background: #ffffff;
-  border: 1px solid var(--rule-strong);
+.zap-reel-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
   border-radius: var(--radius-sm);
   overflow: hidden;
-  box-shadow: var(--shadow-subtle);
+  border: 1px solid var(--rule-strong);
+  background: #141413;
+  box-shadow: var(--shadow-elevated);
+  text-decoration: none;
+  transition: transform 220ms var(--ease-editorial), border-color 180ms ease;
 
-  .instagram-media,
-  iframe.instagram-media-rendered {
-    margin: 0 !important;
-    min-width: 0 !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    border: 0 !important;
-    box-shadow: none !important;
-    border-radius: 0 !important;
+  &:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+
+    .zap-reel-card__img {
+      transform: scale(1.02);
+    }
+
+    .zap-reel-card__play {
+      background: var(--accent-hover);
+      transform: scale(1.06);
+    }
   }
 }
 
-.zap-reel-fallback {
+.zap-reel-card__img {
   display: block;
-  padding: 2rem 1.25rem;
-  text-align: center;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  transition: transform 360ms var(--ease-editorial);
+}
+
+.zap-reel-card__shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(12, 12, 11, 0.34) 0%,
+    rgba(12, 12, 11, 0) 22%,
+    rgba(12, 12, 11, 0) 68%,
+    rgba(12, 12, 11, 0.72) 100%
+  );
+  pointer-events: none;
+}
+
+.zap-reel-card__top {
+  position: absolute;
+  top: 0.8rem;
+  left: 0.8rem;
+  right: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  pointer-events: none;
+}
+
+.zap-reel-card__handle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.32rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(20, 20, 19, 0.68);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #faf8f5;
   font-family: var(--font-sans);
-  font-size: 0.9rem;
+  font-size: 0.74rem;
   font-weight: 600;
-  color: var(--accent);
-  text-decoration: none;
+  letter-spacing: 0.01em;
+
+  svg {
+    flex-shrink: 0;
+  }
+}
+
+.zap-reel-card__bottom {
+  position: absolute;
+  left: 0.9rem;
+  right: 0.9rem;
+  bottom: 0.95rem;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.zap-reel-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 1.05rem 0.55rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(20, 20, 19, 0.84);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.zap-reel-card__play {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding-left: 2px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 0.68rem;
+  transition: transform 180ms var(--ease-editorial), background-color 180ms ease;
 }
 
 .zap-setup-card__step {
