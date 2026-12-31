@@ -130,14 +130,16 @@ a:hover .inline-play-pill {
   text-decoration: none;
   transition: border-color 180ms var(--ease-editorial), box-shadow 180ms var(--ease-editorial);
 
-  &:hover {
-    border-color: var(--ink-primary);
-    box-shadow: var(--shadow-subtle);
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      border-color: var(--ink-primary);
+      box-shadow: var(--shadow-subtle);
 
-    .cinema-mini-card__play {
-      background-color: var(--accent);
-      border-color: var(--accent);
-      transform: scale(1.08);
+      .cinema-mini-card__play {
+        background-color: var(--accent);
+        border-color: var(--accent);
+        transform: scale(1.08);
+      }
     }
   }
 }
@@ -158,8 +160,10 @@ a:hover .inline-play-pill {
   }
 }
 
-.cinema-mini-card:hover .cinema-mini-card__thumb img {
-  transform: scale(1.03);
+@media (hover: hover) and (pointer: fine) {
+  .cinema-mini-card:hover .cinema-mini-card__thumb img {
+    transform: scale(1.03);
+  }
 }
 
 .cinema-mini-card__play {
@@ -376,8 +380,10 @@ a:hover .inline-play-pill {
     transition: transform 280ms var(--ease-editorial);
   }
 
-  &:hover img {
-    transform: scale(1.03);
+  @media (hover: hover) and (pointer: fine) {
+    &:hover img {
+      transform: scale(1.03);
+    }
   }
 }
 
@@ -572,18 +578,20 @@ a:hover .inline-play-pill {
     transition: transform 320ms var(--ease-editorial);
   }
 
-  &:hover {
-    border-color: var(--accent);
-    box-shadow: var(--shadow-elevated);
-
-    img {
-      transform: scale(1.05);
-    }
-
-    .reel-card__play {
-      background-color: var(--accent);
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
       border-color: var(--accent);
-      transform: scale(1.1);
+      box-shadow: var(--shadow-elevated);
+
+      img {
+        transform: scale(1.05);
+      }
+
+      .reel-card__play {
+        background-color: var(--accent);
+        border-color: var(--accent);
+        transform: scale(1.1);
+      }
     }
   }
 }
@@ -680,6 +688,28 @@ a:hover .inline-play-pill {
 
   &[hidden] {
     display: none;
+  }
+
+  &:not([hidden]) {
+    .cinema-lightbox__backdrop {
+      opacity: 1;
+      transition: opacity 180ms var(--ease-out);
+
+      @starting-style {
+        opacity: 0;
+      }
+    }
+
+    .cinema-lightbox__dialog {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+      transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
+
+      @starting-style {
+        opacity: 0;
+        transform: scale(0.97) translateY(4px);
+      }
+    }
   }
 
   @include mobile {

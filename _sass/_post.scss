@@ -810,7 +810,8 @@
   padding: 0.75rem 1rem;
   margin-bottom: 1.15rem;
   background-color: var(--bg-subtle);
-  border-left: 2px solid var(--accent);
+  border-top: 1.5px solid var(--rule-strong);
+  border-bottom: 1px solid var(--rule-light);
 }
 
 // Post Footer: Author Card & Share Bar
@@ -2009,7 +2010,7 @@
   padding: 0.7rem 0.95rem;
   background-color: var(--ed-inset, var(--bg-surface));
   border: 1px solid var(--rule-light);
-  border-left: 3px solid var(--brass-bright);
+  border-top: 2px solid var(--brass-bright);
   border-radius: var(--radius-xs);
   font-size: 0.83rem;
   line-height: 1.48;
@@ -4322,6 +4323,25 @@ dialog.img-lightbox {
     background-color: rgba(14, 14, 12, 0.78);
     backdrop-filter: blur(4px);
   }
+  &[open] {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
+
+    @starting-style {
+      opacity: 0;
+      transform: scale(0.97) translateY(4px);
+    }
+
+    &::backdrop {
+      opacity: 1;
+      transition: opacity 180ms var(--ease-out);
+
+      @starting-style {
+        opacity: 0;
+      }
+    }
+  }
 }
 
 .img-lightbox__bar {
@@ -4332,8 +4352,10 @@ dialog.img-lightbox {
   padding: 0.65rem 1rem;
   border-bottom: 1px solid var(--rule-light);
   background-color: var(--bg-subtle);
-  font-family: var(--font-mono);
-  font-size: 0.73rem;
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.78rem;
+  font-weight: 500;
   color: var(--ink-muted);
 }
 
@@ -4348,11 +4370,18 @@ dialog.img-lightbox {
   background: var(--bg-surface);
   border: 1px solid var(--rule-strong);
   color: var(--ink-primary);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.78rem;
+  font-weight: 500;
   padding: 0.28rem 0.62rem;
   border-radius: var(--radius-xs);
   cursor: pointer;
+
+  @include mobile {
+    min-height: 40px;
+    padding: 0.4rem 0.78rem;
+  }
 
   &:hover:not(:disabled) {
     border-color: var(--ink-primary);
@@ -4374,11 +4403,18 @@ dialog.img-lightbox {
   background: var(--bg-surface);
   border: 1px solid var(--rule-strong);
   color: var(--ink-primary);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.78rem;
+  font-weight: 500;
   padding: 0.28rem 0.65rem;
   border-radius: var(--radius-xs);
   cursor: pointer;
+
+  @include mobile {
+    min-height: 40px;
+    padding: 0.4rem 0.78rem;
+  }
 
   &:hover {
     border-color: var(--accent);

@@ -34,7 +34,8 @@ figure.highlight pre {
   background-color: var(--bg-subtle);
   color: var(--ink-secondary);
   border: 1px solid var(--rule-light);
-  border-left: 3px solid var(--accent);
+  border-top: 2px solid var(--rule-strong);
+  border-radius: var(--radius-xs);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   overflow-x: visible;

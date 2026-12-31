@@ -2,7 +2,9 @@
 // Warm Archival Paper + Obsidian Ink + Deep Editorial Carmine
 
 :root {
+  color-scheme: light;
   --bg-canvas: #FAF8F5;
+  --bg-header-glass: rgba(250, 248, 245, 0.88);
   --bg-surface: #FFFFFF;
   --bg-subtle: #F2EFE9;
   --bg-muted: #EAE5DC;
@@ -65,10 +67,14 @@
   --gap-grid-compact: 1rem;
 
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 [data-theme="dark"] {
+  color-scheme: dark;
   --bg-canvas: #121210;
+  --bg-header-glass: rgba(18, 18, 16, 0.88);
   --bg-surface: #1A1917;
   --bg-subtle: #21201D;
   --bg-muted: #2A2824;

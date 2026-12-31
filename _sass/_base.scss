@@ -11,6 +11,8 @@
 html {
   font-size: 16px;
   scroll-behavior: smooth;
+  scroll-padding-top: 76px;
+  scrollbar-color: var(--rule-strong) transparent;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -58,6 +60,10 @@ h1, h2, h3, h4 {
   font-weight: 500;
   letter-spacing: -0.018em;
   margin-top: 0;
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
 }
 
 h1 {
@@ -139,6 +145,10 @@ code, pre, kbd {
 
 button, input, select, textarea, optgroup {
   font-family: inherit;
+}
+
+input, textarea, [contenteditable] {
+  caret-color: var(--accent);
 }
 
 ::selection {

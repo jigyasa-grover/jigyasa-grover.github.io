@@ -17,6 +17,9 @@
   top: 0;
   z-index: 200;
   background-color: var(--bg-canvas);
+  background-color: var(--bg-header-glass);
+  backdrop-filter: saturate(140%) blur(10px);
+  -webkit-backdrop-filter: saturate(140%) blur(10px);
   border-bottom: 1px solid var(--rule-light);
   transition: background-color 200ms var(--ease-editorial), border-color 200ms var(--ease-editorial);
 }
@@ -71,6 +74,14 @@
 
     &.is-open {
       display: flex;
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 170ms var(--ease-drawer), transform 170ms var(--ease-drawer);
+
+      @starting-style {
+        opacity: 0;
+        transform: translateY(-6px);
+      }
     }
   }
 }
@@ -164,6 +175,11 @@
   svg {
     width: 17px;
     height: 17px;
+  }
+
+  @media screen and (max-width: 1024px) {
+    width: 40px;
+    height: 40px;
   }
 }
 
@@ -316,6 +332,7 @@ html:not([data-theme="dark"]) .icon-sun {
   line-height: 1.58;
   color: var(--ink-secondary);
   max-width: 76ch;
+  text-wrap: pretty;
   margin-bottom: 0;
 }
 
