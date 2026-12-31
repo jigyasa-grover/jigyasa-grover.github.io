@@ -18,7 +18,7 @@ last-updated: "2026-12-09"
 
 - **Geographic Hub:** San Francisco Bay Area & Silicon Valley (local SFO / SJC availability + global digital launches)
 - **Target Buyer ICP:** {{ site.data.partnerships.gtm_positioning.target_icp }}
-- **Storefronts:** Passionfroot ({{ site.data.identity.booking.passionfroot.url }}) · Naano ({{ site.data.identity.booking.naano.url }}) · 8x ({{ site.data.identity.booking.eightx.url }})
+- **Storefronts:** Passionfroot ({{ site.data.identity.booking.passionfroot.url }}) · Naano ({{ site.data.identity.booking.naano.url }}) · 8x ({{ site.data.identity.booking.eightx.url }}) · GRIN ({{ site.data.identity.booking.grin.url }})
 - **Creator & Hardware PR Media Kit:** https://jigyasa-grover.github.io/partnerships/#hardware-events
 - **JSON API:** https://jigyasa-grover.github.io/api/v1/collaboration.json
 

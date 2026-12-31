@@ -1,7 +1,8 @@
-# Verified verbatim testimonials, learner reviews, and platform ratings
+# Verified verbatim testimonials, LinkedIn endorsements, learner reviews, and platform ratings
 # Sources: Intro (https://intro.co/JigyasaGrover),
+# LinkedIn (https://www.linkedin.com/in/jigyasa-grover/recent-activity/all/),
 # LinkedIn Learning (https://www.linkedin.com/learning/instructors/jigyasa-grover),
-# Goodreads (https://www.goodreads.com/book/show/56698788-sculpting-data-for-ml), and verified 1:1 client feedback.
+# Goodreads (https://www.goodreads.com/book/show/56698788-sculpting-data-for-ml).
 
 platform_ratings:
   - platform: "Intro"
@@ -21,24 +22,68 @@ platform_ratings:
     url: "https://www.goodreads.com/book/show/56698788-sculpting-data-for-ml"
 
 home:
+  - author: "François Chollet"
+    role: "Creator of Keras · Gemma 3 Cloud TPU Build"
+    platform: "LinkedIn"
+    date: "Apr 2026"
+    context: "Cloud TPUs & OSS"
+    url: "https://www.linkedin.com/feed/update/urn:li:activity:7448043632927940608/"
+    snapshot: "/assets/images/opt/testimonials/linkedin-francois-chollet-keras-tpu.jpg"
+    snapshot_preview: "/assets/images/opt/testimonials/linkedin-francois-chollet-keras-tpu-preview.jpg"
+    snapshot_width: 960
+    snapshot_height: 1055
+    quote: "Tutorial on fine tuning Gemma on TPU v5 using Kinetic + Keras + JAX. Easiest stack to fully leverage TPUs at scale."
+
+  - author: "Asrar Khan"
+    role: "Product Marketing at Google"
+    platform: "LinkedIn"
+    date: "Jul 2026"
+    context: "Google ADK Course"
+    url: "https://www.linkedin.com/feed/update/urn:li:activity:7483098470556545024/"
+    snapshot: "/assets/images/opt/testimonials/linkedin-asrar-khan-google-adk.jpg"
+    snapshot_preview: "/assets/images/opt/testimonials/linkedin-asrar-khan-google-adk-preview.jpg"
+    snapshot_width: 960
+    snapshot_height: 2381
+    quote: "I couldn't recommend the course 'Evaluating AI Agents with Google ADK' on LinkedIn Learning enough! She breaks down the complexities of agent evaluation and testing with Google's Agent Development Kit (ADK) into clear, actionable, and practical workflows."
+
+  - author: "Anna Znachko"
+    role: "AI & Digital Adoption Lead · Driving AI, IDA Copenhagen"
+    platform: "LinkedIn"
+    date: "May 2026"
+    context: "Keynote · Copenhagen"
+    url: "https://www.linkedin.com/feed/update/urn:li:activity:7465654374728441856/"
+    snapshot: "/assets/images/opt/testimonials/linkedin-anna-znachko-driving-ai.jpg"
+    snapshot_preview: "/assets/images/opt/testimonials/linkedin-anna-znachko-driving-ai-preview.jpg"
+    snapshot_width: 960
+    snapshot_height: 2381
+    quote: "Sitting in a room at Driving AI 2026 completely booked with people listening to a real case story: When NOT to use an agent. The room burst out laughing at this slide, because everyone recognized it. Autonomy is a feature. Not a default."
+
+  - author: "Codemotion"
+    role: "Official Conference Account (36K+ Followers) · Milan"
+    platform: "LinkedIn"
+    date: "Nov 2026"
+    context: "Keynote · Milan"
+    brand_logo: "/assets/images/brands/codemotion.svg"
+    brand_name: "Codemotion"
+    url: "https://www.linkedin.com/feed/update/urn:li:ugcPost:7528752239801389056/"
+    quote: "Thank you so much for bringing such sharp architectural rigor and real-world engineering judgment to the Codemotion Milan stage: it was an absolute privilege to host you, and we cannot wait to welcome you back!"
+
+  - author: "Euan Cox"
+    role: "Co-Founder at Pensieve"
+    platform: "LinkedIn"
+    date: "Oct 2026"
+    context: "Afterdays & GTM"
+    brand_logo: "/assets/images/brands/pensieve.svg"
+    brand_name: "Pensieve"
+    url: "https://www.linkedin.com/feed/update/urn:li:activity:7516155576662351872/"
+    quote: "Thanks Jigyasa, great to see how you're thinking about this at Afterdays. MCP gave agents access to everything, a bit like giving a new hire logins to Slack and HubSpot on day one. Access isn't the same as understanding, though."
+
   - author: "Rahilla"
     role: "AI & Marketplace Strategy"
     platform: "Intro"
     rating: "5.0★"
     url: "https://intro.co/JigyasaGrover"
     quote: "Jigyasa is wonderful to connect with and has incredible insight on trends in AI and how to build & market for marketplaces globally."
-
-  - author: "Tracy Barba"
-    role: "Executive Consultation"
-    platform: "1:1 Consultation"
-    rating: "5.0★"
-    quote: "Jigyasa is an expert, and even 15 minutes of her time was incredibly valuable to me and my organization."
-
-  - author: "Sirisha Kaipa"
-    role: "Startup Founder"
-    platform: "1:1 Advisory"
-    rating: "5.0★"
-    quote: "She is a true star, and yet is so down-to-earth and easy to talk to. … I came out of the 30 mins meeting with a lot of insights and resources that I can apply at my startup."
 
 advisory:
   - author: "Manav"
@@ -67,6 +112,24 @@ advisory:
     rating: "5.0★"
     quote: "Her attention and suggestions significantly enhanced my deck for presenting to judges, mentors, and other Sac ecosystem stakeholders. She provided actionable advice that was insightful. I highly recommend her to any startup or innovator seeking expert guidance."
 
+  - author: "Euan Cox"
+    role: "Co-Founder at Pensieve · Afterdays GTM & MCP Strategy"
+    platform: "LinkedIn"
+    date: "Oct 2026"
+    context: "Founder Feedback"
+    brand_logo: "/assets/images/brands/pensieve.svg"
+    brand_name: "Pensieve"
+    url: "https://www.linkedin.com/feed/update/urn:li:activity:7516155576662351872/"
+    quote: "Thanks Jigyasa, great to see how you're thinking about this at Afterdays. MCP gave agents access to everything, a bit like giving a new hire logins to Slack and HubSpot on day one. Access isn't the same as understanding, though."
+
+  - author: "Sudipto Sen Gupta"
+    role: "Principal TPM & Executive Advisor · Former Head of TPM at Google, Apple & Netflix"
+    platform: "LinkedIn"
+    date: "Dec 2026"
+    context: "Executive Endorsement"
+    url: "https://www.linkedin.com/feed/update/urn:li:ugcPost:7544166295894700032/"
+    quote: "Truly inspirational, thanks for sharing your passion for AI and your expertise with the rest of the world. I equally share your enthusiasm about the potential AI brings to solving real hard problems."
+
 work_with_me:
   - author: "Daniela"
     role: "1:1 Video Consultation"
@@ -88,19 +151,306 @@ work_with_me:
     rating: "5.0★"
     quote: "Her attention and suggestions significantly enhanced my deck for presenting to judges, mentors, and other Sac ecosystem stakeholders. She provided actionable advice that was insightful."
 
+  - author: "Asrar Khan"
+    role: "Product Marketing at Google"
+    platform: "LinkedIn"
+    date: "Jul 2026"
+    context: "Google ADK Course"
+    brand_logo: "/assets/images/brands/google.svg"
+    brand_name: "Google"
+    url: "https://www.linkedin.com/feed/update/urn:li:activity:7483098470556545024/"
+    quote: "I couldn't recommend the course 'Evaluating AI Agents with Google ADK' on LinkedIn Learning enough! She breaks down the complexities of agent evaluation and testing into clear, actionable, and practical workflows."
+
+  - author: "Michela Bertaina"
+    role: "Codemotion & TEDx Organizer"
+    platform: "LinkedIn"
+    date: "Nov 2026"
+    context: "Keynote Organizer"
+    brand_logo: "/assets/images/brands/codemotion.svg"
+    brand_name: "Codemotion"
+    url: "https://www.linkedin.com/feed/update/urn:li:activity:7526124543489265664/"
+    quote: "Making the case for restraint at a conference full of agent talks is bold, and the engineers who came up to you afterwards say a lot about how much that message was needed. So glad you brought it to Milan."
+
+  - author: "Dai Macedo"
+    role: "Co-Founder at SenseLab (a16z Speedrun)"
+    platform: "LinkedIn"
+    date: "Nov 2026"
+    context: "Brand Partner"
+    brand_logo: "/assets/images/brands/senselab.svg"
+    brand_name: "SenseLab"
+    url: "https://www.linkedin.com/feed/update/urn:li:activity:7533213298947899392/"
+    quote: "Thank you Jigyasa Grover, I loved the chopsticks analogy! Great post and thank you for checking out SenseLab."
+
 teaching:
+  - author: "Asrar Khan"
+    role: "Product Marketing at Google"
+    platform: "LinkedIn"
+    date: "Jul 2026"
+    context: "Google ADK Evals"
+    url: "https://www.linkedin.com/feed/update/urn:li:activity:7483098470556545024/"
+    snapshot: "/assets/images/opt/testimonials/linkedin-asrar-khan-google-adk.jpg"
+    snapshot_preview: "/assets/images/opt/testimonials/linkedin-asrar-khan-google-adk-preview.jpg"
+    snapshot_width: 960
+    snapshot_height: 2381
+    quote: "I couldn't recommend the course 'Evaluating AI Agents with Google ADK' on LinkedIn Learning enough! She breaks down the complexities of agent evaluation and testing with Google's Agent Development Kit (ADK) into clear, actionable, and practical workflows."
+
+  - author: "Pratik Dhanave"
+    role: "AI Architect & Top Contributor, Microsoft Agent Framework"
+    platform: "LinkedIn"
+    date: "Aug 2026"
+    context: "ADK Evals Cert"
+    url: "https://www.linkedin.com/feed/update/urn:li:activity:7496395780757499904/"
+    snapshot: "/assets/images/opt/testimonials/linkedin-pratik-dhanave-adk-cert.jpg"
+    snapshot_preview: "/assets/images/opt/testimonials/linkedin-pratik-dhanave-adk-cert-preview.jpg"
+    snapshot_width: 960
+    snapshot_height: 1470
+    quote: "The framing that stuck with me is treating evaluation as a design constraint rather than a step at the end... Agent evals belong in the pipeline the same way tests do, not in a notebook someone runs occasionally. Two and a half hours, and I came away with a much clearer sense of what I'd been leaving to intuition."
+
   - author: "Carla B."
-    role: "AI Evaluation & Safety Engineer, Integrating AI into the Product Architecture"
-    platform: "LinkedIn Learning"
+    role: "AI Evaluation & Safety Engineer"
+    platform: "LinkedIn"
+    date: "Apr 2026"
     rating: "5.0★"
+    url: "https://www.linkedin.com/feed/update/urn:li:activity:7451691832251416576/"
+    snapshot: "/assets/images/opt/testimonials/linkedin-carla-b-arch-cert.jpg"
+    snapshot_preview: "/assets/images/opt/testimonials/linkedin-carla-b-arch-cert-preview.jpg"
+    snapshot_width: 960
+    snapshot_height: 1595
+    quote: "I just finished Jigyasa Grover's informative content lecture on integrating AI into product architecture and it was incredibly fun! She explains all of the subject matter clearly, practically, and connects the pieces in a way which makes sense."
+
+  - author: "Madhumita Pradhan"
+    role: "Executive Director, Global Head of Service Insights & Intelligence"
+    platform: "LinkedIn"
+    date: "Nov 2025"
+    context: "Product Architecture"
     url: "https://www.linkedin.com/learning/integrating-ai-into-the-product-architecture"
-    quote: "Clear, practical, and actually connects the pieces in a way that makes sense."
+    quote: "While reviewing deeper use cases to make actionable and agentic AI real, this course came to my rescue. It gave me a refresher lens reminding how we can make AI fit into architecture, data strategy, and organizational readiness fundamentally."
+
+  - author: "Mark Thomas"
+    role: "Founder at Appnalysis"
+    platform: "LinkedIn"
+    date: "Jul 2025"
+    context: "KORA Framework"
+    url: "https://www.linkedin.com/feed/update/urn:li:share:7356694818745458688/"
+    quote: "Jigyasa Grover's course 'Integrating AI into the Product Architecture' really resonated. It iterates that AI isn't a feature you sprinkle on, it's a strategic design decision that demands intentional thinking and the right foundation from the very start."
+
+  - author: "Jack Low"
+    role: "AI Deployment Lead"
+    platform: "LinkedIn"
+    date: "May 2025"
+    context: "Course Review"
+    url: "https://www.linkedin.com/feed/update/urn:li:ugcPost:7326328470580404224/"
+    quote: "It's clear, grounded, and refreshingly practical. No buzzwords, just solid guidance on integrating LLMs into product architecture: from model choices and prompt design to deployment, scaling, failure handling, and governance."
+
+teaching_more:
+  - author: "Kai Nakamura"
+    role: "Developer Relations at Octavius"
+    platform: "LinkedIn"
+    date: "Sep 2026"
+    url: "https://www.linkedin.com/feed/update/urn:li:ugcPost:7509313484459909120/"
+    quote: "Multi-agent reliability is not about more prompts. It is about explicit routing, state boundaries, and execution gates."
+
+  - author: "Aayush Awasthi"
+    role: "Vice President, Engineering Team Manager at BlackRock"
+    platform: "LinkedIn"
+    date: "Jul 2026"
+    url: "https://www.linkedin.com/feed/update/urn:li:activity:7482664259823267840/"
+    quote: "Just finished Evaluating AI Agents with Google ADK! Thanks to Jigyasa Grover for the insightful session."
+
+  - author: "Dr. Debalina Ghosh Paul, PhD"
+    role: "AI/ML Researcher & Royal Academy of Engineering Global Talent Fellow"
+    platform: "LinkedIn"
+    date: "May 2026"
+    url: "https://www.linkedin.com/feed/update/urn:li:activity:7463208978601103361/"
+    quote: "Provided a strong foundation in designing and building AI agents using ADK, including workflow orchestration, custom function tools, and secure Google Cloud-native architectures."
+
+  - author: "Surbhi Goyal"
+    role: "AI Product Leader"
+    platform: "LinkedIn"
+    date: "Dec 2025"
+    url: "https://www.linkedin.com/feed/update/urn:li:share:7411770276570398722/"
+    quote: "Hit right at the heart of how products should be built in this AI era: architecting systems where intelligence is native to the product, not bolted on as an afterthought."
+
+  - author: "Ben Taylor"
+    role: "AI Risk Advisor, Responsible AI Governance at One NZ"
+    platform: "LinkedIn"
+    date: "Jul 2025"
+    url: "https://www.linkedin.com/feed/update/urn:li:share:7356443777596542976/"
+    quote: "Deepened my knowledge and strengthened my ability to ensure we deploy AI solutions that prioritise fairness, minimise harmful bias, and deliver explainability and transparency."
 
   - author: "Olusegun Awoyemi"
     role: "Doctoral Researcher, Academic Mentorship"
     platform: "1:1 Mentorship"
     rating: "5.0★"
     quote: "I appreciate your time, interest, and knowledge and acknowledge your contribution to my study. Thank you for being part of my doctoral journey!"
+
+speaking:
+  - author: "Roland Shum"
+    role: "Senior Software Engineer in Test at Malwarebytes · Codemotion Milan"
+    platform: "LinkedIn"
+    date: "Oct 2026"
+    context: "Codemotion Milan"
+    url: "https://www.linkedin.com/feed/update/urn:li:ugcPost:7521687746319593472/"
+    snapshot: "/assets/images/opt/testimonials/linkedin-roland-shum-codemotion.jpg"
+    snapshot_preview: "/assets/images/opt/testimonials/linkedin-roland-shum-codemotion-preview.jpg"
+    snapshot_width: 960
+    snapshot_height: 1510
+    quote: "The event was packed with excellent talks on exciting topics. Highlights: Andrey Breslav, creator of Kotlin, shared his vision for software engineering with AI, and Jigyasa Grover presented her approach to building agentic workflows that are reliable, debuggable, and efficient."
+
+  - author: "Anna Znachko"
+    role: "AI & Digital Adoption Lead · Driving AI, IDA Copenhagen"
+    platform: "LinkedIn"
+    date: "May 2026"
+    context: "IDA Copenhagen"
+    url: "https://www.linkedin.com/feed/update/urn:li:activity:7465654374728441856/"
+    snapshot: "/assets/images/opt/testimonials/linkedin-anna-znachko-driving-ai.jpg"
+    snapshot_preview: "/assets/images/opt/testimonials/linkedin-anna-znachko-driving-ai-preview.jpg"
+    snapshot_width: 960
+    snapshot_height: 2381
+    quote: "Sitting in a room at Driving AI 2026 completely booked with people listening to a real case story: When NOT to use an agent. The room burst out laughing at this slide, because everyone recognized it. Autonomy is a feature. Not a default."
+
+  - author: "Liza Cheremisina"
+    role: "GenAI & ML Engineer · AGNTCon + MCPCon Europe, RAI Amsterdam"
+    platform: "LinkedIn"
+    date: "Sep 2026"
+    context: "AGNTCon Europe"
+    url: "https://www.linkedin.com/feed/update/urn:li:ugcPost:7506434416072912896/"
+    snapshot: "/assets/images/opt/testimonials/linkedin-liza-cheremisina-agntcon.jpg"
+    snapshot_preview: "/assets/images/opt/testimonials/linkedin-liza-cheremisina-agntcon-preview.jpg"
+    snapshot_width: 960
+    snapshot_height: 1987
+    quote: "After a day of talks focused on solving the many challenges that come with agentic systems, the talk on 'When NOT To Use an Agent' was a useful reminder to first ask: do we actually need an agentic system for the task at hand, or are we just following the hype?"
+
+  - author: "Codemotion"
+    role: "Official Conference Account (36K+ Followers) · Milan"
+    platform: "LinkedIn"
+    date: "Nov 2026"
+    context: "Conference Organizer"
+    brand_logo: "/assets/images/brands/codemotion.svg"
+    brand_name: "Codemotion"
+    url: "https://www.linkedin.com/feed/update/urn:li:activity:7526124543489265664/"
+    quote: "Thank you so much for bringing that clarity and courage to our community: it was an absolute privilege to host you, and we cannot wait to welcome you back!"
+
+  - author: "Michela Bertaina"
+    role: "Codemotion & TEDx Organizer"
+    platform: "LinkedIn"
+    date: "Nov 2026"
+    context: "Organizer Feedback"
+    brand_logo: "/assets/images/brands/codemotion.svg"
+    brand_name: "Codemotion"
+    url: "https://www.linkedin.com/feed/update/urn:li:activity:7526124543489265664/"
+    quote: "Making the case for restraint at a conference full of agent talks is bold, and the engineers who came up to you afterwards say a lot about how much that message was needed. So glad you brought it to Milan."
+
+  - author: "Uvika Sharma"
+    role: "AI Advisor to C-Suite, Founder at INTLDA & AWAAI Fireside Host"
+    platform: "LinkedIn"
+    date: "Mar 2026"
+    context: "Fireside Host"
+    url: "https://www.linkedin.com/feed/update/urn:li:activity:7439414908477362176/"
+    quote: "This line really stuck with me: the more polished and confident an agent sounds, the more likely we are to trust it, even when it may be wrong. Thank you Jigyasa for such a rich, thoughtful, and practical discussion."
+
+speaking_more:
+  - author: "Lukas Heine, PhD"
+    role: "AI Research & MLOps Engineer · AGNTCon Amsterdam"
+    platform: "LinkedIn"
+    date: "Sep 2026"
+    url: "https://www.linkedin.com/feed/update/urn:li:activity:7506781292521316353/"
+    quote: "I found some much-needed sanity in their take on when not to use an agent. During the current 'agentic AI gold rush', it is commendable to highlight limits clearly."
+
+  - author: "Jacek Woźniczak"
+    role: "SAP BTP Architect · AGNTCon Amsterdam"
+    platform: "LinkedIn"
+    date: "Sep 2026"
+    url: "https://www.linkedin.com/feed/update/urn:li:activity:7506394091480330240/"
+    quote: "My highlight: an excellent talk and a sober view on why you would not squeeze an agentic approach everywhere. I really feel like you know how to run trainings!"
+
+  - author: "Sai Anusha"
+    role: "Enterprise Account Leader, Ex-Zoho · AWAAI Session"
+    platform: "LinkedIn"
+    date: "Mar 2026"
+    url: "https://www.linkedin.com/feed/update/urn:li:activity:7440114673372372992/"
+    quote: "Brilliant insights from Jigyasa Grover. I'm already translating these nuggets into the Zoho implementations I lead."
+
+  - author: "Arnold Van Wijnbergen"
+    role: "Microsoft MVP & Cloud Consultant · AGNTCon Amsterdam"
+    platform: "LinkedIn"
+    date: "Sep 2026"
+    url: "https://www.linkedin.com/feed/update/urn:li:activity:7506293514155069440/"
+    quote: "Control over autonomy taking reliability into account: can you blame the agent model or did you choose the wrong architecture? Thanks for the great talk."
+
+  - author: "Larisa Luciana"
+    role: "GTM at CGI Backgrounds · WOMEN x AI at The Battery SF"
+    platform: "LinkedIn"
+    date: "Feb 2026"
+    url: "https://www.linkedin.com/in/larisa-luciana/"
+    quote: "'The AI Landscape in 2026: What Matters & What Doesn't' at The Battery was the opposite of hype: super practical."
+
+partnerships:
+  - author: "François Chollet"
+    role: "Creator of Keras · Gemma 3 Cloud TPU Build"
+    platform: "LinkedIn"
+    date: "Apr 2026"
+    context: "33.3K Views · @fchollet"
+    url: "https://www.linkedin.com/feed/update/urn:li:activity:7448043632927940608/"
+    snapshot: "/assets/images/opt/testimonials/linkedin-francois-chollet-keras-tpu.jpg"
+    snapshot_preview: "/assets/images/opt/testimonials/linkedin-francois-chollet-keras-tpu-preview.jpg"
+    snapshot_width: 960
+    snapshot_height: 1055
+    quote: "Tutorial on fine tuning Gemma on TPU v5 using Kinetic + Keras + JAX. Easiest stack to fully leverage TPUs at scale."
+
+  - author: "Ivan Nardini"
+    role: "AI Developer Advocate at Google Cloud & YC Startup Mentor"
+    platform: "LinkedIn"
+    date: "May 2026"
+    context: "Google Cloud DevRel"
+    url: "https://www.linkedin.com/feed/update/urn:li:activity:7464324105673084928/"
+    snapshot: "/assets/images/opt/testimonials/linkedin-ivan-nardini-google-cloud.jpg"
+    snapshot_preview: "/assets/images/opt/testimonials/linkedin-ivan-nardini-google-cloud-preview.jpg"
+    snapshot_width: 960
+    snapshot_height: 1310
+    quote: "Jigyasa published a great blog post on fine-tuning Gemma to speak Gen-Z slang on a Cloud TPU using a Python decorator... Personally, it is one of the easiest ways I've seen to run a first TPU job so far."
+
+  - author: "Dai Macedo"
+    role: "Co-Founder at SenseLab (a16z Speedrun)"
+    platform: "LinkedIn"
+    date: "Nov 2026"
+    context: "Brand Partner · 3.17% ER"
+    url: "https://www.linkedin.com/feed/update/urn:li:activity:7533213298947899392/"
+    snapshot: "/assets/images/opt/testimonials/linkedin-dai-macedo-senselab.jpg"
+    snapshot_preview: "/assets/images/opt/testimonials/linkedin-dai-macedo-senselab-preview.jpg"
+    snapshot_width: 960
+    snapshot_height: 2378
+    quote: "Thank you Jigyasa Grover, I loved the chopsticks analogy! Great post and thank you for checking out SenseLab."
+
+  - author: "Google for Startups"
+    role: "Official Account (295K Followers) · Gemini 4 SF"
+    platform: "LinkedIn"
+    date: "Dec 2026"
+    context: "Launch Partner"
+    brand_logo: "/assets/images/brands/google.svg"
+    brand_name: "Google"
+    url: "https://www.linkedin.com/feed/update/urn:li:ugcPost:7537551777345347585/"
+    quote: "What a great video recap of the event. Love how practical those three tips are for anyone building right now."
+
+  - author: "Euan Cox"
+    role: "Co-Founder at Pensieve"
+    platform: "LinkedIn"
+    date: "Oct 2026"
+    context: "Brand Partner · 3.19% ER"
+    brand_logo: "/assets/images/brands/pensieve.svg"
+    brand_name: "Pensieve"
+    url: "https://www.linkedin.com/feed/update/urn:li:activity:7516155576662351872/"
+    quote: "Thanks Jigyasa, great to see how you're thinking about this at Afterdays. MCP gave agents access to everything, a bit like giving a new hire logins to Slack and HubSpot on day one. Access isn't the same as understanding, though."
+
+  - author: "Remigiusz Samborski"
+    role: "Lead Developer Relations Engineer at Google"
+    platform: "LinkedIn"
+    date: "Nov 2026"
+    context: "Google · TorchTPU"
+    brand_logo: "/assets/images/brands/google.svg"
+    brand_name: "Google"
+    url: "https://www.linkedin.com/feed/update/urn:li:activity:7523119924269985792/"
+    quote: "Amazing story from one of our GDEs. Great work Jigyasa Grover!"
 
 publications:
   - author: "Michael W. Albers"

@@ -3,11 +3,12 @@
 {% assign is_compact = include.compact | default: false %}
 {% assign behold_url = site.social.behold_feed_url | default: "" %}
 
+{% assign ctx_posts = sf.posts | where_exp: "p", "p.contexts contains feed_context" %}
 <div class="social-feed" data-social-feed {% unless is_compact %}data-behold-url="{{ behold_url | escape }}"{% endunless %}>
   <div class="social-feed__header">
     {% unless is_compact %}
     <div class="filter-pills" role="group" aria-label="Filter sponsored launches by platform">
-      <button type="button" class="filter-btn is-active" data-social-filter="all" aria-pressed="true">All (6)</button>
+      <button type="button" class="filter-btn is-active" data-social-filter="all" aria-pressed="true">All ({{ ctx_posts | size }})</button>
       <button type="button" class="filter-btn" data-social-filter="linkedin" aria-pressed="false"><img class="brand-glyph brand-glyph--xs" src="/assets/images/brands/icons/linkedin.svg" width="13" height="13" loading="lazy" decoding="async" alt="" aria-hidden="true" />LinkedIn</button>
       <button type="button" class="filter-btn" data-social-filter="x" aria-pressed="false"><img class="brand-glyph brand-glyph--xs" src="/assets/images/brands/icons/x.svg" width="13" height="13" loading="lazy" decoding="async" alt="" aria-hidden="true" />X (Twitter)</button>
     </div>

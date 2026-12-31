@@ -1,8 +1,8 @@
 linkedin_learning_profile: "https://www.linkedin.com/learning/instructors/jigyasa-grover"
 total_learners: "45,000+"
 total_bookmarks: "22,000+"
-total_likes: "1.6K+"
-total_shares: "540+"
+total_likes: "1.7K+"
+total_shares: "550"
 avg_rating: "4.6–4.8★"
 total_ratings: "185+"
 
@@ -170,6 +170,7 @@ courses:
       - "GenAIOps"
 
   - title: "Production GenAI Engineering Pod Bootcamp (Morgan Stanley NYC)"
+    featured_above: true
     provider: "Afterdays × AI Aspire (Andrew Ng)"
     provider_logo: "/assets/images/brands/ai-aspire.png"
     logo_width: 87
@@ -194,6 +195,7 @@ courses:
     learners: "Enterprise Cohort"
     level: "Enterprise Engineering"
     url: "https://www.udacity.com/course/google-cloud-engineer--nd993"
+    cta_label: "View Curriculum"
     summary: "Hands-on Google Cloud infrastructure, agentic systems, and AI-ready data pipeline labs created as a Udacity Instructor & AI Content Creator."
     topics:
       - "Google Cloud"
@@ -209,6 +211,7 @@ courses:
     learners: "Senior Engineering Cohorts"
     level: "Senior / Staff Engineering"
     url: "https://interviewkickstart.com/agentic-ai-career-boost"
+    cta_label: "View Program"
     summary: "Featured industry instructor guiding experienced software and ML engineers through LangGraph multi-agent orchestration, vector retrieval, and large-scale ML system design."
     topics:
       - "Agentic AI"
@@ -219,7 +222,7 @@ workshops:
   - title: "When (and How) to Build Production AI Agents"
     duration: "Half-Day or Full-Day Lab"
     audience: "Backend, Platform & Applied AI Engineers"
-    abstract: "Includes 'The Production Readiness Audit' capstone: take one live enterprise AI initiative, replace brittle agent steps with deterministic workflows where warranted, define mandatory safety invariants and ground-truth metrics, and build with Google ADK, MCP tools, and token circuit breakers to leave with a ship-or-pause rubric."
+    abstract: "Audit one live team workflow with a ship-or-pause rubric, replace brittle agent hops with deterministic state machines, and wire Google ADK, MCP tools, and token circuit breakers."
     tools:
       - "Production Readiness Audit"
       - "Google ADK & MCP"
@@ -227,7 +230,7 @@ workshops:
   - title: "Evaluating, Red-Teaming & Guardrailing LLM Systems"
     duration: "Half-Day Technical Workshop"
     audience: "ML Engineers, Tech Leads & Quality Teams"
-    abstract: "Build automated evaluation harnesses from scratch: trajectory grading, Pass@k metrics, LLM comparators, PII redaction, and injection defenses."
+    abstract: "Build CI/CD evaluation harnesses from scratch: golden datasets, trajectory assertions, Pass@k reliability, calibrated LLM-as-a-Judge rubrics, PII redaction, and injection defenses."
     tools:
       - "Golden Datasets"
       - "Pass@k & LLM-as-a-Judge"
@@ -235,7 +238,7 @@ workshops:
   - title: "Engineering AI Adoption, Agent Skills & Workflows"
     duration: "Half-Day Team Enablement"
     audience: "Software, Platform & ML Engineering Orgs"
-    abstract: "Move teams beyond ad-hoc prompting to structured coding agents, reusable SKILL.md & AST linters, MCP toolchains, and automated PR/experiment workflows."
+    abstract: "Move engineering teams beyond ad-hoc prompting to structured coding agents, reusable SKILL.md and AST guardrails, MCP toolchains, and automated PR workflows."
     tools:
       - "Agent Skills & AST Guardrails"
       - "MCP Toolchains"
@@ -243,7 +246,7 @@ workshops:
   - title: "AI Architecture & Strategy for Engineering Leaders"
     duration: "90-Min Executive Briefing"
     audience: "CTOs, VPs of Engineering, Directors & Founders"
-    abstract: "Evaluate build-vs-buy trade-offs, inference unit economics, RAG vs. fine-tuning ROI, and organizational readiness for agentic workflows."
+    abstract: "Evaluate build-vs.-buy trade-offs, inference unit economics, RAG vs. fine-tuning ROI, and organizational readiness before committing engineering headcount."
     tools:
       - "Build-vs-Buy ROI"
       - "Inference Unit Economics"
@@ -299,4 +302,4 @@ room_profiles:
   - group: "Small Businesses (SMBs), Community & Universities"
     focus: "Practical, no-jargon AI workflow implementation and skills training for sponsor-funded small business cohorts, local SF Bay Area community initiatives, venture portfolios, and graduate classrooms."
 
-ld_reimbursement_note: "All live corporate bootcamps and custom cohorts include tailored pre-reads, runnable Python/Colab repositories, and formal completion certificates eligible for corporate L&D budgets. Also open to AI-lab, foundation, or civic-sponsored local small-business (SMB) and community AI enablement fellowships."
+ld_reimbursement_note: "All custom cohorts include runnable Python/Colab repos and corporate L&D completion certificates; also available for foundation-, university-, or AI-lab-funded SMB and SF Bay Area community programs."

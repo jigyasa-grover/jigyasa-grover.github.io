@@ -3,7 +3,7 @@ channels:
     name: "LinkedIn"
     handle: "in/jigyasa-grover"
     icon: "/assets/images/brands/icons/linkedin.svg"
-    metric: "15.1K+ Followers, 80%+ Senior Tech"
+    metric: "15.5K+ Followers, 80%+ Senior Tech"
     url: "https://www.linkedin.com/in/jigyasa-grover/"
   - id: "x"
     name: "X (Twitter)"
@@ -25,6 +25,35 @@ channels:
     url: "https://www.youtube.com/@JigyasaGrover/playlists"
 
 posts:
+  - platform: "instagram"
+    platform_label: "Instagram Reel"
+    handle: "@jigyasagroverofficial"
+    date: "Dec 2026"
+    sponsored: false
+    badge: "2026 Recap · Coded in Gemini 4"
+    contexts: ["highlights"]
+    image: "/assets/images/opt/zap-reel-cover.jpg"
+    width: 720
+    height: 1280
+    focal: "center center"
+    excerpt: "64 flights, 135,303 miles (5.43× around Earth), and 30+ global stages in 2026: coded the entire 60 fps 3D passport, boarding-pass physics, flight globe, and synthesized 48 kHz foley from scratch in Google Antigravity (Gemini 4)."
+    tag: "Gemini 4 · 60fps Canvas"
+    cta: "Watch Reel on Instagram"
+    url: "https://www.instagram.com/reel/DhhRtFNuAic/"
+
+  - platform: "x"
+    platform_label: "X Thread"
+    handle: "@jigyasa_grover"
+    date: "Dec 2026"
+    sponsored: true
+    partner: "Taku OS"
+    badge: "Android 17 Agent OS · Approval Boundaries"
+    contexts: ["partnerships", "highlights"]
+    excerpt: "Spun up open-source Taku OS (Android 17) on an ARM64 emulator with Gemini 2.5 Pro to stress-test Calendar-to-Messaging reschedule handoffs, workspace locks, and pre-send draft boundaries (Taku-OS/taku-os #236)."
+    tag: "@TheTakuAI · #ad"
+    cta: "Read Thread on X"
+    url: "https://x.com/jigyasa_grover/status/2133727016642105548"
+
   - platform: "x"
     platform_label: "X Thread"
     handle: "@jigyasa_grover"
@@ -133,7 +162,7 @@ posts:
     sponsored: true
     partner: "Pensieve"
     badge: "Context Engineering over MCP"
-    contexts: ["partnerships", "highlights"]
+    contexts: ["highlights"]
     excerpt: "Upgrading from one model version to the next won't make your product better, because the model was never the part that understood the business. Persistent, source-cited MCP context across Notion, Slack, GitHub, and Linear was."
     tag: "Pensieve · #ad"
     cta: "Read on LinkedIn"

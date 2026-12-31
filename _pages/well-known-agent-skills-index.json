@@ -11,7 +11,7 @@ sitemap: false
       "type": "skill-md",
       "description": "Query Jigyasa Grover's verified speaker bios, technical AI/ML articles, Cloud TPU and Google ADK benchmarks, corporate workshops, advisory scopes, and San Francisco Bay Area AI/ML GTM developer-creator & B2B DevTools launch channels via static read-only JSON and Markdown APIs on jigyasa-grover.github.io.",
       "url": "/.well-known/agent-skills/jigyasa-grover/SKILL.md",
-      "digest": "sha256:7bfde506055237afde42af243564e162df315b0d6a8b7f31188b3cc32880730f"
+      "digest": "sha256:4528a84f788722cb1254f4404442688db291df2f0ee3d0bf3405926887abe315"
     },
     {
       "name": "torchtpu-doctor",

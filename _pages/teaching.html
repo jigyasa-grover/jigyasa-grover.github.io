@@ -8,7 +8,7 @@ hero_cta_url: "/work-with-me/?topic=Corporate%20AI%20Training#contact"
 seo_title: "Jigyasa Grover AI Courses (LinkedIn Learning · 45K+) & Labs"
 description: "Enroll in Jigyasa Grover's 4 LinkedIn Learning AI courses (Google ADK, Responsible AI, Architecture; 45K+ learners, 4.8★) or book custom enterprise workshops."
 faq_key: "teaching"
-last_modified_at: 2026-12-24
+last_modified_at: 2026-12-30
 permalink: /teaching/
 redirect_from:
 - /workshops/
@@ -16,17 +16,10 @@ redirect_from:
 ---
 {% assign cdata = site.data.courses %}
 
-<!-- 1. Enterprise Live Workshops & Engagement Formats -->
-<section class="content-section" aria-labelledby="workshops-heading">
-  <div class="section-header">
-    <div>
-      <h2 id="workshops-heading">Customizable enterprise AI workshops</h2>
-    </div>
-    <a class="section-header__link" href="#capabilities-heading">All 6 production capability domains ↓</a>
-  </div>
-
+<!-- 1. Hard Evidence: Client Roster, Flagship Bootcamp & Published Courses -->
+<section class="content-section" aria-labelledby="courses-catalog-heading">
   <div class="logo-showcase-strip">
-    <div class="eyebrow">Corporate training &amp; enablement delivered with</div>
+    <div class="eyebrow">Corporate training &amp; curricula delivered with</div>
     <div class="brand-logo-strip brand-logo-strip--compact" aria-label="Corporate training and enablement clients">
       {% for client in cdata.training_client_logos %}
       <span class="brand-logo-strip__item">
@@ -62,17 +55,72 @@ redirect_from:
   </div>
   {% endif %}
 
-  <div class="mode-strip mb-lg" aria-label="Team engagement formats">
-    {% for mode in cdata.engagement_modes %}
-    <div class="mode-strip__cell">
-      <div class="mode-strip__meta">{{ mode.kicker | replace: " · ", ", " }}</div>
-      <h3 class="mode-strip__title">{{ mode.title }}</h3>
-      <p class="mode-strip__desc">{{ mode.summary }}</p>
-      {% if mode.cta_url %}
-      <a class="mode-strip__link" href="{{ mode.cta_url }}">{{ mode.cta_label }}</a>
-      {% endif %}
+  <div class="section-header">
+    <div>
+      <h2 id="courses-catalog-heading">LinkedIn Learning courses &amp; enterprise curricula</h2>
+      <p class="section-header__desc">{{ cdata.total_learners }} learners &middot; {{ cdata.total_bookmarks }} bookmarks &middot; {{ cdata.avg_rating }} average rating across {{ cdata.total_ratings }} ratings</p>
     </div>
+    <div class="btn-group">
+      <a class="btn btn--secondary btn--compact" href="https://www.youtube.com/shorts/WMSSAYHlMYo" target="_blank"
+        rel="noopener" data-cinema="WMSSAYHlMYo" data-cinema-mode="vertical"
+        data-cinema-title="Behind the scenes filming at LinkedIn Learning Studios"
+        data-cinema-channel="@JigyasaGrover × LinkedIn Learning">▶ Studio Reel</a>
+      <a class="section-header__link" href="{{ cdata.linkedin_learning_profile }}" target="_blank"
+        rel="noopener">LinkedIn Learning Profile ↗</a>
+    </div>
+  </div>
+
+  <div class="project-grid">
+    {% for c in cdata.courses %}
+    {% unless c.featured_above %}
+    <article class="project-dossier">
+      <div>
+        <div class="project-dossier__meta">
+          {% if c.provider_logo %}
+          <span class="dossier-provider-logo"><img src="{{ c.provider_logo }}" width="{{ c.logo_width }}" height="{{ c.logo_height }}" loading="lazy" decoding="async" alt="{{ c.provider }}" /><span>{{ c.year }}</span></span>
+          {% else %}
+          <span>{{ c.provider }}, {{ c.year }}</span>
+          {% endif %}
+          <span>{% if c.rating_value %}{{ c.rating_value }}★ ({{ c.rating_count }}), {% endif %}{{ c.learners }}</span>
+        </div>
+        <h3 class="project-dossier__title"><a href="{{ c.url }}" target="_blank" rel="noopener">{{ c.title }} ↗</a></h3>
+        <p class="project-dossier__summary">{{ c.summary }}</p>
+      </div>
+      <div>
+        <div class="tag-row">
+          {% for t in c.topics %}
+          <span class="mono-tag">{{ t }}</span>
+          {% endfor %}
+        </div>
+        <div class="dossier-links">
+          <a href="{{ c.url }}" target="_blank" rel="noopener">{% if c.provider == 'LinkedIn Learning' %}<img class="brand-glyph brand-glyph--xs" src="/assets/images/brands/icons/linkedin.svg" width="13" height="13" loading="lazy" decoding="async" alt="" aria-hidden="true" />{% endif %}{{ c.cta_label | default: "Take Course" }} ↗</a>
+          {% if c.repo_url %}<a href="{{ c.repo_url }}" target="_blank" rel="noopener"><img class="brand-glyph brand-glyph--xs" src="/assets/images/brands/icons/github.svg" width="13" height="13" loading="lazy" decoding="async" alt="" aria-hidden="true" />GitHub Labs ↗</a>{% endif %}
+        </div>
+      </div>
+    </article>
+    {% endunless %}
     {% endfor %}
+  </div>
+</section>
+
+<!-- 2. Hard Evidence: Verified Endorsements & Completion Certificates -->
+<section id="learner-reviews" class="content-section--bordered" aria-labelledby="learner-reviews-heading">
+  <div class="section-header">
+    <div>
+      <h2 id="learner-reviews-heading">What Google, enterprise leaders &amp; learners say</h2>
+    </div>
+    <a class="section-header__link" href="{{ cdata.linkedin_learning_profile }}" target="_blank" rel="noopener">All courses on LinkedIn Learning ↗</a>
+  </div>
+  {% include testimonials-grid.html key="teaching" more_key="teaching_more" columns=3 %}
+</section>
+
+<!-- 3. Bookable Custom Live Workshops -->
+<section class="content-section--bordered" aria-labelledby="workshops-heading">
+  <div class="section-header">
+    <div>
+      <h2 id="workshops-heading">Customizable live workshops &amp; team labs</h2>
+    </div>
+    <a class="section-header__link" href="#format-comparison">Compare formats ↓</a>
   </div>
 
   <div class="project-grid">
@@ -102,102 +150,21 @@ redirect_from:
     {% endfor %}
   </div>
 
-  <div class="ld-callout mt-lg">
+  <p class="editorial-formats-line"><strong>Additional custom modules:</strong> Search, Ranking &amp; Personalization (MoE, sub-50ms serving), Data-Centric ML &amp; Feature Stores (<em>Sculpting Data for ML</em>), and Fine-Tuning &amp; Cloud TPU Profiling (Gemma, LoRA, XLA).</p>
+
+  <div class="ld-callout mt-md">
     <p class="ld-callout__text">
       <strong>Corporate L&amp;D &amp; Custom Cohorts:</strong> {{ cdata.ld_reimbursement_note }}
     </p>
     <div class="btn-group">
       <a class="btn btn--secondary btn--compact" href="/work-with-me/?topic=Corporate%20AI%20Training#contact">Request a Workshop
         Syllabus →</a>
-      <a class="btn btn--secondary btn--compact" href="/advisory/">Need Architecture Advisory? →</a>
+      <a class="btn btn--secondary btn--compact" href="/advisory/">Explore Advisory →</a>
     </div>
   </div>
 </section>
 
-<!-- 2. Broad Production Capability Domains & Room Calibration -->
-<section class="content-section--bordered" aria-labelledby="capabilities-heading">
-  <div class="section-header">
-    <div>
-      <h2 id="capabilities-heading">Production AI &amp; ML capability areas</h2>
-    </div>
-    <a class="section-header__link" href="/projects/">Inspect open-source lab repos →</a>
-  </div>
-
-  <div class="capability-matrix mb-lg">
-    {% for dom in cdata.capability_domains %}
-    <article class="capability-cell">
-      <h3 class="capability-cell__title">{{ dom.title }}</h3>
-      <p class="capability-cell__summary">{{ dom.summary }}</p>
-    </article>
-    {% endfor %}
-  </div>
-
-  <div class="room-box" aria-labelledby="room-calibration-heading">
-    <h3 id="room-calibration-heading" class="room-box__heading">The right depth for the people in the room</h3>
-    <div class="room-box__grid">
-      {% for rp in cdata.room_profiles %}
-      <div class="room-box__item">
-        <div class="room-box__group">{{ rp.group }}</div>
-        <p class="room-box__focus">{{ rp.focus }}</p>
-      </div>
-      {% endfor %}
-    </div>
-  </div>
-</section>
-
-<!-- 3. Published Video Courses -->
-<section class="content-section--bordered" aria-labelledby="courses-catalog-heading">
-  <div class="section-header">
-    <div>
-      <h2 id="courses-catalog-heading">LinkedIn Learning courses &amp; enterprise curricula</h2>
-      <p class="section-header__desc">{{ cdata.total_learners }} learners, {{ cdata.total_bookmarks }} bookmarks, {{ cdata.avg_rating }} average rating ({{ cdata.total_ratings }} ratings)</p>
-    </div>
-    <div class="btn-group">
-      <a class="btn btn--secondary btn--compact" href="https://www.youtube.com/shorts/WMSSAYHlMYo" target="_blank"
-        rel="noopener" data-cinema="WMSSAYHlMYo" data-cinema-mode="vertical"
-        data-cinema-title="Behind the scenes filming at LinkedIn Learning Studios"
-        data-cinema-channel="@JigyasaGrover × LinkedIn Learning">▶ Studio Reel</a>
-      <a class="section-header__link" href="{{ cdata.linkedin_learning_profile }}" target="_blank"
-        rel="noopener">LinkedIn Learning Profile ↗</a>
-    </div>
-  </div>
-
-  <div class="project-grid">
-    {% for c in cdata.courses %}
-    <article class="project-dossier">
-      <div>
-        <div class="project-dossier__meta">
-          {% if c.provider_logo %}
-          <span class="dossier-provider-logo"><img src="{{ c.provider_logo }}" width="{{ c.logo_width }}" height="{{ c.logo_height }}" loading="lazy" decoding="async" alt="{{ c.provider }}" /><span>{{ c.year }}</span></span>
-          {% else %}
-          <span>{{ c.provider }}, {{ c.year }}</span>
-          {% endif %}
-          <span>{% if c.rating_value %}{{ c.rating_value }}★ ({{ c.rating_count }}), {% endif %}{{ c.learners }}</span>
-        </div>
-        <h3 class="project-dossier__title"><a href="{{ c.url }}" target="_blank" rel="noopener">{{ c.title }} ↗</a></h3>
-        <p class="project-dossier__summary">{{ c.summary }}</p>
-      </div>
-      <div>
-        <div class="tag-row">
-          {% for t in c.topics %}
-          <span class="mono-tag">{{ t }}</span>
-          {% endfor %}
-        </div>
-        <div class="dossier-links">
-          <a href="{{ c.url }}" target="_blank" rel="noopener">{% if c.provider == 'LinkedIn Learning' %}<img class="brand-glyph brand-glyph--xs" src="/assets/images/brands/icons/linkedin.svg" width="13" height="13" loading="lazy" decoding="async" alt="" aria-hidden="true" />{% endif %}Take Course ↗</a>
-          {% if c.repo_url %}<a href="{{ c.repo_url }}" target="_blank" rel="noopener"><img class="brand-glyph brand-glyph--xs" src="/assets/images/brands/icons/github.svg" width="13" height="13" loading="lazy" decoding="async" alt="" aria-hidden="true" />GitHub Labs ↗</a>{% endif %}
-        </div>
-      </div>
-    </article>
-    {% endfor %}
-  </div>
-
-  <div class="mt-lg">
-    <div class="eyebrow mb-sm">Verified learner &amp; research feedback</div>
-    {% include testimonials-grid.html key="teaching" columns=2 %}
-  </div>
-</section>
-
+<!-- 4. Concise Format Comparison -->
 {% assign cmp = site.data.comparisons.teaching %}
 <section id="format-comparison" class="content-section--bordered" aria-labelledby="teaching-compare-heading">
   <h2 id="teaching-compare-heading">{{ cmp.heading }}</h2>
@@ -222,6 +189,7 @@ redirect_from:
   </div>
 </section>
 
+<!-- 5. Common Questions -->
 <section class="content-section--bordered content-section--last" aria-labelledby="teaching-faq-heading">
   <h2 id="teaching-faq-heading">Common questions</h2>
   {% include faq-section.html key="teaching" %}

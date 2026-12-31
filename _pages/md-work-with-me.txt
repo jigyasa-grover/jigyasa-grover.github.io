@@ -25,6 +25,7 @@ All advisory, speaking, corporate AI training, and creator partnerships are cond
 - **Passionfroot (Brand & Dev Campaigns):** {{ site.data.identity.booking.passionfroot.url }} — {{ site.data.identity.booking.passionfroot.use_case }}
 - **Naano (LinkedIn & X Campaigns):** {{ site.data.identity.booking.naano.url }} — {{ site.data.identity.booking.naano.use_case }}
 - **8x (AI Launch Series):** {{ site.data.identity.booking.eightx.url }} — {{ site.data.identity.booking.eightx.use_case }}
+- **GRIN (Creator Media Kit):** {{ site.data.identity.booking.grin.url }} — {{ site.data.identity.booking.grin.use_case }}
 
 ## Six Collaboration Tracks
 

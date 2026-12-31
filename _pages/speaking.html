@@ -9,7 +9,7 @@ seo_title: "AI Keynote Speaker: Jigyasa Grover (Google I/O · 200+ Talks)"
 description: "Book Jigyasa Grover for AI & agentic engineering keynotes, panels & executive summits: Google I/O stage, Google gDAB, Sessionize Top 3% & 200+ global talks."
 og_image: "/assets/images/opt/google_io_feature.jpg"
 faq_key: "speaking"
-last_modified_at: 2026-12-27
+last_modified_at: 2026-12-30
 permalink: /speaking/
 ---
 
@@ -126,29 +126,34 @@ permalink: /speaking/
   </div>
 </div>
 
+<!-- Verified Organizer & Attendee Endorsements -->
+<section id="speaking-reviews" class="content-section--bordered" aria-labelledby="speaking-reviews-heading">
+  <div class="section-header">
+    <div>
+      <h2 id="speaking-reviews-heading">What conference organizers &amp; attendees say</h2>
+    </div>
+    <a class="section-header__link" href="https://www.linkedin.com/in/jigyasa-grover/recent-activity/all/" target="_blank" rel="noopener">Live LinkedIn feed &#8599;</a>
+  </div>
+  {% include testimonials-grid.html key="speaking" more_key="speaking_more" columns=3 %}
+</section>
+
 <!-- Event Fit & Available Formats -->
 {% if site.data.speaking.best_for %}
 <section class="content-section--bordered" aria-labelledby="speaking-fit-heading">
   <h2 id="speaking-fit-heading">Built for executive offsites, technical flagships &amp; security forums</h2>
 
-  <div class="project-grid project-grid--3col mt-md">
+  <div class="editorial-columns mt-md">
     {% for item in site.data.speaking.best_for %}
-    <article class="project-dossier">
-      <div>
-        <div class="project-dossier__meta">
-          <span>{{ item.kicker }}</span>
-        </div>
-        <h3 class="project-dossier__title project-dossier__title--md">{{ item.title }}</h3>
-        <p class="project-dossier__summary">{{ item.summary }}</p>
-      </div>
-    </article>
+    <div class="editorial-columns__item">
+      <div class="editorial-columns__kicker">{{ item.kicker }}</div>
+      <h3 class="editorial-columns__title">{{ item.title }}</h3>
+      <p class="editorial-columns__summary">{{ item.summary }}</p>
+    </div>
     {% endfor %}
   </div>
 
   {% if site.data.speaking.available_formats %}
-  <div class="callout-strip mt-lg">
-    <p class="mb-0"><strong>Formats:</strong> {{ site.data.speaking.available_formats }}</p>
-  </div>
+  <p class="editorial-formats-line"><strong>Formats:</strong> {{ site.data.speaking.available_formats }}</p>
   {% endif %}
 </section>
 {% endif %}

@@ -1,12 +1,17 @@
 {% assign items = site.data.testimonials[include.key] %}
+{% assign more_items = nil %}
+{% if include.more_key %}
+  {% assign more_items = site.data.testimonials[include.more_key] %}
+{% endif %}
 {% assign cols = include.columns | default: 3 %}
+{% assign hide_snaps = include.hide_snapshots | default: false %}
 {% if include.show_badges %}
 <div class="rating-strip" aria-label="Verified platform ratings">
   {% for pr in site.data.testimonials.platform_ratings %}
   <a class="rating-pill" href="{{ pr.url }}" target="_blank" rel="noopener">
     <span class="rating-pill__platform">{% if pr.icon %}<img class="brand-glyph brand-glyph--xs" src="{{ pr.icon }}" width="13" height="13" loading="lazy" decoding="async" alt="" aria-hidden="true" />{% endif %}{{ pr.platform }}</span>
     <span class="rating-pill__score">{{ pr.score }}</span>
-    <span class="rating-pill__detail">{{ pr.detail }} ↗</span>
+    <span class="rating-pill__detail">{{ pr.detail }} &#8599;</span>
   </a>
   {% endfor %}
 </div>
@@ -15,27 +20,98 @@
 {% if items %}
 <div class="testimonial-grid{% if cols == 2 or cols == '2' %} testimonial-grid--2col{% elsif cols == 1 or cols == '1' %} testimonial-grid--1col{% endif %}">
   {% for t in items %}
-  <figure class="testimonial-card">
+  <figure class="testimonial-card{% if t.snapshot and hide_snaps != true %} testimonial-card--has-proof{% endif %}">
     <div class="testimonial-card__top">
+      {% if t.rating %}
       <span class="testimonial-card__stars" aria-label="Rated {{ t.rating }}">★★★★★ {{ t.rating | remove: "★" }}</span>
+      {% elsif t.context %}
+      <span class="testimonial-card__context">{{ t.context }}</span>
+      {% else %}
+      <span class="testimonial-card__context">{{ t.platform }}</span>
+      {% endif %}
       {% assign src_icon = "" %}
       {% if t.platform == "Intro" %}{% assign src_icon = "/assets/images/brands/icons/intro.svg" %}
-      {% elsif t.platform == "LinkedIn Learning" %}{% assign src_icon = "/assets/images/brands/icons/linkedin.svg" %}
-      {% elsif t.platform == "Goodreads" %}{% assign src_icon = "/assets/images/brands/icons/goodreads.svg" %}{% endif %}
+      {% elsif t.platform == "LinkedIn" or t.platform == "LinkedIn Learning" %}{% assign src_icon = "/assets/images/brands/icons/linkedin.svg" %}
+      {% elsif t.platform == "Goodreads" %}{% assign src_icon = "/assets/images/brands/icons/goodreads.svg" %}
+      {% elsif t.platform == "X" %}{% assign src_icon = "/assets/images/brands/icons/x.svg" %}{% endif %}
       {% if t.url %}
-      <a class="testimonial-card__source" href="{{ t.url }}" target="_blank" rel="noopener">{% if src_icon != "" %}<img class="brand-glyph brand-glyph--xs" src="{{ src_icon }}" width="13" height="13" loading="lazy" decoding="async" alt="" aria-hidden="true" />{% endif %}{{ t.platform }} ↗</a>
+      <a class="testimonial-card__source" href="{{ t.url }}" target="_blank" rel="noopener">{% if src_icon != "" %}<img class="brand-glyph brand-glyph--xs" src="{{ src_icon }}" width="13" height="13" loading="lazy" decoding="async" alt="" aria-hidden="true" />{% endif %}<span>{{ t.platform }}{% if t.date %} &middot; {{ t.date }}{% endif %} &#8599;</span></a>
       {% else %}
-      <span class="testimonial-card__source">{% if src_icon != "" %}<img class="brand-glyph brand-glyph--xs" src="{{ src_icon }}" width="13" height="13" loading="lazy" decoding="async" alt="" aria-hidden="true" />{% endif %}{{ t.platform }}</span>
+      <span class="testimonial-card__source">{% if src_icon != "" %}<img class="brand-glyph brand-glyph--xs" src="{{ src_icon }}" width="13" height="13" loading="lazy" decoding="async" alt="" aria-hidden="true" />{% endif %}<span>{{ t.platform }}{% if t.date %} &middot; {{ t.date }}{% endif %}</span></span>
       {% endif %}
     </div>
+    {% if t.snapshot and hide_snaps != true %}
+    <button
+      type="button"
+      class="testimonial-card__proof"
+      data-proof-snapshot="{{ t.snapshot }}"
+      data-proof-caption="{{ t.author | escape }} &middot; {{ t.role | escape }} ({{ t.platform | escape }}{% if t.date %}, {{ t.date | escape }}{% endif %})"
+      aria-label="Enlarge LinkedIn post screenshot from {{ t.author | escape }}"
+    >
+      <span class="testimonial-card__proof-sheet">
+        <img
+          src="{{ t.snapshot_preview | default: t.snapshot }}"
+          width="{% if t.snapshot_preview %}960{% else %}{{ t.snapshot_width | default: 960 }}{% endif %}"
+          height="{% if t.snapshot_preview %}600{% else %}{{ t.snapshot_height | default: 1600 }}{% endif %}"
+          loading="lazy"
+          decoding="async"
+          alt="LinkedIn post preview by {{ t.author | escape }}"
+        />
+      </span>
+      <span class="testimonial-card__proof-pill" aria-hidden="true">View post &#x2922;</span>
+    </button>
+    {% endif %}
     <blockquote class="testimonial-card__quote">
       <p>“{{ t.quote }}”</p>
     </blockquote>
-    <figcaption class="testimonial-card__author">
-      <strong class="testimonial-card__name">{{ t.author }}</strong>
-      <span class="testimonial-card__role">{{ t.role }}</span>
+    <figcaption class="testimonial-card__author{% if t.brand_logo %} testimonial-card__author--with-logo{% endif %}">
+      <div class="testimonial-card__byline">
+        <strong class="testimonial-card__name">{{ t.author }}</strong>
+        <span class="testimonial-card__role">{{ t.role }}</span>
+      </div>
+      {% if t.brand_logo %}
+      <span class="testimonial-card__org-logo">
+        <img src="{{ t.brand_logo }}" alt="{{ t.brand_name | default: t.author | escape }}" loading="lazy" decoding="async" />
+      </span>
+      {% endif %}
     </figcaption>
   </figure>
   {% endfor %}
 </div>
+{% endif %}
+
+{% if more_items and more_items.size > 0 %}
+<details class="ledger-more mt-md">
+  <summary class="ledger-more__summary">
+    <span class="ledger-more__label-closed">Show {{ more_items.size }} more verified {% if include.key == 'speaking' %}conference &amp; attendee endorsements{% else %}learner &amp; executive reviews{% endif %}</span>
+    <span class="ledger-more__label-open">Collapse additional endorsements</span>
+    <span class="ledger-more__icon" aria-hidden="true">↓</span>
+  </summary>
+  <div class="testimonial-more-list">
+    {% for m in more_items %}
+    <div class="testimonial-more-row">
+      {% assign m_icon = "" %}
+      {% if m.platform == "LinkedIn" or m.platform == "LinkedIn Learning" %}{% assign m_icon = "/assets/images/brands/icons/linkedin.svg" %}
+      {% elsif m.platform == "Intro" %}{% assign m_icon = "/assets/images/brands/icons/intro.svg" %}
+      {% elsif m.platform == "Goodreads" %}{% assign m_icon = "/assets/images/brands/icons/goodreads.svg" %}{% endif %}
+      <span class="testimonial-more-row__icon">
+        {% if m_icon != "" %}<img class="brand-glyph brand-glyph--xs" src="{{ m_icon }}" width="13" height="13" loading="lazy" decoding="async" alt="" aria-hidden="true" />{% endif %}
+      </span>
+      <div class="testimonial-more-row__body">
+        <p class="testimonial-more-row__quote">“{{ m.quote }}”</p>
+        <div class="testimonial-more-row__by">
+          <strong>{{ m.author }}</strong><span>{{ m.role }}</span>
+        </div>
+      </div>
+      <div class="testimonial-more-row__meta">
+        {% if m.url %}
+        <a href="{{ m.url }}" target="_blank" rel="noopener">{{ m.platform }}{% if m.date %} &middot; {{ m.date }}{% endif %} &#8599;</a>
+        {% else %}
+        <span>{{ m.platform }}{% if m.rating %} &middot; {{ m.rating }}{% endif %}</span>
+        {% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</details>
 {% endif %}

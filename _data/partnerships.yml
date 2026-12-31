@@ -5,7 +5,7 @@ gtm_positioning:
   target_icp: "80%+ senior technical decision-makers and buyers (Staff+ ML & Software Engineers, Engineering Directors, VPs of AI/Engineering, Founders, and C-Suite executives) across Google, Google DeepMind, LinkedIn, Microsoft, Meta, AWS, Amazon, NVIDIA, OpenAI, and Apple."
   reach_metrics:
     - "80%+ senior technical & executive buyer audience (9% CXO, 9% Owner, 9% Director, 9% Founder, 5% Co-Founder; 22% SF Bay Area, 8% NYC, 4% London)"
-    - "325K+ annual LinkedIn impressions (+71% YoY, 72% out-of-network), 170K+ unique members reached (15,100+ followers, +140% YoY; 2.0%+ 90-day ER; 2.0%–3.6% sponsored launch ER)"
+    - "332K+ annual LinkedIn impressions (+71% YoY, 74% out-of-network), 174K+ unique members reached (15,500+ followers; 2.0%+ 90-day ER; 2.0%–3.6% sponsored launch ER)"
     - "Top 10 follower companies: Google (4%), Google DeepMind, LinkedIn, Microsoft, Meta, AWS, Amazon, NVIDIA, OpenAI, and Apple"
     - "76+ public GitHub repositories & 245+ external upstream PRs & issues (including a merged Hugging Face peft Cloud TPU fix)"
     - "36 SEO & GEO-indexed technical deep-dive essays"
@@ -87,6 +87,9 @@ gtm_positioning:
       logo_height: 36
       campaign: "Hands-on macOS agentic security launch thread testing Artificial Immunity with Claude Code and Codex"
       url: "https://x.com/jigyasa_grover/status/2132505803496255762"
+    - partner: "Taku OS (@TheTakuAI)"
+      campaign: "Hands-on ARM64 Android 17 agentic OS approval-boundary evaluation, X launch thread, and reproducible GitHub issue (#236)"
+      url: "https://x.com/jigyasa_grover/status/2133727016642105548"
 
 top_follower_logos:
   - name: "Google"
@@ -152,7 +155,7 @@ surfaces:
     channel: "LinkedIn Executive & Builder Reach"
     icon: "/assets/images/brands/icons/linkedin.svg"
     kicker: "80%+ Senior Audience"
-    stat: "15.1K+ Followers, 325K+ Impr."
+    stat: "15.5K+ Followers, 332K+ Impr."
     summary: "Architecture teardowns and launch carousels (2.0%–3.6% sponsored ER) via Creator Marketplace and Thought Leader Ads."
     best_for: "B2B AI product launches, category education, and reaching technical buyers."
     url: "https://www.linkedin.com/in/jigyasa-grover/"
@@ -274,7 +277,7 @@ creator_kit:
     - channel: "LinkedIn"
       handle: "in/jigyasa-grover"
       url: "https://www.linkedin.com/in/jigyasa-grover/"
-      reach: "15.1K+ followers (+140% YoY) · 325K+ annual impressions · 170K+ reached"
+      reach: "15.5K+ followers · 332K+ annual impressions · 174K+ reached (74% out-of-network)"
       audience_fit: "80%+ senior tech buyers (9% CXO, 9% Owner, 9% Director, 9% Founder, 5% Co-Founder; 22% SF Bay Area, 8% NYC, 4% London; Top 10 companies: Google, Google DeepMind, LinkedIn, Microsoft, Meta, AWS, Amazon, NVIDIA, OpenAI, Apple)"
       formats: "Launch teardowns, executive recaps, technical carousels (2.0%–3.6% sponsored ER), native video, Thought Leader Ads"
     - channel: "YouTube"
@@ -292,7 +295,7 @@ creator_kit:
     - channel: "LinkedIn Learning"
       handle: "Instructor Profile"
       url: "https://www.linkedin.com/learning/instructors/jigyasa-grover"
-      reach: "45K+ learners · 22K+ bookmarks · 1.6K+ likes · 4.6–4.8★ (185+ ratings)"
+      reach: "45K+ learners · 22K+ bookmarks · 1.7K+ likes · 4.6–4.8★ (185+ ratings)"
       audience_fit: "Enterprise engineering teams & technical leaders across Fortune 500s"
       formats: "4 published courses on Agentic AI, Google ADK, product architecture & Responsible AI"
     - channel: "X (Twitter)"
