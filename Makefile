@@ -1,4 +1,4 @@
-.PHONY: help install build serve audit aeo-check aeo-eval aeo-checklist clean
+.PHONY: help install build serve audit audit-json test-audit aeo-check aeo-eval aeo-checklist clean
 
 PORT ?= 4000
 
@@ -16,6 +16,12 @@ serve: ## Start local development server (default PORT=4000)
 
 audit: build ## Build site and run automated SEO, link, schema & GEO audit
 	python3 scripts/audit_site.py
+
+audit-json: build ## Build site and emit machine-readable JSON audit report
+	python3 scripts/audit_site.py --json
+
+test-audit: ## Run unit tests for scripts/audit_site.py
+	python3 -m unittest discover -s scripts -p "test_*.py" -v
 
 aeo-check: ## Validate scripts/aeo_prompts.yml, target routes in _site/, and API key config
 	python3 scripts/run_aeo_eval.py --dry-run
